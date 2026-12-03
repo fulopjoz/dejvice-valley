@@ -1,6 +1,6 @@
 # Dejvická Valley — Design & Build Plan
 
-**Status:** v1 — decisions recorded 2026-12-03 (§10); ready for execution kickoff
+**Status:** v1.1 — decisions recorded 2026-12-03 (§10); advisory-review pass applied 2026-12-03 (OSM provenance, i18n hardening, slice-first execution, Pages/base verification); ready for execution kickoff
 **Date:** 2026-12-03
 **Owner:** GLM-5.3 main session (orchestrator / integration owner)
 **Repo:** https://github.com/fulopjoz/dejvice-valley (created + pushed 2026-12-03, user-authorized for GitHub Pages)
@@ -29,7 +29,7 @@ English toggle)**. The **engine layer** (renderer, camera, input, player physics
 NPC system, state, audio engine, UI shell, multiplayer) is reused as-is.
 
 **Name:** *Dejvická Valley*. **Scope:** full Dejvice (~30–40 buildings).
-**Hosting:** GitHub Pages, repo `fulopjoz/dejvice-valley` (Pages enabled at T11).
+**Hosting:** GitHub Pages, repo `fulopjoz/dejvice-valley` (Pages enabled at T10).
 
 ## 3. What the reference codebase gives us
 
@@ -44,7 +44,8 @@ Verified by direct inspection 2026-12-03:
 | Map | 200×140 tiles, 16 px/tile (README; note: `CONTRACT.md` §1 still says 160×112 — stale after their mega-expansion; we regenerate our own contract from config) |
 | Swarm contract | `CONTRACT.md` defines coordinates, building IDs, module interfaces — written for multi-agent development |
 | QA hook | `window.__BERKELEY_VALLEY__` — `startGame`, `teleport`, `setTime`, `interact`, `getState`, … (ported + renamed) |
-| Tests | `tests/verify_*.mjs` — headless-Chrome screenshot sweeps over every building, day + night |
+| Tests | `tests/verify_*.mjs` — headless-Chrome screenshot sweeps over every building, day + night; **env-parameterized** (`CHROME_PATH`, `QA_SCREENSHOT_DIR`, `QA_URL`) but with macOS-only defaults (author's Chrome paths, artifact dir) — T8 ports them to this box |
+| Build | `vite.config.js` sets `base: './'` (relative) — verified correct as-is for GitHub Pages project sites; **do not change it** |
 | License | MIT — fork + rebrand with attribution is explicitly allowed |
 
 **Reuse:** `engine/`, `art/palette.js`, `art/tileset.js`, `art/renderer.js`,
@@ -63,7 +64,7 @@ e-INFRA gateway roster (models.yml, roster-verified 2026-11-28) + live probe 202
 | Model family | Gateway id | Role in this build | Evidence |
 |---|---|---|---|
 | GLM | `glm-5.3` (+ `glm-5.3-flash`) | Orchestrator, integration owner, curation of generated Czech content, standard implementation agents | this session runs on it |
-| Kimi | `kimi-k3.1-pro` | **Adversarial reviewer** — out-of-family model; contract review at T2, two-axis code-review at T10 | roster entry |
+| Kimi | `kimi-k3.1-pro` | **Adversarial reviewer** — out-of-family model; contract review at T2, two-axis code-review at T9 | roster entry |
 | DeepSeek | `deepseek-v4.1-flash` (+ `-thinking`) | **Bulk bilingual content generation** (dialogue, roster bios, quests, items — cs + en pairs) via scripted proxy calls | live probe 2026-12-03 returned `DEEPSEEK OK` |
 | Inkling | `inkling-2-mini` (1M ctx, text+image) | **Read-only code inspection** of the 50k-line reference; optional screenshot spot-checks (image input) | roster entry + memory 2026-12-03 |
 
@@ -94,11 +95,25 @@ one tool call at a time per agent; DeepSeek bulk calls batched sequentially (scr
   + startup dreams), facing south toward the campus.
 - **Fast travel** (Bear Transit analog): **Metro A — Dejvická** + tram stops.
 
+**Map provenance — no coordinates from model memory.** Campus geometry is derived
+from **OpenStreetMap via the Overpass API** (building footprints/centroids, road
+centerlines), then projected onto the 16 px tile grid by a committed transform
+script. The raw OSM extract (`docs/research/osm/`), the projection script and the
+chosen constants (scale, origin, rotation) are committed provenance artifacts, so
+every tile placement traces to a verifiable source — matching the reference repo's
+"photo-accurate" premise.
+*Feasibility verified 2026-12-03 (live probe):* Vítězné náměstí `50.0995 N, 14.3955 E`,
+Národní technická knihovna `≈50.1035 N, 14.3907 E` returned by
+`overpass-api.de/api/interpreter`. Environment notes: the main instance **requires
+`Accept: application/json` + a `User-Agent` header** (bare curl gets HTTP 406);
+`overpass.kumi.systems` currently serves a broken DB; `maps.mail.ru` 504s;
+`overpass.private.coffee` works as backup; `overpass.osm.jp` does not resolve.
+
 ### 5.2 Landmark candidates (verify all in Phase 1)
 
 | Candidate | Role in game | Notes / art direction |
 |---|---|---|
-| Národní technická knihovna (NTK), Technická 6 | The iconic library — Doe+Moffitt analog: study spot, café, "Finals Week" minigame site | Distinctive rounded green roof; grassed terraces |
+| Národní technická knihovna (NTK), Technická 6 | The iconic library — Doe+Moffitt analog: study spot, café, "Finals Week" minigame site | Distinctive rounded green roof; grassed terraces; OSM-confirmed centroid ≈50.1035 N, 14.3907 E |
 | Fakulta elektrotechnická (FEL), Technická 2 | Academic building; classes | Brick/tan blocks |
 | Fakulta strojní (FS), Technická 4 | Academic; "boring 8:00 lecture" analog | |
 | Fakulta stavební (FSv), Thákurova 7 | Academic | |
@@ -109,11 +124,11 @@ one tool call at a time per agent; DeepSeek bulk calls batched sequentially (scr
 | Kolej Podbaba | **Dorm + spawn + Tier-1 HQ** (dorm-room desk) | |
 | Masarykova kolej, Thákurova 50 | Dorm | |
 | Metro A Dejvická + tram stops | Transit / fast travel | |
-| Vítězné náměstí ("Kulaťák") | **The Sproul analog** — hub plaza, NPC crowds, launch booth goes here | Roundabout; pigeon flocks |
-| Hotel International (Koulova) | Landmark tower at Kulaťák — brutalist skyline anchor | |
+| Vítězné náměstí ("Kulaťák") | **The Sproul analog** — hub plaza, NPC crowds, launch booth goes here | Roundabout; pigeon flocks; OSM-confirmed centroid 50.0995 N, 14.3955 E |
+| Hotel International (Koulova 1501/15) | Landmark tower near Kulaťák | **Socialist-realist (Sorela, 1950s)** — "Seven Sisters" silhouette, not brutalist; exact placement vs Kulaťák verified from OSM in T1 |
 | Menza (CTU canteen, Dejvice) | Food shop — the Top-Dog/boba analog: řízek, knedlíky, Kofola, párek v rohlíku | Verify which menza + name |
 | Letná park / beer garden | Edge zone flavor | |
-| Stromovka | Edge park flavor (across the river) | |
+| Stromovka | Edge park — **same left bank (Bubeneč), walkable from Kulaťák**: a real edge zone, not distant scenery | |
 | Divoká Šárka | Wild edge — **wild boars** (wildlife analog of Oski/turkeys) | |
 | 3–5 real food spots near campus | Shops (researcher picks verifiable ones) | |
 
@@ -126,7 +141,7 @@ one tool call at a time per agent; DeepSeek bulk calls batched sequentially (scr
   **Tier 3** startup HQ (Phase 1 verifies the real CTU/Prague incubator analog of
   SkyDeck — candidates to check: ČVUT inovační ekosystém, Vědeckotechnický park).
 - Launch booth: **Kulaťák Launch Booth** (analog of Sproul booth).
-- Rival: Czech startup-bro foil (name + personality generated in T6, GLM-curated).
+- Rival: Czech startup-bro foil (name + personality generated in T5, GLM-curated).
 - Demo day finale: real hall on/near campus (Phase 1 verifies venue).
 - Milestones/quests: zápočet → opravka → semestrálka → obhajoba BP → demo day —
   the Berkeley quest skeletons port 1:1 with Czech student-life content.
@@ -154,7 +169,9 @@ one tool call at a time per agent; DeepSeek bulk calls batched sequentially (scr
    `fulopjoz/dejvice-valley` — repo exists, `gh` authed), triage labels, `GLOSSARY.md`,
    `docs/adr/`, `docs/agents/*`.
 3. **to-spec** — this design becomes the spec, published to the tracker
-   (labeled `ready-for-agent`).
+   (labeled `ready-for-agent`). **The test seam agreed with the user** (to-spec step 2)
+   is the single acceptance seam: §8 acceptance criteria + the ported
+   `tests/verify_*` suites driven against the QA hook — nothing else counts as done.
 4. **to-tickets** — the ticket graph in §7, published as GitHub issues with native
    blocking edges; user approves granularity.
 5. **implement-spec** — fresh subagent per ticket, task-graph frontier, integration
@@ -173,7 +190,7 @@ one tool call at a time per agent; DeepSeek bulk calls batched sequentially (scr
 | Ticket type | Executor | Why |
 |---|---|---|
 | Orchestrator, contracts, merges, final integration | **GLM-5.3** (main session, me) | Single integration owner — no parallel mutation of shared files (MAST guard) |
-| Campus ground-truth research | **researcher** agent (GLM, web_search) | Read-only fan-out-able, artifact-producing |
+| Campus ground-truth research + OSM extraction | **researcher** agent (GLM, web_search + curl) | Read-only fan-out-able, artifact-producing |
 | Codebase Q&A during porting ("how does X work in the 50k-line reference") | **Inkling-2-mini** subagent | 1M context, read-only, cheap; keeps main context clean |
 | Implementation tickets (mapData, sprites, roster, UI wiring) | **task / coder-research** agents (GLM standard tier) | Well-specified mechanical+integration work |
 | Bulk bilingual text (dialogue, bios, quests, items — cs+en) | **DeepSeek-V4.1-Flash** via scripted proxy calls | Volume work; GLM curates output before it lands |
@@ -213,20 +230,26 @@ one tool call at a time per agent; DeepSeek bulk calls batched sequentially (scr
 
 ## 7. Ticket graph (to-tickets preview)
 
+**Vertical-slice doctrine.** The v1 deliverable stays **full Dejvice** (user
+decision), but execution is slice-first: T3 lands one complete playable corridor
+through every layer (map, sprites, NPCs, story, QA), and T4/T5 are additive
+expansion waves — each independently demoable and verifiable. No "rebuild
+everything" blob tickets; granularity is finalized with the user at the to-tickets
+step.
+
 | # | Ticket | Blocked by | Executor | Evidence of done |
 |---|---|---|---|---|
-| T0 | Fork skeleton: copy repo → `dejvice-valley`, rebrand title/HUD, stub map, game boots on `:5220`; **land the i18n core first** — `t(key)` / `L(cs, en)` helper + language toggle (Czech default) on the title screen | — | GLM task agent | screenshot of Dejvice-titled boot in both languages; `npm run build` exit 0 |
-| T1 | Campus ground truth: `docs/research/dejvice-landmarks.{md,json}` — every candidate in §5.2 with source URL, art notes, geometry | — | researcher agent (parallel with T0) | JSON validates; ≥90% candidates sourced or dropped-with-note |
-| T2 | `CONTRACT-DEJVICE.md`: zones, building IDs+footprints+doorTiles, roads, spawn; **+ writing-plans implementation plan** for T3–T8 with the landmark table baked in | T0, T1 | me (GLM) + **Kimi adversarial review** | contract committed; Kimi findings addressed/parked |
-| T3 | `world/mapData.js`: Dejvice world (ground/paths/decor/collision/props) | T2 | GLM task agent | QA-hook teleport to every building id — no crash, walkable doors |
-| T4 | `art/buildings/dejvice/*.js`: procedural sprites for every building (day+night canvases) | T2 | 1–2 GLM task agents (file-disjoint) | screenshot per building, day+night |
-| T5 | `entities/roster.js` + NPC schedules: ~20 Czech characters, rival — **bilingual `{cs, en}` content authored from the start** | T2, T3 | DeepSeek drafts → GLM curates → task agent wires | each NPC talkable at walkable homeTile; dialogue renders in both languages |
-| T6 | Bilingual content: startup.js story beats, quests, interactions, items (menza menu, Kofola…) as `{cs, en}` pairs + bounded engine/UI string sweep (hud labels, controls, title) | T2, T3 | DeepSeek bulk → GLM curate → task agent wires | item purchasable+usable; quest advances; language toggle flips UI + content |
-| T7 | Studio interiors: 3 HQ tiers (dorm → makerspace → HQ) | T2 | GLM task agent | enter/exit each tier; stations interactable |
-| T8 | Minigames + mobility flavor rename + audio cues | T3, T4 | GLM task agent | each minigame startable; all 6 modes cycle |
-| T9 | QA sweep: port `verify_*` suites to Dejvice ids; webapp-testing run; console-error check; inkling image spot-check | T3–T8 | me + inkling | all screenshots exist; 0 console errors |
-| T10 | code-review two-axis (Kimi: Standards + Spec) + one fix wave | T9 | Kimi + GLM fix agent | review report; Critical/Important fixed or parked-with-ruling |
-| T11 | Ship: clean build, README with upstream credit + screenshots, **enable GitHub Pages on `fulopjoz/dejvice-valley`** (deploy `dist/`), live URL handed to user | T10 | me | Pages URL serves the game; final screenshot set |
+| T0 | Fork skeleton: copy repo → `dejvice-valley`, rebrand title/HUD, stub map, boots on `:5220`; **i18n core lands first**: `locales/cs.js` + `locales/en.js`, `t(key)` / `L(cs, en)` helpers, language toggle (Czech default) **persisted in save state**; + `npm run check:i18n` script that fails on unkeyed user-facing literals — lands red against the fork's leftover strings by design; later tickets drive it green | — | GLM task agent | boot screenshot in both languages; `npm run build` exit 0; check:i18n runs and reports findings |
+| T1 | Campus ground truth: `docs/research/dejvice-landmarks.{md,json}` (every §5.2 candidate with source URL, art notes) **+ OSM geometry: Overpass extract committed under `docs/research/osm/` + tile-grid projection script with committed constants** (see §5.1 env notes: headers required, backup endpoints) | — | researcher agent (parallel with T0) | JSON validates; extract parses; ≥90% candidates sourced or dropped-with-note |
+| T2 | `CONTRACT-DEJVICE.md`: zones, building IDs+footprints+doorTiles **derived from the T1 projection**, roads, spawn; **+ writing-plans implementation plan** for T3–T7 | T0, T1 | me (GLM) + **Kimi adversarial review** | contract committed; Kimi findings addressed/parked |
+| T3 | **FIRST PLAYABLE SLICE** — metro Dejvická → Vítězné náměstí → NTK → Technická spine (FEL) → Kolej Podbaba dorm: mapData + procedural sprites + ~8–10 bilingual NPCs + core story strings — end-to-end playable | T2 | GLM task agents (map/sprite files file-disjoint) | QA-hook teleport sweep over slice buildings; day+night screenshots; NPCs talkable; check:i18n green for slice strings |
+| T4 | **Expansion wave A** — remaining campus: VŠCHT, FS, FSv, FIT, Masarykova kolej, rectorate + CIIRC, metro/tram detail; roster toward ~20 NPCs | T3 | GLM task agents | same evidence pattern over wave A |
+| T5 | **Expansion wave B** — edges & flavor: Letná, Divoká Šárka, Stromovka edge, food spots, remaining quests/items to the full §5 list; rival arc | T4 | GLM task agents (+ DeepSeek bulk, GLM-curated) | same evidence pattern over wave B |
+| T6 | Studio interiors: 3 HQ tiers (dorm → makerspace → HQ) | T2 | GLM task agent | enter/exit each tier; stations interactable |
+| T7 | Minigames + mobility flavor rename + audio cues | T3, T6 | GLM task agent | each minigame startable; all 6 modes cycle |
+| T8 | QA sweep: **port `verify_*` suites to this Linux box** — `CHROME_PATH=/usr/bin/google-chrome` (present), `QA_SCREENSHOT_DIR` → repo-local artifacts (or swap the raw-CDP harness for playwright-cli/webapp-testing; Playwright chromium cache present), Dejvice IDs, console-error check, inkling image spot-check — the single acceptance seam | T3–T7 | me + inkling | all screenshots exist under repo; 0 console errors |
+| T9 | code-review two-axis (Kimi: Standards + Spec) + one fix wave | T8 | Kimi + GLM fix agent | review report; Critical/Important fixed or parked-with-ruling |
+| T10 | Ship: clean build, README with upstream credit + screenshots, **deploy: GitHub Actions workflow → Pages** (keep vite `base: './'` — verified correct for project Pages; do not switch to an absolute subpath), **live deployed URL checked in a browser/Playwright** | T9 | me | live URL serves the game; final screenshot set |
 
 ## 8. Acceptance criteria (the "verifiable outputs")
 
@@ -234,17 +257,20 @@ one tool call at a time per agent; DeepSeek bulk calls batched sequentially (scr
 2. `npm run dev` serves at `http://localhost:5220`; boot with **zero console errors**.
 3. Ported QA hook (`window.__DEJVICE_VALLEY__`): `startGame`, `teleport` to **every**
    building id in CONTRACT-DEJVICE, `getState` — no crash, all doorTiles walkable.
-4. Screenshot sweep: **every** building + landmark captured day **and** night
-   (ported `verify_all36.mjs` pattern), files non-empty on disk.
+4. Screenshot sweep: **every** building + landmark captured day **and** night via the
+   **ported** `verify_*` suites (Linux env: system Chrome via `CHROME_PATH`,
+   artifacts under the repo), files non-empty on disk.
 5. Mechanics each exercised live: walk/sprint, scooter, bike, pogo hop, glider flight,
    web-sling to a rooftop, NPC tag, menza purchase + eat, workbench craft → 3D-print →
    package → sell at Kulaťák booth, sleep → morning advance, one minigame completed.
 6. **Language toggle** switches title screen, HUD labels, one NPC dialogue and one
-   item name between Czech and English, live, no reload artifacts.
+   item name between Czech and English, live, no reload artifacts; **`npm run
+   check:i18n` exits 0** (no unkeyed user-facing literals).
 7. Kimi two-axis code-review report delivered; every Critical/Important finding fixed
    or parked with a written ruling.
 8. Czech text spot-check by the user (native-speaker gate for flavor).
-9. GitHub Pages URL serves the production build.
+9. **GitHub Pages serves the production build — verified live in a browser
+   (Playwright) against the deployed URL**, not localhost. Vite `base` stays `'./'`.
 
 ## 9. Out of scope (v1)
 
@@ -257,15 +283,17 @@ one tool call at a time per agent; DeepSeek bulk calls batched sequentially (scr
 ## 10. Decisions (recorded 2026-12-03, user decision form)
 
 1. **Text language: bilingual.** Czech + English with a language toggle. Czech is the
-   default. Design consequence: the i18n helper (`t()` / `L(cs, en)`) lands in T0
-   **before** any content ticket; all content is authored as `{ cs, en }` pairs from
-   the start (DeepSeek generates both languages per string); the remaining sweep is
-   the bounded engine/UI string set (HUD labels, controls, title screen).
-2. **Map scope: full Dejvice** (~30–40 buildings per §5).
+   default. Design consequence: the i18n helper (`t()` / `L(cs, en)` + `locales/cs.js`
+   + `locales/en.js`) lands in T0 **before** any content ticket; all content is
+   authored as `{ cs, en }` pairs from the start (DeepSeek generates both languages
+   per string); the remaining sweep is the bounded engine/UI string set (HUD labels,
+   controls, title screen), driven green via `check:i18n`.
+2. **Map scope: full Dejvice** (~30–40 buildings per §5) — delivered as
+   T3 core slice + T4/T5 expansion waves.
 3. **Hosting: GitHub Pages** in the user's account — repo
    `fulopjoz/dejvice-valley` created 2026-12-03 (public, `gh` authed as `fulopjoz`,
-   user-authorized); Pages enabled at T11 once `dist/` builds. The remote also backs
-   up the `/tmp` working copy.
+   user-authorized); Pages enabled at T10 via a deploy workflow once `dist/` builds.
+   The remote also backs up the `/tmp` working copy.
 4. **Name: Dejvická Valley** (title screen, README, diploma). Repo/pages slug stays
    ASCII: `dejvice-valley`.
 
@@ -274,9 +302,11 @@ one tool call at a time per agent; DeepSeek bulk calls batched sequentially (scr
 | Risk | Mitigation |
 |---|---|
 | Sprites diverge from real facades | researcher photo refs + art notes per building; screenshot gate; iterate |
-| Czech text volume across 50k lines | authored bilingual from the start (content is new anyway); DeepSeek bulk + GLM curation + native-speaker spot-check |
+| Czech text volume across 50k lines | authored bilingual from the start (content is new anyway); DeepSeek bulk + GLM curation + native-speaker spot-check; `check:i18n` guards regressions |
 | Gateway contention (4 slots) | ≤3 concurrent agents, sequential DeepSeek batches, batch fan-outs |
 | Upstream CONTRACT.md is stale (160×112 vs 200×140) | regenerate contract from `config.js`; do not trust upstream doc numbers |
+| Upstream verify_* suites assume the author's macOS env | T8 ports: `CHROME_PATH` → system Chrome (present at `/usr/bin/google-chrome`), repo-local artifacts, Playwright cache as harness alternative |
+| Overpass availability | headers required (`Accept: application/json`, `User-Agent`) — bare curl gets 406; backup endpoint `overpass.private.coffee` verified working; kumi/mail.ru/osm.jp currently unusable; raw extracts committed once fetched, so T1 is not network-dependent after it completes |
 | `/tmp` volatility | GitHub remote `origin` — every phase pushed; `mv` to `~/` optional, not required for durability |
 
 ## 12. Attribution

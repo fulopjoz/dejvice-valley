@@ -86,7 +86,7 @@ function bootBerkeleyValley() {
   const titleLayer = document.getElementById('ui-title-layer');
 
   if (!canvas) {
-    throw new Error('Berkeley Valley: #game-canvas not found in DOM.');
+    throw new Error('Dejvická Valley: #game-canvas not found in DOM.');
   }
 
   // 1. Core World, Studio Interior, Cameras, Input, Audio & State
@@ -1727,9 +1727,9 @@ function bootBerkeleyValley() {
   requestAnimationFrame(tick);
 
   // ---------------------------------------------------------------------------
-  // 5. DETERMINISTIC QA & DEBUG HOOK (`window.__BERKELEY_VALLEY__`)
+  // 5. DETERMINISTIC QA & DEBUG HOOK (`window.__DEJVICE_VALLEY__`)
   // ---------------------------------------------------------------------------
-  window.__BERKELEY_VALLEY__ = {
+  window.__DEJVICE_VALLEY__ = {
     startGame(mode = 'story', studentName = 'Golden Bear', major = 'met', startupName = 'Golden Bear Labs', opts = {}) {
       startSession(mode, studentName, null, 0, major, startupName, null, { showIntro: Boolean(opts?.showIntro) });
       return true;

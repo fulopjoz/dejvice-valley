@@ -132,23 +132,23 @@ async function run() {
     await send('Page.navigate', { url: TARGET_URL });
     for (let i = 0; i < 60; i++) {
       try {
-        if (await evalJs('Boolean(window.__BERKELEY_VALLEY__)')) break;
+        if (await evalJs('Boolean(window.__DEJVICE_VALLEY__)')) break;
       } catch {}
       await sleep(200);
     }
     await sleep(600);
-    await evalJs('window.__BERKELEY_VALLEY__.startGame("free", "Architect QA")');
-    await evalJs('window.__BERKELEY_VALLEY__.setWeather("sunny")');
-    await evalJs('window.__BERKELEY_VALLEY__.togglePhotoMode(true)');
+    await evalJs('window.__DEJVICE_VALLEY__.startGame("free", "Architect QA")');
+    await evalJs('window.__DEJVICE_VALLEY__.setWeather("sunny")');
+    await evalJs('window.__DEJVICE_VALLEY__.togglePhotoMode(true)');
     // Also hide the tiny photo-mode exit pill during pure architectural beauty shots
     await evalJs('document.querySelectorAll(".sv-photo-pill").forEach(el => el.style.display = "none")');
     await sleep(300);
 
     for (const s of SHOTS) {
       await evalJs(`
-        window.__BERKELEY_VALLEY__.teleport(${s.tx}, ${s.ty});
-        window.__BERKELEY_VALLEY__.setZoom(${s.zoom});
-        window.__BERKELEY_VALLEY__.setTime(${s.mins});
+        window.__DEJVICE_VALLEY__.teleport(${s.tx}, ${s.ty});
+        window.__DEJVICE_VALLEY__.setZoom(${s.zoom});
+        window.__DEJVICE_VALLEY__.setTime(${s.mins});
       `);
       await sleep(380);
       const { data } = await send('Page.captureScreenshot', { format: 'png' });

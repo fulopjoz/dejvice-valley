@@ -240,12 +240,12 @@ async function run() {
     let booted = false;
     for (let i = 0; i < 60; i++) {
       try {
-        booted = await browser.evaluate('Boolean(window.__BERKELEY_VALLEY__ && window.__BERKELEY_VALLEY__.getState)');
+        booted = await browser.evaluate('Boolean(window.__DEJVICE_VALLEY__ && window.__DEJVICE_VALLEY__.getState)');
         if (booted) break;
       } catch {}
       await sleep(200);
     }
-    assertCheck('App boot & QA hook', booted, 'window.__BERKELEY_VALLEY__ ready');
+    assertCheck('App boot & QA hook', booted, 'window.__DEJVICE_VALLEY__ ready');
     if (!booted) throw new Error('Failed to boot Berkeley Valley');
 
     // Wait for fonts & canvas animation to settle
@@ -253,7 +253,7 @@ async function run() {
     await sleep(900);
 
     // 1. Capture Title Screen
-    const initState = await browser.evaluate(() => window.__BERKELEY_VALLEY__.getState());
+    const initState = await browser.evaluate(() => window.__DEJVICE_VALLEY__.getState());
     assertCheck('Title Screen visible on boot', initState.titleVisible === true, `npcCount=${initState.npcCount}, buildings=${initState.buildings.length}, landmarks=${initState.landmarks.length}`);
     assertCheck('Canonical world counts', initState.buildings.length === 73 && initState.landmarks.length === 11 && initState.npcCount === 51 && Boolean(initState.oski), `73 buildings (200x140), 11 landmarks, 51 NPCs, Oski present`);
 
@@ -272,19 +272,19 @@ async function run() {
     });
     await sleep(700);
     // Dismiss Act I Welcome Week Story Intro modal if shown on real Story start
-    const hadIntroModal = await browser.evaluate(() => window.__BERKELEY_VALLEY__.getState().modalOpen);
+    const hadIntroModal = await browser.evaluate(() => window.__DEJVICE_VALLEY__.getState().modalOpen);
     if (hadIntroModal) {
       await browser.pressKey('Escape', 'Escape', 60);
       await sleep(250);
     }
-    const afterStart = await browser.evaluate(() => window.__BERKELEY_VALLEY__.getState());
+    const afterStart = await browser.evaluate(() => window.__DEJVICE_VALLEY__.getState());
     assertCheck('Start Semester real click', Boolean(clickedStart) && afterStart.titleVisible === false && afterStart.modalOpen === false, `clicked="${clickedStart}", introShown=${hadIntroModal}, spawn=(${afterStart.player.tx},${afterStart.player.ty})`);
 
     // Set bright morning California sunshine (10:15 AM) for crisp daytime spawn shot
     await browser.evaluate(() => {
-      window.__BERKELEY_VALLEY__.setWeather('sunny');
-      window.__BERKELEY_VALLEY__.setTime(10 * 60 + 15);
-      window.__BERKELEY_VALLEY__.setZoom(3);
+      window.__DEJVICE_VALLEY__.setWeather('sunny');
+      window.__DEJVICE_VALLEY__.setTime(10 * 60 + 15);
+      window.__DEJVICE_VALLEY__.setZoom(3);
     });
     await sleep(450);
 
@@ -293,24 +293,24 @@ async function run() {
     console.log('📸 Saved 02_sather_gate_spawn.png');
 
     // Test REAL WASD Movement: walk NORTH under Sather Gate and across Strawberry Creek Bridge!
-    const beforeMove = await browser.evaluate(() => window.__BERKELEY_VALLEY__.getState().player);
+    const beforeMove = await browser.evaluate(() => window.__DEJVICE_VALLEY__.getState().player);
     await browser.pressKey('KeyW', 'w', 1300);
     await sleep(150);
-    const afterNorth = await browser.evaluate(() => window.__BERKELEY_VALLEY__.getState().player);
+    const afterNorth = await browser.evaluate(() => window.__DEJVICE_VALLEY__.getState().player);
     const dyNorth = beforeMove.y - afterNorth.y;
     assertCheck('WASD North through Sather Gate & Bridge', dyNorth >= 60, `y: ${beforeMove.y} -> ${afterNorth.y} (Δ=${dyNorth}px, tile y=${afterNorth.ty})`);
 
     // Walk East & South slightly to verify multi-axis movement
     await browser.pressKey('KeyD', 'd', 450);
-    const afterEast = await browser.evaluate(() => window.__BERKELEY_VALLEY__.getState().player);
+    const afterEast = await browser.evaluate(() => window.__DEJVICE_VALLEY__.getState().player);
     assertCheck('WASD East movement', afterEast.x - afterNorth.x >= 18, `x: ${afterNorth.x} -> ${afterEast.x}`);
 
     // 3. True-to-Life Sweeping Oval Memorial Glade, Doe Library, Campanile, South Hall, UC Seal & Lounging Students
     await browser.evaluate(() => {
-      window.__BERKELEY_VALLEY__.teleport(92, 53);
-      window.__BERKELEY_VALLEY__.setZoom(2.0);
-      window.__BERKELEY_VALLEY__.setTime(11 * 60 + 30);
-      window.__BERKELEY_VALLEY__.setWeather('sunny');
+      window.__DEJVICE_VALLEY__.teleport(92, 53);
+      window.__DEJVICE_VALLEY__.setZoom(2.0);
+      window.__DEJVICE_VALLEY__.setTime(11 * 60 + 30);
+      window.__DEJVICE_VALLEY__.setWeather('sunny');
     });
     await sleep(550);
     await browser.screenshot('03_memorial_glade_campanile.png');
@@ -318,17 +318,17 @@ async function run() {
 
     // 4. Highlighted Downtown Berkeley (BART Plaza, SkyDeck, BAMPFA, HEYTEA, Jupiter, Sliver) + bonus Asha/Marugame
     await browser.evaluate(() => {
-      window.__BERKELEY_VALLEY__.teleport(20, 61);
-      window.__BERKELEY_VALLEY__.setZoom(2.0);
-      window.__BERKELEY_VALLEY__.setTime(13 * 60 + 15);
+      window.__DEJVICE_VALLEY__.teleport(20, 61);
+      window.__DEJVICE_VALLEY__.setZoom(2.0);
+      window.__DEJVICE_VALLEY__.setTime(13 * 60 + 15);
     });
     await sleep(550);
     await browser.screenshot('04_downtown_berkeley.png');
     console.log('📸 Saved 04_downtown_berkeley.png');
 
     await browser.evaluate(() => {
-      window.__BERKELEY_VALLEY__.teleport(19, 43);
-      window.__BERKELEY_VALLEY__.setZoom(2.15);
+      window.__DEJVICE_VALLEY__.teleport(19, 43);
+      window.__DEJVICE_VALLEY__.setZoom(2.15);
     });
     await sleep(450);
     await browser.screenshot('04b_downtown_asha_marugame.png');
@@ -336,9 +336,9 @@ async function run() {
 
     // 5. Southside Food & Culture (Top Dog, Gypsy's, Freehouse, Caffe Strada, Amoeba, Mezzo)
     await browser.evaluate(() => {
-      window.__BERKELEY_VALLEY__.teleport(108, 114);
-      window.__BERKELEY_VALLEY__.setZoom(2.0);
-      window.__BERKELEY_VALLEY__.setTime(14 * 60 + 30);
+      window.__DEJVICE_VALLEY__.teleport(108, 114);
+      window.__DEJVICE_VALLEY__.setZoom(2.0);
+      window.__DEJVICE_VALLEY__.setTime(14 * 60 + 30);
     });
     await sleep(550);
     await browser.screenshot('05_southside_food.png');
@@ -346,9 +346,9 @@ async function run() {
 
     // 6. East Campus: Haas, Memorial Stadium (emerald field & CAL endzones), Witter Soccer, Bowles Hall
     await browser.evaluate(() => {
-      window.__BERKELEY_VALLEY__.teleport(164, 56);
-      window.__BERKELEY_VALLEY__.setZoom(2.0);
-      window.__BERKELEY_VALLEY__.setTime(15 * 60 + 30);
+      window.__DEJVICE_VALLEY__.teleport(164, 56);
+      window.__DEJVICE_VALLEY__.setZoom(2.0);
+      window.__DEJVICE_VALLEY__.setTime(15 * 60 + 30);
     });
     await sleep(550);
     await browser.screenshot('06_east_campus_stadium_greek.png');
@@ -356,16 +356,16 @@ async function run() {
 
     // Bonus 06b: Greek Theatre & Big "C" Charter Hill + VLSB T. rex
     await browser.evaluate(() => {
-      window.__BERKELEY_VALLEY__.teleport(166, 28);
-      window.__BERKELEY_VALLEY__.setZoom(2.0);
+      window.__DEJVICE_VALLEY__.teleport(166, 28);
+      window.__DEJVICE_VALLEY__.setZoom(2.0);
     });
     await sleep(450);
     await browser.screenshot('06b_greek_theatre_big_c.png');
     console.log('📸 Saved 06b_greek_theatre_big_c.png');
 
     await browser.evaluate(() => {
-      window.__BERKELEY_VALLEY__.teleport(54, 46);
-      window.__BERKELEY_VALLEY__.setZoom(2.1);
+      window.__DEJVICE_VALLEY__.teleport(54, 46);
+      window.__DEJVICE_VALLEY__.setZoom(2.1);
     });
     await sleep(450);
     await browser.screenshot('06c_vlsb_eucalyptus.png');
@@ -373,10 +373,10 @@ async function run() {
 
     // 7. Nighttime / Dusk Glowing Lanterns, Doe Windows, South Hall, 4.0 Ball & Campanile Spire!
     await browser.evaluate(() => {
-      window.__BERKELEY_VALLEY__.teleport(96, 61);
-      window.__BERKELEY_VALLEY__.setZoom(2.05);
-      window.__BERKELEY_VALLEY__.setTime(21 * 60 + 15);
-      window.__BERKELEY_VALLEY__.setWeather('sunny');
+      window.__DEJVICE_VALLEY__.teleport(96, 61);
+      window.__DEJVICE_VALLEY__.setZoom(2.05);
+      window.__DEJVICE_VALLEY__.setTime(21 * 60 + 15);
+      window.__DEJVICE_VALLEY__.setWeather('sunny');
     });
     await sleep(750);
     await browser.screenshot('07_golden_hour_night_lights.png');
@@ -384,9 +384,9 @@ async function run() {
 
     // Bonus 07b: Jupiter Nighttime Firepits & Downtown Glow
     await browser.evaluate(() => {
-      window.__BERKELEY_VALLEY__.teleport(24, 75);
-      window.__BERKELEY_VALLEY__.setZoom(2.5);
-      window.__BERKELEY_VALLEY__.setTime(21 * 60 + 30);
+      window.__DEJVICE_VALLEY__.teleport(24, 75);
+      window.__DEJVICE_VALLEY__.setZoom(2.5);
+      window.__DEJVICE_VALLEY__.setTime(21 * 60 + 30);
     });
     await sleep(600);
     await browser.screenshot('07b_downtown_jupiter_night.png');
@@ -395,27 +395,27 @@ async function run() {
     // Test [B] 6-Mode Mobility Cycle (walk -> scooter -> bike -> back to walk)
     await browser.pressKey('KeyB', 'b', 80);
     await sleep(150);
-    const mob1 = await browser.evaluate(() => window.__BERKELEY_VALLEY__.getState().player.mobility);
+    const mob1 = await browser.evaluate(() => window.__DEJVICE_VALLEY__.getState().player.mobility);
     await browser.pressKey('KeyB', 'b', 80);
     await sleep(150);
-    const mob2 = await browser.evaluate(() => window.__BERKELEY_VALLEY__.getState().player.mobility);
-    await browser.evaluate(() => window.__BERKELEY_VALLEY__.setMobility('walk'));
+    const mob2 = await browser.evaluate(() => window.__DEJVICE_VALLEY__.getState().player.mobility);
+    await browser.evaluate(() => window.__DEJVICE_VALLEY__.setMobility('walk'));
     await sleep(120);
-    const mobWalk = await browser.evaluate(() => window.__BERKELEY_VALLEY__.getState().player.mobility);
+    const mobWalk = await browser.evaluate(() => window.__DEJVICE_VALLEY__.getState().player.mobility);
     assertCheck('[B] Mobility cycle (walk -> scooter -> bike)', mob1 === 'scooter' && mob2 === 'bike' && mobWalk === 'walk', `mob1=${mob1}, mob2=${mob2}, reset=${mobWalk}`);
 
     // --- Interactive [E] Tests: Landmarks, Shops, NPCs ---
     await browser.evaluate(() => {
-      window.__BERKELEY_VALLEY__.setTime(11 * 60);
-      window.__BERKELEY_VALLEY__.setZoom(3);
+      window.__DEJVICE_VALLEY__.setTime(11 * 60);
+      window.__DEJVICE_VALLEY__.setZoom(3);
     });
 
     // Test Landmark [E] on 4.0 Ball
-    await browser.evaluate(() => window.__BERKELEY_VALLEY__.teleport('four_oh_ball'));
+    await browser.evaluate(() => window.__DEJVICE_VALLEY__.teleport('four_oh_ball'));
     await sleep(250);
     await browser.pressKey('KeyE', 'e', 80);
     await sleep(300);
-    const afterFourOh = await browser.evaluate(() => window.__BERKELEY_VALLEY__.getState());
+    const afterFourOh = await browser.evaluate(() => window.__DEJVICE_VALLEY__.getState());
     assertCheck('[E] Interact on 4.0 Ball', afterFourOh.gameState.fourOhBlessed === true, `fourOhBlessed=${afterFourOh.gameState.fourOhBlessed}, gpa=${afterFourOh.gameState.gpa}`);
     await browser.pressKey('Escape', 'Escape', 60);
     await sleep(150);
@@ -423,18 +423,18 @@ async function run() {
     // Test Landmark [E] on Doe Library
     const gpaBeforeDoe = afterFourOh.gameState.gpa;
     const creditsBeforeDoe = afterFourOh.gameState.credits;
-    await browser.evaluate(() => window.__BERKELEY_VALLEY__.teleport('doe_library'));
+    await browser.evaluate(() => window.__DEJVICE_VALLEY__.teleport('doe_library'));
     await sleep(250);
     await browser.pressKey('KeyE', 'e', 80);
     await sleep(300);
-    const afterDoe = await browser.evaluate(() => window.__BERKELEY_VALLEY__.getState());
+    const afterDoe = await browser.evaluate(() => window.__DEJVICE_VALLEY__.getState());
     assertCheck('[E] Interact on Doe Library', afterDoe.gameState.credits > creditsBeforeDoe || afterDoe.gameState.gpa > gpaBeforeDoe || afterDoe.modalOpen, `credits: ${creditsBeforeDoe}->${afterDoe.gameState.credits}, gpa: ${gpaBeforeDoe}->${afterDoe.gameState.gpa}`);
     await browser.pressKey('Escape', 'Escape', 60);
     await sleep(150);
 
     // Test Shop [E] on Top Dog + Buy Item
     const bucksBeforeShop = afterDoe.gameState.bucks;
-    await browser.evaluate(() => window.__BERKELEY_VALLEY__.teleport('top_dog'));
+    await browser.evaluate(() => window.__DEJVICE_VALLEY__.teleport('top_dog'));
     await sleep(250);
     await browser.pressKey('KeyE', 'e', 80);
     await sleep(350);
@@ -457,7 +457,7 @@ async function run() {
     });
     await sleep(250);
     const afterShopState = await browser.evaluate(() => {
-      const st = window.__BERKELEY_VALLEY__.getState().gameState;
+      const st = window.__DEJVICE_VALLEY__.getState().gameState;
       const filledSlots = [...document.querySelectorAll('.sv-hotbar .sv-slot canvas')].length;
       return { bucks: st.bucks, credits: st.credits, filledSlots };
     });
@@ -474,7 +474,7 @@ async function run() {
     await sleep(150);
 
     // Test Shop [E] on Asha Tea House
-    await browser.evaluate(() => window.__BERKELEY_VALLEY__.teleport('asha_tea'));
+    await browser.evaluate(() => window.__DEJVICE_VALLEY__.teleport('asha_tea'));
     await sleep(250);
     await browser.pressKey('KeyE', 'e', 80);
     await sleep(300);
@@ -485,8 +485,8 @@ async function run() {
 
     // 8. NPC Stardew Dialogue Box with Pixel Portrait & Friendship Hearts
     const npcOpened = await browser.evaluate(() => {
-      window.__BERKELEY_VALLEY__.setZoom(3);
-      return window.__BERKELEY_VALLEY__.openNpcDialogue();
+      window.__DEJVICE_VALLEY__.setZoom(3);
+      return window.__DEJVICE_VALLEY__.openNpcDialogue();
     });
     await sleep(1150);
     const portraitNonEmpty = await browser.evaluate(() => {
@@ -529,12 +529,12 @@ async function run() {
     console.log('📸 Saved 10_journal_diploma.png');
 
     // Also inspect Friends tab & Graduation Diploma modal!
-    await browser.evaluate(() => window.__BERKELEY_VALLEY__.openJournal('friends'));
+    await browser.evaluate(() => window.__DEJVICE_VALLEY__.openJournal('friends'));
     await sleep(400);
     await browser.screenshot('10c_journal_friends.png');
     console.log('📸 Saved 10c_journal_friends.png');
 
-    await browser.evaluate(() => window.__BERKELEY_VALLEY__.openDiploma());
+    await browser.evaluate(() => window.__DEJVICE_VALLEY__.openDiploma());
     await sleep(450);
     await browser.screenshot('10d_diploma.png');
     console.log('📸 Saved 10d_diploma.png');
@@ -543,9 +543,9 @@ async function run() {
 
     // 11. Mobile Viewport Layout Verification (390x844)
     await browser.evaluate(() => {
-      window.__BERKELEY_VALLEY__.teleport(88, 93);
-      window.__BERKELEY_VALLEY__.setZoom(2.5);
-      window.__BERKELEY_VALLEY__.setTime(10 * 60 + 30);
+      window.__DEJVICE_VALLEY__.teleport(88, 93);
+      window.__DEJVICE_VALLEY__.setZoom(2.5);
+      window.__DEJVICE_VALLEY__.setTime(10 * 60 + 30);
     });
     await browser.setViewport(390, 844, true);
     await sleep(600);

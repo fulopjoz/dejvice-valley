@@ -249,7 +249,7 @@ async function run() {
     let booted = false;
     for (let i = 0; i < 60; i++) {
       try {
-        booted = await browser.evaluate('Boolean(window.__BERKELEY_VALLEY__ && window.__BERKELEY_VALLEY__.launchMinigame && window.__BERKELEY_VALLEY__.setMobility)');
+        booted = await browser.evaluate('Boolean(window.__DEJVICE_VALLEY__ && window.__DEJVICE_VALLEY__.launchMinigame && window.__DEJVICE_VALLEY__.setMobility)');
         if (booted) break;
       } catch {}
       await sleep(200);
@@ -261,13 +261,13 @@ async function run() {
 
     // Start session directly in clean sunlit morning
     await browser.evaluate(() => {
-      window.__BERKELEY_VALLEY__.startGame('story', 'Golden Bear', 'met', 'BearTech Labs', { showIntro: false });
-      window.__BERKELEY_VALLEY__.setWeather('sunny');
-      window.__BERKELEY_VALLEY__.setTime(11 * 60 + 30);
+      window.__DEJVICE_VALLEY__.startGame('story', 'Golden Bear', 'met', 'BearTech Labs', { showIntro: false });
+      window.__DEJVICE_VALLEY__.setWeather('sunny');
+      window.__DEJVICE_VALLEY__.setTime(11 * 60 + 30);
     });
     await sleep(450);
 
-    const st0 = await browser.evaluate(() => window.__BERKELEY_VALLEY__.getState());
+    const st0 = await browser.evaluate(() => window.__DEJVICE_VALLEY__.getState());
     assertCheck(
       'Expanded 200x140 world & 73 buildings loaded',
       st0.mapSize?.width === 200 && st0.mapSize?.height === 140 && st0.buildings.length === 73 && st0.landmarks.length === 11 && st0.npcCount === 51,
@@ -287,7 +287,7 @@ async function run() {
     // -----------------------------------------------------------------------
     // Use Photo Mode for clean, unobstructed architectural shots, then restore HUD!
     await browser.evaluate(() => {
-      window.__BERKELEY_VALLEY__.togglePhotoMode(true);
+      window.__DEJVICE_VALLEY__.togglePhotoMode(true);
       document.querySelectorAll('.sv-photo-pill').forEach((el) => (el.style.display = 'none'));
     });
 
@@ -313,9 +313,9 @@ async function run() {
 
     for (const s of archShots) {
       await browser.evaluate(`
-        window.__BERKELEY_VALLEY__.teleport(${s.tx}, ${s.ty});
-        window.__BERKELEY_VALLEY__.setZoom(${s.z});
-        window.__BERKELEY_VALLEY__.setTime(${s.m});
+        window.__DEJVICE_VALLEY__.teleport(${s.tx}, ${s.ty});
+        window.__DEJVICE_VALLEY__.setZoom(${s.z});
+        window.__DEJVICE_VALLEY__.setTime(${s.m});
       `);
       await sleep(320);
       await browser.screenshot(s.file);
@@ -325,7 +325,7 @@ async function run() {
     // Restore HUD for gameplay feature tests
     await browser.evaluate(() => {
       document.querySelectorAll('.sv-photo-pill').forEach((el) => (el.style.display = ''));
-      window.__BERKELEY_VALLEY__.togglePhotoMode(false);
+      window.__DEJVICE_VALLEY__.togglePhotoMode(false);
     });
     await sleep(250);
 
@@ -333,67 +333,67 @@ async function run() {
     // 2. 6-MODE MOBILITY TOYS (Walk, Scooter, Bike, Pogo, Glider, Spider-Bear!)
     // -----------------------------------------------------------------------
     await browser.evaluate(() => {
-      window.__BERKELEY_VALLEY__.teleport(81, 61); // West of Doe Library (clear of UC Seal at 88,60!)
-      window.__BERKELEY_VALLEY__.setZoom(2.3);
-      window.__BERKELEY_VALLEY__.setTime(14 * 60);
+      window.__DEJVICE_VALLEY__.teleport(81, 61); // West of Doe Library (clear of UC Seal at 88,60!)
+      window.__DEJVICE_VALLEY__.setZoom(2.3);
+      window.__DEJVICE_VALLEY__.setTime(14 * 60);
     });
     await sleep(250);
 
     // Test Bike
-    const bikeMode = await browser.evaluate(() => window.__BERKELEY_VALLEY__.setMobility('bike'));
+    const bikeMode = await browser.evaluate(() => window.__DEJVICE_VALLEY__.setMobility('bike'));
     await browser.pressKey('KeyA', 'a', 450);
-    const afterBike = await browser.evaluate(() => window.__BERKELEY_VALLEY__.getState().player);
+    const afterBike = await browser.evaluate(() => window.__DEJVICE_VALLEY__.getState().player);
     assertCheck('Mobility: Berkeley Road Bike active & moves', bikeMode === 'bike' && afterBike.mobility === 'bike', `pos=(${afterBike.tx},${afterBike.ty})`);
 
     // Test Pogo Stick bounce (altitude > 0 while hopping)
-    await browser.evaluate(() => window.__BERKELEY_VALLEY__.setMobility('pogo'));
+    await browser.evaluate(() => window.__DEJVICE_VALLEY__.setMobility('pogo'));
     await browser.pressKey('Space', ' ', 90);
-    const pogoSnap = await browser.evaluate(() => window.__BERKELEY_VALLEY__.getState().player);
+    const pogoSnap = await browser.evaluate(() => window.__DEJVICE_VALLEY__.getState().player);
     assertCheck('Mobility: Pogo Stick hops airborne', pogoSnap.mobility === 'pogo' && pogoSnap.altitude > 0, `altitude=${pogoSnap.altitude}px`);
 
     // Test Campanile Hang-Glider flying OVER buildings & Memorial Glade!
     await browser.evaluate(() => {
-      window.__BERKELEY_VALLEY__.teleport(88, 53); // Sweeping Oval Memorial Glade (well north of UC Seal!)
-      window.__BERKELEY_VALLEY__.setZoom(2.25);
-      window.__BERKELEY_VALLEY__.setMobility('glider');
+      window.__DEJVICE_VALLEY__.teleport(88, 53); // Sweeping Oval Memorial Glade (well north of UC Seal!)
+      window.__DEJVICE_VALLEY__.setZoom(2.25);
+      window.__DEJVICE_VALLEY__.setMobility('glider');
       document.querySelectorAll('.sv-toast-stack').forEach((el) => (el.innerHTML = ''));
     });
     await browser.pressKey('KeyW', 'w', 450);
-    const gliderSnap = await browser.evaluate(() => window.__BERKELEY_VALLEY__.getState().player);
+    const gliderSnap = await browser.evaluate(() => window.__DEJVICE_VALLEY__.getState().player);
     assertCheck('Mobility: Campanile Hang-Glider airborne flight', gliderSnap.mobility === 'glider' && gliderSnap.altitude >= 20, `altitude=${gliderSnap.altitude}px`);
     await browser.screenshot('m05a_glider_over_glade.png');
     console.log('📸 Saved m05a_glider_over_glade.png');
 
     // Test Spider-Bear Web-Swinging onto building rooftop!
     await browser.evaluate(() => {
-      window.__BERKELEY_VALLEY__.teleport(97, 86); // In front of Wheeler Hall (clear of UC Seal!)
-      window.__BERKELEY_VALLEY__.setZoom(2.45);
-      window.__BERKELEY_VALLEY__.setMobility('spider');
+      window.__DEJVICE_VALLEY__.teleport(97, 86); // In front of Wheeler Hall (clear of UC Seal!)
+      window.__DEJVICE_VALLEY__.setZoom(2.45);
+      window.__DEJVICE_VALLEY__.setMobility('spider');
       document.querySelectorAll('.sv-toast-stack').forEach((el) => (el.innerHTML = ''));
     });
     await sleep(180);
-    const webRes = await browser.evaluate(() => window.__BERKELEY_VALLEY__.triggerWebSwing());
+    const webRes = await browser.evaluate(() => window.__DEJVICE_VALLEY__.triggerWebSwing());
     await sleep(220);
-    const spiderMid = await browser.evaluate(() => window.__BERKELEY_VALLEY__.getState().player);
+    const spiderMid = await browser.evaluate(() => window.__DEJVICE_VALLEY__.getState().player);
     await browser.screenshot('m05b_spider_bear_rooftop.png');
     console.log('📸 Saved m05b_spider_bear_rooftop.png');
     await sleep(350);
-    const spiderEnd = await browser.evaluate(() => window.__BERKELEY_VALLEY__.getState().player);
+    const spiderEnd = await browser.evaluate(() => window.__DEJVICE_VALLEY__.getState().player);
     assertCheck(
       'Mobility: Spider-Bear web-swing onto rooftop',
       spiderEnd.mobility === 'spider' && (spiderMid.altitude > 5 || spiderEnd.onRoof || Boolean(webRes)),
       `webRes=${JSON.stringify(webRes)}, midAlt=${spiderMid.altitude}, endOnRoof=${spiderEnd.onRoof}, endAlt=${spiderEnd.altitude}`
     );
-    await browser.evaluate(() => window.__BERKELEY_VALLEY__.setMobility('walk'));
+    await browser.evaluate(() => window.__DEJVICE_VALLEY__.setMobility('walk'));
     await sleep(150);
 
     // -----------------------------------------------------------------------
     // 3. ONLINE MULTIPLAYER LOBBY, 5v5 CAPTURE THE FLAG & TAG + ENERGY REFUEL
     // -----------------------------------------------------------------------
     await browser.evaluate(() => {
-      window.__BERKELEY_VALLEY__.teleport(88, 93);
-      window.__BERKELEY_VALLEY__.setZoom(2.5);
-      window.__BERKELEY_VALLEY__.openOnlineLobby();
+      window.__DEJVICE_VALLEY__.teleport(88, 93);
+      window.__DEJVICE_VALLEY__.setZoom(2.5);
+      window.__DEJVICE_VALLEY__.openOnlineLobby();
     });
     await sleep(400);
     const lobbyTxt = await browser.evaluate(() => document.getElementById('ui-dialogue-layer')?.textContent || '');
@@ -406,20 +406,20 @@ async function run() {
     // Start Online Capture the Flag (Blue vs Gold!)
     await browser.evaluate(() => {
       document.querySelectorAll('.sv-toast-stack').forEach((el) => (el.innerHTML = ''));
-      window.__BERKELEY_VALLEY__.startOnlineCtf();
-      window.__BERKELEY_VALLEY__.setZoom(2.15);
+      window.__DEJVICE_VALLEY__.startOnlineCtf();
+      window.__DEJVICE_VALLEY__.setZoom(2.15);
     });
     await sleep(650);
-    const ctfState = await browser.evaluate(() => window.__BERKELEY_VALLEY__.getState().arena);
+    const ctfState = await browser.evaluate(() => window.__DEJVICE_VALLEY__.getState().arena);
     assertCheck('Online 5v5 Capture the Flag active with HUD summary', ctfState?.active && ctfState?.mode === 'ctf', JSON.stringify(ctfState));
     await browser.screenshot('m06b_online_ctf_live.png');
     console.log('📸 Saved m06b_online_ctf_live.png');
-    await browser.evaluate(() => window.__BERKELEY_VALLEY__.stopOnlineMatch());
+    await browser.evaluate(() => window.__DEJVICE_VALLEY__.stopOnlineMatch());
     await sleep(200);
 
     // Start Online Tag & verify real Energy drain while running + real Food Refuel mid-match!
     // First grab a Top Dog Garlic Frank so we can eat it mid-match to verify energy refuel!
-    await browser.evaluate(() => window.__BERKELEY_VALLEY__.teleport('top_dog'));
+    await browser.evaluate(() => window.__DEJVICE_VALLEY__.teleport('top_dog'));
     await sleep(220);
     await browser.pressKey('KeyE', 'e', 70);
     await sleep(280);
@@ -433,17 +433,17 @@ async function run() {
 
     await browser.evaluate(() => {
       document.querySelectorAll('.sv-toast-stack').forEach((el) => (el.innerHTML = ''));
-      window.__BERKELEY_VALLEY__.teleport(88, 93);
-      window.__BERKELEY_VALLEY__.setZoom(2.5);
-      window.__BERKELEY_VALLEY__.startOnlineTag();
+      window.__DEJVICE_VALLEY__.teleport(88, 93);
+      window.__DEJVICE_VALLEY__.setZoom(2.5);
+      window.__DEJVICE_VALLEY__.startOnlineTag();
     });
     await sleep(250);
-    const energyBeforeTagRun = await browser.evaluate(() => window.__BERKELEY_VALLEY__.getState().gameState.energy);
+    const energyBeforeTagRun = await browser.evaluate(() => window.__DEJVICE_VALLEY__.getState().gameState.energy);
     await browser.send('Input.dispatchKeyEvent', { type: 'keyDown', code: 'ShiftLeft', key: 'Shift', windowsVirtualKeyCode: 16, nativeVirtualKeyCode: 16 });
     await browser.pressKey('KeyW', 'w', 1200);
     await browser.send('Input.dispatchKeyEvent', { type: 'keyUp', code: 'ShiftLeft', key: 'Shift', windowsVirtualKeyCode: 16, nativeVirtualKeyCode: 16 });
     await sleep(150);
-    const tagAfterRun = await browser.evaluate(() => window.__BERKELEY_VALLEY__.getState());
+    const tagAfterRun = await browser.evaluate(() => window.__DEJVICE_VALLEY__.getState());
     assertCheck(
       'Online Tag active & running drains real Energy',
       tagAfterRun.arena?.active && tagAfterRun.arena?.mode === 'tag' && tagAfterRun.gameState.energy < energyBeforeTagRun,
@@ -461,13 +461,13 @@ async function run() {
       }
     });
     await sleep(220);
-    const energyAfterRefuel = await browser.evaluate(() => window.__BERKELEY_VALLEY__.getState().gameState.energy);
+    const energyAfterRefuel = await browser.evaluate(() => window.__DEJVICE_VALLEY__.getState().gameState.energy);
     assertCheck(
       'Online Tag mid-match food refuel restores Energy',
       energyAfterRefuel > tagAfterRun.gameState.energy,
       `energy: ${tagAfterRun.gameState.energy} -> ${energyAfterRefuel}`
     );
-    await browser.evaluate(() => window.__BERKELEY_VALLEY__.stopOnlineMatch());
+    await browser.evaluate(() => window.__DEJVICE_VALLEY__.stopOnlineMatch());
     await sleep(200);
 
     // -----------------------------------------------------------------------
@@ -481,7 +481,7 @@ async function run() {
     ];
 
     for (const mg of minigames) {
-      await browser.evaluate((id) => window.__BERKELEY_VALLEY__.launchMinigame(id), mg.id);
+      await browser.evaluate((id) => window.__DEJVICE_VALLEY__.launchMinigame(id), mg.id);
       await sleep(550);
       // Send a live action input inside minigame to confirm interactivity & animation
       await browser.pressKey('Space', ' ', 70);
@@ -508,17 +508,17 @@ async function run() {
     // -----------------------------------------------------------------------
     await browser.evaluate(() => {
       // Earn demo Bear Bucks first so Tier 2 ($35) & Tier 3 ($65) skills unlock legitimately!
-      window.__BERKELEY_VALLEY__.craftAndSellDemo();
-      window.__BERKELEY_VALLEY__.craftAndSellDemo();
-      window.__BERKELEY_VALLEY__.craftAndSellDemo();
-      window.__BERKELEY_VALLEY__.unlockSkill('cad_speed');
-      window.__BERKELEY_VALLEY__.unlockSkill('carbon_filament');
-      window.__BERKELEY_VALLEY__.unlockSkill('multi_printer');
-      window.__BERKELEY_VALLEY__.openSkillTree();
+      window.__DEJVICE_VALLEY__.craftAndSellDemo();
+      window.__DEJVICE_VALLEY__.craftAndSellDemo();
+      window.__DEJVICE_VALLEY__.craftAndSellDemo();
+      window.__DEJVICE_VALLEY__.unlockSkill('cad_speed');
+      window.__DEJVICE_VALLEY__.unlockSkill('carbon_filament');
+      window.__DEJVICE_VALLEY__.unlockSkill('multi_printer');
+      window.__DEJVICE_VALLEY__.openSkillTree();
     });
     await sleep(450);
     const skillTxt = await browser.evaluate(() => document.getElementById('ui-modal-layer')?.textContent || '');
-    const skillsList = await browser.evaluate(() => window.__BERKELEY_VALLEY__.getState().startup?.skills || []);
+    const skillsList = await browser.evaluate(() => window.__DEJVICE_VALLEY__.getState().startup?.skills || []);
     assertCheck('3D Printer Skill Tree opens & unlocks full CAD chain', /rapid slicer|multi-printer|cad|skill/i.test(skillTxt) && skillsList.includes('cad_speed') && skillsList.includes('carbon_filament') && skillsList.includes('multi_printer'), `unlocked=${JSON.stringify(skillsList)}`);
     await browser.screenshot('m08a_skill_tree.png');
     console.log('📸 Saved m08a_skill_tree.png');
@@ -526,7 +526,7 @@ async function run() {
     await sleep(200);
 
     // Interactive Investor Pitch Challenge
-    await browser.evaluate(() => window.__BERKELEY_VALLEY__.openPitchChallenge('haas_angel_pitch'));
+    await browser.evaluate(() => window.__DEJVICE_VALLEY__.openPitchChallenge('haas_angel_pitch'));
     await sleep(400);
     const pitchTxt = await browser.evaluate(() => document.getElementById('ui-dialogue-layer')?.textContent || '');
     assertCheck('Interactive 3-Question Investor Pitch Modal opens', /pitch|hype|haas|angel/i.test(pitchTxt));
@@ -536,7 +536,7 @@ async function run() {
     await sleep(200);
 
     // Boring 8:00 AM Evans Hall Lecture
-    await browser.evaluate(() => window.__BERKELEY_VALLEY__.triggerBoringClass());
+    await browser.evaluate(() => window.__DEJVICE_VALLEY__.triggerBoringClass());
     await sleep(400);
     const boringTxt = await browser.evaluate(() => document.getElementById('ui-dialogue-layer')?.textContent || '');
     assertCheck('Evans Hall 8:00 AM Boring Lecture choice modal opens', /evans|8:00|espresso|cad|doodle/i.test(boringTxt));
@@ -547,27 +547,27 @@ async function run() {
 
     // Award Trophies + Step inside Tier 3 SkyDeck Studio HQ to verify Trophies & Multi-Printer Rack!
     await browser.evaluate(() => {
-      window.__BERKELEY_VALLEY__.awardTrophy('stanford_axe');
-      window.__BERKELEY_VALLEY__.awardTrophy('tennis_cup');
-      window.__BERKELEY_VALLEY__.awardTrophy('golden_boot');
-      window.__BERKELEY_VALLEY__.awardTrophy('finals_survivor');
-      window.__BERKELEY_VALLEY__.setHqTier(3);
-      window.__BERKELEY_VALLEY__.enterStudio(true);
-      window.__BERKELEY_VALLEY__.setTime(15 * 60);
+      window.__DEJVICE_VALLEY__.awardTrophy('stanford_axe');
+      window.__DEJVICE_VALLEY__.awardTrophy('tennis_cup');
+      window.__DEJVICE_VALLEY__.awardTrophy('golden_boot');
+      window.__DEJVICE_VALLEY__.awardTrophy('finals_survivor');
+      window.__DEJVICE_VALLEY__.setHqTier(3);
+      window.__DEJVICE_VALLEY__.enterStudio(true);
+      window.__DEJVICE_VALLEY__.setTime(15 * 60);
       document.querySelectorAll('.sv-toast-stack').forEach((el) => (el.innerHTML = ''));
     });
     await sleep(450);
-    const trophyState = await browser.evaluate(() => window.__BERKELEY_VALLEY__.getState().startup?.trophies || []);
+    const trophyState = await browser.evaluate(() => window.__DEJVICE_VALLEY__.getState().startup?.trophies || []);
     assertCheck('Studio HQ displays 4 Trophies + Multi-Printer Rack', trophyState.length >= 4, `trophies=${JSON.stringify(trophyState)}`);
     await browser.screenshot('m08d_studio_trophies_multiprinter.png');
     console.log('📸 Saved m08d_studio_trophies_multiprinter.png');
-    await browser.evaluate(() => window.__BERKELEY_VALLEY__.exitStudio(true));
+    await browser.evaluate(() => window.__DEJVICE_VALLEY__.exitStudio(true));
     await sleep(250);
 
     // -----------------------------------------------------------------------
     // 6. EXPANDED 200x140 ILLUSTRATED WORLD MAP + MOBILE 390x844 HUD AUDIT
     // -----------------------------------------------------------------------
-    await browser.evaluate(() => window.__BERKELEY_VALLEY__.openMap());
+    await browser.evaluate(() => window.__DEJVICE_VALLEY__.openMap());
     await sleep(500);
     await browser.screenshot('m09_world_map_200x140.png');
     console.log('📸 Saved m09_world_map_200x140.png');
@@ -576,9 +576,9 @@ async function run() {
 
     // Mobile 390x844 HUD check with Mobility Bar & Online Arena Pill!
     await browser.evaluate(() => {
-      window.__BERKELEY_VALLEY__.teleport(88, 93);
-      window.__BERKELEY_VALLEY__.setZoom(2.5);
-      window.__BERKELEY_VALLEY__.setTime(11 * 60);
+      window.__DEJVICE_VALLEY__.teleport(88, 93);
+      window.__DEJVICE_VALLEY__.setZoom(2.5);
+      window.__DEJVICE_VALLEY__.setTime(11 * 60);
     });
     await browser.setViewport(390, 844, true);
     await sleep(550);

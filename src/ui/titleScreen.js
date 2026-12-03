@@ -105,7 +105,7 @@ export function createTitleScreen(container, callbacks = {}) {
   const overlay = document.createElement('div');
   overlay.className = 'sv-title-overlay';
   overlay.setAttribute('role', 'dialog');
-  overlay.setAttribute('aria-label', 'Berkeley Valley Title Screen');
+  overlay.setAttribute('aria-label', 'Dejvická Valley Title Screen');
 
   // Drifting pixel clouds layer
   const cloudsEl = document.createElement('div');
@@ -144,7 +144,7 @@ export function createTitleScreen(container, callbacks = {}) {
       <span class="sv-title-kicker">SPROUL TABLE TO SKYDECK · FALL SEMESTER</span>
       <span class="sv-poppy-dot"></span>
     </div>
-    <h1 class="sv-title-heading">BERKELEY VALLEY</h1>
+    <h1 class="sv-title-heading">Dejvická Valley</h1>
     <div class="sv-title-subtitle">UC Berkeley &amp; Downtown · Founder Edition</div>
   `;
   stack.appendChild(banner);

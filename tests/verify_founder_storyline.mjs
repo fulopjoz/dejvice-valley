@@ -238,7 +238,7 @@ async function run() {
     let booted = false;
     for (let i = 0; i < 60; i++) {
       try {
-        booted = await browser.evaluate('Boolean(window.__BERKELEY_VALLEY__ && window.__BERKELEY_VALLEY__.enterStudio)');
+        booted = await browser.evaluate('Boolean(window.__DEJVICE_VALLEY__ && window.__DEJVICE_VALLEY__.enterStudio)');
         if (booted) break;
       } catch {}
       await sleep(200);
@@ -291,7 +291,7 @@ async function run() {
 
     // 2. Act I Welcome Week Story Intro Beat
     const introCheck = await browser.evaluate(() => {
-      const st = window.__BERKELEY_VALLEY__.getState();
+      const st = window.__DEJVICE_VALLEY__.getState();
       const txt = document.getElementById('ui-dialogue-layer')?.textContent || '';
       return {
         modalOpen: st.modalOpen,
@@ -313,17 +313,17 @@ async function run() {
 
     // 3. Sproul Plaza showing Tier 1 Sproul Booth + Chadwick Vance!
     await browser.evaluate(() => {
-      window.__BERKELEY_VALLEY__.setTime(11 * 60);
-      window.__BERKELEY_VALLEY__.setWeather('sunny');
-      window.__BERKELEY_VALLEY__.teleport('sproul_booth');
-      window.__BERKELEY_VALLEY__.setZoom(3);
+      window.__DEJVICE_VALLEY__.setTime(11 * 60);
+      window.__DEJVICE_VALLEY__.setWeather('sunny');
+      window.__DEJVICE_VALLEY__.teleport('sproul_booth');
+      window.__DEJVICE_VALLEY__.setZoom(3);
     });
     await sleep(450);
     await browser.screenshot('f03_sproul_booth_and_chadwick.png');
     console.log('📸 Saved f03_sproul_booth_and_chadwick.png');
 
     // 4. Talk to Rival Chadwick Vance
-    const chadOpened = await browser.evaluate(() => window.__BERKELEY_VALLEY__.openNpcDialogue('chadwick-vance'));
+    const chadOpened = await browser.evaluate(() => window.__DEJVICE_VALLEY__.openNpcDialogue('chadwick-vance'));
     await sleep(950);
     const chadCheck = await browser.evaluate(() => {
       const txt = document.getElementById('ui-dialogue-layer')?.textContent || '';
@@ -342,7 +342,7 @@ async function run() {
     await sleep(200);
 
     // 5. Dorm Door 2-Choice Entry Modal -> Real Step Inside Studio HQ!
-    await browser.evaluate(() => window.__BERKELEY_VALLEY__.teleport('unit1_dorm'));
+    await browser.evaluate(() => window.__DEJVICE_VALLEY__.teleport('unit1_dorm'));
     await sleep(250);
     await browser.pressKey('KeyE', 'e', 80);
     await sleep(350);
@@ -360,7 +360,7 @@ async function run() {
       if (btn) btn.click();
     });
     await sleep(750);
-    const inStudio1 = await browser.evaluate(() => window.__BERKELEY_VALLEY__.getState());
+    const inStudio1 = await browser.evaluate(() => window.__DEJVICE_VALLEY__.getState());
     assertCheck('Entered Walkable Studio HQ (Tier 1 Dorm Desk)', inStudio1.activeScene === 'studio' && inStudio1.hqTier === 1, `scene=${inStudio1.activeScene}, tier=${inStudio1.hqTier}, pos=(${inStudio1.player.tx},${inStudio1.player.ty})`);
 
     // Test REAL WASD walking INSIDE Studio Interior!
@@ -368,11 +368,11 @@ async function run() {
     await browser.pressKey('KeyW', 'w', 750);
     await browser.pressKey('KeyA', 'a', 450);
     await sleep(120);
-    const pMoved = await browser.evaluate(() => window.__BERKELEY_VALLEY__.getState().player);
+    const pMoved = await browser.evaluate(() => window.__DEJVICE_VALLEY__.getState().player);
     assertCheck('WASD movement inside Studio Interior', pStart.y - pMoved.y >= 24 && pStart.x - pMoved.x >= 16, `(${pStart.x},${pStart.y}) -> (${pMoved.x},${pMoved.y})`);
 
     // 6. Workbench Modal: Start, Tinker, Harvest + populate 3 benches at different stages for rich Tier 1 screenshot!
-    await browser.evaluate(() => window.__BERKELEY_VALLEY__.openWorkbench(0));
+    await browser.evaluate(() => window.__DEJVICE_VALLEY__.openWorkbench(0));
     await sleep(400);
     await browser.screenshot('f07_workbench_modal.png');
     console.log('📸 Saved f07_workbench_modal.png');
@@ -392,7 +392,7 @@ async function run() {
       if (t) t.click();
     });
     await sleep(250);
-    const afterBench = await browser.evaluate(() => window.__BERKELEY_VALLEY__.getStartupState());
+    const afterBench = await browser.evaluate(() => window.__DEJVICE_VALLEY__.getStartupState());
     const bench0 = afterBench?.workbenches?.[0];
     assertCheck('Workbench Start + Tinker via real modal buttons', Boolean(startedBp) && Boolean(bench0) && bench0.daysDone >= 1, `started="${startedBp}", daysDone=${bench0?.daysDone}/${bench0?.daysRequired}`);
     await browser.pressKey('Escape', 'Escape', 60);
@@ -400,7 +400,7 @@ async function run() {
 
     // Start a 2nd bench project so Tier 1 Dorm Desk shows live blueprint + active prototype on benches!
     await browser.evaluate(() => {
-      window.__BERKELEY_VALLEY__.openWorkbench(1);
+      window.__DEJVICE_VALLEY__.openWorkbench(1);
     });
     await sleep(200);
     await browser.evaluate(() => {
@@ -415,7 +415,7 @@ async function run() {
     // Capture clean Tier 1 Cozy Dorm Desk (clear transient toasts so room shines unobstructed!)
     await browser.evaluate(() => {
       document.querySelectorAll('.sv-toast-stack').forEach((el) => (el.innerHTML = ''));
-      window.__BERKELEY_VALLEY__.setTime(11 * 60);
+      window.__DEJVICE_VALLEY__.setTime(11 * 60);
     });
     await sleep(350);
     await browser.screenshot('f06_studio_tier1_dorm_desk.png');
@@ -423,10 +423,10 @@ async function run() {
 
     // Sleep in Studio Bed (via Dorm/Bed flow) to advance Day 1 -> Day 2, inspect Founder Sleep Ledger, and finish Bench #1!
     await browser.evaluate(() => {
-      window.__BERKELEY_VALLEY__.craftAndSellDemo('solar_lamp');
+      window.__DEJVICE_VALLEY__.craftAndSellDemo('solar_lamp');
       // Open dorm entry on unit1_dorm to trigger Sleep Until Morning and verify Founder Sleep Ledger!
-      window.__BERKELEY_VALLEY__.exitStudio(true);
-      window.__BERKELEY_VALLEY__.teleport('unit1_dorm');
+      window.__DEJVICE_VALLEY__.exitStudio(true);
+      window.__DEJVICE_VALLEY__.teleport('unit1_dorm');
     });
     await sleep(250);
     await browser.pressKey('KeyE', 'e', 80);
@@ -447,9 +447,9 @@ async function run() {
     await sleep(350);
 
     // Step back into Studio HQ, finish Bench #1 (tinker day 2 -> harvest!) so a real Raw product sits in inventory for Refiner & Sproul Booth!
-    await browser.evaluate(() => window.__BERKELEY_VALLEY__.enterStudio(true));
+    await browser.evaluate(() => window.__DEJVICE_VALLEY__.enterStudio(true));
     await sleep(250);
-    await browser.evaluate(() => window.__BERKELEY_VALLEY__.openWorkbench(0));
+    await browser.evaluate(() => window.__DEJVICE_VALLEY__.openWorkbench(0));
     await sleep(250);
     await browser.evaluate(() => {
       const btns = [...document.querySelectorAll('#ui-dialogue-layer button')];
@@ -466,7 +466,7 @@ async function run() {
     await sleep(150);
 
     // Finish Bench #1 (already 1/2 days from Day 1!) -> Tinker -> Harvest!
-    await browser.evaluate(() => window.__BERKELEY_VALLEY__.openWorkbench(1));
+    await browser.evaluate(() => window.__DEJVICE_VALLEY__.openWorkbench(1));
     await sleep(250);
     await browser.evaluate(() => {
       const t = [...document.querySelectorAll('#ui-dialogue-layer button')].find((x) => /tinker/i.test(x.textContent || '') && !x.disabled);
@@ -480,13 +480,13 @@ async function run() {
     await sleep(200);
     await browser.pressKey('Escape', 'Escape', 60);
 
-    const stMid = await browser.evaluate(() => window.__BERKELEY_VALLEY__.getStartupState());
+    const stMid = await browser.evaluate(() => window.__DEJVICE_VALLEY__.getStartupState());
     assertCheck('Startup craft -> refine -> Sproul sale economy works', stMid.totalRevenue > 0 && stMid.unitsSold >= 1 && stMid.valuation > 1000, `rev=$${stMid.totalRevenue}, sold=${stMid.unitsSold}, val=$${stMid.valuation}, inv=${stMid.inventory?.length}`);
 
     // Open Refiner modal (Jacobs 3D Printer) with real inventory item -> screenshot -> click Refine & Collect!
     await browser.evaluate(() => {
       document.querySelectorAll('.sv-toast-stack').forEach((el) => (el.innerHTML = ''));
-      window.__BERKELEY_VALLEY__.openRefiner('printer');
+      window.__DEJVICE_VALLEY__.openRefiner('printer');
     });
     await sleep(350);
     const refinerText = await browser.evaluate(() => document.getElementById('ui-dialogue-layer')?.textContent || '');
@@ -510,11 +510,11 @@ async function run() {
     // 8. Tier 2 — Jacobs Makerspace Studio (+ Maya's hovering Solar Auto-Builder Bot!)
     await browser.evaluate(() => {
       document.querySelectorAll('.sv-toast-stack').forEach((el) => (el.innerHTML = ''));
-      window.__BERKELEY_VALLEY__.setHqTier(2);
-      window.__BERKELEY_VALLEY__.setTime(14 * 60);
+      window.__DEJVICE_VALLEY__.setHqTier(2);
+      window.__DEJVICE_VALLEY__.setTime(14 * 60);
     });
     await sleep(450);
-    const inStudio2 = await browser.evaluate(() => window.__BERKELEY_VALLEY__.getState());
+    const inStudio2 = await browser.evaluate(() => window.__DEJVICE_VALLEY__.getState());
     assertCheck('Studio HQ upgraded to Tier 2 (Jacobs Makerspace + Auto-Bot)', inStudio2.hqTier === 2 && inStudio2.startup?.autoBotUnlocked === true);
     await browser.screenshot('f09_studio_tier2_jacobs.png');
     console.log('📸 Saved f09_studio_tier2_jacobs.png');
@@ -522,11 +522,11 @@ async function run() {
     // 9. Tier 3 — Downtown SkyDeck Penthouse HQ (Golden Hour & Starry Night!)
     await browser.evaluate(() => {
       document.querySelectorAll('.sv-toast-stack').forEach((el) => (el.innerHTML = ''));
-      window.__BERKELEY_VALLEY__.setHqTier(3);
-      window.__BERKELEY_VALLEY__.setTime(18 * 60 + 15); // Golden hour sunset over SF Bay & Golden Gate!
+      window.__DEJVICE_VALLEY__.setHqTier(3);
+      window.__DEJVICE_VALLEY__.setTime(18 * 60 + 15); // Golden hour sunset over SF Bay & Golden Gate!
     });
     await sleep(450);
-    const inStudio3 = await browser.evaluate(() => window.__BERKELEY_VALLEY__.getState());
+    const inStudio3 = await browser.evaluate(() => window.__DEJVICE_VALLEY__.getState());
     assertCheck('Studio HQ upgraded to Tier 3 (Downtown SkyDeck Penthouse + Sweep)', inStudio3.hqTier === 3 && inStudio3.startup?.sweepUnlocked === true);
     await browser.screenshot('f10_studio_tier3_skydeck_sunset.png');
     console.log('📸 Saved f10_studio_tier3_skydeck_sunset.png');
@@ -534,29 +534,29 @@ async function run() {
     // Tier 3 at Starry Night (cozy desk lamps, neon SKYDECK HQ, Edison string lights!)
     await browser.evaluate(() => {
       document.querySelectorAll('.sv-toast-stack').forEach((el) => (el.innerHTML = ''));
-      window.__BERKELEY_VALLEY__.setTime(21 * 60 + 30);
+      window.__DEJVICE_VALLEY__.setTime(21 * 60 + 30);
     });
     await sleep(450);
     await browser.screenshot('f11_studio_tier3_skydeck_night.png');
     console.log('📸 Saved f11_studio_tier3_skydeck_night.png');
 
     // 10. Exit Studio HQ cleanly back to Overworld!
-    await browser.evaluate(() => window.__BERKELEY_VALLEY__.exitStudio(true));
+    await browser.evaluate(() => window.__DEJVICE_VALLEY__.exitStudio(true));
     await sleep(350);
-    const backOutside = await browser.evaluate(() => window.__BERKELEY_VALLEY__.getState());
+    const backOutside = await browser.evaluate(() => window.__DEJVICE_VALLEY__.getState());
     assertCheck('Exit Studio returns cleanly to Overworld', backOutside.activeScene === 'overworld', `scene=${backOutside.activeScene}`);
 
     // 11. Sproul Plaza Tier 3 Solar Founder Cart + Sproul Launch Booth Modal + Crowd Buzz!
     await browser.evaluate(() => {
-      window.__BERKELEY_VALLEY__.setTime(12 * 60 + 30);
-      window.__BERKELEY_VALLEY__.teleport('sproul_booth');
-      window.__BERKELEY_VALLEY__.setZoom(3);
+      window.__DEJVICE_VALLEY__.setTime(12 * 60 + 30);
+      window.__DEJVICE_VALLEY__.teleport('sproul_booth');
+      window.__DEJVICE_VALLEY__.setZoom(3);
     });
     await sleep(400);
     await browser.screenshot('f12_sproul_booth_tier3.png');
     console.log('📸 Saved f12_sproul_booth_tier3.png');
 
-    await browser.evaluate(() => window.__BERKELEY_VALLEY__.openSproulBooth());
+    await browser.evaluate(() => window.__DEJVICE_VALLEY__.openSproulBooth());
     await sleep(400);
     const boothTxt = await browser.evaluate(() => document.getElementById('ui-dialogue-layer')?.textContent || '');
     assertCheck('Sproul Launch Booth modal renders cleanly', /sproul|booth|valuation/i.test(boothTxt));
@@ -566,7 +566,7 @@ async function run() {
     await sleep(200);
 
     // 12. 5-Milestone Story Board (Stardew Community Center Bundle tab!)
-    await browser.evaluate(() => window.__BERKELEY_VALLEY__.openMilestoneBoard());
+    await browser.evaluate(() => window.__DEJVICE_VALLEY__.openMilestoneBoard());
     await sleep(450);
     const msTxt = await browser.evaluate(() => document.getElementById('ui-modal-layer')?.textContent || '');
     assertCheck('5-Milestone Story Board renders cleanly', /proof of concept|skydeck|demo day|blitzscale|milestone/i.test(msTxt));
@@ -576,7 +576,7 @@ async function run() {
     await sleep(200);
 
     // 13. Act III Greek Theatre Demo Day Finale + Upgraded Founder & Graduation Diploma!
-    await browser.evaluate(() => window.__BERKELEY_VALLEY__.triggerDemoDayFinale());
+    await browser.evaluate(() => window.__DEJVICE_VALLEY__.triggerDemoDayFinale());
     await sleep(500);
     const finaleTxt = await browser.evaluate(() => document.getElementById('ui-dialogue-layer')?.textContent || '');
     assertCheck('Act III Greek Theatre Demo Day Finale story beat opens', /demo day|greek theatre|chadwick|golden bear|beartech/i.test(finaleTxt));
@@ -594,7 +594,7 @@ async function run() {
       return Boolean(modal?.querySelector('canvas.sv-diploma-canvas'));
     });
     if (!diplomaCheck) {
-      await browser.evaluate(() => window.__BERKELEY_VALLEY__.openDiploma());
+      await browser.evaluate(() => window.__DEJVICE_VALLEY__.openDiploma());
       await sleep(400);
     }
     const diplomaReady = await browser.evaluate(() => Boolean(document.querySelector('#ui-modal-layer canvas.sv-diploma-canvas')));
@@ -606,9 +606,9 @@ async function run() {
 
     // 14. Mobile 390x844 HUD Audit (Overworld + Studio Interior!)
     await browser.evaluate(() => {
-      window.__BERKELEY_VALLEY__.teleport(88, 93);
-      window.__BERKELEY_VALLEY__.setZoom(2.5);
-      window.__BERKELEY_VALLEY__.setTime(11 * 60);
+      window.__DEJVICE_VALLEY__.teleport(88, 93);
+      window.__DEJVICE_VALLEY__.setZoom(2.5);
+      window.__DEJVICE_VALLEY__.setTime(11 * 60);
     });
     await browser.setViewport(390, 844, true);
     await sleep(550);
@@ -622,8 +622,8 @@ async function run() {
     );
 
     await browser.evaluate(() => {
-      window.__BERKELEY_VALLEY__.enterStudio(true);
-      window.__BERKELEY_VALLEY__.setHqTier(3);
+      window.__DEJVICE_VALLEY__.enterStudio(true);
+      window.__DEJVICE_VALLEY__.setHqTier(3);
     });
     await sleep(450);
     const mobStudio = await auditHudOverlaps(browser);

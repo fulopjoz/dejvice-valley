@@ -1,0 +1,1990 @@
+// Berkeley Valley — Main Entry Point, Game Loop & Full Mega-Expansion Integration
+// Wires 200x140 Overworld (73 buildings + True-to-Life Memorial Glade) + 3-Tier Walkable Studio HQ,
+// 6 Mobility Toys (Walk/Scooter/Bike/Pogo/Glider/Spider-Bear), 3D Printer Skill Tree + Pitches +
+// Boring Evans Lecture, 4 Playable Arcade Minigames (Tennis, Soccer, Finals Week, Big Game),
+// Online Multiplayer Tag & 5v5 Capture the Flag, and Authentic Stardew UI!
+
+import { TILE_SIZE, WORLD_W, WORLD_H, WEATHER_TYPES } from './config.js';
+import { createWorldMap } from './world/mapData.js';
+import { createStudioInterior, STUDIO_W, STUDIO_H } from './world/studioInterior.js';
+import { createCamera } from './engine/camera.js';
+import { createInput } from './engine/input.js';
+
+import { createRenderer } from './art/renderer.js';
+import { createStudioRenderer } from './art/studioRenderer.js';
+
+import { createPlayer, MOBILITY_MODES } from './entities/player.js';
+import { createNpcSystem } from './entities/npcSystem.js';
+import { createWildlifeSystem } from './entities/oskiAndWildlife.js';
+
+import { createOnlineArena } from './multiplayer/onlineArena.js';
+import { createCampusMinigames, MINIGAME_META } from './minigames/campusGames.js';
+
+import {
+  ITEM_CATALOG,
+  createGameState,
+  saveGameState,
+  loadGameState,
+  hasSavedGame,
+  advanceClock,
+  getTimeOfDayInfo,
+  consumeItem,
+  discoverLandmark,
+  addFriendship,
+  addBucks,
+  addVibe,
+  addEnergy,
+  advanceToNextMorning,
+} from './gameplay/state.js';
+import {
+  SHOP_MENUS,
+  TRANSIT_DESTINATIONS,
+  handleWorldInteraction,
+  handleStudioInteraction,
+  triggerUcSealStep,
+  executeShopPurchase,
+  executeTransitTrip,
+  executeGiftNpc,
+} from './gameplay/interactions.js';
+import {
+  MAJORS,
+  BLUEPRINTS,
+  PITCH_CHALLENGES,
+  createStartupState,
+  startWorkbenchProject,
+  tinkerWorkbenchSlot,
+  harvestWorkbenchSlot,
+  sweepAllWorkbenches,
+  startRefining,
+  collectRefined,
+  sellAtSproulBooth,
+  unlockSkill,
+  getPitchChallenge,
+  evaluatePitchResult,
+  runBoringLecture,
+  awardTrophy,
+  evaluateMilestones,
+  getStoryBeat,
+  getNextPendingStoryBeat,
+  markStoryBeatSeen,
+  triggerDemoDayFinale,
+} from './gameplay/startup.js';
+import { initQuests, checkQuestProgress } from './gameplay/quests.js';
+import { createSoundEngine } from './audio/soundEngine.js';
+
+import { createTitleScreen } from './ui/titleScreen.js';
+import { createHud } from './ui/hud.js';
+import { createDialogueUI } from './ui/dialogue.js';
+import { createWorldMapUI } from './ui/worldMap.js';
+import { createJournalAndDiplomaUI } from './ui/journalAndDiploma.js';
+
+function bootBerkeleyValley() {
+  const canvas = document.getElementById('game-canvas');
+  const hudLayer = document.getElementById('ui-hud-layer');
+  const dialogueLayer = document.getElementById('ui-dialogue-layer');
+  const modalLayer = document.getElementById('ui-modal-layer');
+  const titleLayer = document.getElementById('ui-title-layer');
+
+  if (!canvas) {
+    throw new Error('Berkeley Valley: #game-canvas not found in DOM.');
+  }
+
+  // 1. Core World, Studio Interior, Cameras, Input, Audio & State
+  const worldMap = createWorldMap();
+  const camera = createCamera(WORLD_W, WORLD_H);
+  const studioCamera = createCamera(STUDIO_W * TILE_SIZE, STUDIO_H * TILE_SIZE);
+  const input = createInput(canvas);
+  const audio = createSoundEngine();
+
+  let gameState = createGameState({
+    mode: 'story',
+    playerName: 'Golden Bear',
+    major: 'met',
+    startupName: 'Golden Bear Labs',
+  });
+  gameState.activeScene = 'overworld';
+  initQuests(gameState);
+
+  let activeScene = 'overworld'; // 'overworld' | 'studio'
+  let studioInterior = createStudioInterior(gameState.startup?.hqTier || 1);
+  let overworldReturnPos = {
+    x: worldMap.spawnTile.x,
+    y: worldMap.spawnTile.y,
+    dir: 'down',
+  };
+
+  // Smooth Stardew door fade curtain state
+  const transition = {
+    phase: 'idle', // 'idle' | 'out' | 'in'
+    alpha: 0,
+    onMidpoint: null,
+  };
+
+  // 2. Renderers, Entities, Online Multiplayer Arena & 4 Campus Minigames
+  const renderer = createRenderer(canvas, worldMap);
+  const studioRenderer = createStudioRenderer(canvas);
+  const player = createPlayer(worldMap, gameState);
+  const npcSystem = createNpcSystem(worldMap, gameState);
+  const wildlife = createWildlifeSystem(worldMap);
+  const campusMinigames = createCampusMinigames();
+
+  const onlineArena = createOnlineArena(worldMap, gameState, {
+    onToast(text, icon = '🏃') {
+      hud.showToast(text, icon);
+    },
+    onMatchEnd(summary) {
+      if (!summary) return;
+      if (summary.won) {
+        audio.playQuestComplete();
+      } else {
+        audio.playWhistle?.();
+      }
+      if (summary.trophyId) {
+        awardTrophy(gameState, summary.trophyId, audio);
+      }
+      surfaceMilestoneFeedback(evaluateMilestones(gameState, audio));
+      saveGameState(gameState);
+
+      const title = summary.mode === 'ctf'
+        ? (summary.won ? '🚩 CTF Victory — Blue Team Wins!' : '🚩 Capture the Flag Complete!')
+        : (summary.won ? '🏷️ Campus Tag Champion!' : '🏷️ Online Tag Match Complete!');
+      dialogueUI.openInfoBox(
+        title,
+        summary.headline || summary.summary || `Great match! Earned +$${summary.bucksEarned || 0} Bear Bucks and +${summary.xpEarned || 0} Founder XP!`,
+        { subtitle: `Room ${onlineArena.getRoomCode()} · Go Bears!` }
+      );
+    },
+  });
+  // Join room automatically so ?room=BEAR-XXXX sharing works immediately!
+  onlineArena.joinRoom();
+
+  // Initial scenic camera framing Sather Gate, Doe Library & sweeping Memorial Glade
+  camera.snapTo(player.x, player.y - 24);
+
+  let currentZoneId = '';
+  let hasCrossedSatherGate = false;
+  let photoMode = false;
+  let activeSleepDorm = null;
+  let elapsed = 0;
+  let exitDoorCooldown = 0;
+
+  // Hide HUD while on the animated Stardew Title Screen
+  document.body.classList.add('sv-on-title');
+
+  function getActiveCamera() {
+    return activeScene === 'studio' ? studioCamera : camera;
+  }
+
+  function spawnFloatingWorldText(wx, wy, text, color = '#ffe570') {
+    const cam = getActiveCamera();
+    const pos = cam.worldToScreen(wx, wy, window.innerWidth, window.innerHeight);
+    hud.showFloatingText(pos.x, pos.y, text, color);
+  }
+
+  function syncStudioTier() {
+    const targetTier = Math.max(1, Math.min(3, Math.floor(Number(gameState.startup?.hqTier) || 1)));
+    if (studioInterior.tier !== targetTier) {
+      studioInterior = createStudioInterior(targetTier);
+      if (activeScene === 'studio') {
+        player.setActiveMap?.(studioInterior);
+        const safe = studioInterior.findNearestWalkableTile(player.tx, player.ty);
+        player.setPosition(safe.x, safe.y, player.dir);
+        hud.setSceneMode?.('studio', targetTier);
+      }
+    }
+  }
+
+  function startFadeTransition(onMidpoint, immediate = false) {
+    if (immediate) {
+      transition.phase = 'idle';
+      transition.alpha = 0;
+      transition.onMidpoint = null;
+      onMidpoint?.();
+      return;
+    }
+    if (transition.phase !== 'idle') return;
+    transition.phase = 'out';
+    transition.alpha = 0;
+    transition.onMidpoint = onMidpoint;
+  }
+
+  function computeStudioZoom() {
+    const vw = window.innerWidth || 1280;
+    const vh = window.innerHeight || 720;
+    const roomW = STUDIO_W * TILE_SIZE;
+    const roomH = STUDIO_H * TILE_SIZE;
+    if (vw <= 720) {
+      return Math.max(2.0, Math.min(2.6, vw / 185));
+    }
+    const fit = Math.min((vw - 48) / roomW, (vh - 56) / roomH);
+    return Math.max(2.0, Math.min(3.2, Number(fit.toFixed(2))));
+  }
+
+  function enterStudio(opts = {}) {
+    const immediate = Boolean(opts.immediate);
+    if (activeScene === 'studio' && !opts.force) {
+      syncStudioTier();
+      return true;
+    }
+    closeAllModals();
+    audio.playClick();
+
+    if (activeScene === 'overworld') {
+      overworldReturnPos = {
+        x: player.tx,
+        y: player.ty,
+        dir: 'down',
+      };
+    }
+
+    startFadeTransition(() => {
+      syncStudioTier();
+      activeScene = 'studio';
+      gameState.activeScene = 'studio';
+      exitDoorCooldown = 0.65;
+
+      player.setActiveMap?.(studioInterior);
+      player.setPosition(studioInterior.spawnTile.x, studioInterior.spawnTile.y, 'up');
+
+      const z = computeStudioZoom();
+      studioCamera.setZoom(z, true);
+      studioCamera.snapTo((STUDIO_W * TILE_SIZE) * 0.5, (STUDIO_H * TILE_SIZE) * 0.5);
+
+      hud.setSceneMode?.('studio', studioInterior.tier);
+      hud.setMobility?.(player.mobility || 'walk');
+      hud.showZoneBanner(
+        studioInterior.tierName,
+        `Tier ${studioInterior.tier} Studio HQ · ${gameState.startup?.startupName || 'Golden Bear Labs'}`
+      );
+    }, immediate);
+    return true;
+  }
+
+  function exitStudio(opts = {}) {
+    const immediate = Boolean(opts.immediate);
+    if (activeScene === 'overworld') return false;
+    closeAllModals();
+    audio.playClick();
+
+    startFadeTransition(() => {
+      activeScene = 'overworld';
+      gameState.activeScene = 'overworld';
+      player.setActiveMap?.(worldMap);
+
+      const safe = worldMap.findNearestWalkableTile(overworldReturnPos.x, overworldReturnPos.y);
+      player.setPosition(safe.x, safe.y, overworldReturnPos.dir || 'down');
+      camera.snapTo(player.x, player.y);
+
+      hud.setSceneMode?.('overworld', gameState.startup?.hqTier || 1);
+      const zone = worldMap.getZoneAt(safe.x, safe.y);
+      if (zone) {
+        currentZoneId = zone.id;
+        hud.showZoneBanner(zone.name, zone.subtitle);
+      }
+    }, immediate);
+    return true;
+  }
+
+  // ---------------------------------------------------------------------------
+  // Mobility Toys (Walk / Scooter / Bike / Pogo / Glider / Spider-Bear!)
+  // ---------------------------------------------------------------------------
+  const MOBILITY_LABELS = {
+    walk: ['Walking', '🚶'],
+    scooter: ['Campus Scooter ON! Coast downhill fast!', '🛴'],
+    bike: ['Berkeley Road Bike ON! Ring-ring!', '🚲'],
+    pogo: ['Cal Pogo Stick ON! Press [Space] to vault creeks & bushes!', '🦘'],
+    glider: ['Campanile Hang-Glider LAUNCHED! Soar over rooftops!', '🪂'],
+    spider: ['Spider-Bear Mode ON! Press [Space] or Click to web-swing onto roofs!', '🕷️'],
+  };
+
+  function setPlayerMobility(mode) {
+    if (activeScene === 'studio' && mode !== 'walk') {
+      hud.showToast('Step outside onto Berkeley campus to ride toys or web-swing!', '🏠');
+      return 'walk';
+    }
+    const target = MOBILITY_MODES.includes(mode) ? mode : 'walk';
+    const next = typeof player.setMobility === 'function' ? player.setMobility(target, audio) : target;
+    hud.setMobility?.(next);
+    const [msg, icon] = MOBILITY_LABELS[next] || ['Ready!', '✨'];
+    hud.showToast(msg, icon);
+    spawnFloatingWorldText(player.x, player.y - 20, `${icon} ${next.toUpperCase()}!`, '#fdb515');
+    return next;
+  }
+
+  function cyclePlayerMobility() {
+    if (activeScene === 'studio') {
+      hud.showToast('Step outside onto Berkeley campus to switch transportation toys!', '🏠');
+      return 'walk';
+    }
+    const next = typeof player.cycleMobility === 'function' ? player.cycleMobility(audio) : 'scooter';
+    hud.setMobility?.(next);
+    const [msg, icon] = MOBILITY_LABELS[next] || ['Ready!', '✨'];
+    hud.showToast(msg, icon);
+    spawnFloatingWorldText(player.x, player.y - 20, `${icon} ${next.toUpperCase()}!`, '#fdb515');
+    return next;
+  }
+
+  function triggerMobilityStunt(targetWorldPos = null) {
+    if (activeScene !== 'overworld') return false;
+    const res = player.triggerMobilityAction?.(worldMap, audio, targetWorldPos);
+    if (res) {
+      const m = player.mobility || 'walk';
+      if (m === 'spider') {
+        const roofLabel = res?.anchor?.name ? `THWIP → ${res.anchor.name}!` : '🕷️ THWIP!';
+        spawnFloatingWorldText(player.x, player.y - 28, roofLabel, '#ffffff');
+      } else if (m === 'pogo') {
+        spawnFloatingWorldText(player.x, player.y - 24, '🦘 BOING!', '#fdb515');
+      } else if (m === 'glider') {
+        spawnFloatingWorldText(player.x, player.y - 30, '🪂 THERMAL BOOST!', '#9ce2f7');
+      }
+      return true;
+    }
+    return false;
+  }
+
+  // ---------------------------------------------------------------------------
+  // Minigames, Online Tag/CTF, Skill Tree, Pitches & Boring Evans Lecture
+  // ---------------------------------------------------------------------------
+  function launchCampusMinigame(gameType = 'tennis') {
+    const typeKey = typeof gameType === 'string' ? gameType : (gameType?.game || 'tennis');
+    const meta = MINIGAME_META?.[typeKey] || {
+      title: 'Berkeley Campus Minigame',
+      subtitle: 'UC Berkeley Arcade',
+      controlsHint: 'WASD / Arrows / Drag + Space / Tap',
+    };
+
+    closeAllModals();
+    audio.unlock();
+
+    // Sync ambient campus event vibe while playing Finals Week or Big Game!
+    if (typeKey === 'finals_week' || typeKey === 'big_game') {
+      gameState.activeEvent = typeKey;
+      if (gameState.startup) gameState.startup.activeEvent = typeKey;
+    }
+
+    dialogueUI.openMinigameModal(
+      meta.title,
+      meta.subtitle,
+      meta.controlsHint || meta.controls || 'WASD / Arrows / Drag + Space / Tap',
+      (arcadeCanvas, modalCtrl) => {
+        campusMinigames.launch(typeKey, arcadeCanvas, gameState, audio, (res) => {
+          modalCtrl?.showResult?.(res);
+          if (res?.won) {
+            if (res.trophyId) awardTrophy(gameState, res.trophyId, audio);
+            const qRes = checkQuestProgress(gameState, 'minigame_win', { gameType: typeKey, id: typeKey });
+            surfaceQuestFeedback(qRes);
+            surfaceMilestoneFeedback(evaluateMilestones(gameState, audio));
+            hud.showToast(
+              `🏆 Won ${meta.title}! +$${res.bucksEarned || 0} Bucks${res.trophyId ? ' · New Studio Trophy!' : ''}`,
+              '🏆'
+            );
+          } else {
+            hud.showToast(`Nice match at ${meta.title}! +$${res.bucksEarned || 0} Bucks`, '🎮');
+          }
+          saveGameState(gameState);
+        });
+        return campusMinigames;
+      },
+      () => {
+        campusMinigames.stop();
+        gameState.activeEvent = null;
+        if (gameState.startup) gameState.startup.activeEvent = null;
+        audio.playClick();
+      }
+    );
+    return true;
+  }
+
+  function startOnlineTag() {
+    if (activeScene === 'studio') exitStudio({ immediate: true });
+    closeAllModals();
+    audio.unlock();
+    onlineArena.startTagMatch();
+    audio.playWhistle?.();
+    hud.showToast(`🏷️ Online Tag started in Room ${onlineArena.getRoomCode()}! Eat food/boba if Energy runs low!`, '🏃');
+    return onlineArena.getMatchState();
+  }
+
+  function startOnlineCtf() {
+    if (activeScene === 'studio') exitStudio({ immediate: true });
+    closeAllModals();
+    audio.unlock();
+    onlineArena.startCtfMatch();
+    audio.playWhistle?.();
+    hud.showToast(`🚩 5v5 Capture the Flag LIVE! Blue (Sather Gate) vs. Gold (Memorial Glade)!`, '🚩');
+    return onlineArena.getMatchState();
+  }
+
+  function openOnlineLobby() {
+    closeAllModals();
+    audio.unlock();
+    audio.playClick();
+    dialogueUI.openOnlineLobbyModal(onlineArena, gameState, {
+      onStartTag: () => startOnlineTag(),
+      onStartCtf: () => startOnlineCtf(),
+      onStopMatch: () => {
+        onlineArena.stopMatch();
+        hud.showToast('Left Online Arena match.', '🎮');
+      },
+      onLaunchMinigame: (type) => launchCampusMinigame(type),
+      onOpenSkillTree: () => openSkillTree(),
+      onOpenPitch: () => openPitchChallenge(),
+      onCopyInvite: () => hud.showToast(`📋 Invite copied for Room ${onlineArena.getRoomCode()}!`, '🔗'),
+      onClose: () => audio.playClick(),
+    });
+    return true;
+  }
+
+  function openSkillTree() {
+    closeAllModals();
+    audio.playClick();
+    if (typeof journalUI.openSkillTree === 'function') {
+      journalUI.openSkillTree(gameState);
+    } else {
+      journalUI.openJournal(gameState, 'skills');
+    }
+    return true;
+  }
+
+  function openPitchChallenge(pitchId = null) {
+    closeAllModals();
+    audio.unlock();
+    const chosenId =
+      pitchId && PITCH_CHALLENGES[pitchId]
+        ? pitchId
+        : (gameState.startup?.hqTier || 1) >= 3
+          ? 'skydeck_demo_pitch'
+          : (gameState.startup?.skills || []).includes('angel_pitch')
+            ? 'haas_angel_pitch'
+            : 'local_shop_pitch';
+    const pitchData = getPitchChallenge(chosenId, gameState);
+    if (!pitchData) return false;
+
+    dialogueUI.openPitchModal(pitchData, gameState, {
+      onComplete(id, score) {
+        const res = evaluatePitchResult(gameState, id, score, audio);
+        surfaceMilestoneFeedback(evaluateMilestones(gameState, audio));
+        saveGameState(gameState);
+        if (res?.won) {
+          hud.showToast(`🎤 Pitch Funded! +$${res.bucksEarned} Bear Bucks & +$${res.valuationGain} Valuation!`, '💰');
+          spawnFloatingWorldText(player.x, player.y - 24, `+$${res.bucksEarned} FUNDED!`, '#ffd954');
+        }
+        return res;
+      },
+      onClose() {
+        audio.playClick();
+        showNextPendingStoryBeatIfIdle();
+      },
+    });
+    return chosenId;
+  }
+
+  function handleBoringLectureChoice(choiceId) {
+    const res = runBoringLecture(gameState, choiceId, audio);
+    if (!res) return null;
+    const qRes = checkQuestProgress(gameState, 'boring_lecture', { id: 'evans_hall', choice: choiceId });
+    surfaceQuestFeedback(qRes);
+    surfaceMilestoneFeedback(res.milestoneRes || evaluateMilestones(gameState, audio));
+    saveGameState(gameState);
+
+    const unlockedSecret = Boolean(res.discoveredSecret || res.unlockedBlueprint);
+    hud.showToast(
+      unlockedSecret
+        ? '✨ Secret Blueprint Unlocked: Daydream Campanile Kinetic Clock!'
+        : (res.toast || 'Survived Evans Hall 8:00 AM Lecture!'),
+      '🖨️'
+    );
+    if (res.xpResult?.toast) hud.showToast(res.xpResult.toast, '🌟');
+    spawnFloatingWorldText(player.x, player.y - 24, unlockedSecret ? 'SECRET CAD UNLOCKED!' : '+XP & CREDITS!', '#8cf57a');
+
+    dialogueUI.openInfoBox(res.title || 'Evans Hall 8:00 AM Survived!', res.body || res.toast || '', {
+      subtitle: res.subtitle || 'Berkeley Academic Rite of Passage',
+    });
+    return res;
+  }
+
+  function triggerBoringClassModal() {
+    closeAllModals();
+    const res = handleWorldInteraction({ id: 'evans_hall' }, gameState, player, audio);
+    processInteractionResult(res);
+    return true;
+  }
+
+  // ---------------------------------------------------------------------------
+  // Story Beats, Milestones & Quests
+  // ---------------------------------------------------------------------------
+  function showStoryBeatById(beatId, onDone = null) {
+    const beat = getStoryBeat(beatId, gameState);
+    if (!beat) {
+      onDone?.();
+      return false;
+    }
+    dialogueUI.openStoryBeatModal(beat, gameState, () => {
+      markStoryBeatSeen(gameState, beat.id);
+      saveGameState(gameState);
+      onDone?.();
+    });
+    return true;
+  }
+
+  function showNextPendingStoryBeatIfIdle() {
+    if (isAnyModalOpen()) return false;
+    const nextBeat = getNextPendingStoryBeat(gameState);
+    if (!nextBeat) return false;
+    showStoryBeatById(nextBeat.id);
+    return true;
+  }
+
+  function surfaceMilestoneFeedback(milestoneRes) {
+    if (!milestoneRes) return;
+    if (Array.isArray(milestoneRes.newlyCompleted) && milestoneRes.newlyCompleted.length > 0) {
+      syncStudioTier();
+      for (const m of milestoneRes.newlyCompleted) {
+        hud.showToast(`🏆 Milestone Unlocked: ${m.title}! (${m.rewardSummary})`, '🏆');
+        spawnFloatingWorldText(player.x, player.y - 28, `★ ${m.title}!`, '#fdb515');
+      }
+      if (milestoneRes.hqUpgraded) {
+        const tier = gameState.startup?.hqTier || 1;
+        hud.showToast(`🏠 Studio HQ Upgraded to Tier ${tier}! Step inside to see your new HQ!`, '✨');
+      }
+      saveGameState(gameState);
+    }
+  }
+
+  function surfaceQuestFeedback(questResult) {
+    if (!questResult) return;
+    if (Array.isArray(questResult.completedQuests)) {
+      for (const cq of questResult.completedQuests) {
+        const rewardBits = [];
+        if (cq.rewards?.credits) rewardBits.push(`+${cq.rewards.credits} Cr`);
+        if (cq.rewards?.bucks) rewardBits.push(`+$${cq.rewards.bucks}`);
+        if (cq.rewards?.gpa) rewardBits.push(`+${cq.rewards.gpa.toFixed(2)} GPA`);
+        hud.showToast(
+          `Quest Complete: ${cq.title}! ${rewardBits.length ? `(${rewardBits.join(', ')})` : ''}`,
+          '⭐'
+        );
+        spawnFloatingWorldText(player.x, player.y - 26, `★ ${cq.title}!`, '#ffd954');
+      }
+    }
+    if (questResult.graduationJustUnlocked) {
+      hud.showToast('🎓 120 Credits Reached! Visit Memorial Glade or Greek Theatre to graduate!', '🎓');
+    }
+    if (questResult.milestoneResult) {
+      surfaceMilestoneFeedback(questResult.milestoneResult);
+    }
+  }
+
+  function runDemoDayFinale() {
+    closeAllModals();
+    const res = triggerDemoDayFinale(gameState, audio);
+    saveGameState(gameState);
+    if (res?.beat) {
+      dialogueUI.openStoryBeatModal(res.beat, gameState, () => {
+        markStoryBeatSeen(gameState, res.beat.id);
+        saveGameState(gameState);
+        audio.playOskiFanfare();
+        journalUI.openDiploma(gameState);
+      });
+    } else {
+      audio.playOskiFanfare();
+      journalUI.openDiploma(gameState);
+    }
+    return res;
+  }
+
+  // Startup Craft Modal Callbacks
+  const workbenchCallbacks = {
+    onStartProject(slotIdx, blueprintId) {
+      const res = startWorkbenchProject(gameState, slotIdx, blueprintId, audio);
+      if (res.ok) {
+        hud.showToast(res.toast, '🔧');
+        spawnFloatingWorldText(player.x, player.y - 20, `STARTED ${res.blueprint.shortName}!`, '#ffe570');
+        saveGameState(gameState);
+      }
+      return res;
+    },
+    onTinker(slotIdx) {
+      const res = tinkerWorkbenchSlot(gameState, slotIdx, audio);
+      if (res.ok) {
+        hud.showToast(res.toast, res.ready ? '✨' : '🔧');
+        spawnFloatingWorldText(player.x, player.y - 20, res.ready ? 'READY TO HARVEST!' : '+1 DAY TINKER!', '#8cf57a');
+        saveGameState(gameState);
+      }
+      return res;
+    },
+    onHarvest(slotIdx) {
+      const res = harvestWorkbenchSlot(gameState, slotIdx, audio);
+      if (res.ok) {
+        hud.showToast(res.toast, '📦');
+        spawnFloatingWorldText(player.x, player.y - 22, `HARVESTED ${res.product.shortName}!`, '#fdb515');
+        saveGameState(gameState);
+      }
+      return res;
+    },
+    onSweepAll() {
+      const res = sweepAllWorkbenches(gameState, audio);
+      if (res.ok) {
+        hud.showToast(res.toast, '🔔');
+        spawnFloatingWorldText(player.x, player.y - 22, `SWEEP +${res.harvestedCount}!`, '#fdb515');
+        saveGameState(gameState);
+      }
+      return res;
+    },
+    onClose() {
+      audio.playClick();
+      showNextPendingStoryBeatIfIdle();
+    },
+  };
+
+  const refinerCallbacks = {
+    onStartRefine(stationKind, productIdx) {
+      const res = startRefining(gameState, stationKind, productIdx, audio);
+      if (res.ok) {
+        hud.showToast(res.toast, stationKind === 'packaging' ? '🎁' : '🖨️');
+        spawnFloatingWorldText(player.x, player.y - 22, `$${res.beforePrice} → $${res.afterPrice}!`, '#8cf57a');
+        saveGameState(gameState);
+      }
+      return res;
+    },
+    onCollect(stationKind) {
+      const res = collectRefined(gameState, stationKind, audio);
+      if (res.ok) {
+        hud.showToast(res.toast, '✨');
+        spawnFloatingWorldText(player.x, player.y - 22, `COLLECTED ($${res.estimatedPrice})!`, '#fdb515');
+        surfaceMilestoneFeedback(res.milestoneRes);
+        saveGameState(gameState);
+      }
+      return res;
+    },
+    onClose() {
+      audio.playClick();
+      showNextPendingStoryBeatIfIdle();
+    },
+  };
+
+  const sproulBoothCallbacks = {
+    onSellProduct(productIdx) {
+      const boothLoc = worldMap.getLocationById('sproul_booth');
+      const bx = boothLoc ? (boothLoc.tx + boothLoc.w * 0.5) * TILE_SIZE : player.x;
+      const by = boothLoc ? (boothLoc.ty + boothLoc.h * 0.5) * TILE_SIZE : player.y;
+
+      const nearbyNpcs = (npcSystem.npcs || []).filter(
+        (n) => Math.hypot(n.x - bx, n.y - by) <= 150
+      );
+      const res = sellAtSproulBooth(gameState, productIdx, nearbyNpcs, audio);
+      if (res.ok) {
+        npcSystem.triggerSproulBoothBuzz?.(bx, by, res.product?.shortName || 'prototype');
+        camera.shake(2.0, 0.22);
+        hud.showToast(res.toast, '💰');
+        spawnFloatingWorldText(bx, by - 18, `+$${res.price} SPROUL SALE!`, '#ffd954');
+
+        if (Array.isArray(res.newlySignedPartners)) {
+          for (const p of res.newlySignedPartners) {
+            hud.showToast(`🤝 ${p.name} signed on as a Local Partner (+$${p.dailyRevenue}/day)!`, '🤝');
+          }
+        }
+        surfaceMilestoneFeedback(res.milestoneRes);
+        saveGameState(gameState);
+      }
+      return res;
+    },
+    onClose() {
+      audio.playClick();
+      showNextPendingStoryBeatIfIdle();
+    },
+  };
+
+  function openMilestoneBoard() {
+    closeAllModals();
+    audio.playClick();
+    if (typeof journalUI.openMilestoneBoard === 'function') {
+      journalUI.openMilestoneBoard(gameState);
+    } else {
+      journalUI.openJournal(gameState, 'milestones');
+    }
+  }
+
+  function isPlayerNearCreek() {
+    if (activeScene === 'studio') return false;
+    const ptx = player.x / TILE_SIZE;
+    const pty = player.y / TILE_SIZE;
+    let minD2 = Infinity;
+    const pts = worldMap.creekPoints || [];
+    for (let i = 0; i < pts.length; i += 3) {
+      const dx = pts[i].x - ptx;
+      const dy = pts[i].y - pty;
+      const d2 = dx * dx + dy * dy;
+      if (d2 < minD2) minD2 = d2;
+    }
+    return minD2 <= 8 * 8;
+  }
+
+  function isAnyModalOpen() {
+    return (
+      titleScreen.isVisible() ||
+      dialogueUI.isOpen() ||
+      worldMapUI.isOpen() ||
+      journalUI.isOpen()
+    );
+  }
+
+  function closeAllModals() {
+    campusMinigames.stop();
+    dialogueUI.close();
+    worldMapUI.close();
+    journalUI.close();
+  }
+
+  function performSleepTransition(dormName = 'Berkeley Studio HQ') {
+    activeSleepDorm = null;
+    dialogueUI.close();
+    if (gameState.hasBerkeleyBowlGroceries) {
+      addVibe(gameState, 15);
+      gameState.hasBerkeleyBowlGroceries = false;
+    }
+    const summary = advanceToNextMorning(gameState);
+    const mRes = evaluateMilestones(gameState, audio);
+    surfaceMilestoneFeedback(mRes);
+
+    if (summary) {
+      summary.dormName = dormName;
+      journalUI.openSleepSummary(summary, () => {
+        audio.playPickup();
+        const tInfo = getTimeOfDayInfo(gameState);
+        hud.showZoneBanner(
+          `Good Morning! ${tInfo.dayLabel}`,
+          `Energy 100% · Weather: ${gameState.weather.toUpperCase()}`
+        );
+        showNextPendingStoryBeatIfIdle();
+      });
+    }
+  }
+
+  function teleportTo(targetIdOrTx, ty) {
+    if (activeScene === 'studio') {
+      exitStudio({ immediate: true });
+    }
+    let destTile = null;
+    let locName = null;
+
+    if (typeof targetIdOrTx === 'string') {
+      const loc = worldMap.getLocationById(targetIdOrTx);
+      if (loc) {
+        destTile = loc.doorTile || { x: loc.tx + Math.floor(loc.w / 2), y: loc.ty + loc.h };
+        locName = loc.name;
+      }
+    } else if (Number.isFinite(targetIdOrTx) && Number.isFinite(ty)) {
+      destTile = { x: targetIdOrTx, y: ty };
+    }
+
+    if (!destTile) return false;
+    const safe = worldMap.findNearestWalkableTile(destTile.x, destTile.y);
+    player.setPosition(safe.x, safe.y);
+    camera.snapTo(player.x, player.y);
+
+    const zone = worldMap.getZoneAt(safe.x, safe.y);
+    if (zone) {
+      currentZoneId = zone.id;
+      hud.showZoneBanner(locName || zone.name, zone.subtitle);
+    }
+    return true;
+  }
+
+  function useHotbarSlot(slotIdx) {
+    const res = consumeItem(gameState, slotIdx);
+    if (!res) return;
+    if (res.isTool) {
+      if (res.itemId === 'scooter_pass') {
+        cyclePlayerMobility();
+      } else if (res.itemId === 'cal_notebook') {
+        openSkillTree();
+      }
+      return;
+    }
+    if (res.consumed && res.item) {
+      audio.playPickup();
+      const parts = [];
+      if (res.effects?.energy) parts.push(`+${res.effects.energy}E`);
+      if (res.effects?.vibe) parts.push(`+${res.effects.vibe}V`);
+      if (res.effects?.gpa) parts.push(`+${res.effects.gpa.toFixed(2)} GPA`);
+      const buffNote = res.founderBuff ? ` · ⚡ ${res.founderBuff.name}!` : '';
+      hud.showToast(`Enjoyed ${res.item.name}! ${parts.join(' ')}${buffNote}`, '🧋');
+      spawnFloatingWorldText(player.x, player.y - 20, parts.join(' '), '#8cf57a');
+      saveGameState(gameState);
+    }
+  }
+
+  function togglePhotoMode(forceVal) {
+    photoMode = typeof forceVal === 'boolean' ? forceVal : !photoMode;
+    hud.setPhotoMode(photoMode);
+    if (!photoMode) {
+      hud.showToast('Photo Mode Off', '📷');
+    }
+  }
+
+  function cycleWeather() {
+    const idx = WEATHER_TYPES.indexOf(gameState.weather);
+    gameState.weather = WEATHER_TYPES[(idx + 1) % WEATHER_TYPES.length];
+    audio.playClick();
+    const labels = {
+      sunny: 'Sunny California Sky',
+      fog: 'Karl the Fog Rolling In',
+      drizzle: 'Gentle East Bay Drizzle',
+      golden: 'Berkeley Golden Hour Glow',
+    };
+    hud.showToast(`Weather: ${labels[gameState.weather] || gameState.weather}`, '🌤️');
+    saveGameState(gameState);
+  }
+
+  // Handle World & Studio Interaction Result Payloads from interactions.js
+  function processInteractionResult(res) {
+    if (!res) return;
+    surfaceQuestFeedback(res.questResult);
+    surfaceMilestoneFeedback(res.milestoneResult);
+
+    if (res.discovered && res.title) {
+      spawnFloatingWorldText(player.x, player.y - 28, 'NEW STAMP!', '#fdb515');
+    }
+    if (res.xpResult?.toast) {
+      hud.showToast(res.xpResult.toast, '🌟');
+    }
+    if (res.partnerResult?.unlocked) {
+      hud.showToast(res.partnerResult.toast, '🤝');
+    }
+
+    switch (res.type) {
+      case 'studio_exit':
+        exitStudio();
+        break;
+      case 'milestone_board':
+        openMilestoneBoard();
+        break;
+      case 'workbench':
+        dialogueUI.openWorkbenchModal(res.slotIndex ?? 0, gameState, workbenchCallbacks);
+        break;
+      case 'refiner':
+        dialogueUI.openRefinerModal(res.stationKind || 'printer', gameState, refinerCallbacks);
+        break;
+      case 'sproul_booth':
+        dialogueUI.openSproulBoothModal(gameState, sproulBoothCallbacks);
+        break;
+      case 'minigame':
+        launchCampusMinigame(res.game || 'tennis');
+        break;
+      case 'boring_lecture':
+        dialogueUI.openInfoBox(res.title, res.body, {
+          subtitle: res.subtitle,
+          choices: (res.choices || []).map((c, idx) => ({
+            id: c.id,
+            label: c.label,
+            variant: idx === 1 ? 'gold' : idx === 0 ? 'blue' : 'green',
+            onSelect: () => handleBoringLectureChoice(c.id),
+          })),
+        });
+        break;
+      case 'dorm_entry':
+        activeSleepDorm = res.dormName || 'Residence Hall';
+        dialogueUI.openDormEntryModal(res.dormName || 'Berkeley Dorm', gameState, {
+          onEnterStudio: () => enterStudio(),
+          onSleep: () => performSleepTransition(activeSleepDorm),
+          onClose: () => audio.playClick(),
+        });
+        break;
+      case 'demo_day':
+        runDemoDayFinale();
+        break;
+      case 'shop':
+        dialogueUI.openShopModal(res.shop, gameState);
+        break;
+      case 'transit':
+        dialogueUI.openTransitModal(res.destinations || TRANSIT_DESTINATIONS, gameState);
+        break;
+      case 'sleep':
+        activeSleepDorm = res.dormName || 'Residence Hall';
+        dialogueUI.openInfoBox(res.title, res.body, {
+          subtitle: res.subtitle,
+          isSleepPrompt: true,
+          confirmLabel: '🌙 Sleep Until Morning',
+          onConfirm: () => performSleepTransition(activeSleepDorm),
+        });
+        break;
+      case 'diploma':
+        audio.playOskiFanfare();
+        journalUI.openDiploma(gameState);
+        break;
+      case 'toast':
+        hud.showToast(res.text || res.body, res.icon === 'warning' ? '⚠️' : '✨');
+        if (res.sweepResult?.ok) {
+          spawnFloatingWorldText(player.x, player.y - 22, `SWEEP +${res.sweepResult.harvestedCount}!`, '#fdb515');
+        }
+        break;
+      case 'event':
+      default: {
+        if (res.statsDelta) {
+          const d = res.statsDelta;
+          const chunks = [];
+          if (d.credits) chunks.push(`+${d.credits} Cr`);
+          if (d.gpa) chunks.push(`${d.gpa > 0 ? '+' : ''}${d.gpa.toFixed(2)} GPA`);
+          if (d.bucks) chunks.push(`+$${d.bucks}`);
+          if (d.vibe) chunks.push(`+${d.vibe}V`);
+          if (chunks.length) {
+            spawnFloatingWorldText(
+              player.x,
+              player.y - 22,
+              chunks.slice(0, 2).join(' '),
+              d.gpa < 0 ? '#ff6b6b' : '#ffe570'
+            );
+          }
+        }
+        // Offer optional playable minigame button at Memorial Stadium (Big Game!) & Doe/Moffitt (Finals Week!)
+        if (res.minigameOption) {
+          const mg = typeof res.minigameOption === 'string' ? res.minigameOption : res.minigameOption?.game;
+          const mgLabel =
+            (typeof res.minigameOption === 'object' && res.minigameOption?.label) ||
+            (mg === 'big_game'
+              ? '🏈 Play Big Game vs. Stanford!'
+              : mg === 'finals_week'
+                ? '📚 Play Finals Week: Seat Hunt!'
+                : '🎮 Play Minigame!');
+          dialogueUI.openInfoBox(res.title || 'Berkeley Valley', res.body || '', {
+            subtitle: res.subtitle || '',
+            choices: [
+              { label: mgLabel, variant: 'gold', onSelect: () => launchCampusMinigame(mg) },
+              { label: 'Awesome! (Go Bears)', variant: 'wood', onSelect: () => {} },
+            ],
+          });
+        } else {
+          dialogueUI.openInfoBox(res.title || 'Berkeley Valley', res.body || '', {
+            subtitle: res.subtitle || '',
+            icon: res.icon,
+          });
+        }
+        break;
+      }
+    }
+  }
+
+  // Unified target resolution used by BOTH the floating [E] hint badge & [E] action
+  function resolvePrimaryInteractTarget() {
+    if (activeScene === 'studio') {
+      const nearStation = studioInterior.getInteractableNear(player.x, player.y, player.dir, 28);
+      if (!nearStation) return null;
+      return {
+        type: 'studio_station',
+        target: nearStation,
+        hint: {
+          kind: 'studio_station',
+          id: nearStation.id,
+          label: nearStation.data?.shortName || nearStation.data?.name || nearStation.id,
+          x: nearStation.x,
+          y: nearStation.y - 8,
+        },
+      };
+    }
+
+    const nearOski = wildlife.getNearestOski?.(player.x, player.y, 38) || null;
+    const nearNpc = npcSystem.getNearestNpc?.(player.x, player.y, 34) || null;
+    const nearWorld = worldMap.getInteractableNear(player.x, player.y, player.dir, 36) || null;
+    const npcDist = nearNpc ? Math.hypot(nearNpc.x - player.x, nearNpc.y - player.y) : Infinity;
+
+    if (nearOski && (!nearWorld || nearWorld.dist > 14)) {
+      return {
+        type: 'oski',
+        target: nearOski,
+        hint: { kind: 'oski', id: 'oski', label: 'High-Five Oski!', x: nearOski.x, y: nearOski.y - 24 },
+      };
+    }
+
+    if (nearWorld && (nearWorld.dist <= 16 || !nearNpc || nearWorld.dist < npcDist)) {
+      return {
+        type: 'world',
+        target: nearWorld,
+        hint: {
+          kind: nearWorld.kind,
+          id: nearWorld.id,
+          label: nearWorld.data?.shortName || nearWorld.data?.name || nearWorld.id,
+          x: nearWorld.x,
+          y: nearWorld.y - 16,
+        },
+      };
+    }
+
+    if (nearNpc) {
+      return {
+        type: 'npc',
+        target: nearNpc,
+        hint: { kind: 'npc', id: nearNpc.id, label: nearNpc.name, x: nearNpc.x, y: nearNpc.y - 24 },
+      };
+    }
+
+    if (nearWorld) {
+      return {
+        type: 'world',
+        target: nearWorld,
+        hint: {
+          kind: nearWorld.kind,
+          id: nearWorld.id,
+          label: nearWorld.data?.shortName || nearWorld.data?.name || nearWorld.id,
+          x: nearWorld.x,
+          y: nearWorld.y - 16,
+        },
+      };
+    }
+
+    return null;
+  }
+
+  // Primary [E] Interact Action
+  function triggerPrimaryInteract() {
+    audio.unlock();
+
+    const resolved = resolvePrimaryInteractTarget();
+
+    if (resolved?.type === 'studio_station') {
+      const res = handleStudioInteraction(resolved.target, gameState, audio);
+      processInteractionResult(res);
+      return true;
+    }
+
+    if (resolved?.type === 'oski') {
+      const nearOski = resolved.target;
+      const oskiRes = wildlife.interactOski?.(gameState);
+      audio.playOskiFanfare();
+      camera.shake(2.5, 0.28);
+      addEnergy(gameState, 25);
+      addVibe(gameState, 30);
+      gameState.oskiHighFives = (gameState.oskiHighFives || 0) + 1;
+      if (gameState.todayStats) gameState.todayStats.oskiHighFives = (gameState.todayStats.oskiHighFives || 0) + 1;
+      addFriendship(gameState, 'oski', 80);
+      const qRes = checkQuestProgress(gameState, 'highfive_oski', { id: 'oski' });
+      surfaceQuestFeedback(qRes);
+      surfaceMilestoneFeedback(evaluateMilestones(gameState, audio));
+      saveGameState(gameState);
+
+      spawnFloatingWorldText(player.x, player.y - 24, 'GO BEARS! +25E +30V', '#fdb515');
+      hud.showToast('High-fived Oski the Bear! Golden Bear Spirit Boost!', '🐻');
+
+      dialogueUI.openNpcDialogue(
+        {
+          id: 'oski',
+          name: 'Oski the Bear',
+          year: 'Class of 1941',
+          major: 'Official UC Berkeley Mascot',
+          zone: 'Central Campus',
+          isOski: true,
+          appearance: nearOski.appearance || { isOski: true },
+          greeting:
+            oskiRes?.message ||
+            '*Enthusiastic bear wave & triumphant cardigan shimmy!* Go Bears! You just earned a Golden Bear Spirit Boost (+25 Energy, +30 Vibe)!',
+          motivation: 'Spreading Golden Bear pride from Sather Gate to Memorial Stadium!',
+          story: 'Born September 27, 1941 — Oski never speaks aloud, communicating purely through joyful gestures, high-fives, and pure Cal spirit.',
+          favoriteFood: 'berkeley_bowl_fruit',
+        },
+        gameState
+      );
+      return true;
+    }
+
+    if (resolved?.type === 'world') {
+      const res = handleWorldInteraction(resolved.target, gameState, player, audio);
+      processInteractionResult(res);
+      return true;
+    }
+
+    if (resolved?.type === 'npc') {
+      const nearNpc = resolved.target;
+      audio.playBlip(1.05);
+      if (!Array.isArray(gameState.talkedNpcs)) gameState.talkedNpcs = [];
+      if (!gameState.talkedNpcs.includes(nearNpc.id)) {
+        gameState.talkedNpcs.push(nearNpc.id);
+      }
+      addFriendship(gameState, nearNpc.id, 20);
+      const nearSproul = currentZoneId === 'sproul' || String(nearNpc.zone || '').toLowerCase().includes('sproul');
+      const qRes = checkQuestProgress(gameState, 'talk_npc', { npc: nearNpc, zone: nearNpc.zone, nearSproul });
+      surfaceQuestFeedback(qRes);
+      surfaceMilestoneFeedback(evaluateMilestones(gameState, audio));
+      saveGameState(gameState);
+      dialogueUI.openNpcDialogue(nearNpc, gameState);
+      return true;
+    }
+
+    // Fallback: consume currently selected hotbar snack if holding one
+    const slot = gameState.hotbar?.[gameState.selectedSlot];
+    if (slot && ITEM_CATALOG[slot.itemId]?.consumable) {
+      useHotbarSlot(gameState.selectedSlot);
+      return true;
+    }
+
+    return false;
+  }
+
+  // Wire Bronze UC Seal Step Detection Callback on Player
+  if (typeof player.setOnUcSealStep === 'function') {
+    player.setOnUcSealStep(() => {
+      if (activeScene !== 'overworld' || isAnyModalOpen()) return;
+      const res = triggerUcSealStep(gameState, audio);
+      if (res) {
+        if (gameState.ucSealCursed && !gameState.fourOhBlessed) {
+          camera.shake(4, 0.38);
+          spawnFloatingWorldText(player.x, player.y - 22, 'UC SEAL CURSE! -0.05 GPA', '#ff6b6b');
+        }
+        processInteractionResult(res);
+      }
+    });
+  }
+
+  // 3. Instantiate Stardew Valley UI Modules
+  const hud = createHud(hudLayer, {
+    onSelectSlot(idx) {
+      gameState.selectedSlot = idx;
+      audio.playClick();
+    },
+    onUseSlot(idx) {
+      useHotbarSlot(idx);
+    },
+    onSelectMobility(mode) {
+      audio.unlock();
+      setPlayerMobility(mode);
+    },
+    onToggleScooter() {
+      audio.unlock();
+      cyclePlayerMobility();
+    },
+    onMobileJumpAction() {
+      audio.unlock();
+      triggerMobilityStunt();
+    },
+    onToggleMap() {
+      audio.unlock();
+      audio.playClick();
+      dialogueUI.close();
+      journalUI.close();
+      worldMapUI.toggle(gameState, player, wildlife, onlineArena);
+    },
+    onToggleJournal(tab = 'milestones') {
+      audio.unlock();
+      audio.playClick();
+      dialogueUI.close();
+      worldMapUI.close();
+      if (journalUI.isOpen()) journalUI.close();
+      else journalUI.openJournal(gameState, typeof tab === 'string' ? tab : 'milestones');
+    },
+    onOpenMilestones() {
+      audio.unlock();
+      openMilestoneBoard();
+    },
+    onOpenSkillTree() {
+      audio.unlock();
+      openSkillTree();
+    },
+    onOpenOnlineLobby() {
+      audio.unlock();
+      openOnlineLobby();
+    },
+    onStopOnlineMatch() {
+      onlineArena.stopMatch();
+      hud.showToast('Left Online Arena match.', '🎮');
+    },
+    onToggleMute() {
+      audio.unlock();
+      audio.setMuted(!audio.isMuted());
+      hud.setMutedState?.(audio.isMuted());
+      hud.showToast(audio.isMuted() ? 'Audio Muted' : 'Cozy Berkeley Audio On', audio.isMuted() ? '🔇' : '🎵');
+    },
+    onTogglePhoto() {
+      togglePhotoMode();
+    },
+    onCycleWeather() {
+      cycleWeather();
+    },
+    onOpenDiploma() {
+      audio.playOskiFanfare();
+      closeAllModals();
+      journalUI.openDiploma(gameState);
+    },
+    onMobileMove(dx, dy) {
+      input.setVirtualStick(dx, dy, Math.hypot(dx, dy) > 0.05);
+    },
+    onMobileInteract() {
+      if (!isAnyModalOpen()) triggerPrimaryInteract();
+    },
+  });
+
+  const dialogueUI = createDialogueUI(dialogueLayer, {
+    onChat(npc) {
+      audio.playBlip(1.1);
+      const res = addFriendship(gameState, npc.id, 25);
+      addVibe(gameState, 5);
+      if (res.leveledUp) {
+        audio.playPickup();
+        hud.showToast(`❤️ Friendship with ${npc.name} reached ${res.hearts} Hearts!`, '❤️');
+      }
+      saveGameState(gameState);
+      const majorKey = gameState.startup?.major || 'met';
+      const majorLine = npc.majorReaction?.[majorKey] || npc.founderTip;
+      return {
+        line: majorLine || npc.story || npc.motivation || `${npc.name} smiles warmly in the Berkeley sunshine!`,
+        hearts: res.hearts,
+      };
+    },
+    onGift(npc) {
+      const giftRes = executeGiftNpc(gameState, npc, gameState.selectedSlot, audio);
+      if (giftRes.ok) {
+        surfaceQuestFeedback(giftRes.questResult);
+        hud.showToast(giftRes.toast, '🎁');
+        spawnFloatingWorldText(player.x, player.y - 24, `+${giftRes.points} ♥`, '#ff7799');
+      } else {
+        hud.showToast(giftRes.reason, '💡');
+      }
+      return giftRes;
+    },
+    onStartTag(npc) {
+      dialogueUI.close();
+      if (npc && !npc.isOski && typeof npcSystem.startTagGame === 'function') {
+        npcSystem.startTagGame(npc, audio);
+        hud.showToast(`🏃 Campus Tag started! Catch ${npc.name} before time runs out!`, '🏃');
+      }
+    },
+    onBuyItem(itemId) {
+      const res = executeShopPurchase(gameState, itemId, audio);
+      if (res.ok) {
+        surfaceQuestFeedback(res.questResult);
+        surfaceMilestoneFeedback(res.milestoneResult);
+        hud.showToast(res.toast, '🛍️');
+        spawnFloatingWorldText(player.x, player.y - 20, `Got ${res.item.shortName}!`, '#ffd954');
+        if (res.partnerResult?.unlocked) {
+          hud.showToast(res.partnerResult.toast, '🤝');
+        }
+      } else {
+        hud.showToast(res.reason, '💸');
+      }
+      return res;
+    },
+    onTransitTrip(destId) {
+      const res = executeTransitTrip(gameState, destId, audio);
+      if (res.ok) {
+        surfaceQuestFeedback(res.questResult);
+        surfaceMilestoneFeedback(res.milestoneResult);
+        hud.showToast(res.toast, '🚌');
+        if (res.shop) {
+          dialogueUI.openShopModal(res.shop, gameState);
+        }
+      }
+      return res;
+    },
+    onSleepConfirm() {
+      performSleepTransition(activeSleepDorm || 'Residence Hall');
+    },
+    onClose() {
+      audio.playClick();
+      showNextPendingStoryBeatIfIdle();
+    },
+  });
+
+  const worldMapUI = createWorldMapUI(modalLayer, worldMap, {
+    onFastTravel(locationId) {
+      audio.playScooterBell();
+      worldMapUI.close();
+      if (teleportTo(locationId)) {
+        discoverLandmark(gameState, locationId);
+        saveGameState(gameState);
+      }
+    },
+    onClose() {
+      audio.playClick();
+    },
+  });
+
+  const journalUI = createJournalAndDiplomaUI(modalLayer, worldMap, {
+    onClose() {
+      audio.playClick();
+    },
+    onLocateNpc(npc) {
+      journalUI.close();
+      if (npc?.homeTile) {
+        teleportTo(npc.homeTile.x, npc.homeTile.y);
+        hud.showToast(`Headed over to find ${npc.name}!`, '🧭');
+      }
+    },
+    onUnlockSkill(skillId) {
+      const res = unlockSkill(gameState, skillId, audio);
+      if (res.ok) {
+        syncStudioTier();
+        hud.showToast(res.toast || `⚡ Unlocked skill!`, '⚡');
+        spawnFloatingWorldText(player.x, player.y - 24, `SKILL UNLOCKED!`, '#fdb515');
+        saveGameState(gameState);
+      }
+      return res;
+    },
+    onOpenPitch() {
+      openPitchChallenge();
+    },
+    onTriggerDemoDay() {
+      runDemoDayFinale();
+    },
+  });
+
+  // Wire Campus Tag win/timeout completion handler once cleanly
+  if (typeof npcSystem.setOnTagComplete === 'function') {
+    npcSystem.setOnTagComplete((res) => {
+      if (!res) return;
+      if (res.won) {
+        audio.playQuestComplete();
+        addBucks(gameState, res.rewardBucks || 15);
+        addVibe(gameState, 20);
+        if (res.npc?.id) addFriendship(gameState, res.npc.id, res.friendshipDelta || 60);
+        gameState.tagWins = (gameState.tagWins || 0) + 1;
+        hud.showToast(`🏆 Tagged ${res.npc?.name || 'student'}! +$${res.rewardBucks || 15} Bear Bucks & +Friendship!`, '🏆');
+        spawnFloatingWorldText(player.x, player.y - 24, `+$${res.rewardBucks || 15} TAG WIN!`, '#ffd954');
+      } else {
+        hud.showToast(`🏃 ${res.npc?.name || 'Student'} escaped! +Friendship for playing!`, '🏃');
+      }
+      saveGameState(gameState);
+    });
+  }
+
+  function startSession(
+    mode,
+    studentName,
+    appearance,
+    presetIndex = 0,
+    major = 'met',
+    startupName = 'Golden Bear Labs',
+    loadedState = null,
+    opts = {}
+  ) {
+    audio.unlock();
+    if (loadedState) {
+      gameState = loadedState;
+    } else {
+      gameState = createGameState({
+        mode: mode === 'free' ? 'free' : 'story',
+        playerName: studentName || 'Golden Bear',
+        avatarPreset: presetIndex,
+        major: MAJORS[major] ? major : 'met',
+        startupName: startupName || 'Golden Bear Labs',
+      });
+    }
+    gameState.activeScene = 'overworld';
+    activeScene = 'overworld';
+    studioInterior = createStudioInterior(gameState.startup?.hqTier || 1);
+
+    if (appearance) {
+      gameState.playerAppearance = { ...appearance };
+      player.setAppearance?.(appearance);
+    }
+    initQuests(gameState);
+    discoverLandmark(gameState, 'sather_gate');
+
+    player.setActiveMap?.(worldMap);
+    player.setMobility?.('walk');
+    const spawn = worldMap.spawnTile;
+    player.setPosition(spawn.x, spawn.y, spawn.dir || 'up');
+    camera.snapTo(player.x, player.y);
+
+    titleScreen.hide();
+    document.body.classList.remove('sv-on-title');
+    hud.setSceneMode?.('overworld', studioInterior.tier);
+    hud.setMobility?.('walk');
+    audio.playPickup();
+
+    const zone = worldMap.getZoneAt(spawn.x, spawn.y);
+    currentZoneId = zone.id;
+    const majorLabel = MAJORS[gameState.startup?.major]?.name || 'M.E.T. Hybrid';
+    hud.showZoneBanner(
+      'Sather Gate & Sproul Plaza',
+      `${gameState.startup?.startupName || 'Golden Bear Labs'} (${majorLabel}) · Walk through Sather Gate!`
+    );
+    saveGameState(gameState);
+
+    if (opts.showIntro && gameState.mode === 'story' && !gameState.startup?.seenStoryBeats?.includes('intro_sather')) {
+      showStoryBeatById('intro_sather');
+    }
+  }
+
+  const titleScreen = createTitleScreen(titleLayer, {
+    hasSave: () => hasSavedGame(),
+    onStartStory(name, appearance, presetIdx, major, startupName) {
+      startSession('story', name, appearance, presetIdx, major, startupName, null, { showIntro: true });
+    },
+    onStartFreeExplore(name, appearance, presetIdx, major, startupName) {
+      startSession('free', name, appearance, presetIdx, major, startupName, null, { showIntro: false });
+    },
+    onContinue() {
+      const saved = loadGameState();
+      if (saved) {
+        startSession(
+          saved.mode,
+          saved.playerName,
+          saved.playerAppearance,
+          saved.avatarPreset,
+          saved.startup?.major,
+          saved.startup?.startupName,
+          saved,
+          { showIntro: false }
+        );
+        hud.showToast(`Welcome back, ${saved.playerName}!`, '🐻');
+      } else {
+        startSession('story', 'Golden Bear', null, 0, 'met', 'Golden Bear Labs', null, { showIntro: false });
+      }
+    },
+  });
+
+  // Resize handler (updates both overworld & interior renderers)
+  const onResize = () => {
+    renderer.resize();
+    studioRenderer.resize?.();
+    if (activeScene === 'studio') {
+      studioCamera.setZoom(computeStudioZoom(), true);
+    }
+  };
+  window.addEventListener('resize', onResize);
+  renderer.resize();
+  studioRenderer.resize?.();
+
+  // ---------------------------------------------------------------------------
+  // 4. MAIN 60 FPS GAME LOOP
+  // ---------------------------------------------------------------------------
+  let lastFrame = performance.now();
+
+  function tick(now) {
+    const dt = Math.min(0.05, Math.max(0.001, (now - lastFrame) / 1000));
+    lastFrame = now;
+    elapsed += dt;
+
+    // Tick smooth Stardew door fade transition
+    if (transition.phase === 'out') {
+      transition.alpha = Math.min(1, transition.alpha + dt / 0.16);
+      if (transition.alpha >= 1) {
+        const cb = transition.onMidpoint;
+        transition.onMidpoint = null;
+        cb?.();
+        transition.phase = 'in';
+      }
+    } else if (transition.phase === 'in') {
+      transition.alpha = Math.max(0, transition.alpha - dt / 0.18);
+      if (transition.alpha <= 0) {
+        transition.phase = 'idle';
+      }
+    }
+
+    if (exitDoorCooldown > 0) {
+      exitDoorCooldown = Math.max(0, exitDoorCooldown - dt);
+    }
+
+    const onTitle = titleScreen.isVisible();
+    const modalOpen = isAnyModalOpen();
+    const isTransitioning = transition.phase !== 'idle';
+
+    // Global keybinds
+    if (!onTitle && !isTransitioning) {
+      if (input.consumePressed('Escape')) {
+        if (dialogueUI.isOpen() || worldMapUI.isOpen() || journalUI.isOpen()) {
+          closeAllModals();
+        } else if (photoMode) {
+          togglePhotoMode(false);
+        }
+      }
+
+      if (input.consumePressed('KeyP') && !dialogueUI.isOpen() && !worldMapUI.isOpen() && !journalUI.isOpen()) {
+        togglePhotoMode();
+      }
+
+      if (input.consumePressed('KeyM') && !dialogueUI.isOpen()) {
+        audio.unlock();
+        audio.playClick();
+        journalUI.close();
+        worldMapUI.toggle(gameState, player, wildlife, onlineArena);
+      }
+
+      if (input.consumePressed('KeyJ') && !dialogueUI.isOpen()) {
+        audio.unlock();
+        audio.playClick();
+        worldMapUI.close();
+        if (journalUI.isOpen()) journalUI.close();
+        else journalUI.openJournal(gameState, 'milestones');
+      }
+
+      if (input.consumePressed('KeyK') && !dialogueUI.isOpen()) {
+        audio.unlock();
+        openSkillTree();
+      }
+
+      if (!modalOpen) {
+        if (input.consumePressed('KeyB')) {
+          audio.unlock();
+          cyclePlayerMobility();
+        }
+
+        const hotbarIdx = input.getHotbarDigitPressed();
+        if (hotbarIdx >= 0) {
+          audio.unlock();
+          if (gameState.selectedSlot === hotbarIdx && gameState.hotbar?.[hotbarIdx]) {
+            useHotbarSlot(hotbarIdx);
+          } else {
+            gameState.selectedSlot = hotbarIdx;
+            audio.playClick();
+            const picked = gameState.hotbar?.[hotbarIdx];
+            if (picked?.itemId === 'scooter_pass') cyclePlayerMobility();
+          }
+        }
+
+        // [E] / Enter always interacts cleanly!
+        if (input.wasInteractPressed()) {
+          triggerPrimaryInteract();
+        }
+
+        // [Space] triggers Pogo / Glider / Spider-Bear stunts when active, else convenient Interact!
+        if (input.wasMobilityActionPressed()) {
+          audio.unlock();
+          const m = player.mobility || 'walk';
+          if (activeScene === 'overworld' && (m === 'pogo' || m === 'glider' || m === 'spider')) {
+            triggerMobilityStunt();
+          } else {
+            triggerPrimaryInteract();
+          }
+        }
+
+        // Mouse wheel zoom (overworld: 2..4)
+        const wheel = input.consumeWheelDelta();
+        if (wheel !== 0 && activeScene === 'overworld') {
+          camera.setZoom(camera.targetZoom - wheel * 0.5);
+        }
+
+        // Canvas click: Spider-Bear web-swing toward clicked rooftop, OR interact if clicking nearby!
+        const click = input.consumeClick();
+        if (click) {
+          audio.unlock();
+          const activeCam = getActiveCamera();
+          const worldPt = activeCam.screenToWorld(click.screenX, click.screenY, window.innerWidth, window.innerHeight);
+          if (activeScene === 'overworld' && player.mobility === 'spider' && Math.hypot(worldPt.x - player.x, worldPt.y - player.y) > 40) {
+            triggerMobilityStunt(worldPt);
+          } else if (Math.hypot(worldPt.x - player.x, worldPt.y - player.y) <= 64) {
+            triggerPrimaryInteract();
+          }
+        }
+      }
+    }
+
+    // Clock & Simulation Updates
+    gameState.clockPaused = onTitle || modalOpen || isTransitioning;
+    const clockRes = advanceClock(gameState, dt);
+    const timeOfDayInfo = clockRes.timeInfo || getTimeOfDayInfo(gameState);
+
+    if (!onTitle && clockRes.hourChanged) {
+      audio.playCarillonChime(clockRes.newHour);
+      hud.showToast(`🔔 Sather Tower Carillon chimes ${timeOfDayInfo.hour12}:00 ${timeOfDayInfo.ampm}!`, '🔔');
+    }
+
+    if (!onTitle && !modalOpen && !isTransitioning && clockRes.passedOut && gameState.mode !== 'free') {
+      hud.showToast('It’s 2:00 AM! Heading back to your Studio HQ for a good night’s rest...', '🌙');
+      performSleepTransition(studioInterior.tierName);
+    }
+
+    // Update Player (in either Overworld or Studio Interior!)
+    const activeMap = activeScene === 'studio' ? studioInterior : worldMap;
+    if (!onTitle && !modalOpen && !isTransitioning) {
+      player.update(dt, input, activeMap, gameState, audio);
+
+      if (activeScene === 'studio') {
+        if (
+          exitDoorCooldown <= 0 &&
+          player.moving &&
+          player.dir === 'down' &&
+          player.ty >= 14 &&
+          player.tx >= 10 &&
+          player.tx <= 12
+        ) {
+          exitStudio();
+        }
+      } else {
+        // Detect walking north through Sather Gate (200x140 coordinates: x=85..91, y=91..92)!
+        if (!hasCrossedSatherGate && player.ty <= 90 && player.tx >= 84 && player.tx <= 92) {
+          hasCrossedSatherGate = true;
+          const qRes = checkQuestProgress(gameState, 'cross_sather', { id: 'sather_gate' });
+          surfaceQuestFeedback(qRes);
+        }
+
+        const zone = worldMap.getZoneAt(player.tx, player.ty);
+        if (zone && zone.id !== currentZoneId) {
+          currentZoneId = zone.id;
+          hud.showZoneBanner(zone.name, zone.subtitle);
+        }
+
+        const nearLandmark = worldMap.getInteractableNear(player.x, player.y, player.dir, 26);
+        if (
+          nearLandmark &&
+          nearLandmark.kind === 'landmark' &&
+          nearLandmark.id !== 'uc_seal' &&
+          nearLandmark.id !== 'sproul_booth' &&
+          nearLandmark.id !== 'skydeck_hq'
+        ) {
+          const isNew = discoverLandmark(gameState, nearLandmark.id);
+          if (isNew) {
+            const qRes = checkQuestProgress(gameState, 'discover', { id: nearLandmark.id });
+            surfaceQuestFeedback(qRes);
+            surfaceMilestoneFeedback(evaluateMilestones(gameState, audio));
+            hud.showToast(`Discovered ${nearLandmark.data.name}!`, '🗺️');
+            saveGameState(gameState);
+          }
+        }
+      }
+    }
+
+    // Keep living overworld NPCs, wildlife & Online Multiplayer Arena ticking smoothly!
+    npcSystem.update(dt, worldMap, player, gameState, audio);
+    wildlife.update(dt, worldMap, player, gameState);
+    if (!onTitle && activeScene === 'overworld') {
+      onlineArena.update(dt, player, gameState, audio);
+    }
+
+    // Sync HUD Banners (NPC Tag + Online Arena Tag/CTF + Mobility)
+    const activeNpcTag = activeScene === 'overworld' ? (npcSystem.getActiveTag?.() || null) : null;
+    hud.setActiveTag?.(activeNpcTag);
+    const arenaSummary = activeScene === 'overworld' ? onlineArena.getHudSummary?.() : null;
+    hud.setArenaSummary?.(arenaSummary);
+    hud.setMobility?.(player.mobility || 'walk');
+
+    // Ambient Audio
+    if (!onTitle) {
+      audio.updateAmbient(timeOfDayInfo.phase, activeScene === 'studio' ? 'sunny' : gameState.weather, isPlayerNearCreek());
+    }
+
+    // Resolve closest interactable hint for floating [E] indicator
+    let nearbyInteractable = null;
+    if (!onTitle && !modalOpen && !isTransitioning) {
+      nearbyInteractable = resolvePrimaryInteractTarget()?.hint || null;
+    }
+
+    // Camera Follow & Scene Rendering
+    if (activeScene === 'studio') {
+      const targetZoom = computeStudioZoom();
+      studioCamera.setZoom(targetZoom);
+      studioCamera.follow(player.x, player.y - 6, dt, window.innerWidth, window.innerHeight);
+
+      studioRenderer.render(
+        dt,
+        {
+          gameState,
+          player,
+          studioInterior,
+          nearbyInteractable,
+          time: elapsed,
+          timeOfDayInfo,
+          weather: gameState.weather,
+          showHints: !onTitle && !photoMode && !modalOpen && !isTransitioning,
+          transitionAlpha: transition.alpha,
+        },
+        player.getRenderable(),
+        studioCamera
+      );
+    } else {
+      if (onTitle) {
+        const panX = (88 + Math.sin(elapsed * 0.14) * 8) * TILE_SIZE;
+        const panY = (72 + Math.cos(elapsed * 0.11) * 10) * TILE_SIZE;
+        camera.follow(panX, panY, dt, window.innerWidth, window.innerHeight);
+      } else {
+        camera.follow(player.x, player.y - 6, dt, window.innerWidth, window.innerHeight);
+      }
+
+      const renderables = [
+        player.getRenderable(),
+        ...(npcSystem.getRenderables?.() || []),
+        ...(wildlife.getRenderables?.() || []),
+      ];
+      const skyRenderables = wildlife.getSkyRenderables?.() || [];
+      const onlineRenderables = !onTitle ? (onlineArena.getRenderables?.() || []) : [];
+
+      renderer.render(
+        dt,
+        {
+          gameState,
+          player,
+          wildlife,
+          nearbyInteractable,
+          skyRenderables,
+          onlineRenderables,
+          time: elapsed,
+          timeOfDayInfo,
+          weather: gameState.weather,
+          showHints: !onTitle && !photoMode && !modalOpen && !isTransitioning,
+          transitionAlpha: transition.alpha,
+        },
+        renderables,
+        camera
+      );
+    }
+
+    // Update Stardew HUD
+    if (!onTitle) {
+      hud.update(gameState, player, wildlife, worldMap);
+    }
+
+    input.endFrame();
+    requestAnimationFrame(tick);
+  }
+
+  requestAnimationFrame(tick);
+
+  // ---------------------------------------------------------------------------
+  // 5. DETERMINISTIC QA & DEBUG HOOK (`window.__BERKELEY_VALLEY__`)
+  // ---------------------------------------------------------------------------
+  window.__BERKELEY_VALLEY__ = {
+    startGame(mode = 'story', studentName = 'Golden Bear', major = 'met', startupName = 'Golden Bear Labs', opts = {}) {
+      startSession(mode, studentName, null, 0, major, startupName, null, { showIntro: Boolean(opts?.showIntro) });
+      return true;
+    },
+    teleport(locationIdOrTx, ty) {
+      return teleportTo(locationIdOrTx, ty);
+    },
+    enterStudio(immediate = true) {
+      return enterStudio({ immediate: Boolean(immediate) });
+    },
+    exitStudio(immediate = true) {
+      return exitStudio({ immediate: Boolean(immediate) });
+    },
+    setHqTier(tier) {
+      const clamped = Math.max(1, Math.min(3, Math.floor(Number(tier) || 1)));
+      if (!gameState.startup) {
+        gameState.startup = createStartupState('met', 'Golden Bear Labs');
+      }
+      gameState.startup.hqTier = clamped;
+      if (clamped >= 2) {
+        gameState.startup.autoBotUnlocked = true;
+        if (gameState.startup.boothTier < 2) gameState.startup.boothTier = 2;
+      }
+      if (clamped >= 3) {
+        gameState.startup.sweepUnlocked = true;
+        gameState.startup.boothTier = 3;
+      }
+      syncStudioTier();
+      hud.setSceneMode?.(activeScene, clamped);
+      saveGameState(gameState);
+      return studioInterior.tier;
+    },
+    setMobility(mode = 'walk') {
+      return setPlayerMobility(mode);
+    },
+    triggerWebSwing() {
+      if (player.mobility !== 'spider') setPlayerMobility('spider');
+      return triggerMobilityStunt();
+    },
+    launchMinigame(type = 'tennis') {
+      return launchCampusMinigame(type);
+    },
+    startOnlineTag() {
+      return startOnlineTag();
+    },
+    startOnlineCtf() {
+      return startOnlineCtf();
+    },
+    stopOnlineMatch() {
+      onlineArena.stopMatch();
+      return true;
+    },
+    openOnlineLobby() {
+      return openOnlineLobby();
+    },
+    openSkillTree() {
+      return openSkillTree();
+    },
+    openPitchChallenge(pitchId = null) {
+      return openPitchChallenge(pitchId);
+    },
+    triggerBoringClass() {
+      return triggerBoringClassModal();
+    },
+    awardTrophy(trophyId) {
+      const res = awardTrophy(gameState, trophyId, audio);
+      saveGameState(gameState);
+      return res;
+    },
+    unlockSkill(skillId) {
+      if (gameState.startup) gameState.startup.skillPoints = Math.max(gameState.startup.skillPoints || 0, 5);
+      const res = unlockSkill(gameState, skillId, audio);
+      syncStudioTier();
+      saveGameState(gameState);
+      return res;
+    },
+    openSproulBooth() {
+      closeAllModals();
+      dialogueUI.openSproulBoothModal(gameState, sproulBoothCallbacks);
+      return true;
+    },
+    openWorkbench(slotIndex = 0) {
+      closeAllModals();
+      dialogueUI.openWorkbenchModal(Math.max(0, Math.min(8, Number(slotIndex) || 0)), gameState, workbenchCallbacks);
+      return true;
+    },
+    openRefiner(kind = 'printer') {
+      closeAllModals();
+      dialogueUI.openRefinerModal(kind === 'packaging' ? 'packaging' : 'printer', gameState, refinerCallbacks);
+      return true;
+    },
+    openMilestoneBoard() {
+      openMilestoneBoard();
+      return true;
+    },
+    triggerStoryBeat(id = 'intro_sather') {
+      closeAllModals();
+      return showStoryBeatById(id);
+    },
+    triggerDemoDayFinale() {
+      return Boolean(runDemoDayFinale());
+    },
+    getStartupState() {
+      return gameState.startup ? JSON.parse(JSON.stringify(gameState.startup)) : null;
+    },
+    craftAndSellDemo(blueprintId = 'boba_coaster') {
+      if (!gameState.startup) return null;
+      const startRes = startWorkbenchProject(gameState, 0, blueprintId, audio);
+      const bp = BLUEPRINTS[blueprintId] || BLUEPRINTS.boba_coaster;
+      for (let d = 0; d < (bp?.buildDays || 2); d++) {
+        if (gameState.startup.workbenches[0]) gameState.startup.workbenches[0].tinkeredToday = false;
+        tinkerWorkbenchSlot(gameState, 0, audio);
+      }
+      const harvestRes = harvestWorkbenchSlot(gameState, 0, audio);
+      const invIdx = Math.max(0, gameState.startup.inventory.length - 1);
+      startRefining(gameState, 'printer', invIdx, audio);
+      collectRefined(gameState, 'printer', audio);
+      const latestIdx = Math.max(0, gameState.startup.inventory.length - 1);
+      const sellRes = sellAtSproulBooth(gameState, latestIdx, npcSystem.npcs.slice(0, 3), audio);
+      syncStudioTier();
+      saveGameState(gameState);
+      return { startRes, harvestRes, sellRes, startup: gameState.startup };
+    },
+    setTime(minutes) {
+      if (Number.isFinite(minutes)) {
+        gameState.timeMinutes = Number(minutes);
+        gameState.lastChimedHour = Math.floor(((minutes % 1440) + 1440) % 1440 / 60);
+      }
+      return getTimeOfDayInfo(gameState);
+    },
+    setWeather(weather) {
+      if (WEATHER_TYPES.includes(weather)) {
+        gameState.weather = weather;
+      }
+      return gameState.weather;
+    },
+    setZoom(z) {
+      getActiveCamera().setZoom(z, true);
+      return getActiveCamera().zoom;
+    },
+    interact() {
+      return triggerPrimaryInteract();
+    },
+    toggleScooter() {
+      return cyclePlayerMobility();
+    },
+    togglePhotoMode(on) {
+      togglePhotoMode(on);
+      return photoMode;
+    },
+    openNpcDialogue(npcId) {
+      if (activeScene === 'studio') exitStudio({ immediate: true });
+      const list = npcSystem.npcs || [];
+      const target = (npcId ? list.find((n) => n.id === npcId) : list[0]) || list[0];
+      if (!target) return false;
+      const safe = worldMap.findNearestWalkableTile(Math.round(target.x / TILE_SIZE), Math.round(target.y / TILE_SIZE) + 1);
+      player.setPosition(safe.x, safe.y, 'up');
+      camera.snapTo(player.x, player.y);
+      closeAllModals();
+      dialogueUI.openNpcDialogue(target, gameState);
+      return target.id;
+    },
+    openShop(shopId = 'top_dog') {
+      const shop = SHOP_MENUS[shopId] || SHOP_MENUS.top_dog;
+      closeAllModals();
+      dialogueUI.openShopModal(shop, gameState);
+      return shop.id;
+    },
+    openMap() {
+      closeAllModals();
+      worldMapUI.open(gameState, player, wildlife, onlineArena);
+      return true;
+    },
+    openJournal(tab = 'milestones') {
+      closeAllModals();
+      journalUI.openJournal(gameState, tab);
+      return true;
+    },
+    openDiploma() {
+      closeAllModals();
+      journalUI.openDiploma(gameState);
+      return true;
+    },
+    closeModals() {
+      closeAllModals();
+      return true;
+    },
+    getState() {
+      return {
+        activeScene,
+        hqTier: studioInterior.tier,
+        mapSize: { width: worldMap.width, height: worldMap.height },
+        player: {
+          x: Math.round(player.x),
+          y: Math.round(player.y),
+          tx: player.tx,
+          ty: player.ty,
+          dir: player.dir,
+          mobility: player.mobility || 'walk',
+          altitude: Math.round(player.altitude || 0),
+          onRoof: Boolean(player.onRoof),
+          ridingBike: player.ridingBike,
+        },
+        zone: activeScene === 'studio' ? 'studio' : worldMap.getZoneAt(player.tx, player.ty)?.id,
+        timeInfo: getTimeOfDayInfo(gameState),
+        weather: gameState.weather,
+        arena: onlineArena.getHudSummary?.() || null,
+        gameState: {
+          day: gameState.day,
+          gpa: gameState.gpa,
+          credits: gameState.credits,
+          bucks: gameState.bucks,
+          energy: Math.round(gameState.energy),
+          vibe: Math.round(gameState.vibe),
+          discoveredCount: gameState.discoveredLandmarks?.length || 0,
+          ucSealCursed: gameState.ucSealCursed,
+          fourOhBlessed: gameState.fourOhBlessed,
+          founderBuff: gameState.founderBuff || null,
+        },
+        startup: gameState.startup
+          ? {
+              major: gameState.startup.major,
+              startupName: gameState.startup.startupName,
+              hqTier: gameState.startup.hqTier,
+              boothTier: gameState.startup.boothTier,
+              level: gameState.startup.level || 1,
+              xp: gameState.startup.xp || 0,
+              skillPoints: gameState.startup.skillPoints || 0,
+              skills: [...(gameState.startup.skills || [])],
+              trophies: [...(gameState.startup.trophies || [])],
+              valuation: gameState.startup.valuation,
+              totalRevenue: gameState.startup.totalRevenue,
+              unitsSold: gameState.startup.unitsSold,
+              inventoryCount: gameState.startup.inventory?.length || 0,
+              partners: [...(gameState.startup.partners || [])],
+              milestonesCompleted: [...(gameState.startup.milestonesCompleted || [])],
+              autoBotUnlocked: Boolean(gameState.startup.autoBotUnlocked),
+              sweepUnlocked: Boolean(gameState.startup.sweepUnlocked),
+              demoDayReady: Boolean(gameState.startup.demoDayReady),
+              demoDayCompleted: Boolean(gameState.startup.demoDayCompleted),
+            }
+          : null,
+        oski: wildlife.oski ? { x: Math.round(wildlife.oski.x), y: Math.round(wildlife.oski.y) } : null,
+        npcCount: npcSystem.npcs?.length || 0,
+        titleVisible: titleScreen.isVisible(),
+        modalOpen: isAnyModalOpen(),
+        buildings: worldMap.buildings.map((b) => b.id),
+        landmarks: worldMap.landmarks.map((l) => l.id),
+      };
+    },
+  };
+}
+
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', bootBerkeleyValley);
+} else {
+  bootBerkeleyValley();
+}

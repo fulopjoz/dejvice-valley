@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+    <meta name="theme-color" content="#003262" />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%23003262'/%3E%3Crect x='2' y='2' width='4' height='4' rx='1' fill='%23FDB515'/%3E%3Crect x='10' y='2' width='4' height='4' rx='1' fill='%23FDB515'/%3E%3Crect x='3' y='4' width='10' height='9' rx='2' fill='%23FDB515'/%3E%3Crect x='5' y='7' width='2' height='2' fill='%233b1e0e'/%3E%3Crect x='9' y='7' width='2' height='2' fill='%233b1e0e'/%3E%3Crect x='6' y='10' width='4' height='2' fill='%238c4e24'/%3E%3C/svg%3E"
+    />
+    <title>Berkeley Valley — UC Berkeley &amp; Downtown Pixel Edition</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Silkscreen:wght@400;700&family=VT323&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/styles/stardew.css" />
+  </head>
+  <body>
+    <div id="game-container">
+      <canvas id="game-canvas" class="pixel-canvas" aria-label="Berkeley Valley world canvas"></canvas>
+      <div id="ui-hud-layer" class="sv-ui-layer"></div>
+      <div id="ui-dialogue-layer" class="sv-ui-layer"></div>
+      <div id="ui-modal-layer" class="sv-ui-layer"></div>
+      <div id="ui-title-layer" class="sv-ui-layer"></div>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

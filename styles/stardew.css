@@ -1,0 +1,3260 @@
+/* ==========================================================================
+   Berkeley Valley — Authentic Stardew Valley Wooden & Parchment UI Styles
+   Harmonized with UC Berkeley Blue (#003262) & California Gold (#FDB515)
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Silkscreen:wght@400;700&family=VT323&display=swap');
+
+:root {
+  /* Core Stardew Wood & Parchment Palette */
+  --sv-walnut: #4a2511;
+  --sv-walnut-deep: #321608;
+  --sv-cedar: #a86434;
+  --sv-cedar-light: #c97f43;
+  --sv-cedar-dark: #7c431d;
+  --sv-honey: #e0a458;
+  --sv-honey-bright: #f4c274;
+  --sv-parchment: #f8e7c4;
+  --sv-parchment-light: #fdf3dc;
+  --sv-parchment-mid: #f1d9a7;
+  --sv-parchment-deep: #e2c184;
+  --sv-ink: #3b1e0e;
+  --sv-ink-muted: #6e4528;
+  --sv-brass: #f6c445;
+  --sv-brass-dark: #9c6717;
+
+  /* UC Berkeley Accents */
+  --cal-blue: #003262;
+  --cal-blue-mid: #164c82;
+  --cal-blue-soft: #2e679c;
+  --cal-gold: #fdb515;
+  --cal-gold-bright: #ffd35c;
+  --cal-gold-dark: #c48008;
+
+  /* Gameplay Meter Colors */
+  --sv-energy-high: #52c43c;
+  --sv-energy-mid: #f2b729;
+  --sv-energy-low: #db3a34;
+  --sv-vibe-top: #ffcf4d;
+  --sv-vibe-bot: #e87a2e;
+  --sv-heart-red: #d93848;
+  --sv-heart-empty: #c2a57c;
+  --sv-green: #2d7a36;
+
+  /* Typography */
+  --font-pixel: 'Silkscreen', 'Courier New', ui-monospace, monospace;
+  --font-retro: 'VT323', 'Courier New', monospace;
+  --font-body: 'Fredoka', 'Trebuchet MS', 'Segoe UI', system-ui, -apple-system, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+input,
+textarea {
+  user-select: text;
+  -webkit-user-select: text;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #1b2838;
+  color: var(--sv-ink);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  touch-action: none;
+}
+
+#game-container,
+#app {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+}
+
+#game-canvas,
+canvas.pixel-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+canvas.sv-pixel {
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+#ui-root,
+.sv-ui-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 20;
+}
+
+#ui-hud-layer { z-index: 20; }
+#ui-dialogue-layer { z-index: 40; }
+#ui-modal-layer { z-index: 50; }
+#ui-title-layer { z-index: 60; }
+
+body.sv-on-title .sv-hud-root,
+body.sv-on-title .sv-floating-layer {
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+body.sv-dialogue-open .sv-hotbar-wrap,
+body.sv-dialogue-open .sv-keybind-hint,
+body.sv-dialogue-open .sv-hud-meters,
+body.sv-dialogue-open .sv-touch-controls,
+body:has(.sv-dialogue-backdrop) .sv-hotbar-wrap,
+body:has(.sv-dialogue-backdrop) .sv-keybind-hint,
+body:has(.sv-dialogue-backdrop) .sv-hud-meters,
+body:has(.sv-dialogue-backdrop) .sv-touch-controls {
+  opacity: 0 !important;
+  pointer-events: none !important;
+  transition: opacity 0.14s ease;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* ==========================================================================
+   Reusable Authentic Stardew Wooden Frames & Buttons
+   ========================================================================== */
+
+.sv-panel {
+  position: relative;
+  background:
+    radial-gradient(circle at 18% 12%, rgba(255, 251, 236, 0.72), transparent 55%),
+    linear-gradient(180deg, var(--sv-parchment-light) 0%, var(--sv-parchment) 55%, var(--sv-parchment-mid) 100%);
+  color: var(--sv-ink);
+  border: 3px solid var(--sv-walnut);
+  border-radius: 6px;
+  box-shadow:
+    inset 0 0 0 3px var(--sv-cedar),
+    inset 0 0 0 5px var(--sv-honey),
+    inset 0 0 0 7px var(--sv-cedar-dark),
+    0 4px 0 rgba(42, 19, 7, 0.55),
+    0 10px 24px rgba(22, 10, 4, 0.38);
+  pointer-events: auto;
+}
+
+/* Subtle brass corner rivets */
+.sv-panel::before,
+.sv-panel::after {
+  content: '';
+  position: absolute;
+  inset: 4px;
+  pointer-events: none;
+  border-radius: 2px;
+}
+
+.sv-panel::before {
+  background:
+    radial-gradient(circle at 4px 4px, var(--sv-brass) 0 2.2px, var(--sv-walnut) 2.3px 3.3px, transparent 3.5px),
+    radial-gradient(circle at calc(100% - 4px) 4px, var(--sv-brass) 0 2.2px, var(--sv-walnut) 2.3px 3.3px, transparent 3.5px),
+    radial-gradient(circle at 4px calc(100% - 4px), var(--sv-brass) 0 2.2px, var(--sv-walnut) 2.3px 3.3px, transparent 3.5px),
+    radial-gradient(circle at calc(100% - 4px) calc(100% - 4px), var(--sv-brass) 0 2.2px, var(--sv-walnut) 2.3px 3.3px, transparent 3.5px);
+}
+
+.sv-wood-plaque {
+  position: relative;
+  background:
+    repeating-linear-gradient(
+      180deg,
+      rgba(255, 224, 175, 0.08) 0px,
+      rgba(255, 224, 175, 0.08) 3px,
+      rgba(74, 37, 17, 0.08) 3px,
+      rgba(74, 37, 17, 0.08) 7px
+    ),
+    linear-gradient(180deg, #c67c3e 0%, #a86434 48%, #8d4d23 100%);
+  border: 3px solid var(--sv-walnut);
+  border-radius: 6px;
+  box-shadow:
+    inset 0 2px 0 var(--sv-honey-bright),
+    inset 0 -3px 0 #6f3917,
+    inset 2px 0 0 var(--sv-honey),
+    inset -2px 0 0 #6f3917,
+    0 4px 0 rgba(38, 17, 6, 0.6),
+    0 10px 22px rgba(20, 9, 3, 0.42);
+  color: #fff6dc;
+  pointer-events: auto;
+}
+
+.sv-inset-box {
+  background: linear-gradient(180deg, #efdaa9 0%, #e7cb90 100%);
+  border: 2px solid var(--sv-cedar-dark);
+  border-radius: 4px;
+  box-shadow:
+    inset 0 2px 3px rgba(74, 37, 17, 0.22),
+    0 1px 0 rgba(255, 249, 232, 0.7);
+}
+
+/* Tactile Stardew Wooden Buttons */
+.sv-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-family: var(--font-pixel);
+  font-size: 11px;
+  line-height: 1.25;
+  letter-spacing: 0.02em;
+  padding: 9px 14px;
+  border-radius: 5px;
+  border: 2.5px solid var(--sv-walnut);
+  cursor: pointer;
+  color: var(--sv-ink);
+  background: linear-gradient(180deg, #fbe8be 0%, #ecc781 100%);
+  box-shadow:
+    inset 0 2px 0 #fff7e0,
+    inset 0 -3px 0 #c58a42,
+    0 3px 0 var(--sv-walnut);
+  transition: transform 0.08s ease, filter 0.12s ease, box-shadow 0.08s ease;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.55);
+}
+
+.sv-btn:hover:not(:disabled) {
+  filter: brightness(1.06);
+  transform: translateY(-1px);
+  box-shadow:
+    inset 0 2px 0 #fffaf0,
+    inset 0 -3px 0 #c58a42,
+    0 4px 0 var(--sv-walnut);
+}
+
+.sv-btn:active:not(:disabled) {
+  transform: translateY(2px);
+  box-shadow:
+    inset 0 2px 0 #d59d52,
+    0 1px 0 var(--sv-walnut);
+}
+
+.sv-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  filter: grayscale(0.35);
+}
+
+.sv-btn-gold {
+  background: linear-gradient(180deg, #ffda66 0%, var(--cal-gold) 58%, #e2960c 100%);
+  color: var(--sv-walnut-deep);
+  box-shadow:
+    inset 0 2px 0 #fff4bd,
+    inset 0 -3px 0 #b87306,
+    0 3px 0 var(--sv-walnut);
+}
+
+.sv-btn-blue {
+  background: linear-gradient(180deg, #1b5c99 0%, var(--cal-blue) 60%, #002347 100%);
+  color: #fff6dc;
+  text-shadow: 0 1.5px 0 #001429;
+  box-shadow:
+    inset 0 2px 0 #4a89c4,
+    inset 0 -3px 0 #001830,
+    0 3px 0 var(--sv-walnut);
+}
+
+.sv-btn-wood {
+  background: linear-gradient(180deg, #cc8445 0%, #a55f2e 60%, #86481f 100%);
+  color: #fff4d8;
+  text-shadow: 0 1.5px 0 #3f1c0b;
+  box-shadow:
+    inset 0 2px 0 #eab272,
+    inset 0 -3px 0 #633113,
+    0 3px 0 var(--sv-walnut);
+}
+
+.sv-btn-green {
+  background: linear-gradient(180deg, #65c252 0%, #3d9937 60%, #2a7526 100%);
+  color: #fffbe8;
+  text-shadow: 0 1.5px 0 #174415;
+  box-shadow:
+    inset 0 2px 0 #9ce68c,
+    inset 0 -3px 0 #1e591b,
+    0 3px 0 var(--sv-walnut);
+}
+
+.sv-btn-sm {
+  font-size: 10px;
+  padding: 6px 10px;
+}
+
+.sv-close-btn {
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border-radius: 5px;
+  border: 2.5px solid var(--sv-walnut);
+  background: linear-gradient(180deg, #ea6a5b 0%, #c43f35 100%);
+  color: #fff7e6;
+  font-family: var(--font-pixel);
+  font-size: 13px;
+  line-height: 1;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow:
+    inset 0 2px 0 #ff9c90,
+    inset 0 -2px 0 #8c231c,
+    0 2px 0 var(--sv-walnut);
+  transition: transform 0.08s ease, filter 0.12s ease;
+}
+
+.sv-close-btn:hover {
+  filter: brightness(1.1);
+  transform: translateY(-1px);
+}
+
+.sv-close-btn:active {
+  transform: translateY(1px);
+}
+
+/* Custom Stardew Scrollbars */
+.sv-scroll::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+.sv-scroll::-webkit-scrollbar-track {
+  background: #e5ca93;
+  border-left: 2px solid var(--sv-cedar-dark);
+  border-radius: 4px;
+}
+
+.sv-scroll::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, var(--sv-cedar-light), var(--sv-cedar));
+  border: 2px solid var(--sv-walnut);
+  border-radius: 4px;
+}
+
+/* ==========================================================================
+   1. LIVE ANIMATED TITLE SCREEN
+   ========================================================================== */
+
+.sv-title-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background:
+    radial-gradient(ellipse at 50% 42%, rgba(255, 221, 140, 0.14) 0%, rgba(18, 30, 52, 0.42) 100%);
+  pointer-events: auto;
+  overflow-y: auto;
+}
+
+.sv-title-clouds {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.sv-pixel-cloud {
+  position: absolute;
+  background: rgba(255, 250, 236, 0.78);
+  box-shadow:
+    16px -8px 0 0 rgba(255, 250, 236, 0.82),
+    36px -4px 0 0 rgba(255, 246, 224, 0.78),
+    54px 2px 0 0 rgba(255, 242, 214, 0.72),
+    0 6px 0 0 rgba(236, 210, 174, 0.55);
+  height: 14px;
+  width: 72px;
+  animation: svCloudDrift linear infinite;
+}
+
+@keyframes svCloudDrift {
+  from {
+    transform: translateX(-140px);
+  }
+  to {
+    transform: translateX(calc(100vw + 160px));
+  }
+}
+
+.sv-title-stack {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  max-width: 560px;
+}
+
+/* Carved Wooden Stardew Banner Plaque */
+.sv-title-banner {
+  position: relative;
+  width: 100%;
+  padding: 20px 26px 16px;
+  text-align: center;
+  border-radius: 10px;
+  background:
+    repeating-linear-gradient(
+      180deg,
+      rgba(255, 228, 170, 0.08) 0px,
+      rgba(255, 228, 170, 0.08) 4px,
+      rgba(66, 30, 12, 0.1) 4px,
+      rgba(66, 30, 12, 0.1) 9px
+    ),
+    linear-gradient(180deg, #cf8342 0%, #ab612c 52%, #86451b 100%);
+  border: 4px solid var(--sv-walnut-deep);
+  box-shadow:
+    inset 0 3px 0 #f4c678,
+    inset 0 -4px 0 #663111,
+    inset 3px 0 0 #dfa055,
+    inset -3px 0 0 #6e3715,
+    0 6px 0 rgba(36, 15, 5, 0.7),
+    0 14px 32px rgba(10, 8, 18, 0.55);
+}
+
+.sv-bear-ears {
+  position: absolute;
+  top: -16px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 148px;
+  height: 20px;
+  display: flex;
+  justify-content: space-between;
+  pointer-events: none;
+}
+
+.sv-bear-ear {
+  width: 28px;
+  height: 20px;
+  background: var(--cal-gold);
+  border: 3px solid var(--sv-walnut-deep);
+  border-bottom: none;
+  border-radius: 12px 12px 0 0;
+  box-shadow: inset 0 4px 0 #ffe388;
+  position: relative;
+}
+
+.sv-bear-ear::after {
+  content: '';
+  position: absolute;
+  inset: 5px 6px 2px;
+  background: #b96e28;
+  border-radius: 6px 6px 0 0;
+}
+
+.sv-title-poppies {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 4px;
+}
+
+.sv-poppy-dot {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  background: radial-gradient(circle, #ffe26a 0 28%, #ff9b24 30% 72%, #c9570c 75%);
+  border: 2px solid var(--sv-walnut-deep);
+  border-radius: 3px;
+  transform: rotate(45deg);
+}
+
+.sv-title-kicker {
+  font-family: var(--font-pixel);
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  color: #ffe8a3;
+  text-shadow: 0 2px 0 #3f1c0b;
+}
+
+.sv-title-heading {
+  margin: 4px 0 6px;
+  font-family: var(--font-pixel);
+  font-size: clamp(24px, 4.4vw, 38px);
+  line-height: 1.08;
+  letter-spacing: 0.03em;
+  color: var(--cal-gold-bright);
+  text-shadow:
+    0 3px 0 #8f470c,
+    0 5px 0 var(--sv-walnut-deep),
+    2px 2px 0 var(--sv-walnut-deep),
+    -2px -2px 0 var(--sv-walnut-deep),
+    2px -2px 0 var(--sv-walnut-deep),
+    -2px 2px 0 var(--sv-walnut-deep);
+}
+
+.sv-title-subtitle {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 4px;
+  background: var(--cal-blue);
+  border: 2px solid var(--sv-walnut-deep);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2);
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 13px;
+  color: #ffe9ad;
+  letter-spacing: 0.02em;
+}
+
+/* Title Setup Card */
+.sv-title-card {
+  width: 100%;
+  padding: 18px 22px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.sv-title-row {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.sv-field-label {
+  font-family: var(--font-pixel);
+  font-size: 10px;
+  color: var(--sv-walnut);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.sv-text-input {
+  width: 100%;
+  padding: 8px 12px;
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 15px;
+  color: var(--sv-ink);
+  background: #fff9ea;
+  border: 2.5px solid var(--sv-walnut);
+  border-radius: 5px;
+  box-shadow: inset 0 2px 4px rgba(74, 37, 17, 0.18);
+  outline: none;
+}
+
+.sv-text-input:focus {
+  border-color: var(--cal-blue);
+  box-shadow:
+    inset 0 2px 4px rgba(0, 50, 98, 0.15),
+    0 0 0 2px rgba(253, 181, 21, 0.6);
+}
+
+.sv-avatar-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+
+.sv-avatar-option {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 8px 6px 6px;
+  border-radius: 6px;
+  border: 2.5px solid var(--sv-cedar-dark);
+  background: linear-gradient(180deg, #f5e2ba 0%, #e7c88d 100%);
+  cursor: pointer;
+  transition: transform 0.1s ease, border-color 0.12s ease, box-shadow 0.12s ease;
+}
+
+.sv-avatar-option:hover {
+  transform: translateY(-2px);
+  border-color: var(--sv-walnut);
+}
+
+.sv-avatar-option.selected {
+  border-color: var(--cal-blue);
+  background: linear-gradient(180deg, #fff5d2 0%, #fce09b 100%);
+  box-shadow:
+    0 0 0 2px var(--cal-gold),
+    0 3px 0 var(--sv-walnut);
+}
+
+.sv-avatar-canvas {
+  width: 52px;
+  height: 52px;
+  border-radius: 4px;
+  border: 2px solid var(--sv-walnut);
+  background: #dfeff7;
+  image-rendering: pixelated;
+}
+
+.sv-avatar-name {
+  font-family: var(--font-pixel);
+  font-size: 9px;
+  color: var(--sv-ink);
+  text-align: center;
+  line-height: 1.2;
+}
+
+.sv-title-actions {
+  display: grid;
+  grid-template-columns: 1.35fr 1fr;
+  gap: 10px;
+  margin-top: 2px;
+}
+
+.sv-title-actions .sv-btn {
+  padding: 11px 12px;
+  font-size: 11px;
+}
+
+.sv-title-continue-wrap {
+  display: flex;
+  justify-content: center;
+}
+
+.sv-title-continue-wrap .sv-btn {
+  width: 100%;
+}
+
+.sv-title-footer {
+  font-size: 11.5px;
+  color: var(--sv-ink-muted);
+  text-align: center;
+  line-height: 1.35;
+}
+
+/* ==========================================================================
+   2. ICONIC STARDEW VALLEY HUD
+   ========================================================================== */
+
+.sv-hud-root {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+}
+
+.sv-hud-root.photo-mode {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.sv-hud-root.photo-mode * {
+  pointer-events: none !important;
+}
+
+.sv-photo-pill {
+  position: fixed;
+  bottom: 14px;
+  right: 14px;
+  z-index: 26;
+  padding: 6px 12px;
+  font-family: var(--font-pixel);
+  font-size: 10px;
+  color: #fff6dc;
+  background: rgba(50, 22, 8, 0.72);
+  border: 2px solid var(--sv-honey);
+  border-radius: 5px;
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+/* Top-Left Quest Scroll & Oski Bear Radar */
+.sv-hud-topleft {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-width: 268px;
+  pointer-events: none;
+}
+
+.sv-quest-scroll {
+  padding: 10px 13px 10px 14px;
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+.sv-quest-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  margin-bottom: 4px;
+}
+
+.sv-quest-badge {
+  font-family: var(--font-pixel);
+  font-size: 9px;
+  color: var(--cal-blue);
+  background: var(--cal-gold);
+  border: 1.5px solid var(--sv-walnut);
+  border-radius: 3px;
+  padding: 1px 5px;
+}
+
+.sv-quest-count {
+  font-family: var(--font-pixel);
+  font-size: 9px;
+  color: var(--sv-ink-muted);
+}
+
+.sv-quest-title {
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 13.5px;
+  color: var(--sv-ink);
+  line-height: 1.2;
+}
+
+.sv-quest-desc {
+  margin-top: 2px;
+  font-size: 11.5px;
+  color: var(--sv-ink-muted);
+  line-height: 1.28;
+}
+
+/* Oski Bear Radar */
+.sv-oski-radar {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 11px;
+  border-radius: 5px;
+  border: 2.5px solid var(--sv-walnut);
+  background: linear-gradient(180deg, #fff3cc 0%, #f5d388 100%);
+  box-shadow:
+    inset 0 1px 0 #fff9e8,
+    0 3px 0 rgba(42, 19, 7, 0.45);
+  font-family: var(--font-pixel);
+  font-size: 9.5px;
+  color: var(--sv-ink);
+  pointer-events: auto;
+  width: fit-content;
+}
+
+.sv-oski-radar.nearby {
+  background: linear-gradient(180deg, #ffe37a 0%, var(--cal-gold) 100%);
+  border-color: var(--cal-blue);
+  color: var(--cal-blue);
+  animation: svOskiPulse 1.15s ease-in-out infinite;
+}
+
+@keyframes svOskiPulse {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(253, 181, 21, 0.75), 0 3px 0 var(--sv-walnut);
+    transform: scale(1);
+  }
+  50% {
+    box-shadow: 0 0 0 6px rgba(253, 181, 21, 0), 0 3px 0 var(--sv-walnut);
+    transform: scale(1.025);
+  }
+}
+
+.sv-curse-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  border-radius: 5px;
+  border: 2px solid #4a1426;
+  background: linear-gradient(180deg, #692246 0%, #45142d 100%);
+  color: #ffdce8;
+  font-family: var(--font-pixel);
+  font-size: 9px;
+  box-shadow: 0 3px 0 rgba(26, 6, 15, 0.6);
+  width: fit-content;
+}
+
+.sv-tag-banner {
+  padding: 7px 11px;
+  border-radius: 5px;
+  border: 2.5px solid var(--cal-blue);
+  background: linear-gradient(180deg, #ffe27a 0%, var(--cal-gold) 100%);
+  color: var(--cal-blue);
+  font-family: var(--font-pixel);
+  font-size: 10px;
+  box-shadow: 0 3px 0 var(--sv-walnut);
+  pointer-events: auto;
+}
+
+/* Top-Center Sliding Neighborhood Ribbon & Toasts */
+.sv-zone-banner {
+  position: absolute;
+  top: 12px;
+  left: 50%;
+  transform: translate(-50%, -140%);
+  opacity: 0;
+  padding: 8px 22px 7px;
+  min-width: 220px;
+  max-width: 390px;
+  text-align: center;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.28s ease;
+  pointer-events: none;
+  z-index: 22;
+}
+
+.sv-zone-banner.visible {
+  transform: translate(-50%, 0);
+  opacity: 1;
+}
+
+.sv-zone-name {
+  font-family: var(--font-pixel);
+  font-size: 13px;
+  color: var(--cal-gold-bright);
+  text-shadow: 0 2px 0 var(--sv-walnut-deep);
+  letter-spacing: 0.03em;
+}
+
+.sv-zone-sub {
+  margin-top: 2px;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: #fcebc4;
+  text-shadow: 0 1px 0 var(--sv-walnut-deep);
+}
+
+.sv-toast-stack {
+  position: absolute;
+  top: 76px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  pointer-events: none;
+  z-index: 26;
+  width: max-content;
+  max-width: min(92vw, 440px);
+}
+
+.sv-toast {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 14px;
+  background: linear-gradient(180deg, #fdf1d5 0%, #f3daa5 100%);
+  border: 2.5px solid var(--sv-walnut);
+  border-radius: 5px;
+  box-shadow:
+    inset 0 0 0 2px var(--sv-honey),
+    0 3px 0 rgba(42, 19, 7, 0.55);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--sv-ink);
+  animation: svToastIn 0.22s ease;
+}
+
+.sv-toast.fading {
+  opacity: 0;
+  transform: translateY(-6px);
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+@keyframes svToastIn {
+  from {
+    opacity: 0;
+    transform: translateY(-8px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Top-Right Stardew Wooden Clock & Stats Plaque */
+.sv-hud-topright {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 7px;
+  width: 228px;
+  pointer-events: none;
+}
+
+.sv-clock-plaque {
+  width: 100%;
+  padding: 11px 13px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.sv-clock-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  border-bottom: 2px solid rgba(124, 67, 29, 0.25);
+  padding-bottom: 5px;
+}
+
+.sv-day-text {
+  font-family: var(--font-pixel);
+  font-size: 10px;
+  color: var(--sv-walnut);
+  line-height: 1.2;
+}
+
+.sv-weather-icon {
+  width: 26px;
+  height: 26px;
+  border-radius: 4px;
+  border: 2px solid var(--sv-cedar-dark);
+  background: #e6f2fa;
+  image-rendering: pixelated;
+  flex-shrink: 0;
+  cursor: pointer;
+}
+
+.sv-clock-mid {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.sv-time-readout {
+  font-family: var(--font-pixel);
+  font-size: 15px;
+  color: var(--cal-blue);
+  letter-spacing: 0.02em;
+}
+
+.sv-phase-tag {
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 11px;
+  color: var(--sv-ink-muted);
+}
+
+.sv-stats-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5px;
+}
+
+.sv-stat-chip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 4px 7px;
+  font-family: var(--font-pixel);
+  font-size: 10px;
+  color: var(--sv-ink);
+}
+
+.sv-stat-chip strong {
+  color: var(--cal-blue);
+}
+
+.sv-bucks-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 4px 8px;
+  background: linear-gradient(180deg, #fff5d6 0%, #f1d38e 100%);
+  border: 2px solid var(--sv-cedar-dark);
+  border-radius: 4px;
+}
+
+.sv-bucks-label {
+  font-family: var(--font-pixel);
+  font-size: 9px;
+  color: var(--sv-ink-muted);
+}
+
+.sv-bucks-val {
+  font-family: var(--font-pixel);
+  font-size: 13px;
+  color: #8c4d04;
+  letter-spacing: 0.04em;
+}
+
+.sv-credits-track {
+  position: relative;
+  height: 11px;
+  background: #d8ba84;
+  border: 2px solid var(--sv-walnut);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.sv-credits-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--cal-blue) 0%, #2467a8 65%, var(--cal-gold) 100%);
+  transition: width 0.35s ease;
+}
+
+.sv-credits-text {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-pixel);
+  font-size: 8.5px;
+  color: var(--sv-ink-muted);
+}
+
+.sv-grad-ready-btn {
+  width: 100%;
+  margin-top: 2px;
+  animation: svOskiPulse 1.3s ease-in-out infinite;
+}
+
+/* Compact HUD Action Buttons (Map, Journal, Mute, Photo) */
+.sv-hud-actions {
+  display: flex;
+  gap: 6px;
+  pointer-events: auto;
+}
+
+.sv-icon-btn {
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 5px;
+  border: 2.5px solid var(--sv-walnut);
+  background: linear-gradient(180deg, #f8e4b6 0%, #e4be78 100%);
+  box-shadow:
+    inset 0 2px 0 #fff7e2,
+    inset 0 -2px 0 #be843b,
+    0 3px 0 rgba(42, 19, 7, 0.55);
+  color: var(--sv-ink);
+  font-size: 15px;
+  cursor: pointer;
+  transition: transform 0.08s ease, filter 0.12s ease;
+}
+
+.sv-icon-btn:hover {
+  filter: brightness(1.08);
+  transform: translateY(-1px);
+}
+
+.sv-icon-btn:active {
+  transform: translateY(2px);
+}
+
+.sv-icon-btn.active {
+  background: linear-gradient(180deg, #ffdf73 0%, var(--cal-gold) 100%);
+  border-color: var(--cal-blue);
+}
+
+/* Bottom-Right Vertical Energy (E) & Vibe (V) Bars */
+.sv-hud-meters {
+  position: absolute;
+  right: 14px;
+  bottom: 14px;
+  display: flex;
+  gap: 8px;
+  pointer-events: auto;
+}
+
+.sv-vbar {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 5px 7px;
+  width: 34px;
+  border-radius: 6px;
+  background: linear-gradient(180deg, #b87039 0%, #8f4e22 100%);
+  border: 2.5px solid var(--sv-walnut-deep);
+  box-shadow:
+    inset 0 2px 0 var(--sv-honey-bright),
+    inset 0 -2px 0 #5f2d10,
+    0 3px 0 rgba(36, 15, 5, 0.55);
+}
+
+.sv-vbar-badge {
+  width: 22px;
+  height: 22px;
+  border-radius: 4px;
+  border: 2px solid var(--sv-walnut-deep);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-pixel);
+  font-size: 11px;
+  font-weight: 700;
+  color: #fffbe8;
+  text-shadow: 0 1px 0 #2f1407;
+}
+
+.sv-vbar-badge.energy {
+  background: linear-gradient(180deg, #6bd654 0%, #3a9c33 100%);
+}
+
+.sv-vbar-badge.vibe {
+  background: linear-gradient(180deg, #ffcf4d 0%, #e07b1f 100%);
+}
+
+.sv-vbar-tube {
+  position: relative;
+  width: 16px;
+  height: 118px;
+  background: #3d2111;
+  border: 2px solid var(--sv-walnut-deep);
+  border-radius: 3px;
+  box-shadow: inset 0 0 4px rgba(0, 0, 0, 0.65);
+  overflow: hidden;
+  display: flex;
+  align-items: flex-end;
+}
+
+.sv-vbar-fill {
+  width: 100%;
+  height: 100%;
+  transition: height 0.25s ease, background 0.25s ease;
+  box-shadow: inset 2px 0 0 rgba(255, 255, 255, 0.35), inset -2px 0 0 rgba(0, 0, 0, 0.22);
+}
+
+.sv-vbar-num {
+  font-family: var(--font-pixel);
+  font-size: 8px;
+  color: #fff2d1;
+  text-shadow: 0 1px 0 #2e1306;
+}
+
+/* Bottom-Center 9-Slot Wooden Hotbar */
+.sv-hotbar-wrap {
+  position: absolute;
+  bottom: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  pointer-events: none;
+}
+
+.sv-hotbar-tooltip {
+  position: absolute;
+  bottom: calc(100% + 6px);
+  left: 50%;
+  padding: 5px 11px;
+  background: rgba(52, 24, 10, 0.9);
+  border: 2px solid var(--sv-honey);
+  border-radius: 5px;
+  color: #fff6dc;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.35);
+  opacity: 0;
+  transform: translate(-50%, 4px);
+  transition: opacity 0.16s ease, transform 0.16s ease;
+  pointer-events: none;
+}
+
+.sv-hotbar-tooltip.visible {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+.sv-hotbar-tooltip .sv-tip-sub {
+  color: var(--cal-gold-bright);
+  margin-left: 6px;
+  font-size: 11px;
+}
+
+.sv-hotbar {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 7px;
+  pointer-events: auto;
+}
+
+.sv-slot {
+  position: relative;
+  width: 44px;
+  height: 44px;
+  border-radius: 4px;
+  border: 2px solid var(--sv-cedar-dark);
+  background: linear-gradient(180deg, #ecd29b 0%, #dfc082 100%);
+  box-shadow:
+    inset 0 2px 3px rgba(74, 37, 17, 0.25),
+    0 1px 0 rgba(255, 245, 218, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 0;
+  transition: transform 0.08s ease, border-color 0.1s ease;
+}
+
+.sv-slot:hover {
+  border-color: var(--sv-walnut);
+  transform: translateY(-1px);
+}
+
+.sv-slot.selected {
+  border: 3px solid var(--cal-gold);
+  background: linear-gradient(180deg, #fff6d4 0%, #fae09c 100%);
+  box-shadow:
+    0 0 0 2px var(--sv-walnut-deep),
+    0 0 10px rgba(253, 181, 21, 0.55);
+  transform: translateY(-2px);
+}
+
+.sv-slot-key {
+  position: absolute;
+  top: 2px;
+  left: 3px;
+  font-family: var(--font-pixel);
+  font-size: 8px;
+  color: var(--sv-ink-muted);
+  line-height: 1;
+  pointer-events: none;
+}
+
+.sv-slot-qty {
+  position: absolute;
+  right: 2px;
+  bottom: 1px;
+  font-family: var(--font-pixel);
+  font-size: 9px;
+  color: #fff9e6;
+  text-shadow:
+    1px 1px 0 var(--sv-walnut-deep),
+    -1px 1px 0 var(--sv-walnut-deep),
+    1px -1px 0 var(--sv-walnut-deep),
+    -1px -1px 0 var(--sv-walnut-deep);
+  pointer-events: none;
+}
+
+.sv-item-canvas {
+  width: 30px;
+  height: 30px;
+  image-rendering: pixelated;
+  pointer-events: none;
+}
+
+/* Bottom-Left Keybind Hint */
+.sv-keybind-hint {
+  position: absolute;
+  left: 12px;
+  bottom: 14px;
+  padding: 6px 11px;
+  border-radius: 5px;
+  background: rgba(58, 28, 12, 0.82);
+  border: 2px solid var(--sv-honey);
+  color: #fcebc4;
+  font-family: var(--font-body);
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  box-shadow: 0 3px 0 rgba(25, 11, 4, 0.5);
+  pointer-events: none;
+  max-width: calc(50vw - 245px);
+}
+
+.sv-keybind-hint kbd {
+  display: inline-block;
+  padding: 0 4px;
+  margin: 0 1px;
+  font-family: var(--font-pixel);
+  font-size: 9.5px;
+  color: var(--sv-walnut-deep);
+  background: var(--cal-gold-bright);
+  border: 1px solid var(--sv-walnut-deep);
+  border-radius: 3px;
+}
+
+/* Mobile Touch Controls (auto-shown on coarse pointer / touch) */
+.sv-touch-controls {
+  display: none;
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.sv-touch-controls.active {
+  display: block;
+}
+
+.sv-joystick-base {
+  position: absolute;
+  left: 16px;
+  bottom: 78px;
+  width: 108px;
+  height: 108px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(248, 231, 196, 0.32), rgba(74, 37, 17, 0.58));
+  border: 3px solid rgba(224, 164, 88, 0.85);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+  pointer-events: auto;
+  touch-action: none;
+}
+
+.sv-joystick-knob {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 44px;
+  height: 44px;
+  margin: -22px 0 0 -22px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #ffe388, var(--cal-gold));
+  border: 3px solid var(--sv-walnut-deep);
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.4);
+  pointer-events: none;
+}
+
+.sv-touch-btns {
+  position: absolute;
+  right: 84px;
+  bottom: 84px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  pointer-events: auto;
+}
+
+.sv-touch-btn {
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  border: 3px solid var(--sv-walnut-deep);
+  font-family: var(--font-pixel);
+  font-size: 11px;
+  color: var(--sv-walnut-deep);
+  background: linear-gradient(180deg, #ffe37e 0%, var(--cal-gold) 100%);
+  box-shadow: 0 4px 0 rgba(42, 19, 7, 0.65);
+  cursor: pointer;
+}
+
+.sv-touch-btn.scooter {
+  background: linear-gradient(180deg, #2d6ca8 0%, var(--cal-blue) 100%);
+  color: #fff6dc;
+}
+
+/* Floating World Text Layer */
+.sv-floating-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 25;
+  overflow: hidden;
+}
+
+.sv-floating-text {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  font-family: var(--font-pixel);
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+  text-shadow:
+    1.5px 1.5px 0 #2e1306,
+    -1.5px 1.5px 0 #2e1306,
+    1.5px -1.5px 0 #2e1306,
+    -1.5px -1.5px 0 #2e1306,
+    0 3px 0 rgba(0, 0, 0, 0.35);
+  animation: svFloatUp 1.35s ease-out forwards;
+}
+
+@keyframes svFloatUp {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, 0) scale(0.85);
+  }
+  15% {
+    opacity: 1;
+    transform: translate(-50%, -12px) scale(1.06);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -54px) scale(0.98);
+  }
+}
+
+/* ==========================================================================
+   3. STARDEW DIALOGUE BOX, SHOPS & BART TRANSIT MODAL
+   ========================================================================== */
+
+.sv-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  background: rgba(20, 14, 10, 0.56);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  pointer-events: auto;
+  animation: svFadeIn 0.16s ease;
+}
+
+@keyframes svFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.sv-dialogue-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 42;
+  background: rgba(18, 12, 8, 0.24);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 16px 18px 24px;
+  pointer-events: auto;
+}
+
+.sv-dialogue-box {
+  width: min(860px, 96vw);
+  padding: 16px 18px;
+  display: grid;
+  grid-template-columns: 1fr 164px;
+  gap: 16px;
+  align-items: stretch;
+  animation: svSlideUp 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes svSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.sv-dialogue-left {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
+  min-width: 0;
+}
+
+.sv-dialogue-kicker {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-family: var(--font-pixel);
+  font-size: 9.5px;
+  color: var(--sv-ink-muted);
+}
+
+.sv-dialogue-text {
+  min-height: 76px;
+  padding: 10px 12px;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.45;
+  color: var(--sv-ink);
+  cursor: pointer;
+}
+
+.sv-dialogue-caret {
+  display: inline-block;
+  margin-left: 5px;
+  color: var(--cal-blue);
+  animation: svBlink 0.7s steps(2) infinite;
+}
+
+@keyframes svBlink {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+
+.sv-dialogue-snippet {
+  font-size: 12.5px;
+  color: var(--sv-ink-muted);
+  font-style: italic;
+  line-height: 1.3;
+  padding: 0 2px;
+}
+
+.sv-dialogue-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.sv-dialogue-right {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 10px 8px;
+  text-align: center;
+}
+
+.sv-portrait-frame {
+  width: 104px;
+  height: 104px;
+  padding: 4px;
+  border-radius: 6px;
+  border: 3px solid var(--sv-walnut);
+  background: linear-gradient(180deg, #cb8243 0%, #945224 100%);
+  box-shadow:
+    inset 0 0 0 2px var(--sv-honey),
+    0 3px 0 rgba(42, 19, 7, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.sv-portrait-canvas {
+  width: 92px;
+  height: 92px;
+  border-radius: 3px;
+  background: #e9f3f8;
+  image-rendering: pixelated;
+}
+
+.sv-npc-name {
+  font-family: var(--font-pixel);
+  font-size: 11px;
+  color: var(--sv-ink);
+  line-height: 1.25;
+}
+
+.sv-npc-meta {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--cal-blue);
+  line-height: 1.2;
+}
+
+.sv-hearts {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.sv-heart {
+  width: 15px;
+  height: 14px;
+  image-rendering: pixelated;
+}
+
+/* Info Box Variant */
+.sv-info-box {
+  width: min(560px, 94vw);
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.sv-modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-bottom: 8px;
+  border-bottom: 2px solid rgba(124, 67, 29, 0.3);
+}
+
+.sv-modal-title {
+  margin: 0;
+  font-family: var(--font-pixel);
+  font-size: 15px;
+  color: var(--cal-blue);
+  line-height: 1.25;
+}
+
+.sv-modal-sub {
+  margin-top: 2px;
+  font-size: 12.5px;
+  color: var(--sv-ink-muted);
+  font-weight: 600;
+}
+
+/* Shop Modal (Pierre's General Store Style) */
+.sv-shop-modal {
+  width: min(680px, 95vw);
+  max-height: 84vh;
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.sv-shop-wallet {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  border-radius: 5px;
+  background: linear-gradient(180deg, #ffdf72 0%, var(--cal-gold) 100%);
+  border: 2px solid var(--sv-walnut);
+  font-family: var(--font-pixel);
+  font-size: 11px;
+  color: var(--sv-walnut-deep);
+}
+
+.sv-shop-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  overflow-y: auto;
+  max-height: 52vh;
+  padding-right: 4px;
+}
+
+.sv-shop-row {
+  display: grid;
+  grid-template-columns: 44px 1fr auto;
+  align-items: center;
+  gap: 12px;
+  padding: 9px 11px;
+  transition: background 0.12s ease;
+}
+
+.sv-shop-row:hover {
+  background: linear-gradient(180deg, #fae7be 0%, #f1d69c 100%);
+}
+
+.sv-shop-icon-box {
+  width: 42px;
+  height: 42px;
+  border-radius: 5px;
+  border: 2px solid var(--sv-walnut);
+  background: #fdf3dc;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.sv-shop-item-name {
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 14.5px;
+  color: var(--sv-ink);
+}
+
+.sv-shop-item-desc {
+  font-size: 12px;
+  color: var(--sv-ink-muted);
+  margin-top: 1px;
+}
+
+.sv-buff-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 4px;
+}
+
+.sv-buff-tag {
+  font-family: var(--font-pixel);
+  font-size: 8.5px;
+  padding: 2px 6px;
+  border-radius: 3px;
+  border: 1.5px solid var(--sv-walnut);
+  background: #fdf2d4;
+  color: var(--sv-ink);
+}
+
+.sv-buff-tag.energy { background: #dcf5d5; color: #1f5c23; }
+.sv-buff-tag.vibe { background: #fff0c7; color: #8c4c05; }
+.sv-buff-tag.gpa { background: #dceeff; color: var(--cal-blue); }
+
+.sv-shop-buy-col {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+}
+
+.sv-price-tag {
+  font-family: var(--font-pixel);
+  font-size: 12px;
+  color: #8c4d04;
+}
+
+/* Downtown BART / AC Transit Board Modal */
+.sv-transit-modal {
+  width: min(640px, 95vw);
+  max-height: 85vh;
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.sv-bart-sign {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 14px;
+  border-radius: 6px;
+  background: linear-gradient(180deg, #0a4680 0%, var(--cal-blue) 100%);
+  border: 3px solid var(--sv-walnut-deep);
+  box-shadow: inset 0 2px 0 #3f84c2, 0 3px 0 rgba(36, 15, 5, 0.5);
+  color: #fff8e6;
+}
+
+.sv-bart-badge {
+  display: inline-block;
+  padding: 3px 8px;
+  background: var(--cal-gold);
+  color: var(--cal-blue);
+  font-family: var(--font-pixel);
+  font-size: 11px;
+  border-radius: 4px;
+  border: 2px solid var(--sv-walnut-deep);
+}
+
+.sv-transit-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 12px;
+}
+
+.sv-transit-card {
+  padding: 13px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.sv-transit-route {
+  font-family: var(--font-pixel);
+  font-size: 9px;
+  color: var(--cal-blue);
+  text-transform: uppercase;
+}
+
+.sv-transit-name {
+  font-family: var(--font-pixel);
+  font-size: 13px;
+  color: var(--sv-ink);
+  margin-top: 3px;
+}
+
+.sv-transit-desc {
+  font-size: 12.5px;
+  color: var(--sv-ink-muted);
+  line-height: 1.38;
+}
+
+/* ==========================================================================
+   4. ILLUSTRATED PARCHMENT WORLD MAP ([M])
+   ========================================================================== */
+
+.sv-map-modal {
+  width: min(980px, 96vw);
+  max-height: 92vh;
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.sv-map-header-meta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.sv-map-counter {
+  padding: 4px 10px;
+  border-radius: 4px;
+  background: var(--cal-blue);
+  color: var(--cal-gold-bright);
+  border: 2px solid var(--sv-walnut);
+  font-family: var(--font-pixel);
+  font-size: 10px;
+}
+
+.sv-map-stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 160 / 112;
+  max-height: 62vh;
+  margin: 0 auto;
+  border-radius: 6px;
+  border: 3px solid var(--sv-walnut);
+  box-shadow:
+    inset 0 0 0 2px var(--sv-honey),
+    0 4px 12px rgba(42, 19, 7, 0.35);
+  overflow: hidden;
+  background: #e5d2a4;
+  cursor: crosshair;
+}
+
+.sv-map-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  image-rendering: pixelated;
+}
+
+.sv-map-tooltip {
+  position: absolute;
+  pointer-events: none;
+  z-index: 5;
+  padding: 7px 10px;
+  max-width: 240px;
+  background: rgba(52, 24, 10, 0.94);
+  border: 2px solid var(--cal-gold);
+  border-radius: 5px;
+  color: #fff6dc;
+  font-size: 12px;
+  line-height: 1.3;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45);
+}
+
+.sv-map-tooltip strong {
+  display: block;
+  font-family: var(--font-pixel);
+  font-size: 10.5px;
+  color: var(--cal-gold-bright);
+  margin-bottom: 2px;
+}
+
+.sv-map-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--sv-ink-muted);
+}
+
+.sv-map-legend {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  font-family: var(--font-pixel);
+  font-size: 9px;
+}
+
+.sv-legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.sv-legend-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: 1.5px solid var(--sv-walnut-deep);
+  display: inline-block;
+}
+
+/* ==========================================================================
+   5. STUDENT JOURNAL, SLEEP SUMMARY & GRADUATION DIPLOMA
+   ========================================================================== */
+
+.sv-journal-modal {
+  width: min(820px, 95vw);
+  max-height: 88vh;
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.sv-tabs {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.sv-tab-btn {
+  padding: 7px 14px;
+  font-family: var(--font-pixel);
+  font-size: 10.5px;
+  border-radius: 5px 5px 0 0;
+  border: 2.5px solid var(--sv-walnut);
+  border-bottom: none;
+  background: linear-gradient(180deg, #deb673 0%, #c69148 100%);
+  color: var(--sv-walnut-deep);
+  cursor: pointer;
+}
+
+.sv-tab-btn.active {
+  background: linear-gradient(180deg, #fff4d6 0%, var(--sv-parchment) 100%);
+  color: var(--cal-blue);
+  box-shadow: inset 0 2px 0 var(--cal-gold);
+}
+
+.sv-journal-body {
+  padding: 12px;
+  overflow-y: auto;
+  max-height: 58vh;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.sv-quest-card {
+  padding: 10px 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.sv-quest-card.completed {
+  opacity: 0.78;
+  background: linear-gradient(180deg, #e5e8d0 0%, #d4ddb9 100%);
+}
+
+.sv-quest-rewards {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 5px;
+}
+
+/* Friends Grid */
+.sv-friends-controls {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  align-items: center;
+  margin-bottom: 4px;
+}
+
+.sv-friends-search {
+  flex: 1;
+  min-width: 170px;
+  padding: 6px 10px;
+  font-family: var(--font-body);
+  font-size: 13px;
+  border-radius: 4px;
+  border: 2px solid var(--sv-walnut);
+  background: #fff9ea;
+  color: var(--sv-ink);
+}
+
+.sv-friends-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(225px, 1fr));
+  gap: 9px;
+}
+
+.sv-friend-card {
+  display: grid;
+  grid-template-columns: 52px 1fr;
+  gap: 9px;
+  padding: 8px;
+  align-items: center;
+}
+
+.sv-friend-portrait {
+  width: 50px;
+  height: 50px;
+  border-radius: 4px;
+  border: 2px solid var(--sv-walnut);
+  background: #e8f3f9;
+  image-rendering: pixelated;
+}
+
+.sv-friend-name {
+  font-family: var(--font-pixel);
+  font-size: 10px;
+  color: var(--sv-ink);
+}
+
+.sv-friend-info {
+  font-size: 11.5px;
+  color: var(--sv-ink-muted);
+  margin: 2px 0 4px;
+}
+
+/* Landmarks Scrapbook */
+.sv-landmarks-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(215px, 1fr));
+  gap: 8px;
+}
+
+.sv-stamp-card {
+  padding: 9px 10px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.sv-stamp-card.undiscovered {
+  opacity: 0.65;
+  filter: sepia(0.3);
+}
+
+.sv-stamp-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 2px dashed var(--sv-cedar-dark);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 15px;
+  flex-shrink: 0;
+  background: #f5e2ba;
+}
+
+.sv-stamp-card.discovered .sv-stamp-icon {
+  border-style: solid;
+  border-color: var(--cal-blue);
+  background: linear-gradient(180deg, #ffe27c 0%, var(--cal-gold) 100%);
+}
+
+/* Starry Night Sleep Summary Modal */
+.sv-sleep-backdrop {
+  background:
+    radial-gradient(circle at 20% 22%, rgba(255, 240, 175, 0.25) 0 2px, transparent 3px),
+    radial-gradient(circle at 78% 18%, rgba(255, 240, 175, 0.35) 0 2px, transparent 3px),
+    radial-gradient(circle at 62% 32%, rgba(255, 255, 255, 0.3) 0 1.5px, transparent 2.5px),
+    radial-gradient(circle at 34% 12%, rgba(255, 244, 200, 0.35) 0 2px, transparent 3px),
+    radial-gradient(circle at 86% 64%, rgba(255, 244, 200, 0.25) 0 1.5px, transparent 2.5px),
+    linear-gradient(180deg, rgba(11, 21, 46, 0.92) 0%, rgba(21, 36, 68, 0.94) 100%);
+}
+
+.sv-sleep-modal {
+  width: min(520px, 94vw);
+  padding: 20px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  text-align: center;
+}
+
+.sv-sleep-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  text-align: left;
+}
+
+.sv-sleep-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 12px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.sv-sleep-row strong {
+  font-family: var(--font-pixel);
+  font-size: 12px;
+  color: var(--cal-blue);
+}
+
+/* Graduation Diploma Modal */
+.sv-diploma-modal {
+  width: min(860px, 96vw);
+  max-height: 92vh;
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.sv-diploma-preview {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  overflow: hidden;
+  border-radius: 6px;
+  border: 3px solid var(--sv-walnut);
+  background: #002347;
+}
+
+.sv-diploma-canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 60vh;
+  object-fit: contain;
+}
+
+.sv-diploma-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+
+/* ==========================================================================
+   6. RESPONSIVE MOBILE PORTRAIT (390×844 & <= 720px) — ZERO OVERLAP!
+   ========================================================================== */
+
+@media (max-width: 720px) {
+  .sv-hud-topleft {
+    top: 8px;
+    left: 8px;
+    max-width: 174px;
+    gap: 5px;
+  }
+
+  .sv-quest-scroll {
+    padding: 10px 12px 11px 13px;
+  }
+
+  .sv-quest-title {
+    font-size: 11.5px;
+  }
+
+  .sv-quest-desc {
+    font-size: 10px;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .sv-oski-radar {
+    padding: 4px 8px;
+    font-size: 8.5px;
+  }
+
+  .sv-hud-topright {
+    top: 8px;
+    right: 8px;
+    width: 182px;
+    gap: 5px;
+  }
+
+  .sv-clock-plaque {
+    padding: 8px 9px;
+    gap: 4px;
+  }
+
+  .sv-day-text {
+    font-size: 8.5px;
+  }
+
+  .sv-time-readout {
+    font-size: 12.5px;
+  }
+
+  .sv-stat-chip {
+    font-size: 8.5px;
+    padding: 3px 5px;
+  }
+
+  .sv-bucks-val {
+    font-size: 11px;
+  }
+
+  .sv-icon-btn {
+    width: 30px;
+    height: 30px;
+    font-size: 13px;
+  }
+
+  .sv-zone-banner {
+    top: 204px;
+    min-width: 180px;
+    padding: 6px 14px;
+  }
+
+  .sv-zone-name {
+    font-size: 11px;
+  }
+
+  .sv-toast-stack {
+    top: 258px;
+  }
+
+  .sv-keybind-hint {
+    display: none;
+  }
+
+  .sv-hud-meters {
+    right: 8px;
+    bottom: 86px;
+    gap: 5px;
+  }
+
+  .sv-vbar {
+    width: 28px;
+    padding: 4px 3px 5px;
+  }
+
+  .sv-vbar-badge {
+    width: 18px;
+    height: 18px;
+    font-size: 9px;
+  }
+
+  .sv-vbar-tube {
+    width: 12px;
+    height: 82px;
+  }
+
+  .sv-hotbar-wrap {
+    bottom: 8px;
+    width: calc(100vw - 12px);
+  }
+
+  .sv-hotbar {
+    gap: 3px;
+    padding: 4px 5px;
+    max-width: 100%;
+    overflow-x: auto;
+  }
+
+  .sv-slot {
+    width: 35px;
+    height: 35px;
+    flex-shrink: 0;
+  }
+
+  .sv-item-canvas {
+    width: 24px;
+    height: 24px;
+  }
+
+  .sv-dialogue-box {
+    grid-template-columns: 1fr;
+    gap: 10px;
+    padding: 12px;
+  }
+
+  .sv-dialogue-right {
+    order: -1;
+    flex-direction: row;
+    justify-content: flex-start;
+    text-align: left;
+    gap: 10px;
+    padding: 6px 8px;
+  }
+
+  .sv-portrait-frame {
+    width: 68px;
+    height: 68px;
+    flex-shrink: 0;
+  }
+
+  .sv-portrait-canvas {
+    width: 58px;
+    height: 58px;
+  }
+
+  .sv-dialogue-text {
+    min-height: 58px;
+    font-size: 14px;
+  }
+
+  .sv-title-actions {
+    grid-template-columns: 1fr;
+  }
+
+  .sv-avatar-grid {
+    gap: 6px;
+  }
+
+  .sv-avatar-canvas {
+    width: 44px;
+    height: 44px;
+  }
+
+  .sv-touch-btns {
+    right: 76px;
+    bottom: 86px;
+  }
+
+  .sv-joystick-base {
+    left: 12px;
+    bottom: 86px;
+    width: 96px;
+    height: 96px;
+  }
+}
+
+
+/* ==========================================================================
+   7. FOUNDER STORYLINE, MAJOR SELECTOR, STARTUP CRAFT & STUDIO HQ UI
+   ========================================================================== */
+
+/* Title Screen 2-Column Inputs & 3 Major Track Cards */
+.sv-title-inputs-2col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.sv-major-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.sv-major-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 3px;
+  padding: 7px 6px;
+  border-radius: 6px;
+  border: 2.5px solid var(--sv-cedar-dark);
+  background: linear-gradient(180deg, #f5e2ba 0%, #e7c88d 100%);
+  cursor: pointer;
+  transition: transform 0.1s ease, border-color 0.12s ease, box-shadow 0.12s ease;
+}
+
+.sv-major-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--sv-walnut);
+}
+
+.sv-major-card.selected {
+  border-color: var(--cal-blue);
+  background: linear-gradient(180deg, #fff5d2 0%, #fce09b 100%);
+  box-shadow:
+    0 0 0 2px var(--cal-gold),
+    0 3px 0 var(--sv-walnut);
+}
+
+.sv-major-title {
+  font-family: var(--font-pixel);
+  font-size: 9px;
+  color: var(--cal-blue);
+  line-height: 1.2;
+}
+
+.sv-major-perk {
+  font-size: 10.5px;
+  font-weight: 600;
+  color: var(--sv-ink-muted);
+  line-height: 1.18;
+}
+
+/* HUD Compact Startup Valuation Row & Founder Flow Buff */
+.sv-startup-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 5px;
+  padding: 3px 7px;
+  background: linear-gradient(180deg, #0b4175 0%, var(--cal-blue) 100%);
+  border: 2px solid var(--sv-walnut-deep);
+  border-radius: 4px;
+  color: #fff6dc;
+  cursor: pointer;
+}
+
+.sv-startup-major-tag {
+  font-family: var(--font-pixel);
+  font-size: 8px;
+  color: var(--cal-gold-bright);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 86px;
+}
+
+.sv-startup-val {
+  font-family: var(--font-pixel);
+  font-size: 9.5px;
+  color: #fff9e6;
+  white-space: nowrap;
+}
+
+.sv-flow-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 9px;
+  border-radius: 5px;
+  border: 2px solid var(--cal-blue);
+  background: linear-gradient(180deg, #e7f6ff 0%, #c6e6fa 100%);
+  color: var(--cal-blue);
+  font-family: var(--font-pixel);
+  font-size: 8.5px;
+  box-shadow: 0 2px 0 rgba(0, 35, 71, 0.45);
+  width: fit-content;
+}
+
+.sv-studio-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  border-radius: 5px;
+  border: 2px solid var(--cal-gold);
+  background: linear-gradient(180deg, #1b4d80 0%, var(--cal-blue) 100%);
+  color: #fff6dc;
+  font-family: var(--font-pixel);
+  font-size: 9px;
+  box-shadow: 0 3px 0 rgba(25, 11, 4, 0.55);
+  width: fit-content;
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+/* Quality Star Badges (Stardew Regular / Silver / Gold / 4.0 Iridium-Cal) */
+.sv-star-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 2px 6px;
+  border-radius: 3px;
+  font-family: var(--font-pixel);
+  font-size: 8.5px;
+  border: 1.5px solid var(--sv-walnut-deep);
+}
+
+.sv-star-badge.q1 { background: #f2e4c2; color: var(--sv-ink-muted); }
+.sv-star-badge.q2 { background: linear-gradient(180deg, #eef3f7, #c2cdd9); color: #243647; }
+.sv-star-badge.q3 { background: linear-gradient(180deg, #ffe37a, #f2b51d); color: #4a2511; }
+.sv-star-badge.q4 {
+  background: linear-gradient(180deg, #9d5ce6, #5e2c9e);
+  color: #ffe87a;
+  border-color: #fdb515;
+  text-shadow: 0 1px 0 #230c42;
+}
+
+.sv-refine-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 6px;
+  border-radius: 3px;
+  font-family: var(--font-pixel);
+  font-size: 8px;
+  border: 1.5px solid var(--sv-walnut);
+  background: #e8eef5;
+  color: var(--cal-blue);
+}
+
+.sv-refine-badge.polished { background: #d6f0ff; color: #0a4680; }
+.sv-refine-badge.boxed { background: linear-gradient(180deg, #ffe799, #f7bd36); color: #3b1e0e; }
+
+/* Story Cutscene Beat Modal */
+.sv-story-modal {
+  width: min(680px, 95vw);
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  animation: svSlideUp 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.sv-story-ribbon {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 14px;
+  border-radius: 6px;
+  background: linear-gradient(180deg, #0d4b87 0%, var(--cal-blue) 100%);
+  border: 2.5px solid var(--sv-walnut-deep);
+  box-shadow: inset 0 2px 0 #4488c7, 0 3px 0 rgba(36, 15, 5, 0.5);
+}
+
+.sv-story-chapter {
+  font-family: var(--font-pixel);
+  font-size: 10px;
+  color: var(--cal-gold-bright);
+  letter-spacing: 0.05em;
+}
+
+.sv-story-title {
+  font-family: var(--font-pixel);
+  font-size: 14px;
+  color: #fff8e6;
+  margin-top: 2px;
+}
+
+.sv-story-body-grid {
+  display: grid;
+  grid-template-columns: 118px 1fr;
+  gap: 14px;
+  align-items: start;
+}
+
+.sv-story-speaker {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  padding: 8px 6px;
+  text-align: center;
+}
+
+.sv-story-narrative {
+  padding: 12px 14px;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.5;
+  color: var(--sv-ink);
+  min-height: 108px;
+}
+
+/* Workbench, Refiner & Sproul Booth Modals */
+.sv-craft-modal,
+.sv-refiner-modal,
+.sv-booth-modal {
+  width: min(740px, 95vw);
+  max-height: 88vh;
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+
+.sv-blueprint-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(212px, 1fr));
+  gap: 9px;
+  overflow-y: auto;
+  max-height: 54vh;
+  padding-right: 4px;
+}
+
+.sv-blueprint-card {
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.sv-blueprint-top {
+  display: grid;
+  grid-template-columns: 42px 1fr;
+  gap: 9px;
+  align-items: center;
+}
+
+.sv-progress-bar {
+  width: 100%;
+  height: 14px;
+  background: #d8ba84;
+  border: 2px solid var(--sv-walnut);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.sv-progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #4db844 0%, #80de59 60%, var(--cal-gold) 100%);
+  transition: width 0.25s ease;
+}
+
+.sv-active-slot-card {
+  padding: 14px;
+  display: grid;
+  grid-template-columns: 64px 1fr;
+  gap: 14px;
+  align-items: center;
+}
+
+.sv-booth-review {
+  padding: 9px 12px;
+  border-radius: 5px;
+  border: 2px solid var(--cal-blue);
+  background: linear-gradient(180deg, #fff9e3 0%, #fae7b4 100%);
+  color: var(--cal-blue);
+  font-size: 13.5px;
+  font-weight: 600;
+}
+
+.sv-booth-stats-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.sv-dorm-modal {
+  width: min(500px, 94vw);
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+}
+
+.sv-dorm-choices {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+/* Milestones Tab (Stardew Community Center Bundle Style) */
+.sv-rivalry-box {
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.sv-rivalry-row {
+  display: grid;
+  grid-template-columns: 140px 1fr 78px;
+  gap: 8px;
+  align-items: center;
+  font-size: 11.5px;
+  font-weight: 700;
+}
+
+.sv-rivalry-track {
+  height: 12px;
+  border-radius: 4px;
+  background: #d9be8b;
+  border: 2px solid var(--sv-walnut);
+  overflow: hidden;
+}
+
+.sv-rivalry-fill.player {
+  height: 100%;
+  background: linear-gradient(90deg, var(--cal-blue) 0%, #1e6cb3 55%, var(--cal-gold) 100%);
+}
+
+.sv-rivalry-fill.rival {
+  height: 100%;
+  background: linear-gradient(90deg, #6e458c 0%, #a366cc 100%);
+}
+
+.sv-partners-strip {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(112px, 1fr));
+  gap: 7px;
+}
+
+.sv-partner-pill {
+  padding: 6px 8px;
+  border-radius: 5px;
+  border: 2px dashed var(--sv-cedar-dark);
+  background: #eedab1;
+  text-align: center;
+  font-size: 11px;
+  opacity: 0.72;
+}
+
+.sv-partner-pill.won {
+  border-style: solid;
+  border-color: var(--cal-blue);
+  background: linear-gradient(180deg, #fff4cc 0%, #fae092 100%);
+  opacity: 1;
+  box-shadow: 0 2px 0 rgba(42, 19, 7, 0.35);
+}
+
+.sv-milestone-card {
+  padding: 11px 13px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.sv-milestone-card.completed {
+  background: linear-gradient(180deg, #e5efd4 0%, #d4e3bc 100%);
+}
+
+.sv-milestone-seal {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 2.5px solid var(--sv-walnut);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-pixel);
+  font-size: 13px;
+  flex-shrink: 0;
+  background: #e5ca93;
+  color: var(--sv-ink-muted);
+}
+
+.sv-milestone-card.completed .sv-milestone-seal {
+  background: linear-gradient(180deg, #ffe273, var(--cal-gold));
+  border-color: var(--cal-blue);
+  color: var(--cal-blue);
+}
+
+/* Mobile Adjustments for Founder UI (390×844 zero-overlap guarantee) */
+@media (max-width: 720px) {
+  .sv-title-overlay {
+    justify-content: flex-start;
+    padding: 10px 10px 18px;
+  }
+
+  .sv-title-banner {
+    padding: 14px 14px 11px;
+  }
+
+  .sv-title-card {
+    padding: 12px 13px;
+    gap: 9px;
+  }
+
+  .sv-title-inputs-2col {
+    grid-template-columns: 1fr 1fr;
+    gap: 7px;
+  }
+
+  .sv-text-input {
+    padding: 6px 8px;
+    font-size: 13px;
+  }
+
+  .sv-major-grid {
+    gap: 5px;
+  }
+
+  .sv-major-card {
+    padding: 5px 4px;
+  }
+
+  .sv-major-title {
+    font-size: 8px;
+  }
+
+  .sv-major-perk {
+    font-size: 9px;
+  }
+
+  .sv-story-body-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .sv-story-speaker {
+    flex-direction: row;
+    text-align: left;
+    justify-content: flex-start;
+  }
+
+  .sv-dorm-choices {
+    grid-template-columns: 1fr;
+  }
+
+  .sv-rivalry-row {
+    grid-template-columns: 96px 1fr 64px;
+    font-size: 10px;
+  }
+
+  .sv-startup-row {
+    padding: 2px 5px;
+  }
+
+  .sv-startup-major-tag {
+    font-size: 7.5px;
+    max-width: 68px;
+  }
+
+  .sv-startup-val {
+    font-size: 8.5px;
+  }
+
+  .sv-zone-banner {
+    top: 224px;
+  }
+
+  .sv-toast-stack {
+    top: 276px;
+  }
+}
+
+
+/* ==========================================================================
+   8. MEGA-EXPANSION: 6-MODE MOBILITY BAR, ONLINE ARENA, SKILL TREE, PITCH & ARCADE
+   ========================================================================== */
+
+/* 6-Mode Wooden Mobility Bar (Walk · Scooter · Bike · Pogo · Glider · Spider-Bear) */
+.sv-mobility-bar {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 6px;
+  pointer-events: auto;
+  border-radius: 6px;
+}
+
+.sv-mob-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 8px;
+  border-radius: 4px;
+  border: 2px solid var(--sv-walnut-deep);
+  background: linear-gradient(180deg, #f3ddb0 0%, #dfc082 100%);
+  color: var(--sv-ink);
+  font-family: var(--font-pixel);
+  font-size: 9px;
+  line-height: 1;
+  cursor: pointer;
+  box-shadow: inset 0 1px 0 #fff7e2, 0 2px 0 rgba(36, 15, 5, 0.5);
+  transition: transform 0.08s ease, filter 0.1s ease, background 0.1s ease;
+}
+
+.sv-mob-btn:hover {
+  filter: brightness(1.06);
+  transform: translateY(-1px);
+}
+
+.sv-mob-btn.active {
+  background: linear-gradient(180deg, #ffe270 0%, var(--cal-gold) 100%);
+  border-color: var(--cal-blue);
+  color: var(--cal-blue);
+  box-shadow:
+    0 0 0 1.5px var(--sv-walnut-deep),
+    0 0 8px rgba(253, 181, 21, 0.55);
+  transform: translateY(-1px);
+}
+
+.sv-mob-label {
+  display: inline;
+}
+
+.sv-mob-hint-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 9px;
+  border-radius: 4px;
+  background: rgba(0, 50, 98, 0.9);
+  border: 1.5px solid var(--cal-gold);
+  color: #fff6dc;
+  font-family: var(--font-pixel);
+  font-size: 8.5px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+  pointer-events: none;
+}
+
+/* Top-Right Compact Online Arena & Events Pill */
+.sv-arena-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  width: 100%;
+  padding: 5px 8px;
+  border-radius: 5px;
+  border: 2.5px solid var(--sv-walnut-deep);
+  background: linear-gradient(180deg, #1b5c99 0%, var(--cal-blue) 62%, #002347 100%);
+  color: var(--cal-gold-bright);
+  font-family: var(--font-pixel);
+  font-size: 9px;
+  cursor: pointer;
+  pointer-events: auto;
+  box-shadow:
+    inset 0 2px 0 #4a89c4,
+    inset 0 -2px 0 #001830,
+    0 3px 0 rgba(36, 15, 5, 0.55);
+  transition: transform 0.08s ease, filter 0.12s ease;
+}
+
+.sv-arena-pill:hover {
+  filter: brightness(1.1);
+  transform: translateY(-1px);
+}
+
+.sv-arena-pill:active {
+  transform: translateY(1px);
+}
+
+/* Live Online Tag / Capture the Flag Top-Center Match HUD Banner */
+.sv-arena-banner {
+  position: absolute;
+  top: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 24;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  pointer-events: none;
+  max-width: min(92vw, 490px);
+}
+
+.sv-arena-bar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  padding: 7px 12px;
+  border-radius: 6px;
+  background: linear-gradient(180deg, #0d467d 0%, var(--cal-blue) 100%);
+  border: 3px solid var(--sv-walnut-deep);
+  box-shadow:
+    inset 0 2px 0 #488bc9,
+    0 4px 0 rgba(32, 14, 5, 0.6),
+    0 8px 20px rgba(10, 12, 24, 0.45);
+  color: #fff8e6;
+  font-family: var(--font-pixel);
+  font-size: 10px;
+  pointer-events: auto;
+}
+
+.sv-arena-it-badge {
+  padding: 2px 7px;
+  border-radius: 4px;
+  background: linear-gradient(180deg, #ff5f4d 0%, #c92626 100%);
+  border: 1.5px solid #fff3c4;
+  color: #fffbe8;
+  animation: svLowEnergyPulse 0.85s ease-in-out infinite;
+}
+
+.sv-arena-score {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 8px;
+  border-radius: 4px;
+  background: rgba(0, 22, 46, 0.65);
+  border: 1.5px solid var(--cal-gold);
+}
+
+.sv-arena-room-btn {
+  padding: 2px 6px;
+  border-radius: 3px;
+  border: 1.5px solid var(--cal-gold);
+  background: rgba(253, 181, 21, 0.16);
+  color: var(--cal-gold-bright);
+  font-family: var(--font-pixel);
+  font-size: 8.5px;
+  cursor: pointer;
+}
+
+.sv-low-energy-alert {
+  padding: 5px 12px;
+  border-radius: 5px;
+  border: 2.5px solid #4a0e12;
+  background: linear-gradient(180deg, #ff5b4a 0%, #c72420 100%);
+  color: #fff8d6;
+  font-family: var(--font-pixel);
+  font-size: 10px;
+  box-shadow: 0 3px 0 rgba(32, 8, 8, 0.65);
+  animation: svLowEnergyPulse 0.75s ease-in-out infinite;
+}
+
+@keyframes svLowEnergyPulse {
+  0%, 100% { transform: scale(1); filter: brightness(1); }
+  50% { transform: scale(1.04); filter: brightness(1.16); }
+}
+
+/* Skill Tree Tab (3 Branches × 3 Skills) */
+.sv-xp-banner {
+  padding: 10px 13px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.sv-skill-branches {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.sv-skill-branch {
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.sv-branch-title {
+  font-family: var(--font-pixel);
+  font-size: 10px;
+  color: var(--cal-blue);
+  text-align: center;
+  padding-bottom: 5px;
+  border-bottom: 2px solid rgba(124, 67, 29, 0.25);
+}
+
+.sv-skill-node {
+  padding: 8px 9px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  border-radius: 5px;
+  border: 2px solid var(--sv-cedar-dark);
+  background: linear-gradient(180deg, #f7e6c0 0%, #ebd099 100%);
+}
+
+.sv-skill-node.unlocked {
+  border-color: var(--cal-blue);
+  background: linear-gradient(180deg, #e5f5d6 0%, #cce8b5 100%);
+}
+
+.sv-skill-node.locked {
+  opacity: 0.72;
+}
+
+.sv-skill-name {
+  font-family: var(--font-pixel);
+  font-size: 9.5px;
+  color: var(--sv-ink);
+  line-height: 1.25;
+}
+
+.sv-skill-desc {
+  font-size: 11.5px;
+  color: var(--sv-ink-muted);
+  line-height: 1.28;
+}
+
+/* Interactive Startup Pitch Modal */
+.sv-pitch-modal {
+  width: min(680px, 95vw);
+  max-height: 88vh;
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.sv-hype-meter-track {
+  position: relative;
+  height: 16px;
+  background: #3d2111;
+  border: 2.5px solid var(--sv-walnut-deep);
+  border-radius: 5px;
+  overflow: hidden;
+}
+
+.sv-hype-meter-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #f29d35 0%, var(--cal-gold) 60%, #7de85b 100%);
+  transition: width 0.3s ease;
+}
+
+.sv-pitch-choices {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.sv-pitch-choice-btn {
+  width: 100%;
+  text-align: left;
+  justify-content: flex-start;
+  padding: 10px 13px;
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+/* Online Multiplayer Lobby & Campus Events Modal */
+.sv-lobby-modal {
+  width: min(740px, 95vw);
+  max-height: 88vh;
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.sv-room-strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 10px 12px;
+  border-radius: 6px;
+  background: linear-gradient(180deg, #0b447a 0%, var(--cal-blue) 100%);
+  border: 2.5px solid var(--sv-walnut-deep);
+  color: #fff8e6;
+}
+
+.sv-lobby-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 10px;
+  overflow-y: auto;
+  max-height: 52vh;
+  padding-right: 4px;
+}
+
+.sv-lobby-card {
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+/* Stardew Wooden Arcade Cabinet Minigame Modal (480×300 Canvas) */
+.sv-arcade-modal {
+  width: min(640px, 96vw);
+  max-height: 94vh;
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.sv-arcade-screen-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 480 / 300;
+  border-radius: 6px;
+  border: 4px solid var(--sv-walnut-deep);
+  background: #141c2b;
+  box-shadow:
+    inset 0 0 0 2px var(--sv-honey),
+    0 4px 16px rgba(10, 8, 16, 0.55);
+  overflow: hidden;
+  touch-action: none;
+}
+
+.sv-arcade-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+  cursor: pointer;
+}
+
+.sv-arcade-controls-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--sv-ink-muted);
+  font-weight: 600;
+}
+
+.sv-arcade-touch-pad {
+  display: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-top: 4px;
+}
+
+.sv-arcade-touch-pad.visible {
+  display: flex;
+}
+
+.sv-arcade-dpad {
+  display: flex;
+  gap: 6px;
+}
+
+.sv-arcade-pad-btn {
+  min-width: 44px;
+  height: 40px;
+  padding: 0 10px;
+  border-radius: 6px;
+  border: 2.5px solid var(--sv-walnut-deep);
+  background: linear-gradient(180deg, #fae5b5 0%, #e0b970 100%);
+  color: var(--sv-ink);
+  font-family: var(--font-pixel);
+  font-size: 11px;
+  box-shadow: 0 3px 0 var(--sv-walnut-deep);
+  touch-action: none;
+}
+
+.sv-arcade-pad-btn.action {
+  min-width: 84px;
+  background: linear-gradient(180deg, #ffe270 0%, var(--cal-gold) 100%);
+  color: var(--cal-blue);
+}
+
+/* Mobile Responsive Guarantees for Mega-Expansion (390×844 ZERO OVERLAP!) */
+@media (max-width: 720px) {
+  .sv-hud-actions {
+    gap: 4px;
+  }
+
+  .sv-icon-btn {
+    width: 28px;
+    height: 28px;
+    font-size: 12px;
+  }
+
+  .sv-arena-pill {
+    font-size: 8px;
+    padding: 4px 6px;
+  }
+
+  .sv-zone-banner {
+    top: 258px;
+  }
+
+  .sv-toast-stack {
+    top: 310px;
+  }
+
+  .sv-arena-banner {
+    top: 254px;
+  }
+
+  .sv-arena-bar {
+    font-size: 8.5px;
+    padding: 5px 8px;
+    gap: 5px;
+  }
+
+  .sv-mobility-bar {
+    gap: 3px;
+    padding: 3px 4px;
+  }
+
+  .sv-mob-btn {
+    padding: 4px 6px;
+    font-size: 12px;
+  }
+
+  .sv-mob-label {
+    display: none;
+  }
+
+  .sv-mob-hint-pill {
+    font-size: 7.5px;
+    padding: 2px 6px;
+    max-width: 94vw;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .sv-hud-meters,
+  .sv-touch-btns,
+  .sv-joystick-base {
+    bottom: 128px;
+  }
+
+  .sv-skill-branches {
+    grid-template-columns: 1fr;
+  }
+}

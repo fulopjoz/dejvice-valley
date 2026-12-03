@@ -1,0 +1,15 @@
+{
+  "name": "berkeley-valley",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Berkeley Valley — A cozy Stardew Valley-style 16-bit pixel-art edition of UC Berkeley & Highlighted Downtown Berkeley",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "devDependencies": {
+    "vite": "^6.2.0"
+  }
+}

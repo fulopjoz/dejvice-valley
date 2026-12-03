@@ -77,6 +77,7 @@ import { createHud } from './ui/hud.js';
 import { createDialogueUI } from './ui/dialogue.js';
 import { createWorldMapUI } from './ui/worldMap.js';
 import { createJournalAndDiplomaUI } from './ui/journalAndDiploma.js';
+import { formatDayLabel } from './i18n.js';
 
 function bootBerkeleyValley() {
   const canvas = document.getElementById('game-canvas');
@@ -752,7 +753,7 @@ function bootBerkeleyValley() {
         audio.playPickup();
         const tInfo = getTimeOfDayInfo(gameState);
         hud.showZoneBanner(
-          `Good Morning! ${tInfo.dayLabel}`,
+          `Good Morning! ${formatDayLabel(tInfo)}`,
           `Energy 100% · Weather: ${gameState.weather.toUpperCase()}`
         );
         showNextPendingStoryBeatIfIdle();

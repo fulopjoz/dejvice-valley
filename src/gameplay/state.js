@@ -816,7 +816,6 @@ export function getTimeOfDayInfo(state) {
   const day = Math.max(1, Math.floor(Number(state?.day) || 1));
   const season = state?.season || 'Fall';
   const weekday = WEEKDAYS[(day - 1) % WEEKDAYS.length];
-  const dayLabel = `${season} · Day ${day} · ${weekday}`;
 
   // Phase classification:
   // Morning: 06:00 - 10:30 (360..630)
@@ -872,7 +871,6 @@ export function getTimeOfDayInfo(state) {
     day,
     season,
     weekday,
-    dayLabel,
     phase,
     goldenFactor: Number(goldenFactor.toFixed(3)),
     nightFactor: Number(nightFactor.toFixed(3)),
@@ -1200,7 +1198,6 @@ export function advanceToNextMorning(state) {
     day: completedDay,
     season: state.season || 'Fall',
     weekday,
-    dayLabel: `${state.season || 'Fall'} · Day ${completedDay} (${weekday})`,
     creditsEarned: state.todayStats?.creditsEarned || 0,
     totalCredits: state.credits || 0,
     graduationCredits: state.graduationCredits || 120,

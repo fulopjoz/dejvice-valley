@@ -23,6 +23,7 @@ import {
   getMilestoneStatuses,
 } from '../gameplay/startup.js';
 import { drawItemIconToCanvas, renderHeartsHTML } from './hud.js';
+import { formatDayLabel, formatWeekday } from '../i18n.js';
 
 function escapeHtml(str) {
   return String(str ?? '')
@@ -1112,7 +1113,7 @@ export function createJournalAndDiplomaUI(container, worldMap, callbacks = {}) {
     modal.setAttribute('aria-label', 'End of Day Founder Summary');
 
     const dormName = summaryData.dormName || 'Berkeley Studio HQ';
-    const dayLabel = summaryData.dayLabel || `Fall · Day ${summaryData.day || 1}`;
+    const dayLabel = formatDayLabel(summaryData);
     const gpaDelta = Number(summaryData.gpaDelta) || 0;
     const gpaDeltaStr = gpaDelta > 0 ? ` (+${gpaDelta.toFixed(2)})` : gpaDelta < 0 ? ` (${gpaDelta.toFixed(2)})` : '';
     const stSum = summaryData.startupSummary || summaryData.startup || null;
@@ -1172,7 +1173,7 @@ export function createJournalAndDiplomaUI(container, worldMap, callbacks = {}) {
         </div>
       </div>
       <div style="font-size:13px;color:var(--sv-ink-muted);font-weight:600;">
-        Tomorrow: Day ${summaryData.nextDay || (summaryData.day || 1) + 1} (${escapeHtml(summaryData.nextWeekday || 'Tue')}) · ${escapeHtml(weatherNames[summaryData.nextWeather] || 'Sunny California Sky ☀')}
+        Tomorrow: Day ${summaryData.nextDay || (summaryData.day || 1) + 1} (${escapeHtml(formatWeekday(summaryData.nextWeekday))}) · ${escapeHtml(weatherNames[summaryData.nextWeather] || 'Sunny California Sky ☀')}
       </div>
     `;
 

@@ -263,7 +263,7 @@ async function run() {
     // Start Semester via REAL button click on Title Screen
     const clickedStart = await browser.evaluate(() => {
       const btns = [...document.querySelectorAll('#ui-title-layer button')];
-      const startBtn = btns.find((b) => /start/i.test(b.textContent || ''));
+      const startBtn = btns.find((b) => b.dataset && b.dataset.action === 'start');
       if (startBtn) {
         startBtn.click();
         return startBtn.textContent.trim();

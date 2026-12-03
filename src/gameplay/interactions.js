@@ -16,6 +16,7 @@ import {
   getTimeOfDayInfo,
 } from './state.js';
 import { checkQuestProgress } from './quests.js';
+import { formatDayLabel } from '../i18n.js';
 import {
   PARTNER_SHOPS,
   unlockShopPartner,
@@ -651,7 +652,7 @@ export function handleStudioInteraction(target, gameState, audio) {
       id,
       dormName: tierNames[hqTier] || 'Studio HQ',
       title: `Rest at ${tierNames[hqTier] || 'Your Dorm Bed'}`,
-      subtitle: `End ${timeInfo.dayLabel} · Restore 100% Energy`,
+      subtitle: `End ${formatDayLabel(timeInfo)} · Restore 100% Energy`,
       body: `Wind down for the night? Your daily Startup Ledger, Shop Partner income, and Auto-Builder progress will tally at sunrise!${cookNote}`,
       canCookGroceries: canCook,
     };
@@ -861,7 +862,7 @@ export function handleWorldInteraction(target, gameState, player, audio) {
       isSkyDeck: false,
       hqTier,
       title: dorm.name,
-      subtitle: `Studio HQ (Tier ${hqTier}) · ${timeInfo.dayLabel}`,
+      subtitle: `Studio HQ (Tier ${hqTier}) · ${formatDayLabel(timeInfo)}`,
       body: `${dorm.flavor}${cookNote}\n\nStep inside your cozy Startup Studio HQ to craft & refine creations, or sleep until 8:30 AM tomorrow!`,
       canCookGroceries: canCook,
       discovered: firstVisit,

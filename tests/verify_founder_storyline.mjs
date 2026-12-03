@@ -284,7 +284,7 @@ async function run() {
       }
       const engBtn = [...(layer?.querySelectorAll('button') || [])].find((b) => /engineering|eecs/i.test(b.textContent || ''));
       if (engBtn) engBtn.click();
-      const startBtn = [...(layer?.querySelectorAll('button') || [])].find((b) => /start/i.test(b.textContent || ''));
+      const startBtn = [...(layer?.querySelectorAll('button') || [])].find((b) => b.dataset && b.dataset.action === 'start');
       if (startBtn) startBtn.click();
     });
     await sleep(650);

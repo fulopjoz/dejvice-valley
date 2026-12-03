@@ -312,11 +312,13 @@ export function createTitleScreen(container, callbacks = {}) {
   const storyBtn = document.createElement('button');
   storyBtn.type = 'button';
   storyBtn.className = 'sv-btn sv-btn-gold';
+  storyBtn.dataset.action = 'start';
   storyBtn.textContent = t('title.btn.story');
 
   const freeBtn = document.createElement('button');
   freeBtn.type = 'button';
   freeBtn.className = 'sv-btn sv-btn-blue';
+  freeBtn.dataset.action = 'start';
   freeBtn.textContent = t('title.btn.free');
 
   actionsRow.appendChild(storyBtn);
@@ -329,6 +331,7 @@ export function createTitleScreen(container, callbacks = {}) {
   const continueBtn = document.createElement('button');
   continueBtn.type = 'button';
   continueBtn.className = 'sv-btn sv-btn-green sv-btn-sm';
+  continueBtn.dataset.action = 'start';
   continueBtn.textContent = t('title.btn.continue');
   continueWrap.appendChild(continueBtn);
   card.appendChild(continueWrap);

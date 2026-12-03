@@ -704,6 +704,30 @@ export function saveGameState(state) {
   }
 }
 
+export const LANGUAGE_STORAGE_KEY = 'dejvice_valley_lang_v1';
+
+export function loadStoredLanguage() {
+  try {
+    if (typeof window === 'undefined' || !window.localStorage) return null;
+    const raw = window.localStorage.getItem(LANGUAGE_STORAGE_KEY);
+    if (raw === 'cs' || raw === 'en') return raw;
+    return null;
+  } catch {
+    return null;
+  }
+}
+
+export function saveStoredLanguage(lang) {
+  try {
+    if (typeof window === 'undefined' || !window.localStorage) return false;
+    const norm = lang === 'en' ? 'en' : 'cs';
+    window.localStorage.setItem(LANGUAGE_STORAGE_KEY, norm);
+    return true;
+  } catch {
+    return false;
+  }
+}
+
 export function loadGameState() {
   try {
     if (typeof window === 'undefined' || !window.localStorage) return null;

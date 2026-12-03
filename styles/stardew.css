@@ -638,6 +638,47 @@ body:has(.sv-dialogue-backdrop) .sv-touch-controls {
   line-height: 1.35;
 }
 
+.sv-title-lang {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  justify-content: space-between;
+  padding: 6px 10px;
+  border-radius: 6px;
+  border: 2px solid var(--sv-walnut);
+  background: linear-gradient(180deg, rgba(255, 246, 214, 0.9) 0%, rgba(243, 220, 165, 0.9) 100%);
+}
+
+.sv-title-lang .sv-field-label {
+  margin: 0;
+}
+
+.sv-lang-btn {
+  min-width: 44px;
+  padding: 6px 12px;
+  font-family: var(--font-pixel);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  color: var(--sv-ink);
+  background: linear-gradient(180deg, #f5e2ba 0%, #e7c88d 100%);
+  border: 2.5px solid var(--sv-cedar-dark);
+  border-radius: 6px;
+  cursor: pointer;
+  transition: border-color 0.12s ease, box-shadow 0.12s ease, transform 0.1s ease;
+}
+
+.sv-lang-btn:hover {
+  transform: translateY(-1px);
+  border-color: var(--sv-walnut);
+}
+
+.sv-lang-btn.active,
+.sv-lang-btn[aria-pressed="true"] {
+  border-color: var(--cal-blue);
+  background: linear-gradient(180deg, #fff5d2 0%, #fce09b 100%);
+  box-shadow: 0 0 0 2px var(--cal-gold), 0 2px 0 var(--sv-walnut);
+}
+
 /* ==========================================================================
    2. ICONIC STARDEW VALLEY HUD
    ========================================================================== */

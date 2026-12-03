@@ -7,6 +7,7 @@ import {
   PLAYER_PRESETS,
   renderPortraitToCanvas,
 } from '../entities/spriteGen.js';
+import { t, getLang, setLang, onChange } from '../i18n.js';
 
 const FALLBACK_PRESETS = [
   {
@@ -72,24 +73,9 @@ const FALLBACK_PRESETS = [
 ];
 
 const MAJOR_OPTIONS = [
-  {
-    id: 'haas',
-    icon: '💼',
-    title: 'Haas Business',
-    perk: '+20% Sales & Shop Partners',
-  },
-  {
-    id: 'engineering',
-    icon: '⚙️',
-    title: 'Engineering / EECS',
-    perk: '+20% 4.0 Quality & Free Tinker',
-  },
-  {
-    id: 'met',
-    icon: '⚡',
-    title: 'M.E.T. Hybrid',
-    perk: 'Balanced Haas × Eng Perks',
-  },
+  { id: 'haas', icon: '💼' },
+  { id: 'engineering', icon: '⚙️' },
+  { id: 'met', icon: '⚡' },
 ];
 
 export function createTitleScreen(container, callbacks = {}) {
@@ -105,7 +91,6 @@ export function createTitleScreen(container, callbacks = {}) {
   const overlay = document.createElement('div');
   overlay.className = 'sv-title-overlay';
   overlay.setAttribute('role', 'dialog');
-  overlay.setAttribute('aria-label', 'Dejvická Valley Title Screen');
 
   // Drifting pixel clouds layer
   const cloudsEl = document.createElement('div');
@@ -141,11 +126,11 @@ export function createTitleScreen(container, callbacks = {}) {
     </div>
     <div class="sv-title-poppies" aria-hidden="true">
       <span class="sv-poppy-dot"></span>
-      <span class="sv-title-kicker">SPROUL TABLE TO SKYDECK · FALL SEMESTER</span>
+      <span class="sv-title-kicker">${t('title.kicker')}</span>
       <span class="sv-poppy-dot"></span>
     </div>
-    <h1 class="sv-title-heading">Dejvická Valley</h1>
-    <div class="sv-title-subtitle">UC Berkeley &amp; Downtown · Founder Edition</div>
+    <h1 class="sv-title-heading">${t('game.title')}</h1>
+    <div class="sv-title-subtitle">${t('game.subtitle')}</div>
   `;
   stack.appendChild(banner);
 
@@ -162,7 +147,7 @@ export function createTitleScreen(container, callbacks = {}) {
   const nameLabel = document.createElement('label');
   nameLabel.className = 'sv-field-label';
   nameLabel.htmlFor = 'bv-student-name';
-  nameLabel.textContent = 'Founder Name';
+  nameLabel.textContent = t('title.field.name');
 
   const nameInput = document.createElement('input');
   nameInput.id = 'bv-student-name';
@@ -180,7 +165,7 @@ export function createTitleScreen(container, callbacks = {}) {
   const startupLabel = document.createElement('label');
   startupLabel.className = 'sv-field-label';
   startupLabel.htmlFor = 'bv-startup-name';
-  startupLabel.textContent = 'Startup Name';
+  startupLabel.textContent = t('title.field.startup');
 
   const startupInput = document.createElement('input');
   startupInput.id = 'bv-startup-name';
@@ -202,7 +187,7 @@ export function createTitleScreen(container, callbacks = {}) {
   majorRow.className = 'sv-title-row';
   const majorLabel = document.createElement('div');
   majorLabel.className = 'sv-field-label';
-  majorLabel.textContent = 'Choose Your Cal Major Track';
+  majorLabel.textContent = t('title.major.label');
   majorRow.appendChild(majorLabel);
 
   const majorGrid = document.createElement('div');
@@ -216,8 +201,8 @@ export function createTitleScreen(container, callbacks = {}) {
     btn.dataset.major = opt.id;
     btn.setAttribute('aria-pressed', opt.id === selectedMajor ? 'true' : 'false');
     btn.innerHTML = `
-      <div class="sv-major-title">${opt.icon} ${opt.title}</div>
-      <div class="sv-major-perk">${opt.perk}</div>
+      <div class="sv-major-title">${opt.icon} ${t(`title.major.${opt.id}.title`)}</div>
+      <div class="sv-major-perk">${t(`title.major.${opt.id}.perk`)}</div>
     `;
     btn.addEventListener('click', () => {
       selectedMajor = opt.id;
@@ -239,7 +224,7 @@ export function createTitleScreen(container, callbacks = {}) {
   avatarRow.className = 'sv-title-row';
   const avatarLabel = document.createElement('div');
   avatarLabel.className = 'sv-field-label';
-  avatarLabel.textContent = 'Choose Your Golden Bear Look';
+  avatarLabel.textContent = t('title.avatar.label');
   avatarRow.appendChild(avatarLabel);
 
   const avatarGrid = document.createElement('div');
@@ -298,6 +283,28 @@ export function createTitleScreen(container, callbacks = {}) {
   avatarRow.appendChild(avatarGrid);
   card.appendChild(avatarRow);
 
+  // Language toggle (CS / EN) — near the mode buttons
+  const toggleRow = document.createElement('div');
+  toggleRow.className = 'sv-title-lang';
+  const toggleLabel = document.createElement('span');
+  toggleLabel.className = 'sv-field-label sv-title-lang-label';
+  toggleLabel.textContent = t('title.toggle');
+  const langButtons = {};
+  for (const [code, label] of [['cs', 'CS'], ['en', 'EN']]) {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'sv-lang-btn';
+    btn.dataset.lang = code;
+    btn.textContent = label;
+    btn.setAttribute('aria-pressed', code === getLang() ? 'true' : 'false');
+    btn.addEventListener('click', () => setLang(code));
+    langButtons[code] = btn;
+  }
+  toggleRow.appendChild(toggleLabel);
+  toggleRow.appendChild(langButtons.cs);
+  toggleRow.appendChild(langButtons.en);
+  card.appendChild(toggleRow);
+
   // Primary Action Buttons
   const actionsRow = document.createElement('div');
   actionsRow.className = 'sv-title-actions';
@@ -305,12 +312,12 @@ export function createTitleScreen(container, callbacks = {}) {
   const storyBtn = document.createElement('button');
   storyBtn.type = 'button';
   storyBtn.className = 'sv-btn sv-btn-gold';
-  storyBtn.textContent = '★ Start Founder Story';
+  storyBtn.textContent = t('title.btn.story');
 
   const freeBtn = document.createElement('button');
   freeBtn.type = 'button';
   freeBtn.className = 'sv-btn sv-btn-blue';
-  freeBtn.textContent = '🌿 Free Explore';
+  freeBtn.textContent = t('title.btn.free');
 
   actionsRow.appendChild(storyBtn);
   actionsRow.appendChild(freeBtn);
@@ -322,14 +329,14 @@ export function createTitleScreen(container, callbacks = {}) {
   const continueBtn = document.createElement('button');
   continueBtn.type = 'button';
   continueBtn.className = 'sv-btn sv-btn-green sv-btn-sm';
-  continueBtn.textContent = '↻ Continue Saved Semester';
+  continueBtn.textContent = t('title.btn.continue');
   continueWrap.appendChild(continueBtn);
   card.appendChild(continueWrap);
 
   // Cozy controls footer
   const footer = document.createElement('div');
   footer.className = 'sv-title-footer';
-  footer.textContent = 'Craft at your Studio HQ · Pitch on Sproul · Beat BlitzScale at Greek Theatre Demo Day!';
+  footer.textContent = t('title.footer');
   card.appendChild(footer);
 
   stack.appendChild(card);
@@ -415,6 +422,44 @@ export function createTitleScreen(container, callbacks = {}) {
   // Prevent clicks on title screen from leaking to game canvas
   overlay.addEventListener('pointerdown', (e) => e.stopPropagation());
   overlay.addEventListener('mousedown', (e) => e.stopPropagation());
+
+  // Live re-apply of all strings on language change
+  const headingEl = banner.querySelector('.sv-title-heading');
+  const subtitleEl = banner.querySelector('.sv-title-subtitle');
+  const kickerEl = banner.querySelector('.sv-title-kicker');
+
+  function applyTexts() {
+    overlay.setAttribute('aria-label', t('title.aria'));
+    if (headingEl) headingEl.textContent = t('game.title');
+    if (subtitleEl) subtitleEl.textContent = t('game.subtitle');
+    if (kickerEl) kickerEl.textContent = t('title.kicker');
+    nameLabel.textContent = t('title.field.name');
+    startupLabel.textContent = t('title.field.startup');
+    majorLabel.textContent = t('title.major.label');
+    avatarLabel.textContent = t('title.avatar.label');
+    for (const btn of majorButtons) {
+      const id = btn.dataset.major;
+      const opt = MAJOR_OPTIONS.find((o) => o.id === id);
+      btn.innerHTML = `
+        <div class="sv-major-title">${opt?.icon || ''} ${t(`title.major.${id}.title`)}</div>
+        <div class="sv-major-perk">${t(`title.major.${id}.perk`)}</div>
+      `;
+    }
+    storyBtn.textContent = t('title.btn.story');
+    freeBtn.textContent = t('title.btn.free');
+    continueBtn.textContent = t('title.btn.continue');
+    footer.textContent = t('title.footer');
+    toggleLabel.textContent = t('title.toggle');
+    const current = getLang();
+    for (const [code, btn] of Object.entries(langButtons)) {
+      const isCurrent = code === current;
+      btn.classList.toggle('active', isCurrent);
+      btn.setAttribute('aria-pressed', isCurrent ? 'true' : 'false');
+    }
+  }
+
+  applyTexts();
+  onChange(applyTexts);
 
   function show() {
     visible = true;

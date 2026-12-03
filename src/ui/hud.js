@@ -5,6 +5,7 @@
 
 import { ITEM_CATALOG, getTimeOfDayInfo } from '../gameplay/state.js';
 import { getActiveQuests } from '../gameplay/quests.js';
+import { t, onChange } from '../i18n.js';
 
 // ============================================================================
 // Crisp 16x16 Pixel-Art Item Icons (cached onto offscreen canvases)
@@ -634,7 +635,7 @@ function heartSvg(mode) {
 
 export function renderHeartsHTML(pointsOrHearts = 0, isAlreadyHearts = false) {
   const pts = isAlreadyHearts ? Number(pointsOrHearts) * 100 : Number(pointsOrHearts) || 0;
-  let html = '<span class="sv-hearts" aria-label="Friendship Hearts">';
+  let html = `<span class="sv-hearts" aria-label="${t('hud.hearts')}">`;
   for (let i = 0; i < 5; i++) {
     const threshold = (i + 1) * 100;
     if (pts >= threshold) {
@@ -653,11 +654,11 @@ export function renderHeartsHTML(pointsOrHearts = 0, isAlreadyHearts = false) {
 // Main HUD Factory
 // ============================================================================
 
-const PHASE_LABELS = {
-  morning: 'Morning',
-  day: 'Midday',
-  golden: 'Golden Hr',
-  night: 'Night',
+const PHASE_KEYS = {
+  morning: 'hud.phase.morning',
+  day: 'hud.phase.midday',
+  golden: 'hud.phase.golden',
+  night: 'hud.phase.night',
 };
 
 function compassDirection(dx, dy) {
@@ -685,10 +686,10 @@ export function createHud(container, callbacks = {}) {
 
   const questScroll = document.createElement('div');
   questScroll.className = 'sv-panel sv-quest-scroll';
-  questScroll.title = 'Click to open Student Journal [J]';
+  questScroll.title = t('hud.quest.openJournal');
   questScroll.innerHTML = `
     <div class="sv-quest-header">
-      <span class="sv-quest-badge">★ QUEST</span>
+      <span class="sv-quest-badge" data-i18n="hud.quest.badge">★ QUEST</span>
       <span class="sv-quest-count">0/10</span>
     </div>
     <div class="sv-quest-title">Through Sather Gate</div>
@@ -701,24 +702,24 @@ export function createHud(container, callbacks = {}) {
 
   const oskiRadar = document.createElement('div');
   oskiRadar.className = 'sv-oski-radar';
-  oskiRadar.innerHTML = `<span class="sv-oski-icon">🐻</span><span class="sv-oski-text">Oski Roaming</span>`;
+  oskiRadar.innerHTML = `<span class="sv-oski-icon">🐻</span><span class="sv-oski-text">${t('hud.oski.roaming')}</span>`;
 
   const curseBadge = document.createElement('div');
   curseBadge.className = 'sv-curse-badge hidden';
-  curseBadge.textContent = '⚠ UC Seal Curse! Rub 4.0 Ball';
+  curseBadge.textContent = t('hud.curse');
 
   const tagBanner = document.createElement('div');
   tagBanner.className = 'sv-tag-banner hidden';
-  tagBanner.textContent = '🏃 CAMPUS TAG!';
+  tagBanner.textContent = t('hud.tag');
 
   const flowBadge = document.createElement('div');
   flowBadge.className = 'sv-flow-badge hidden';
-  flowBadge.textContent = '⚡ Founder Flow Active';
+  flowBadge.textContent = t('hud.flow');
 
   const studioBadge = document.createElement('div');
   studioBadge.className = 'sv-studio-badge hidden';
-  studioBadge.title = 'Walk onto the bottom welcome mat or press [E] at door to exit';
-  studioBadge.textContent = '🏠 STUDIO HQ · Tier 1 · [E] Exit';
+  studioBadge.title = t('hud.studio.title');
+  studioBadge.textContent = `🏠 ${t('hud.studio.hq')} · Tier 1 · ${t('hud.studio.exit')}`;
   studioBadge.addEventListener('click', (e) => {
     e.stopPropagation();
     callbacks.onExitStudio?.();
@@ -752,13 +753,13 @@ export function createHud(container, callbacks = {}) {
   arenaBanner.className = 'sv-arena-banner hidden';
   arenaBanner.innerHTML = `
     <div class="sv-arena-bar">
-      <span class="sv-arena-mode">🏷️ ONLINE TAG</span>
+      <span class="sv-arena-mode">${t('hud.arena.tag')}</span>
       <span class="sv-arena-status"></span>
       <span class="sv-arena-timer">1:30</span>
-      <button type="button" class="sv-arena-room-btn" title="Copy Online Room Invite Link">BEAR-0000 📋</button>
-      <button type="button" class="sv-arena-room-btn sv-arena-leave-btn" style="border-color:#ff8a80;color:#ffccc7;">Exit</button>
+      <button type="button" class="sv-arena-room-btn" title="${t('hud.arena.copyTitle')}">BEAR-0000 📋</button>
+      <button type="button" class="sv-arena-room-btn sv-arena-leave-btn" style="border-color:#ff8a80;color:#ffccc7;">${t('hud.arena.exit')}</button>
     </div>
-    <div class="sv-low-energy-alert hidden">⚡ LOW ENERGY — EAT FOOD / BOBA [1-9] OR HIT TOP DOG!</div>
+    <div class="sv-low-energy-alert hidden">${t('hud.lowEnergy')}</div>
   `;
   root.appendChild(arenaBanner);
 
@@ -777,22 +778,22 @@ export function createHud(container, callbacks = {}) {
     </div>
     <div class="sv-clock-mid">
       <div class="sv-time-readout">9:30 AM</div>
-      <div class="sv-phase-tag">Morning</div>
+      <div class="sv-phase-tag">${t('hud.phase.morning')}</div>
     </div>
     <div class="sv-stats-grid">
-      <div class="sv-inset-box sv-stat-chip"><span>GPA</span><strong class="sv-gpa-val">3.20</strong></div>
-      <div class="sv-inset-box sv-stat-chip"><span>CR</span><strong class="sv-cr-val">0/120</strong></div>
+      <div class="sv-inset-box sv-stat-chip"><span data-i18n="hud.stat.gpa">GPA</span><strong class="sv-gpa-val">3.20</strong></div>
+      <div class="sv-inset-box sv-stat-chip"><span data-i18n="hud.stat.credits">CR</span><strong class="sv-cr-val">0/120</strong></div>
     </div>
     <div class="sv-credits-track"><div class="sv-credits-fill" style="width:0%"></div></div>
     <div class="sv-bucks-row">
-      <span class="sv-bucks-label">BEAR BUCKS</span>
+      <span class="sv-bucks-label" data-i18n="hud.bucks">BEAR BUCKS</span>
       <span class="sv-bucks-val">$45</span>
     </div>
     <div class="sv-startup-row" title="Click to open Founder Milestones Board [J]">
       <span class="sv-startup-major-tag">⚡ M.E.T.</span>
-      <span class="sv-startup-val">VAL $100</span>
+      <span class="sv-startup-val">${t('hud.valuation')} $100</span>
     </div>
-    <button type="button" class="sv-btn sv-btn-gold sv-btn-sm sv-grad-ready-btn hidden">🎓 Claim Diploma!</button>
+    <button type="button" class="sv-btn sv-btn-gold sv-btn-sm sv-grad-ready-btn hidden">🎓 ${t('hud.diploma.cta')}</button>
   `;
 
   const actionsBar = document.createElement('div');
@@ -801,36 +802,36 @@ export function createHud(container, callbacks = {}) {
   const mapBtn = document.createElement('button');
   mapBtn.type = 'button';
   mapBtn.className = 'sv-icon-btn';
-  mapBtn.title = 'Campus Map [M]';
-  mapBtn.setAttribute('aria-label', 'Campus Map');
+  mapBtn.title = t('hud.actions.map.title');
+  mapBtn.setAttribute('aria-label', t('hud.actions.map.aria'));
   mapBtn.textContent = '🗺';
 
   const journalBtn = document.createElement('button');
   journalBtn.type = 'button';
   journalBtn.className = 'sv-icon-btn';
-  journalBtn.title = 'Student Journal [J]';
-  journalBtn.setAttribute('aria-label', 'Student Journal');
+  journalBtn.title = t('hud.actions.journal.title');
+  journalBtn.setAttribute('aria-label', t('hud.actions.journal.aria'));
   journalBtn.textContent = '📖';
 
   const skillsBtn = document.createElement('button');
   skillsBtn.type = 'button';
   skillsBtn.className = 'sv-icon-btn';
-  skillsBtn.title = 'Founder Skill Tree & 3D Printer Upgrades';
-  skillsBtn.setAttribute('aria-label', 'Founder Skill Tree');
+  skillsBtn.title = t('hud.actions.skills.title');
+  skillsBtn.setAttribute('aria-label', t('hud.actions.skills.aria'));
   skillsBtn.textContent = '⚡';
 
   const muteBtn = document.createElement('button');
   muteBtn.type = 'button';
   muteBtn.className = 'sv-icon-btn';
-  muteBtn.title = 'Mute / Unmute Audio';
-  muteBtn.setAttribute('aria-label', 'Toggle Audio');
+  muteBtn.title = t('hud.actions.audio.title');
+  muteBtn.setAttribute('aria-label', t('hud.actions.audio.aria'));
   muteBtn.textContent = '🔊';
 
   const photoBtn = document.createElement('button');
   photoBtn.type = 'button';
   photoBtn.className = 'sv-icon-btn';
-  photoBtn.title = 'Photo Mode [P]';
-  photoBtn.setAttribute('aria-label', 'Photo Mode');
+  photoBtn.title = t('hud.actions.photo.title');
+  photoBtn.setAttribute('aria-label', t('hud.actions.photo.aria'));
   photoBtn.textContent = '📷';
 
   actionsBar.appendChild(mapBtn);
@@ -842,8 +843,8 @@ export function createHud(container, callbacks = {}) {
   const arenaPillBtn = document.createElement('button');
   arenaPillBtn.type = 'button';
   arenaPillBtn.className = 'sv-arena-pill';
-  arenaPillBtn.title = 'Online Tag, Capture the Flag, Finals Week & Big Game!';
-  arenaPillBtn.textContent = '🎮 Arena · Games';
+  arenaPillBtn.title = t('hud.arena.pillTitle');
+  arenaPillBtn.textContent = t('hud.arena.pill');
 
   topRight.appendChild(clockPlaque);
   topRight.appendChild(actionsBar);
@@ -856,12 +857,12 @@ export function createHud(container, callbacks = {}) {
   const metersWrap = document.createElement('div');
   metersWrap.className = 'sv-hud-meters';
   metersWrap.innerHTML = `
-    <div class="sv-vbar" title="Energy — Rest at Dorms or sip Coffee/Boba">
+    <div class="sv-vbar" title="${t('hud.meters.energyTitle')}">
       <div class="sv-vbar-badge energy">E</div>
       <div class="sv-vbar-tube"><div class="sv-vbar-fill sv-energy-fill" style="height:92%"></div></div>
       <div class="sv-vbar-num sv-energy-num">92</div>
     </div>
-    <div class="sv-vbar" title="Vibe — Eat Top Dog, hang with friends & explore!">
+    <div class="sv-vbar" title="${t('hud.meters.vibeTitle')}">
       <div class="sv-vbar-badge vibe">V</div>
       <div class="sv-vbar-tube"><div class="sv-vbar-fill sv-vibe-fill" style="height:84%"></div></div>
       <div class="sv-vbar-num sv-vibe-num">84</div>
@@ -946,12 +947,12 @@ export function createHud(container, callbacks = {}) {
   // 6-Mode Wooden Mobility Bar (Walk · Scooter · Bike · Pogo · Glider · Spider)
   // --------------------------------------------------------------------------
   const MOBILITY_DEFS = [
-    { id: 'walk', icon: '🚶', label: 'Walk', hint: '' },
-    { id: 'scooter', icon: '🛴', label: 'Scooter', hint: '🛴 Campus Scooter · Coast downhill fast!' },
-    { id: 'bike', icon: '🚲', label: 'Bike', hint: '🚲 Road Bike · Fast Berkeley hills cruise!' },
-    { id: 'pogo', icon: '🦘', label: 'Pogo', hint: '🦘 Pogo Stick · [Space] Super Hop over creeks & bushes!' },
-    { id: 'glider', icon: '🪂', label: 'Glider', hint: '🪂 Hang-Glider · Soaring over rooftops! [Space] Boost' },
-    { id: 'spider', icon: '🕷', label: 'Spider', hint: '🕷 Spider-Bear · [Space]/Click Web-Swing to roofs · [Shift] Drop' },
+    { id: 'walk', icon: '🚶' },
+    { id: 'scooter', icon: '🛴' },
+    { id: 'bike', icon: '🚲' },
+    { id: 'pogo', icon: '🦘' },
+    { id: 'glider', icon: '🪂' },
+    { id: 'spider', icon: '🕷' },
   ];
 
   const mobHintPill = document.createElement('div');
@@ -966,8 +967,8 @@ export function createHud(container, callbacks = {}) {
     btn.type = 'button';
     btn.className = `sv-mob-btn${m.id === 'walk' ? ' active' : ''}`;
     btn.dataset.mode = m.id;
-    btn.title = `${m.label} (${m.hint || 'Classic campus stroll'})`;
-    btn.innerHTML = `<span>${m.icon}</span><span class="sv-mob-label">${m.label}</span>`;
+    btn.title = `${t(`hud.mobility.${m.id}`)} (${t(`hud.mobility.${m.id}.hint`)})`;
+    btn.innerHTML = `<span>${m.icon}</span><span class="sv-mob-label">${t(`hud.mobility.${m.id}`)}</span>`;
     btn.addEventListener('click', (e) => {
       e.stopPropagation();
       if (typeof callbacks.onSelectMobility === 'function') {
@@ -992,18 +993,17 @@ export function createHud(container, callbacks = {}) {
   // --------------------------------------------------------------------------
   const keybindHint = document.createElement('div');
   keybindHint.className = 'sv-keybind-hint';
-  keybindHint.innerHTML =
-    '<kbd>E</kbd> Interact · <kbd>B</kbd> Scooter · <kbd>M</kbd> Map · <kbd>J</kbd> Journal · <kbd>P</kbd> Photo';
+  keybindHint.innerHTML = t('hud.keybind');
   root.appendChild(keybindHint);
 
   const touchControls = document.createElement('div');
   touchControls.className = 'sv-touch-controls';
   touchControls.innerHTML = `
-    <div class="sv-joystick-base" aria-label="Movement Joystick">
+    <div class="sv-joystick-base" aria-label="${t('hud.touch.joystick')}">
       <div class="sv-joystick-knob"></div>
     </div>
     <div class="sv-touch-btns">
-      <button type="button" class="sv-touch-btn interact">ACT</button>
+      <button type="button" class="sv-touch-btn interact">${t('hud.touch.act')}</button>
       <button type="button" class="sv-touch-btn scooter">RIDE</button>
     </div>
   `;
@@ -1013,7 +1013,7 @@ export function createHud(container, callbacks = {}) {
   const photoExitPill = document.createElement('button');
   photoExitPill.type = 'button';
   photoExitPill.className = 'sv-photo-pill hidden';
-  photoExitPill.textContent = '[P] Exit Photo Mode';
+  photoExitPill.textContent = t('hud.photo.exit');
   photoExitPill.addEventListener('click', (e) => {
     e.stopPropagation();
     callbacks.onTogglePhoto?.();
@@ -1312,8 +1312,9 @@ export function createHud(container, callbacks = {}) {
     }
     const def = MOBILITY_DEFS.find((d) => d.id === m);
     const inStudio = currentSceneMode === 'studio';
-    if (!inStudio && def && def.hint) {
-      mobHintPill.textContent = def.hint;
+    const hint = def ? t(`hud.mobility.${def.id}.hint`) : '';
+    if (!inStudio && hint) {
+      mobHintPill.textContent = hint;
       mobHintPill.classList.remove('hidden');
     } else {
       mobHintPill.classList.add('hidden');
@@ -1339,7 +1340,7 @@ export function createHud(container, callbacks = {}) {
       zoneHideTimer = null;
     }
     const isCtf = summary.mode === 'ctf';
-    arenaModeEl.textContent = isCtf ? '🚩 CAPTURE THE FLAG' : '🏷️ ONLINE TAG';
+    arenaModeEl.textContent = isCtf ? t('hud.arena.ctf') : t('hud.arena.tag');
     const secs = Math.max(0, Math.ceil(Number(summary.timeLeft) || 0));
     const mins = Math.floor(secs / 60);
     const rem = secs % 60;
@@ -1351,7 +1352,7 @@ export function createHud(container, callbacks = {}) {
       const flagTxt = summary.localHasFlag || summary.carryingFlag ? ' · 🚩 CARRYING!' : '';
       arenaStatusEl.innerHTML = `<span class="sv-arena-score">🔵 ${b} — ${g} 🟡${flagTxt}</span>`;
     } else if (summary.isLocalIt || summary.isIt) {
-      arenaStatusEl.innerHTML = `<span class="sv-arena-it-badge">🔥 YOU ARE IT!</span>`;
+      arenaStatusEl.innerHTML = `<span class="sv-arena-it-badge">🔥 ${t('hud.arena.it')}</span>`;
     } else {
       const itTxt = summary.itName ? `DODGE ${summary.itName}` : 'RUNNER';
       arenaStatusEl.innerHTML = `<span class="sv-arena-score">🛡 ${itTxt}</span>`;
@@ -1380,12 +1381,10 @@ export function createHud(container, callbacks = {}) {
     else setMobility(lastMobility);
     if (inStudio) {
       const tierNames = { 1: 'Dorm Desk', 2: 'Jacobs Studio', 3: 'SkyDeck HQ' };
-      studioBadge.textContent = `🏠 STUDIO HQ (T${hqTier} · ${tierNames[hqTier] || 'Studio'}) · [E] Exit`;
-      keybindHint.innerHTML =
-        '<kbd>E</kbd> Craft / Refine / Sleep · <kbd>J</kbd> Milestones · <kbd>M</kbd> Map · Walk to Mat to Exit';
+      studioBadge.textContent = `🏠 ${t('hud.studio.hq')} (T${hqTier} · ${tierNames[hqTier] || t('hud.studio.tierFallback')}) · ${t('hud.studio.exit')}`;
+      keybindHint.innerHTML = t('hud.keybind.studio');
     } else {
-      keybindHint.innerHTML =
-        '<kbd>E</kbd> Interact · <kbd>B</kbd> Toys · <kbd>Space</kbd> Stunt · <kbd>M</kbd> Map · <kbd>J</kbd> Journal';
+      keybindHint.innerHTML = t('hud.keybind.overworld');
     }
   }
 
@@ -1406,7 +1405,7 @@ export function createHud(container, callbacks = {}) {
     const timeInfo = getTimeOfDayInfo(gameState);
     dayTextEl.textContent = timeInfo.dayLabel;
     timeReadoutEl.textContent = timeInfo.formatted;
-    phaseTagEl.textContent = PHASE_LABELS[timeInfo.phase] || 'Day';
+    phaseTagEl.textContent = t(PHASE_KEYS[timeInfo.phase] || 'hud.phase.fallback');
 
     const wKey = `${gameState.weather || 'sunny'}:${timeInfo.isNight ? 'n' : 'd'}`;
     if (wKey !== lastWeatherKey) {
@@ -1427,7 +1426,7 @@ export function createHud(container, callbacks = {}) {
     if (startup) {
       const majorMap = { haas: '💼 HAAS', engineering: '⚙️ EECS', met: '⚡ M.E.T.' };
       startupMajorEl.textContent = majorMap[startup.major] || '⚡ M.E.T.';
-      startupValEl.textContent = `VAL ${formatCompactMoney(startup.valuation ?? 100)}`;
+      startupValEl.textContent = `${t('hud.valuation')} ${formatCompactMoney(startup.valuation ?? 100)}`;
       startupRowEl.classList.remove('hidden');
     } else {
       startupRowEl.classList.add('hidden');
@@ -1438,7 +1437,7 @@ export function createHud(container, callbacks = {}) {
       setSceneMode(gameState.activeScene, startup?.hqTier || 1);
     } else if (currentSceneMode === 'studio' && startup?.hqTier) {
       const tierNames = { 1: 'Dorm Desk', 2: 'Jacobs Studio', 3: 'SkyDeck HQ' };
-      studioBadge.textContent = `🏠 STUDIO HQ (T${startup.hqTier} · ${tierNames[startup.hqTier] || 'Studio'}) · [E] Exit`;
+      studioBadge.textContent = `🏠 ${t('hud.studio.hq')} (T${startup.hqTier} · ${tierNames[startup.hqTier] || t('hud.studio.tierFallback')}) · ${t('hud.studio.exit')}`;
     }
 
     // Active Founder Flow Buff badge
@@ -1451,7 +1450,7 @@ export function createHud(container, callbacks = {}) {
       if (fBuff.qualityBonus) parts.push(`+${Math.round(fBuff.qualityBonus * 100)}% 4.0`);
       if (fBuff.speedBonus) parts.push(`+Speed`);
       if (fBuff.saleBonus) parts.push(`+${Math.round(fBuff.saleBonus * 100)}% Sales`);
-      flowBadge.textContent = `${fBuff.icon || '⚡'} ${fBuff.name || 'Founder Flow'}${parts.length ? ` · ${parts.join(' ')}` : ''}`;
+      flowBadge.textContent = `${fBuff.icon || '⚡'} ${fBuff.name || t('hud.flow.fallback')}${parts.length ? ` · ${parts.join(' ')}` : ''}`;
       flowBadge.classList.remove('hidden');
     } else {
       flowBadge.classList.add('hidden');
@@ -1490,8 +1489,8 @@ export function createHud(container, callbacks = {}) {
       questTitleEl.textContent = q.title;
       questDescEl.textContent = q.nextStepLabel || q.shortHint;
     } else {
-      questTitleEl.textContent = 'Golden Bear Legend!';
-      questDescEl.textContent = 'All Berkeley Valley quests complete — Go Bears!';
+      questTitleEl.textContent = t('hud.quest.completeTitle');
+      questDescEl.textContent = t('hud.quest.completeDesc');
     }
 
     // 4. Oski Bear Radar
@@ -1550,6 +1549,53 @@ export function createHud(container, callbacks = {}) {
       }
     }
   }
+
+  // --------------------------------------------------------------------------
+  // Live label re-apply on language change
+  // --------------------------------------------------------------------------
+  const vbars = metersWrap.querySelectorAll('.sv-vbar');
+  function applyStaticLabels() {
+    root.querySelectorAll('[data-i18n]').forEach((el) => {
+      el.textContent = t(el.getAttribute('data-i18n'));
+    });
+    mapBtn.title = t('hud.actions.map.title');
+    mapBtn.setAttribute('aria-label', t('hud.actions.map.aria'));
+    journalBtn.title = t('hud.actions.journal.title');
+    journalBtn.setAttribute('aria-label', t('hud.actions.journal.aria'));
+    skillsBtn.title = t('hud.actions.skills.title');
+    skillsBtn.setAttribute('aria-label', t('hud.actions.skills.aria'));
+    muteBtn.title = t('hud.actions.audio.title');
+    muteBtn.setAttribute('aria-label', t('hud.actions.audio.aria'));
+    photoBtn.title = t('hud.actions.photo.title');
+    photoBtn.setAttribute('aria-label', t('hud.actions.photo.aria'));
+    arenaPillBtn.title = t('hud.arena.pillTitle');
+    arenaPillBtn.textContent = t('hud.arena.pill');
+    gradReadyBtn.textContent = `🎓 ${t('hud.diploma.cta')}`;
+    keybindHint.innerHTML = t(currentSceneMode === 'studio' ? 'hud.keybind.studio' : 'hud.keybind');
+    photoExitPill.textContent = t('hud.photo.exit');
+    curseBadge.textContent = t('hud.curse');
+    tagBanner.textContent = t('hud.tag');
+    studioBadge.title = t('hud.studio.title');
+    questScroll.title = t('hud.quest.openJournal');
+    arenaRoomBtn.title = t('hud.arena.copyTitle');
+    arenaLeaveBtn.textContent = t('hud.arena.exit');
+    if (vbars[0]) vbars[0].title = t('hud.meters.energyTitle');
+    if (vbars[1]) vbars[1].title = t('hud.meters.vibeTitle');
+    joyBase.setAttribute('aria-label', t('hud.touch.joystick'));
+    if (touchActBtn) touchActBtn.textContent = t('hud.touch.act');
+    for (const m of MOBILITY_DEFS) {
+      const btn = mobButtons[m.id];
+      if (!btn) continue;
+      btn.title = `${t(`hud.mobility.${m.id}`)} (${t(`hud.mobility.${m.id}.hint`)})`;
+      btn.innerHTML = `<span>${m.icon}</span><span class="sv-mob-label">${t(`hud.mobility.${m.id}`)}</span>`;
+    }
+    if (lastMobility && mobHintPill && !mobHintPill.classList.contains('hidden')) {
+      mobHintPill.textContent = t(`hud.mobility.${lastMobility}.hint`);
+    }
+  }
+
+  applyStaticLabels();
+  onChange(applyStaticLabels);
 
   return {
     update,

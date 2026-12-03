@@ -1,4 +1,4 @@
-# Dejvice Valley
+# Dejvická Valley
 
 A cozy Stardew-Valley-style pixel-art browser game about student life on the
 **CTU Dejvice campus in Prague**: your dorm room at Kolej Podbaba, a 3D printer,

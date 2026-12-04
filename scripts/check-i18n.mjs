@@ -2,7 +2,11 @@
 // check:i18n — bilingual parity gate for Dejvická Valley.
 //
 // Part A: locale key-set parity (locales/cs.js vs locales/en.js).
-// Part B: unkeyed user-facing literals in the scan list.
+// Part B detects unkeyed user-facing literals in PROPERTY ASSIGNMENTS only
+// (`.textContent =`, `.innerHTML =`, `.title =`, ...). String literals passed as
+// CALL ARGUMENTS (first-arg literals to showToast / openInfoBox / showZoneBanner /
+// spawnFloatingWorldText) are NOT caught by this scanner — they are covered by
+// tests/verify-i18n-live.mjs and the T8 QA sweep instead.
 //
 // Scan list — later tickets extend this array with more src/ files as they
 // convert their strings (T1+). Only these files are checked today. No per-file

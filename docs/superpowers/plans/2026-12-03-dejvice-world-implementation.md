@@ -276,9 +276,10 @@ git commit --allow-empty -m "T3: regression gates green"
 - Modify: `src/entities/roster.js` (~20 NPCs: remaining roster ids)
 - Modify: `locales/cs.js` + `locales/en.js` (ids + dialogue)
 
-- [ ] **Step 1:** Render remaining buildings/corridors from contract (ids from `expansion_registry` — wave_a).
-- [ ] **Step 2:** Extend roster.
-- [ ] **Step 3: Verify** — `npm run build && npm run check:i18n` exit 0; wave-A teleport sweep (all wave-A ids).
+- [ ] **Step 1 — Select wave-A buildings.** Select **7–17 additional buildings** from `docs/research/osm/tile-coords.json`'s 208 named OSM buildings (campus zones first — `rektorat`, `technicka`, `thakurova`, `vitezne_namesti`, `podbaba`). Each addition carries **provenance** (OSM way id + name) recorded through the generator's wave manifest (APPEND-only in `scripts/gen-world-contract.mjs`; the generator IS the manifest). **IDs are selected AT T4 time against the real 208-building list — selecting them now, unseen, would violate the no-untraceable-facts rule.** Post-wave count asserted **≥30 and ≤44** (23 v1 + 7–17 = 30–40; hard bound 44).
+- [ ] **Step 1b:** Render remaining buildings/corridors from contract (ids from `expansion_registry` — wave_a; buildings not yet in the frozen 23 via the honest-remaining-buildings note).
+- [ ] **Step 2:** Extend roster (names + dialogue for the roster expansion toward ~20; the 10 slice slots are already named in T3.5).
+- [ ] **Step 3: Verify** — post-wave building count asserted **≥30 and ≤44** (`expansion_registry` v1 = 23 frozen + selected wave-A ids); `npm run build && npm run check:i18n` exit 0; wave-A teleport sweep (all wave-A ids).
 - [ ] **Step 4: Commit** — `git add src/world/mapData.js src/art/ src/entities/roster.js locales/cs.js locales/en.js` → `git commit -m "T4: expansion wave A"`
 
 ## T5 — Expansion wave B (edges & flavor)
@@ -290,9 +291,10 @@ git commit --allow-empty -m "T3: regression gates green"
 - Modify: `src/gameplay/` (rival arc — Czech startup-bro foil; named in T5 via GLM-curated content; meeting the rival at the launch booth)
 - Modify: `locales/cs.js` + `locales/en.js`
 
-- [ ] **Step 1:** Render wave-B content from contract.
+- [ ] **Step 1 — Select wave-B buildings.** Select wave-B **edges/food spots/rival-arc/finale** buildings from the same `docs/research/osm/tile-coords.json` 208-building list (campus zones no longer required — edges/food spots/finale venues). Each addition carries **provenance** (OSM way id + name) recorded through the generator's wave manifest. **IDs are selected AT T5 time against the real 208-building list — selecting them now, unseen, would violate the no-untraceable-facts rule.** Post-wave total asserted toward the design's **30–40** buildings (23 v1 + 7–17 wave-A + 0–5 wave-B; own count assertion).
+- [ ] **Step 1b:** Render wave-B content from contract.
 - [ ] **Step 2:** Implement the rival arc + finale (demo day at CIIRC halls — see contract §7.1).
-- [ ] **Step 3: Verify** — `npm run build && npm run check:i18n` exit 0; wave-B sweep + rival-arc evidence.
+- [ ] **Step 3: Verify** — post-wave total asserted toward **30–40** total buildings (its own count assertion; not just ≥30); `npm run build && npm run check:i18n` exit 0; wave-B sweep + rival-arc evidence.
 - [ ] **Step 4: Commit**
 
 ## T6 — Studio interiors: 3 tiers

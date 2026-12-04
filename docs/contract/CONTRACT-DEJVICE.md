@@ -132,7 +132,7 @@ Tram stops are generator-synthesized (the T1 extract records the 10 tram line re
 
 ### 4.2 NPC slice-1..N homeTile slots (B3)
 
-10 slots (2 per slice anchor), pairwise distinct, BFS-reachable from spawn, clear of building footprints/doorTiles, landmark footprints/doorTiles, the booth, the rival tile, and each other — see `npc_slice` in the JSON. Names are T4 content; ids are placeholder-only.
+10 slots (2 per slice anchor), pairwise distinct, BFS-reachable from spawn, clear of building footprints/doorTiles, landmark footprints/doorTiles, the booth, the rival tile, and each other — see `npc_slice` in the JSON. Slice NPCs (the 10 slots) get names + dialogue in T3 (T3.5); the roster expansion toward ~20 gets names in T4. Ids here are placeholder-only.
 
 | id | anchor | tile | zone | distance |
 |----|--------|------|------|----------|
@@ -330,10 +330,12 @@ B4 — v1 = the 23 T1-verified buildings frozen by this contract; waves A/B grow
 
 **Waves:**
 
-| wave | ticket | scope | target |
-|------|--------|-------|--------|
-| wave_a | T4 | remaining T1-verified campus buildings outside the 4 slice buildings (23 − 4 = 19 ids; see note) | ~30–40 total |
-| wave_b | T5 | edges, food spots, rival arc, finale venues | ~30–40 total |
+| wave | ticket | scope | target | gate |
+|------|--------|-------|--------|------|
+| wave_a | T4 | remaining T1-verified campus buildings outside the 4 slice buildings (23 − 4 = 19 ids; see note) | ≥30 and ≤44 total (23 v1 + 7–17 additional) | post-wave count asserted >=30 and <=44 |
+| wave_b | T5 | edges, food spots, rival arc, finale venues | 30–40 total | post-wave total asserted toward 30–40 (its own count assertion) |
+
+**Selection.** IDs are selected AT T4/T5 time against the real 208-building OSM list (campus zones first for wave A) — selecting them now, unseen, would violate the no-untraceable-facts rule. v1 (23 frozen) is already committed; wave-A/T5 selections are a T4/T5-time act, not pre-frozen.
 
 **Note.** The design ticket graph counts 18 remaining buildings outside the slice, which subtracts 5 slice locations (incl. kulatak_plaza, a landmark — not a building). The honest T4 count is 19: the 4 slice buildings (ntk, fel, metro_dejvicka, dejvicka_kolej) are 4 of 23; 23 − 4 = 19 remaining.
 

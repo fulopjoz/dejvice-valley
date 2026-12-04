@@ -3222,17 +3222,22 @@
         "id": "wave_a",
         "ticket": "T4",
         "scope": "remaining T1-verified campus buildings outside the 4 slice buildings (23 − 4 = 19 ids; see note)",
-        "list": "docs/research/osm/tile-coords.json (208-building list)",
-        "target": "~30–40 total"
+        "list": "docs/research/osm/tile-coords.json (208 named OSM buildings, campus zones first)",
+        "target": "≥30 and ≤44 total (23 v1 + 7–17 additional)",
+        "gate": "post-wave count asserted >=30 and <=44",
+        "provenance": "every addition records its OSM way id + name through the generator wave manifest"
       },
       {
         "id": "wave_b",
         "ticket": "T5",
         "scope": "edges, food spots, rival arc, finale venues",
-        "list": "docs/research/osm/tile-coords.json (208-building list)",
-        "target": "~30–40 total"
+        "list": "docs/research/osm/tile-coords.json (208 named OSM buildings)",
+        "target": "30–40 total",
+        "gate": "post-wave total asserted toward 30–40 (its own count assertion)",
+        "provenance": "every addition records its OSM way id + name through the generator wave manifest"
       }
     ],
+    "selection": "IDs are selected AT T4/T5 time against the real 208-building OSM list (campus zones first for wave A) — selecting them now, unseen, would violate the no-untraceable-facts rule. v1 (23 frozen) is already committed; wave-A/T5 selections are a T4/T5-time act, not pre-frozen.",
     "note": "The design ticket graph counts 18 remaining buildings outside the slice, which subtracts 5 slice locations (incl. kulatak_plaza, a landmark — not a building). The honest T4 count is 19: the 4 slice buildings (ntk, fel, metro_dejvicka, dejvicka_kolej) are 4 of 23; 23 − 4 = 19 remaining.",
     "provenance_rule": "every addition carries source_tile + http(s) sources + art_notes; curated placement if no OSM coordinate exists (documented as curated, never invented)",
     "addition_procedure": "append the building row to BUILDING_SPEC in scripts/gen-world-contract.mjs, re-run the generator + checker (the generator IS the manifest); --wave mode is reserved for T4, not implemented"

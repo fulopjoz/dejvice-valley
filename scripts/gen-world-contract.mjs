@@ -921,9 +921,10 @@ function buildExpansionRegistry(contract) {
     semantics: 'B4 — v1 = the 23 T1-verified buildings frozen by this contract; waves A/B grow toward the 208-building list (design target ~30–40)',
     v1_frozen: contract.buildings.map((b) => b.id),
     waves: [
-      { id: 'wave_a', ticket: 'T4', scope: 'remaining T1-verified campus buildings outside the 4 slice buildings (23 − 4 = 19 ids; see note)', list: 'docs/research/osm/tile-coords.json (208-building list)', target: '~30–40 total' },
-      { id: 'wave_b', ticket: 'T5', scope: 'edges, food spots, rival arc, finale venues', list: 'docs/research/osm/tile-coords.json (208-building list)', target: '~30–40 total' },
+      { id: 'wave_a', ticket: 'T4', scope: 'remaining T1-verified campus buildings outside the 4 slice buildings (23 − 4 = 19 ids; see note)', list: 'docs/research/osm/tile-coords.json (208 named OSM buildings, campus zones first)', target: '≥30 and ≤44 total (23 v1 + 7–17 additional)', gate: 'post-wave count asserted >=30 and <=44', provenance: 'every addition records its OSM way id + name through the generator wave manifest' },
+      { id: 'wave_b', ticket: 'T5', scope: 'edges, food spots, rival arc, finale venues', list: 'docs/research/osm/tile-coords.json (208 named OSM buildings)', target: '30–40 total', gate: 'post-wave total asserted toward 30–40 (its own count assertion)', provenance: 'every addition records its OSM way id + name through the generator wave manifest' },
     ],
+    selection: 'IDs are selected AT T4/T5 time against the real 208-building OSM list (campus zones first for wave A) — selecting them now, unseen, would violate the no-untraceable-facts rule. v1 (23 frozen) is already committed; wave-A/T5 selections are a T4/T5-time act, not pre-frozen.',
     note: 'The design ticket graph counts 18 remaining buildings outside the slice, which subtracts 5 slice locations (incl. kulatak_plaza, a landmark — not a building). The honest T4 count is 19: the 4 slice buildings (ntk, fel, metro_dejvicka, dejvicka_kolej) are 4 of 23; 23 − 4 = 19 remaining.',
     provenance_rule: 'every addition carries source_tile + http(s) sources + art_notes; curated placement if no OSM coordinate exists (documented as curated, never invented)',
     addition_procedure: 'append the building row to BUILDING_SPEC in scripts/gen-world-contract.mjs, re-run the generator + checker (the generator IS the manifest); --wave mode is reserved for T4, not implemented',
@@ -1802,7 +1803,7 @@ function renderMarkdown(contract) {
   if (contract.npc_slice && contract.npc_slice.slots && contract.npc_slice.slots.length) {
     lines.push('### 4.2 NPC slice-1..N homeTile slots (B3)');
     lines.push('');
-    lines.push(`${contract.npc_slice.count} slots (2 per slice anchor), pairwise distinct, BFS-reachable from spawn, clear of building footprints/doorTiles, landmark footprints/doorTiles, the booth, the rival tile, and each other — see \`npc_slice\` in the JSON. Names are T4 content; ids are placeholder-only.`);
+    lines.push(`${contract.npc_slice.count} slots (2 per slice anchor), pairwise distinct, BFS-reachable from spawn, clear of building footprints/doorTiles, landmark footprints/doorTiles, the booth, the rival tile, and each other — see \`npc_slice\` in the JSON. Slice NPCs (the 10 slots) get names + dialogue in T3 (T3.5); the roster expansion toward ~20 gets names in T4. Ids here are placeholder-only.`);
     lines.push('');
     lines.push('| id | anchor | tile | zone | distance |');
     lines.push('|----|--------|------|------|----------|');
@@ -1952,9 +1953,11 @@ function renderMarkdown(contract) {
     lines.push('');
     lines.push('**Waves:**');
     lines.push('');
-    lines.push('| wave | ticket | scope | target |');
-    lines.push('|------|--------|-------|--------|');
-    for (const w of contract.expansion_registry.waves) lines.push(`| ${w.id} | ${w.ticket} | ${w.scope} | ${w.target} |`);
+    lines.push('| wave | ticket | scope | target | gate |');
+    lines.push('|------|--------|-------|--------|------|');
+    for (const w of contract.expansion_registry.waves) lines.push(`| ${w.id} | ${w.ticket} | ${w.scope} | ${w.target} | ${w.gate} |`);
+    lines.push('');
+    lines.push(`**Selection.** ${contract.expansion_registry.selection}`);
     lines.push('');
     lines.push(`**Note.** ${contract.expansion_registry.note}`);
     lines.push('');

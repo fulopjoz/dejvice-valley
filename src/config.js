@@ -1,8 +1,8 @@
-// Berkeley Valley — Core World Configuration & Palette Tokens (200x140 Mega-Expansion)
+// Dejvická Valley — Core World Configuration & Palette Tokens (160x112 contract canvas)
 
 export const TILE_SIZE = 16;
-export const MAP_W = 200;
-export const MAP_H = 140;
+export const MAP_W = 160;
+export const MAP_H = 112;
 export const WORLD_W = MAP_W * TILE_SIZE; // 3200
 export const WORLD_H = MAP_H * TILE_SIZE; // 2240
 export const DEFAULT_ZOOM = 3;

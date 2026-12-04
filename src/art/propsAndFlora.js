@@ -1503,6 +1503,80 @@ export function createPropsAndFloraBank() {
   const flowerBedSprite = bakeFlowerBed();
   const sproulBoothTiers = [bakeSproulBooth(1), bakeSproulBooth(2), bakeSproulBooth(3)];
   const skydeckSignSprite = bakeSkydeckSign();
+  function bakeBoothStall() {
+    // Kulaťák Launch Booth (2x1 stall) — red/cream striped canopy over a wood counter
+    const w = 34;
+    const h = 22;
+    const { canvas, ctx } = createPixelCanvas(w, h);
+    drawGroundShadow(ctx, 2, 17, 30, 4, 0.30);
+    // Striped canopy
+    for (let x = 0; x < w; x += 4) {
+      rect(ctx, x + 2, 3, 4, 6, (x / 4) % 2 === 0 ? PAL.awningRedMid : PAL.creamHi);
+    }
+    rect(ctx, 1, 2, w - 2, 1, PAL.outWarm);
+    // Canopy pole + counter
+    rect(ctx, 4, 9, 2, 10, PAL.outWood);
+    rect(ctx, w - 6, 9, 2, 10, PAL.outWood);
+    box(ctx, 2, 12, w - 4, 6, PAL.woodMid, PAL.outWood);
+    rect(ctx, 3, 13, w - 6, 2, PAL.woodLight);
+    return { canvas, w, h, anchorX: w >> 1, anchorY: h - 3 };
+  }
+
+  function bakeTramStop() {
+    // 1x1 transit stop post with roof + sign
+    const w = 16;
+    const h = 28;
+    const { canvas, ctx } = createPixelCanvas(w, h);
+    drawGroundShadow(ctx, 5, 24, 6, 3, 0.30);
+    rect(ctx, 7, 8, 2, 16, PAL.graniteDark);
+    rect(ctx, 6, 8, 4, 2, PAL.outStone);
+    // Flat roof + sign
+    box(ctx, 3, 2, 10, 5, PAL.slateMid, PAL.outSlate);
+    rect(ctx, 4, 3, 8, 1, PAL.slateHi);
+    rect(ctx, 6, 12, 4, 4, '#ffe182');
+    return { canvas, w, h, anchorX: 8, anchorY: h - 3 };
+  }
+
+  function bakeClubBunting() {
+    // 1x1 club bunting: pole + hanging pennant row (Sincoolka)
+    const w = 22;
+    const h = 20;
+    const { canvas, ctx } = createPixelCanvas(w, h);
+    drawGroundShadow(ctx, 9, 17, 4, 2, 0.28);
+    rect(ctx, 10, 3, 2, 15, PAL.outWood);
+    rect(ctx, 2, 3, 18, 1, PAL.outWarm);
+    const colors = [PAL.awningRedHi, PAL.creamHi, '#4a78a8', PAL.poppyMid];
+    for (let i = 0; i < 4; i++) {
+      const px0 = 3 + i * 4;
+      ctx.fillStyle = colors[i];
+      ctx.beginPath();
+      ctx.moveTo(px0, 4);
+      ctx.lineTo(px0 + 3, 4);
+      ctx.lineTo(px0 + 1.5, 10);
+      ctx.closePath();
+      ctx.fill();
+    }
+    return { canvas, w, h, anchorX: 11, anchorY: h - 2 };
+  }
+
+  function bakeParkMarker() {
+    // 1x1 park marker: small blossom/oak tree
+    const w = 18;
+    const h = 24;
+    const { canvas, ctx } = createPixelCanvas(w, h);
+    drawGroundShadow(ctx, 6, 20, 6, 3, 0.28);
+    rect(ctx, 8, 13, 2, 8, PAL.woodDark);
+    pixelEllipse(ctx, 9, 7, 6, 5, PAL.outLeaf);
+    pixelEllipse(ctx, 9, 7, 5, 4, PAL.grassMid);
+    pixelEllipse(ctx, 8, 6, 2.6, 2, PAL.grassLight);
+    return { canvas, w, h, anchorX: 9, anchorY: h - 4 };
+  }
+
+  const boothSprite = bakeBoothStall();
+  const tramStopSprite = bakeTramStop();
+  const clubBuntingSprite = bakeClubBunting();
+  const parkMarkerSprite = bakeParkMarker();
+
 
   const props = {
     uc_seal: [bakeUcSeal()],
@@ -1536,6 +1610,14 @@ export function createPropsAndFloraBank() {
     flowers: [bakePoppyPatch(0), bakePoppyPatch(1), bakePoppyPatch(2)],
     bike_rack: [bakeBikeRack()],
     signpost: [bakeSignpost()],
+    kulatak_booth: [boothSprite],
+    tram_stop: [tramStopSprite],
+    tram_stop_dejvicka: [tramStopSprite],
+    tram_stop_thakurova: [tramStopSprite],
+    sincoolka_club: [clubBuntingSprite],
+    park_marker: [parkMarkerSprite],
+    park_letna: [parkMarkerSprite],
+    park_stromovka: [parkMarkerSprite],
     sign: [bakeSignpost()],
     fire_pit: [firePitSprite],
     firepit: [firePitSprite],

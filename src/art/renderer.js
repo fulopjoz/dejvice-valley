@@ -153,8 +153,10 @@ export function createRenderer(canvas, worldMap) {
     }
   }
 
-  // Index micro-landmarks (9 iconic UC Berkeley lore/scenic landmarks)
+  // Index slice landmarks (plaza, booths, tram stops, parks)
   for (const lm of worldMap.landmarks || []) {
+    // Turf/plaza landmarks are walkable surface — no sprite, no light points.
+    if (lm.kind === 'plaza' || lm.kind === 'props') continue;
     const resolved = floraBank.getProp(lm.id, 0);
     const sprite = resolved.sprite;
     const cx = (lm.tx + (lm.w || 1) * 0.5) * T;

@@ -24,6 +24,7 @@ import { CAMPUS_CORE_BUILDERS } from './buildings/campusCore.js';
 import { CAMPUS_OUTER_BUILDERS } from './buildings/campusOuter.js';
 import { DOWNTOWN_BUILDERS } from './buildings/downtownShops.js';
 import { SOUTHSIDE_DORM_BUILDERS } from './buildings/southsideAndDorms.js';
+import { DEJVICE_SLICE_BUILDERS } from './buildings/dejviceSlice.js';
 
 function bakeFallbackBuilding(b) {
   const g = makeBuildingCanvases(b, 24, 8, 6);
@@ -43,6 +44,7 @@ export const BUILDING_BUILDERS = {
   ...CAMPUS_OUTER_BUILDERS,
   ...DOWNTOWN_BUILDERS,
   ...SOUTHSIDE_DORM_BUILDERS,
+  ...DEJVICE_SLICE_BUILDERS,
 };
 
 /**

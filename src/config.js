@@ -1,3 +1,5 @@
+import contract from '../docs/contract/world-contract.json' with { type: 'json' };
+
 // Dejvická Valley — Core World Configuration & Palette Tokens (160x112 contract canvas)
 
 export const TILE_SIZE = 16;
@@ -48,71 +50,17 @@ export const TILE_TYPES = {
   },
 };
 
-export const ZONES = {
-  gourmet_ghetto: {
-    id: 'gourmet_ghetto',
-    name: 'North Shattuck · Gourmet Ghetto',
-    subtitle: 'Chez Panisse · Cheese Board Collective · Cha Thai Tea',
-    bounds: { x1: 0, y1: 0, x2: 38, y2: 24 },
-    accentColor: '#d97a3a',
+export const ZONES = Object.fromEntries(contract.zones.map((z) => [
+  z.id,
+  {
+    id: z.id,
+    // display name (upstream English-bakes-at-config convention) + Czech official name (contract data)
+    name: z.name_en,
+    subtitle: z.name_cs,
+    bounds: { x1: z.bounds.x0, y1: z.bounds.y0, x2: z.bounds.x1, y2: z.bounds.y1 },
+    accentColor: '#e0a458', // cosmetic single accent for v1 (design choice, not contract data)
   },
-  downtown: {
-    id: 'downtown',
-    name: 'Downtown Berkeley',
-    subtitle: 'BART Plaza · BAMPFA · SkyDeck · Shattuck & University Ave',
-    bounds: { x1: 0, y1: 25, x2: 40, y2: 139 },
-    accentColor: '#e89b3c',
-  },
-  west_campus: {
-    id: 'west_campus',
-    name: 'West Crescent & Eucalyptus Grove',
-    subtitle: 'Strawberry Creek · VLSB · RSF · Zellerbach Hall',
-    bounds: { x1: 41, y1: 25, x2: 67, y2: 102 },
-    accentColor: '#4e9c6e',
-  },
-  northside: {
-    id: 'northside',
-    name: 'Northside & Engineering',
-    subtitle: 'Euclid Ave · Soda & Cory · Foothill · Founders’ Rock',
-    bounds: { x1: 39, y1: 0, x2: 165, y2: 24 },
-    accentColor: '#5b8fb9',
-  },
-  central_campus: {
-    id: 'central_campus',
-    name: 'Central Campus & Memorial Glade',
-    subtitle: 'Doe Library · Sather Tower · Evans · Dwinelle · Wheeler',
-    bounds: { x1: 68, y1: 25, x2: 144, y2: 90 },
-    accentColor: '#003262',
-  },
-  faculty_glade: {
-    id: 'faculty_glade',
-    name: 'Faculty Glade',
-    subtitle: 'Redwood Meadow · Strawberry Creek · Faculty Club · Hertz Hall',
-    bounds: { x1: 107, y1: 72, x2: 144, y2: 89 },
-    accentColor: '#3f7a49',
-  },
-  sproul: {
-    id: 'sproul',
-    name: 'Sather Gate & Sproul Plaza',
-    subtitle: 'Upper & Lower Sproul · Launch Booth · Ludwig’s Fountain',
-    bounds: { x1: 68, y1: 89, x2: 108, y2: 103 },
-    accentColor: '#FDB515',
-  },
-  east_hills: {
-    id: 'east_hills',
-    name: 'East Hillside, Athletics & Piedmont',
-    subtitle: 'Memorial Stadium · Greek Theatre · Bowles · I-House · Tennis · Soccer · Big “C”',
-    bounds: { x1: 145, y1: 18, x2: 199, y2: 139 },
-    accentColor: '#c95e3a',
-  },
-  southside: {
-    id: 'southside',
-    name: 'Southside — Telegraph, Durant & College',
-    subtitle: 'Top Dog · The Freehouse · Moe’s Books · Amoeba · Residence Halls',
-    bounds: { x1: 41, y1: 104, x2: 144, y2: 139 },
-    accentColor: '#b85a3a',
-  },
-};
+]));
 
 export const WEATHER_TYPES = ['sunny', 'fog', 'drizzle', 'golden'];
 

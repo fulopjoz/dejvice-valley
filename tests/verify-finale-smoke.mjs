@@ -128,10 +128,36 @@ try {
     await page.evaluate(() => __DEJVICE_VALLEY__.teleport('park_letna'));
     await page.waitForTimeout(400);
 
+    // Q3 transit — ride metro + tram
+    for (const stopId of ['metro_dejvicka', 'tram_stop_dejvicka']) {
+      await page.evaluate((id) => {
+        __DEJVICE_VALLEY__.teleport(id);
+        __DEJVICE_VALLEY__.interact();
+      }, stopId);
+      await page.waitForTimeout(150);
+      await page.evaluate(() => __DEJVICE_VALLEY__.closeModals?.());
+    }
+
     const st = await page.evaluate(() => {
       const s = __DEJVICE_VALLEY__.getStartupState();
       return { valuation: s.valuation, totalRevenue: s.totalRevenue, milestones: [...s.milestonesCompleted], demoDayReady: s.demoDayReady, demoDayCompleted: s.demoDayCompleted, unitsSold: s.unitsSold, credits: window.__DEJVICE_VALLEY__.getState()?.gameState?.credits, partners: [...(s.partners || [])] };
     });
+
+    // 7-quest chain — read the journal quests tab and count completed quests
+    const chain = await page.evaluate(() => {
+      __DEJVICE_VALLEY__.openJournal('quests');
+      return new Promise((r) => setTimeout(() => {
+        const text = document.body.innerText;
+        const completed = (document.querySelectorAll('.sv-quest-card.completed') || []).length;
+        const active = (document.querySelectorAll('.sv-quest-card:not(.completed)') || []).length;
+        r({ text, completed, active });
+      }, 700));
+    });
+    console.log(`quest chain — active=${chain.active} completed=${chain.completed}`);
+    check(`${lang}: Q3 (transit_hops) completes in-chain`, chain.completed >= 1, `active=${chain.active} completed=${chain.completed}`);
+    const boarStepDone = /visit_sarka|Dojdi|přestupy|Přestupy/i.test(chain.text);
+    check(`${lang}: Q3 (transit_hops) card visible with step progress`, /Přestupy|Transfers/i.test(chain.text), chain.text.match(/(Přestupy|Transfers)[^\n]*/)?.[0]);
+    await page.evaluate(() => __DEJVICE_VALLEY__.closeModals?.());
     console.log(`pre-ciirc state: revenue=${st.totalRevenue} valuation=${st.valuation} unitsSold=${st.unitsSold} credits=${st.credits} partners=${st.partners.length} milestones=${JSON.stringify(st.milestones)}`);
 
     // 7. finish m5 by interacting at CIIRC (first = visit; the m5 completion

@@ -723,6 +723,7 @@ export function handleWorldInteraction(target, gameState, player, audio) {
   if (
     contractKind === 'booth' ||
     contractKind === 'transit' ||
+    contractKind === 'tram_stop' ||
     contractKind === 'plaza' ||
     contractKind === 'club' ||
     contractKind === 'props' ||
@@ -736,7 +737,7 @@ export function handleWorldInteraction(target, gameState, player, audio) {
   ) {
     audio?.playClick?.();
     const questResult = checkQuestProgress(gameState, 'visit', { id });
-    if (contractKind === 'transit' || contractCategory === 'transit') {
+    if (contractKind === 'transit' || contractCategory === 'transit' || contractKind === 'tram_stop' || contractCategory === 'tram_stop') {
       // Transit station interaction — also fire the quest 'transit' event so the
       // transit_hops quest steps tick (metro_dejvicka → ride_metro, tram_stop_dejvicka → ride_tram).
       const transitQuest = checkQuestProgress(gameState, 'transit', { destId: id });

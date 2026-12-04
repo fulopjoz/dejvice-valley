@@ -706,23 +706,27 @@ export function createJournalAndDiplomaUI(container, worldMap, callbacks = {}) {
     `;
     containerEl.appendChild(rivalryBox);
 
-    // 2. Local Berkeley Shop Partners Strip
-    const partnerIds = Array.isArray(startup.partners) ? startup.partners : [];
-    const partnerHeader = document.createElement('div');
-    partnerHeader.style.display = 'flex';
-    partnerHeader.style.justifyContent = 'space-between';
-    partnerHeader.style.alignItems = 'center';
-    partnerHeader.innerHTML = `
-      <span class="sv-field-label">${escapeHtml(t('journal.partners.header').replace('{n}', partnerIds.length).replace('{total}', PARTNER_SHOP_IDS.length))}</span>
-      <span style="font-size:11.5px;color:var(--sv-ink-muted);">${escapeHtml(t('journal.partners.subtitle'))}</span>
-    `;
-    containerEl.appendChild(partnerHeader);
+    // 2. Local Shop Partners Strip — v1: hidden until T5 assigns the contract food buildings
+    //    (Berkeley-era PARTNER_SHOPS stay in startup.js as mechanics; display only is gated here,
+    //    same pattern as V1_VISIBLE_MILESTONES. T5 lands the 8 Dejvice food partners.)
+    const V1_SHOW_PARTNERS_STRIP = false;
+    if (V1_SHOW_PARTNERS_STRIP) {
+      const partnerIds = Array.isArray(startup.partners) ? startup.partners : [];
+      const partnerHeader = document.createElement('div');
+      partnerHeader.style.display = 'flex';
+      partnerHeader.style.justifyContent = 'space-between';
+      partnerHeader.style.alignItems = 'center';
+      partnerHeader.innerHTML = `
+        <span class="sv-field-label">${escapeHtml(t('journal.partners.header').replace('{n}', partnerIds.length).replace('{total}', PARTNER_SHOP_IDS.length))}</span>
+        <span style="font-size:11.5px;color:var(--sv-ink-muted);">${escapeHtml(t('journal.partners.subtitle'))}</span>
+      `;
+      containerEl.appendChild(partnerHeader);
 
-    const partnersStrip = document.createElement('div');
-    partnersStrip.className = 'sv-partners-strip';
-    for (const sid of PARTNER_SHOP_IDS) {
-      const shop = PARTNER_SHOPS[sid];
-      if (!shop) continue;
+      const partnersStrip = document.createElement('div');
+      partnersStrip.className = 'sv-partners-strip';
+      for (const sid of PARTNER_SHOP_IDS) {
+        const shop = PARTNER_SHOPS[sid];
+        if (!shop) continue;
       const won = partnerIds.includes(sid);
       const pill = document.createElement('div');
       pill.className = `sv-partner-pill${won ? ' won' : ''}`;
@@ -750,8 +754,9 @@ export function createJournalAndDiplomaUI(container, worldMap, callbacks = {}) {
       pill.appendChild(iconWrap);
       pill.appendChild(textEl);
       partnersStrip.appendChild(pill);
+      }
+      containerEl.appendChild(partnersStrip);
     }
-    containerEl.appendChild(partnersStrip);
 
     // 3. Five Storyline Milestones (Community Center Bundle Aesthetic)
     const msTitle = document.createElement('div');

@@ -43,7 +43,7 @@ Parks (letna, stromovka) are zone flavor — ground/decor layers + wildlife, no 
 
 ## 3. Building Registry
 
-All 23 buildings are placed by the generator (greedy + worst-offender local search over the 13 invariants; deterministic; two deterministic starts — least-constrained-first and largest-footprint-first — keeping the lowest total-conflict assignment). Sizes are game-scale, not literal meters.
+All 23 buildings are placed by the generator (greedy + worst-offender local search over the 14 invariants; deterministic; two deterministic starts — least-constrained-first and largest-footprint-first — keeping the lowest total-conflict assignment). Sizes are game-scale, not literal meters.
 
 **Two-tier displacement policy.** Buildings are assigned a hard cap by zone class — campus zones (`technicka`, `thakurova`, `rektorat`, `vitezne_namesti`, `podbaba`) ≤ **14** tiles; edge zones (`evropska`, `letna_edge`, `sarka_edge`) ≤ **6** tiles. Soft target ≤6 stays documented as the preferred outcome. `displacement` is the Manhattan distance from the building's `source_tile` anchor to the **nearest tile of the placed footprint** (0 if the anchor is inside the footprint) — not to the footprint center. Each building carries `displacement_class`: `tight` (≤6) | `compressed` (7–14) | `over-cap` (>cap; never emitted — the validator fails instead).
 
@@ -107,18 +107,45 @@ All 23 buildings are placed by the generator (greedy + worst-offender local sear
 
 ## 4. Micro-landmarks
 
-| id | kind | tile | w x h | note |
-|----|------|------|-------|------|
-| kulatak_plaza | plaza | [77,82] | 6 x 6 | Rounded plaza — the Sproul analog: crowds + player startup launch booth + rival slot. OSM centroid tile [77,83]; ring constructed explicitly (OSM polyline is noise-level). |
-| kulatak_booth | booth | [79,87] | 2 x 1 | Player startup launch booth (upgradable Tier 1→2→3) — on the plaza south edge (on the plaza footprint; documented). Rival startup-bro slot (name TBD T5). |
-| tram_stop_dejvicka | tram_stop | [76,77] | 1 x 1 | Tram stop at Kulaťák (DPP stop at the roundabout). Lines 8/18/20/26 (+ night 91, flavor). CURATED placement: no coordinate in the T1 extract (stops are generated in the generator, not read off the OSM layer) — source_tile null. |
-| tram_stop_thakurova | tram_stop | [55,80] | 1 x 1 | Tram stop in the Thákurova-area block (near the FIT faculty page list). Lines 8/26 (per T1). CURATED placement: no coordinate in the T1 extract (stops are generated in the generator, not read off the OSM layer) — source_tile null. |
-| sincoolka_club | club | [46,68] | 1 x 1 | Sincoolka — dorm interaction: dialogue flavor for the Dejvická kolej dorm; no interior station in v1. |
-| sportoviste_sinkuleho | props | [52,69] | 3 x 2 | Multi-purpose sports court behind Sinkuleho kolej (per SUZ) — props-level ground feature. |
-| park_letna | park | [132,97] | 1 x 1 | Park flavor — ground/decor layer, no footprint (not in invariant checks). |
-| park_stromovka | park | [139,50] | 1 x 1 | Park flavor — ground/decor layer, no footprint (not in invariant checks). |
+| id | kind | tile | w x h | doorTile | solid | walkable | interaction | note |
+|----|------|------|-------|----------|-------|----------|------------|------|
+| kulatak_plaza | plaza | [77,82] | 6 x 6 | [83,85] | false | true | plaza | Rounded plaza — the Sproul analog: crowds + player startup launch booth + rival slot. OSM centroid tile [77,83]; ring constructed explicitly (OSM polyline is noise-level). |
+| kulatak_booth | booth | [79,87] | 2 x 1 | [80,86] | true | false | booth | Player startup launch booth (upgradable Tier 1→2→3) — on the plaza south edge (on the plaza footprint; documented). Rival startup-bro slot (name TBD T5). |
+| tram_stop_dejvicka | tram_stop | [76,77] | 1 x 1 | [76,76] | false | true | transit | Tram stop at Kulaťák (DPP stop at the roundabout). Lines 8/18/20/26 (+ night 91, flavor). CURATED placement: no coordinate in the T1 extract (stops are generated in the generator, not read off the OSM layer) — source_tile null. |
+| tram_stop_thakurova | tram_stop | [55,80] | 1 x 1 | [55,79] | false | true | transit | Tram stop in the Thákurova-area block (near the FIT faculty page list). Lines 8/26 (per T1). CURATED placement: no coordinate in the T1 extract (stops are generated in the generator, not read off the OSM layer) — source_tile null. |
+| sincoolka_club | club | [46,68] | 1 x 1 | [52,70] | false | true | club | Sincoolka — dorm interaction: dialogue flavor for the Dejvická kolej dorm; no interior station in v1. |
+| sportoviste_sinkuleho | props | [52,69] | 3 x 2 | [55,70] | false | true | props | Multi-purpose sports court behind Sinkuleho kolej (per SUZ) — props-level ground feature. |
+| park_letna | park | [132,97] | 1 x 1 | — | false | true | park_marker | Park flavor — ground/decor layer, no footprint (not in invariant checks). |
+| park_stromovka | park | [139,50] | 1 x 1 | — | false | true | park_marker | Park flavor — ground/decor layer, no footprint (not in invariant checks). |
 
 Tram stops are generator-synthesized (the T1 extract records the 10 tram line relations but no stop coordinates) — both stops carry `source_tile: null` + explicit `sources` (DPP accessibility page, FIT page, the T1 extract) and curated-placement notes.
+
+`doorTile` semantics: nearest BFS-reachable ring tile outside the footprint, outside every building footprint, outside every other landmark footprint, not on the rival tile, pairwise distinct among landmarks (club = shared dorm entry with `dejvicka_kolej`, by design); park markers have **no** doorTile (point markers, ground/decor layer). `solid`/`walkable` per kind: booth is a stall (solid, not walkable); plaza is a ground space (walkable); tram stops/club/props are non-solid ground features; parks are non-solid markers. `interaction.kind` ∈ `plaza` | `booth` | `transit` | `club` | `props` | `park_marker`.
+
+### 4.1 TRANSIT_DESTINATIONS (B3)
+
+| id | kind | destination | tile | notes |
+|----|------|-------------|------|-------|
+| metro_dejvicka | metro | kulatak_plaza | [77,82] | Metro Dejvická (line A) — fast-travel node beneath the Kulaťák plaza; the through-destination is the plaza. |
+| tram_stop_dejvicka | tram | tram_stop_thakurova | [55,80] | Flavor hop along Evropská (lines 8/18/20/26) — Zastávka Dejvická ↔ Zastávka Thákurova. |
+| tram_stop_thakurova | tram | tram_stop_dejvicka | [76,77] | Flavor hop along Evropská (lines 8/26) — Zastávka Thákurova ↔ Zastávka Dejvická. |
+
+### 4.2 NPC slice-1..N homeTile slots (B3)
+
+10 slots (2 per slice anchor), pairwise distinct, BFS-reachable from spawn, clear of building footprints/doorTiles, landmark footprints/doorTiles, the booth, the rival tile, and each other — see `npc_slice` in the JSON. Names are T4 content; ids are placeholder-only.
+
+| id | anchor | tile | zone | distance |
+|----|--------|------|------|----------|
+| npc_slice_1 | metro_dejvicka | [71,76] | technicka | 1 |
+| npc_slice_2 | metro_dejvicka | [70,76] | technicka | 2 |
+| npc_slice_3 | kulatak_plaza | [80,88] | vitezne_namesti | 3 |
+| npc_slice_4 | kulatak_plaza | [80,81] | vitezne_namesti | 4 |
+| npc_slice_5 | ntk | [58,64] | technicka | 1 |
+| npc_slice_6 | ntk | [60,64] | technicka | 1 |
+| npc_slice_7 | fel | [66,68] | technicka | 1 |
+| npc_slice_8 | fel | [65,69] | technicka | 1 |
+| npc_slice_9 | dejvicka_kolej | [52,73] | thakurova | 3 |
+| npc_slice_10 | dejvicka_kolej | [55,69] | thakurova | 4 |
 
 ---
 
@@ -173,19 +200,24 @@ The generator emits 8 base corridors — six roads (median-per-cell coverage, si
 
 - Grid `22×16` (same as upstream).
 - Station ids (verbatim, identical coordinates/tiers to Berkeley Valley): `studio_exit`, `studio_bed`, `station_milestone_board`, `bench_0..8`, `station_3d_printer`, `station_packaging`, `station_sweep_bell` (15 stations in total).
-| id | name_cs | name_en | entry | unlock | visible_stations |
-|----|---------|---------|-------|--------|------------------|
-| tier_1 | Studentský pokoj | Cozy Dorm Desk | dejvicka_kolej | 1 | studio_exit, studio_bed, station_milestone_board, bench_0, bench_1, bench_2, station_3d_printer, station_packaging, station_sweep_bell |
-| tier_2 | Polytechnická dílna | Polytechnic Workshop Studio | ntk | 2 | bench_3, bench_4, bench_5 |
-| tier_3 | Vector Space HQ | Vector Space HQ | ntk | 3 | bench_6, bench_7, bench_8 |
 
-(JSON field names: `id`, `name_cs`/`name_en`, `entry`, `unlock` — `entry` is the building id through which the tier is entered, `unlock` is the tier number. No invented station ids.)
+**Cumulative visibility (B2).** Tier N shows ALL stations of tiers ≤ N (tier 1 = 9, tier 2 = 12, tier 3 = 15) — `visible_stations` is the cumulative set at that tier; `new_stations` is the tier's own additions. Every station carries `solid` (static, from the station definition — `studio_exit` and `station_milestone_board` are walkable, the rest are solid). Every tier carries the upstream spawn/exit tile pair (`spawnTile {x:11, y:13, dir:'up'}`, `exitTile {x:11, y:14}`) — identical across tiers.
+
+| id | name_cs | name_en | entry | unlock | visible_stations (cumulative) | new_stations | spawnTile | exitTile |
+|----|---------|---------|-------|--------|-------------------------------|--------------|----------|----------|
+| tier_1 | Studentský pokoj | Cozy Dorm Desk | dejvicka_kolej | 1 | studio_exit, studio_bed, station_milestone_board, bench_0, bench_1, bench_2, station_3d_printer, station_packaging, station_sweep_bell | studio_exit, studio_bed, station_milestone_board, bench_0, bench_1, bench_2, station_3d_printer, station_packaging, station_sweep_bell | {x:11, y:13, dir:'up'} | {x:11, y:14} |
+| tier_2 | Polytechnická dílna | Polytechnic Workshop Studio | ntk | 2 | studio_exit, studio_bed, station_milestone_board, bench_0, bench_1, bench_2, station_3d_printer, station_packaging, station_sweep_bell, bench_3, bench_4, bench_5 | bench_3, bench_4, bench_5 | {x:11, y:13, dir:'up'} | {x:11, y:14} |
+| tier_3 | Vector Space HQ | Vector Space HQ | ntk | 3 | studio_exit, studio_bed, station_milestone_board, bench_0, bench_1, bench_2, station_3d_printer, station_packaging, station_sweep_bell, bench_3, bench_4, bench_5, bench_6, bench_7, bench_8 | bench_6, bench_7, bench_8 | {x:11, y:13, dir:'up'} | {x:11, y:14} |
+
+**Per-station solidity.** `studio_exit` (walkable exit) and `station_milestone_board` (walkable board) are solid: false; every other station is solid: true (uniform for all tiers — every visible station is already unlocked under the cumulative rule).
+
+**API surface (unchanged from upstream §6.2).** The per-tier API is `createStudioInterior(tier=1)` — grid 22×16, `tileSize 16`, `stationCount` 15, `stations` as `{id, kind, tile, w, h, entry, solid, unlock Tier, slotIndex, stationKind}`. Coordinates/types verbatim; only the new `solid`/`new_stations` fields and cumulative `visible_stations` semantics are Dejvice additions. No invented station ids.
 
 ---
 
 ## 7. Invariants (the check script contract)
 
-`scripts/check-world-contract.mjs` enforces **13 invariants** (exit 1 with violation list on any failure):
+`scripts/check-world-contract.mjs` enforces **14 invariants** (exit 1 with violation list on any failure):
 
 1. All footprints in bounds with ≥2-tile margin.
 2. Zero footprint overlap AND ≥1 tile gap between buildings.
@@ -200,10 +232,11 @@ The generator emits 8 base corridors — six roads (median-per-cell coverage, si
 11. Every corridor point is an integer and every segment is axis-aligned (all corridor kinds).
 12. BFS from the spawn tile reaches every building doorTile AND the booth tile (roads are rasterized 2-wide, tram/paths 1-wide; plaza + booth are walkable).
 13. Topology order: placed-center signs of non-coincident source anchors must match the source deltas — except pairs documented in `topology_exceptions` (29 documented; 0 undocumented violations).
+14. Landmark doorTiles: present for every landmark except park markers (point markers, no footprint, no door). Present doorTiles are in-bounds, outside every building footprint, BFS-reachable from spawn, pairwise distinct among landmarks (club = shared building door, documented). NPC slots (`npc_slice`): pairwise distinct, BFS-reachable, clear of building footprints, building doorTiles, landmark footprints, landmark doorTiles, the booth, the rival tile, and each other.
 
 ### Known deviations
 
-**None at this commit.** `node scripts/gen-world-contract.mjs` and `node scripts/check-world-contract.mjs` both exit 0 (13/13 invariants pass); 0 gap violations, 0 doorSide mismatches, 0 corridor-reach violations, 0 BFS-connectivity violations.
+**None at this commit.** `node scripts/gen-world-contract.mjs` and `node scripts/check-world-contract.mjs` both exit 0 (14/14 invariants pass); 0 gap violations, 0 doorSide mismatches, 0 corridor-reach violations, 0 BFS-connectivity violations.
 
 **i18n rule** (T3+): every display name consumed via the `t()` keys in T3 with cs/en parity.
 
@@ -225,36 +258,81 @@ Divoká Šárka (the wild-boar ridge beyond the letna edge) is an **off-map, nar
 
 ## 9. Topology Exceptions (documented)
 
-29 pair(s) could not be placed while preserving the source direction; each is documented here:
+29 pair(s) could not be placed while preserving the source direction; each is documented here with a class and an honest reason.
 
-| pair | source dx,dy | outcome dx,dy | reason |
-|------|--------------|--------------|--------|
-| ntk ↔ fs | -2,-3 | -10,0 | no topology-preserving candidate survived placement; documented exception |
-| ntk ↔ menza_studentsky_dum | 6,8 | -5,7 | no topology-preserving candidate survived placement; documented exception |
-| fel ↔ fs | 4,3 | 0,7 | no topology-preserving candidate survived placement; documented exception |
-| fel ↔ rektorat | -5,3 | -10,-2 | no topology-preserving candidate survived placement; documented exception |
-| fel ↔ hotel_international | -2,30 | 2,26 | no topology-preserving candidate survived placement; documented exception |
-| fel ↔ cafe_prostoru | 6,6 | 9,0 | no topology-preserving candidate survived placement; documented exception |
-| fs ↔ ciirc | -8,2 | -15,-2 | no topology-preserving candidate survived placement; documented exception |
-| fs ↔ hotel_international | -6,27 | 2,19 | no topology-preserving candidate survived placement; documented exception |
-| fs ↔ technicka_menza | -8,3 | -7,-1 | no topology-preserving candidate survived placement; documented exception |
-| fs ↔ cafe_prostoru | 2,3 | 9,-7 | no topology-preserving candidate survived placement; documented exception |
-| fsv ↔ menza_studentsky_dum | 1,5 | -17,6 | no topology-preserving candidate survived placement; documented exception |
-| fsv ↔ bistro_muvs | 8,-16 | 0,-24 | no topology-preserving candidate survived placement; documented exception |
-| fit ↔ vscht | 1,-18 | -2,-20 | no topology-preserving candidate survived placement; documented exception |
-| fit ↔ menza_studentsky_dum | 3,3 | -8,0 | no topology-preserving candidate survived placement; documented exception |
-| vscht ↔ sinkuleho_kolej | -2,2 | 1,-8 | no topology-preserving candidate survived placement; documented exception |
-| vscht ↔ menza_studentsky_dum | 2,21 | -6,20 | no topology-preserving candidate survived placement; documented exception |
-| rektorat ↔ ciirc | 1,2 | -5,7 | no topology-preserving candidate survived placement; documented exception |
-| ciirc ↔ bubeneska_kolej | -9,8 | 2,10 | no topology-preserving candidate survived placement; documented exception |
-| ciirc ↔ cafe_prostoru | 10,1 | 24,-5 | no topology-preserving candidate survived placement; documented exception |
-| dejvicka_kolej ↔ bistro_muvs | 6,-4 | -1,-13 | no topology-preserving candidate survived placement; documented exception |
-| sinkuleho_kolej ↔ masarykova_kolej | 9,-2 | 12,4 | no topology-preserving candidate survived placement; documented exception |
-| sinkuleho_kolej ↔ metro_dejvicka | -8,-5 | -13,2 | no topology-preserving candidate survived placement; documented exception |
-| sinkuleho_kolej ↔ menza_studentsky_dum | 4,19 | -7,28 | no topology-preserving candidate survived placement; documented exception |
-| masarykova_kolej ↔ bistro_muvs | 2,0 | -2,-6 | no topology-preserving candidate survived placement; documented exception |
-| bubeneska_kolej ↔ menza_studentsky_dum | 25,1 | 18,-1 | no topology-preserving candidate survived placement; documented exception |
-| metro_dejvicka ↔ hotel_international | -2,40 | 3,38 | no topology-preserving candidate survived placement; documented exception |
-| metro_dejvicka ↔ bistro_muvs | 19,3 | 23,-4 | no topology-preserving candidate survived placement; documented exception |
-| menza_studentsky_dum ↔ cafe_prostoru | -6,-8 | 4,-14 | no topology-preserving candidate survived placement; documented exception |
-| menza_studentsky_dum ↔ utvs_pod_juliskou | -7,22 | 0,21 | no topology-preserving candidate survived placement; documented exception |
+| pair | class | violated axes | source sep | outcome dx,dy | reason |
+|------|-------|----------------|------------|--------------|--------|
+| ntk ↔ fs | noise | dy | 3 | -10,0 | anchor jitter on the flipped axis (source separation <= 3 tiles; centroid-of-different-shapes noise) |
+| ntk ↔ menza_studentsky_dum | material | dx | 6 | -5,7 | placement retained the lowest-conflict candidate; final-assignment diagnosis: 206 of 329 gap-clean candidates preserve the source direction for ntk, 8 of 126 for menza_studentsky_dum |
+| fel ↔ fs | material | dx | 4 | 0,7 | placement retained the lowest-conflict candidate; final-assignment diagnosis: 82 of 264 gap-clean candidates preserve the source direction for fel, 125 of 290 for fs |
+| fel ↔ rektorat | noise | dy | 3 | -10,-2 | anchor jitter on the flipped axis (source separation <= 3 tiles; centroid-of-different-shapes noise) |
+| fel ↔ hotel_international | noise | dx | 2 | 2,26 | anchor jitter on the flipped axis (source separation <= 3 tiles; centroid-of-different-shapes noise) |
+| fel ↔ cafe_prostoru | material | dy | 6 | 9,0 | placement retained the lowest-conflict candidate; final-assignment diagnosis: 151 of 340 gap-clean candidates preserve the source direction for fel, 180 of 312 for cafe_prostoru |
+| fs ↔ ciirc | noise | dy | 2 | -15,-2 | anchor jitter on the flipped axis (source separation <= 3 tiles; centroid-of-different-shapes noise) |
+| fs ↔ hotel_international | material | dx | 6 | 2,19 | placement retained the lowest-conflict candidate; final-assignment diagnosis: 258 of 459 gap-clean candidates preserve the source direction for fs, 314 of 494 for hotel_international |
+| fs ↔ technicka_menza | noise | dy | 3 | -7,-1 | anchor jitter on the flipped axis (source separation <= 3 tiles; centroid-of-different-shapes noise) |
+| fs ↔ cafe_prostoru | noise | dy | 3 | 9,-7 | anchor jitter on the flipped axis (source separation <= 3 tiles; centroid-of-different-shapes noise) |
+| fsv ↔ menza_studentsky_dum | noise | dx | 1 | -17,6 | anchor jitter on the flipped axis (source separation <= 3 tiles; centroid-of-different-shapes noise) |
+| fsv ↔ bistro_muvs | material | dx | 8 | 0,-24 | placement retained the lowest-conflict candidate; final-assignment diagnosis: 249 of 339 gap-clean candidates preserve the source direction for fsv, 147 of 369 for bistro_muvs |
+| fit ↔ vscht | noise | dx | 1 | -2,-20 | anchor jitter on the flipped axis (source separation <= 3 tiles; centroid-of-different-shapes noise) |
+| fit ↔ menza_studentsky_dum | noise | dx,dy | 3 | -8,0 | anchor jitter on the flipped axis (source separation <= 3 tiles; centroid-of-different-shapes noise) |
+| vscht ↔ sinkuleho_kolej | noise | dx,dy | 2 | 1,-8 | anchor jitter on the flipped axis (source separation <= 3 tiles; centroid-of-different-shapes noise) |
+| vscht ↔ menza_studentsky_dum | noise | dx | 2 | -6,20 | anchor jitter on the flipped axis (source separation <= 3 tiles; centroid-of-different-shapes noise) |
+| rektorat ↔ ciirc | noise | dx | 1 | -5,7 | anchor jitter on the flipped axis (source separation <= 3 tiles; centroid-of-different-shapes noise) |
+| ciirc ↔ bubeneska_kolej | material | dx | 9 | 2,10 | placement retained the lowest-conflict candidate; final-assignment diagnosis: 136 of 211 gap-clean candidates preserve the source direction for ciirc, 78 of 192 for bubeneska_kolej |
+| ciirc ↔ cafe_prostoru | noise | dy | 1 | 24,-5 | anchor jitter on the flipped axis (source separation <= 3 tiles; centroid-of-different-shapes noise) |
+| dejvicka_kolej ↔ bistro_muvs | material | dx | 6 | -1,-13 | placement retained the lowest-conflict candidate; final-assignment diagnosis: 212 of 340 gap-clean candidates preserve the source direction for dejvicka_kolej, 65 of 263 for bistro_muvs |
+| sinkuleho_kolej ↔ masarykova_kolej | noise | dy | 2 | 12,4 | anchor jitter on the flipped axis (source separation <= 3 tiles; centroid-of-different-shapes noise) |
+| sinkuleho_kolej ↔ metro_dejvicka | material | dy | 5 | -13,2 | placement retained the lowest-conflict candidate; final-assignment diagnosis: 188 of 284 gap-clean candidates preserve the source direction for sinkuleho_kolej, 133 of 195 for metro_dejvicka |
+| sinkuleho_kolej ↔ menza_studentsky_dum | material | dx | 4 | -7,28 | no gap-clean topology-preserving candidate for sinkuleho_kolej survives zone containment ('thakurova' x40..58, y48..84) + 1-tile gap (invariant-2) + displacement cap <= 14; no gap-clean topology-preserving candidate for menza_studentsky_dum survives zone containment ('technicka' x56..80, y48..76) + 1-tile gap (invariant-2) + displacement cap <= 14; placement retained the lowest-conflict gap-clean candidate |
+| masarykova_kolej ↔ bistro_muvs | noise | dx | 2 | -2,-6 | anchor jitter on the flipped axis (source separation <= 3 tiles; centroid-of-different-shapes noise) |
+| bubeneska_kolej ↔ menza_studentsky_dum | noise | dy | 1 | 18,-1 | anchor jitter on the flipped axis (source separation <= 3 tiles; centroid-of-different-shapes noise) |
+| metro_dejvicka ↔ hotel_international | noise | dx | 2 | 3,38 | anchor jitter on the flipped axis (source separation <= 3 tiles; centroid-of-different-shapes noise) |
+| metro_dejvicka ↔ bistro_muvs | noise | dy | 3 | 23,-4 | anchor jitter on the flipped axis (source separation <= 3 tiles; centroid-of-different-shapes noise) |
+| menza_studentsky_dum ↔ cafe_prostoru | material | dx | 6 | 4,-14 | placement retained the lowest-conflict candidate; final-assignment diagnosis: 36 of 191 gap-clean candidates preserve the source direction for menza_studentsky_dum, 131 of 320 for cafe_prostoru |
+| menza_studentsky_dum ↔ utvs_pod_juliskou | material | dx | 7 | 0,21 | placement retained the lowest-conflict candidate; final-assignment diagnosis: 144 of 263 gap-clean candidates preserve the source direction for menza_studentsky_dum, 240 of 255 for utvs_pod_juliskou |
+
+**Summary (B6).** 29 exception(s): 18 `noise` (source separation ≤ 3 tiles on the flipped axis; anchor jitter / centroid-of-different-shapes noise — no named binding constraint) and 11 `material` (source separation > 3 tiles on the flipped axis — the documented zone-containment + 1-tile-gap + displacement-cap constraint is the binding one).
+
+**Slice-order preservation (B6).** Slice-anchor order is preserved: every pair of slice anchors (metro_dejvicka, kulatak_plaza, ntk, fel, dejvicka_kolej) preserved the source direction — 10/10 pairs — verified against the placed contract (same comparison as invariant-13); nothing was hardcoded.
+
+---
+
+## 10. Upstream Parity (B1)
+
+B1 — parity table against Berkeley Valley CONTRACT.md; statuses: unchanged | concrete | interface-unchanged
+
+| area | status | note |
+|------|--------|------|
+| Config exports | unchanged | game-code values unchanged; the contract records zone bounds + first-match order, not numeric tiers |
+| createWorldMap() arrays + helpers | unchanged | water = EMPTY in v1 (no creek), creekPoints = [], fountains deferred; collision/elevation unchanged; roofAnchors/isBuildingTile/isLowObstacle/getNearestRoofAnchor unchanged (anchors from Dejvice footprints) |
+| Module interfaces | unchanged | renderer/player/npcSystem/wildlife/state/interactions/quests/soundEngine/UI unchanged; BERKELEY_ROSTER → DEJVICE_ROSTER (roster content T4, interface unchanged) |
+| Startup engine | concrete | MAJORS {haas, engineering, met} → {fit, fel, hybrid} (concrete); QUALITY_TIERS 1/1.25/1.5/2.0× unchanged; REFINERY_STATIONS printer+packaging unchanged; BLUEPRINTS (8) + MILESTONES (5) + PARTNER_SHOPS (6) → feature keys reserved T5 |
+| Studio interior | unchanged | API/grid/stations unchanged; cumulative visible_stations + spawnTile/exitTile semantics added (see §6) |
+| Studio renderer + UI | unchanged | createStudioRenderer + callback signatures + Stardew Startup UI unchanged |
+| QA hooks | unchanged | window.__DEJVICE_VALLEY__ — startGame/enterStudio/exitStudio/setHqTier/openMilestoneBoard/triggerStoryBeat/etc. unchanged signatures |
+| Roof anchors | unchanged | worldMap.roofAnchors/isBuildingTile/isLowObstacle/getNearestRoofAnchor unchanged |
+| Mobility | unchanged | 6 modes kept; glider flavor → "CIIRC rooftop glide" |
+| Skills / pitches | interface-unchanged | gameState.startup extended fields unchanged; skill tree/pitches content T7 |
+| Concrete tiles | concrete | CTF Blue = Kulaťák plaza [77,82] (6×6 footprint); CTF Gold = NTK forecourt (ntk doorTile [59,64]); tennis = kotlarka door [40,55]; soccer = utvs_pod_juliskou door [65,36]; finals_week = NTK door [59,64]; big_game = park_stromovka [139,50] (campus lawn) |
+
+---
+
+## 11. Expansion Registry (B4)
+
+B4 — v1 = the 23 T1-verified buildings frozen by this contract; waves A/B grow toward the 208-building list (design target ~30–40)
+
+**v1 (frozen, 23 ids):** bistro_muvs, bubeneska_kolej, cafe_prostoru, ciirc, dejvicka_kolej, fel, fit, fs, fsv, hotel_international, kotlarka, letensky_zamecek, masarykova_kolej, menza_studentsky_dum, metro_dejvicka, ntk, rektorat, sinkuleho_kolej, slechtovka, technicka_menza, utvs_pod_juliskou, vozovna_stromovka, vscht
+
+**Waves:**
+
+| wave | ticket | scope | target |
+|------|--------|-------|--------|
+| wave_a | T4 | remaining T1-verified campus buildings outside the 4 slice buildings (23 − 4 = 19 ids; see note) | ~30–40 total |
+| wave_b | T5 | edges, food spots, rival arc, finale venues | ~30–40 total |
+
+**Note.** The design ticket graph counts 18 remaining buildings outside the slice, which subtracts 5 slice locations (incl. kulatak_plaza, a landmark — not a building). The honest T4 count is 19: the 4 slice buildings (ntk, fel, metro_dejvicka, dejvicka_kolej) are 4 of 23; 23 − 4 = 19 remaining.
+
+**Provenance rule.** every addition carries source_tile + http(s) sources + art_notes; curated placement if no OSM coordinate exists (documented as curated, never invented)
+
+**Addition procedure.** append the building row to BUILDING_SPEC in scripts/gen-world-contract.mjs, re-run the generator + checker (the generator IS the manifest); --wave mode is reserved for T4, not implemented

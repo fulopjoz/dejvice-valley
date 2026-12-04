@@ -258,6 +258,44 @@ function topologyPairViolation(bi, tile, assignment, bs) {
   return n;
 }
 
+// Material-pair diagnosis: for each side, count the gap-clean topology-preserving
+// candidates in the side's own candidate pool (zone containment + displacement cap)
+// measured against the OTHER side's final footprint. The zero-count side is the
+// binding constraint (documented in the reason). This is a post-hoc, final-assignment
+// diagnosis — it documents what the pair's placement actually left behind; it never
+// claims a placement-time routing fact that is not locally verifiable.
+function materialExceptionReason(bs, i, j, assignment, sdx, sdy) {
+  const rectOfAt = (tile, w, h) => ({ x0: tile[0], y0: tile[1], x1: tile[0] + w - 1, y1: tile[1] + h - 1 });
+  const sides = [];
+  for (const [bi, otherBi] of [[i, j], [j, i]]) {
+    const bb = bs[bi], other = bs[otherBi];
+    const rectOther = rectOfAt(assignment[otherBi], other.w, other.h);
+    const pool = candidatesFor(bb);
+    const gapCands = pool.filter((c) => gapOk(rectOfAt(c.tile, bb.w, bb.h), rectOther));
+    const preserve = gapCands.filter((c) => {
+      const cc = placedCenter(bb, c.tile);
+      // per-side source delta: from bb's perspective vs the other side
+      const dSource = bi === i ? [sdx, sdy] : [-sdx, -sdy];
+      const partnerCenter = bi === i ? placedCenter(bs[j], assignment[j]) : placedCenter(bs[i], assignment[i]);
+      const pdx = cc[0] - partnerCenter[0], pdy = cc[1] - partnerCenter[1];
+      return (dSource[0] === 0 || Math.sign(pdx) === Math.sign(dSource[0])) && (dSource[1] === 0 || Math.sign(pdy) === Math.sign(dSource[1]));
+    });
+    sides.push({ id: bb.id, zone: bb.zone, cap: capForZone(bb.zone), pool: pool.length, gapClean: gapCands.length, topoPreserve: preserve.length });
+  }
+  const parts = [];
+  for (const s of sides) {
+    if (s.topoPreserve === 0) {
+      const rz = ZONES.find((z) => z[0] === s.zone);
+      const rectStr = rz ? `x${rz[3]}..${rz[5]}, y${rz[4]}..${rz[6]}` : 'no zone';
+      parts.push(`no gap-clean topology-preserving candidate for ${s.id} survives zone containment ('${s.zone}' ${rectStr}) + 1-tile gap (invariant-2) + displacement cap <= ${s.cap}`);
+    }
+  }
+  if (parts.length) {
+    return parts.join('; ') + '; placement retained the lowest-conflict gap-clean candidate';
+  }
+  return `placement retained the lowest-conflict candidate; final-assignment diagnosis: ${sides[0].topoPreserve} of ${sides[0].gapClean} gap-clean candidates preserve the source direction for ${sides[0].id}, ${sides[1].topoPreserve} of ${sides[1].gapClean} for ${sides[1].id}`;
+}
+
 function topologyExceptionsFor(bs, assignment) {
   const exc = [];
   for (let i = 0; i < bs.length; i++) for (let j = i + 1; j < bs.length; j++) {
@@ -269,9 +307,23 @@ function topologyExceptionsFor(bs, assignment) {
     const violDx = sdx !== 0 && Math.sign(pdx) !== Math.sign(sdx);
     const violDy = sdy !== 0 && Math.sign(pdy) !== Math.sign(sdy);
     if (violDx || violDy) {
+      const violatedAxes = [];
+      if (violDx) violatedAxes.push('dx');
+      if (violDy) violatedAxes.push('dy');
+      const sourceSeparation = {};
+      for (const ax of violatedAxes) sourceSeparation[ax] = ax === 'dx' ? Math.abs(sdx) : Math.abs(sdy);
+      const maxSeparation = Math.max(...Object.values(sourceSeparation));
+      const cls = maxSeparation <= 3 ? 'noise' : 'material';
+      const reason = cls === 'noise'
+        ? `anchor jitter on the flipped axis (source separation <= 3 tiles; centroid-of-different-shapes noise)`
+        : materialExceptionReason(bs, i, j, assignment, sdx, sdy);
       exc.push({
         pair: [bs[i].id, bs[j].id],
-        reason: 'no topology-preserving candidate survived placement; documented exception',
+        class: cls,
+        violatedAxes,
+        sourceSeparation,
+        maxSeparation,
+        reason,
         source: { dx: sdx, dy: sdy },
         outcome: { dx: pdx, dy: pdy },
       });
@@ -641,6 +693,244 @@ function buildPathStubs(bs, corridors, plazaRect, doors) {
   return stubs;
 }
 
+// ---- shared walkable raster + BFS (invariants 12/14 + NPC slot picker) ----
+// Rasterize corridors (roads 2-wide = along-axis + 1 perpendicular tile; tram/paths 1-wide),
+// the plaza, the booth and the spawn, then BFS from the spawn tile.
+function computeWalkable(contract) {
+  const walkable = new Set();
+  const plaza = contract.landmarks.find((l) => l.id === 'kulatak_plaza');
+  const booth = contract.landmarks.find((l) => l.id === 'kulatak_booth');
+  for (const c of contract.corridors) {
+    const pts = c.points;
+    for (let i = 0; i < pts.length - 1; i++) {
+      const [px, py] = pts[i], [qx, qy] = pts[i + 1];
+      const steps = Math.max(Math.abs(qx - px), Math.abs(qy - py));
+      for (let s = 0; s <= steps; s++) {
+        const t = steps === 0 ? [px, py] : [px + (qx - px) * s / steps, py + (qy - py) * s / steps];
+        const x = Math.round(t[0]), y = Math.round(t[1]);
+        walkable.add(x + ',' + y);
+        if (c.kind === 'road') {
+          if (py === qy && px !== qx) { const y1 = y + 1; if (y1 < MAP_H) walkable.add(x + ',' + y1); }
+          else if (px === qx && py !== qy) { const x1 = x + 1; if (x1 < MAP_W) walkable.add(x1 + ',' + y); }
+        }
+      }
+    }
+  }
+  if (plaza) { for (let y = plaza.tile[1]; y <= plaza.tile[1] + plaza.h - 1; y++) for (let x = plaza.tile[0]; x <= plaza.tile[0] + plaza.w - 1; x++) walkable.add(x + ',' + y); }
+  if (booth) walkable.add(booth.tile[0] + ',' + booth.tile[1]);
+  const spawn = contract.spawn.tile;
+  walkable.add(spawn[0] + ',' + spawn[1]);
+  const seen = new Set([spawn[0] + ',' + spawn[1]]);
+  const q = [[spawn[0], spawn[1]]];
+  while (q.length) {
+    const [x, y] = q.shift();
+    for (const [nx, ny] of [[x + 1, y], [x - 1, y], [x, y + 1], [x, y - 1]]) {
+      if (nx < 0 || ny < 0 || nx >= MAP_W || ny >= MAP_H) continue;
+      const k = nx + ',' + ny;
+      if (seen.has(k)) continue;
+      if (!walkable.has(k)) continue;
+      seen.add(k); q.push([nx, ny]);
+    }
+  }
+  return { walkable, seen, spawn };
+}
+
+// ---- B3: landmark schema (doorTile / solid / walkable / interaction) ----
+// doorTile semantics: adjacent ring tile, nearest free + BFS-reachable candidate
+// (club, an interior annex of the dejvicka_kolej dorm, shares the building door).
+function attachLandmarkSchema(contract, seen) {
+  const bldRects = [];
+  for (const b of contract.buildings) bldRects.push({ x0: b.tile[0], y0: b.tile[1], x1: b.tile[0] + b.w - 1, y1: b.tile[1] + b.h - 1 });
+  const usedDoorKeys = new Set(contract.buildings.map((b) => b.doorTile[0] + ',' + b.doorTile[1]));
+  const lmRects = contract.landmarks.map((l) => ({ id: l.id, kind: l.kind, x0: l.tile[0], y0: l.tile[1], x1: l.tile[0] + l.w - 1, y1: l.tile[1] + l.h - 1 }));
+  const rival = contract.rival && contract.rival.homeTile ? contract.rival.homeTile : null;
+  const dejvicka = contract.buildings.find((b) => b.id === 'dejvicka_kolej');
+  const chosenDoors = new Set(); // pairwise-distinct door tiles among landmarks
+  const kindInteraction = { plaza: 'plaza', booth: 'booth', tram_stop: 'transit', club: 'club', props: 'props', park: 'park_marker' };
+  for (const l of contract.landmarks) {
+    // park markers: point features on the ground/decor layer — no footprint, no door
+    if (l.kind === 'park') {
+      l.doorTile = null;
+      l.solid = false;
+      l.walkable = true;
+      l.interaction = { kind: 'park_marker', note: 'point marker — no door, no footprint (park is a ground/decor layer, not a building)' };
+      continue;
+    }
+    // club: shared entry with the dorm — documented, by design (inside the footprint)
+    if (l.kind === 'club') {
+      l.doorTile = [...dejvicka.doorTile];
+      l.solid = false;
+      l.walkable = true;
+      l.interaction = { kind: 'club', note: 'shared dorm entry doorTile (Sincoolka is an interior annex of the Dejvická kolej dorm)' };
+      continue;
+    }
+    const r = { x0: l.tile[0], y0: l.tile[1], x1: l.tile[0] + l.w - 1, y1: l.tile[1] + l.h - 1 };
+    const cx = l.tile[0] + Math.floor(l.w / 2), cy = l.tile[1] + Math.floor(l.h / 2);
+    // ring of candidate tiles adjacent to the footprint (never inside)
+    const cands = [];
+    for (let x = r.x0 - 1; x <= r.x1 + 1; x++) { cands.push([x, r.y0 - 1]); cands.push([x, r.y1 + 1]); }
+    for (let y = r.y0; y <= r.y1; y++) { cands.push([r.x0 - 1, y]); cands.push([r.x1 + 1, y]); }
+    cands.sort((a, b) => (manh(a[0], a[1], cx, cy) - manh(b[0], b[1], cx, cy)) || (a[1] - b[1]) || (a[0] - b[0]));
+    let door = null;
+    for (const c of cands) {
+      if (c[0] < MARGIN || c[1] < MARGIN || c[0] >= MAP_W - MARGIN || c[1] >= MAP_H - MARGIN) continue;
+      const k = c[0] + ',' + c[1];
+      if (usedDoorKeys.has(k)) continue;
+      if (chosenDoors.has(k)) continue;
+      if (rival && rival[0] === c[0] && rival[1] === c[1]) continue;
+      if (seen && !seen.has(k)) continue; // must be BFS-reachable
+      let overlapB = false, overlapL = false;
+      for (const b of bldRects) { if (c[0] >= b.x0 && c[0] <= b.x1 && c[1] >= b.y0 && c[1] <= b.y1) { overlapB = true; break; } }
+      for (const o of lmRects) {
+        if (o.id === l.id) continue;
+        if (c[0] >= o.x0 && c[0] <= o.x1 && c[1] >= o.y0 && c[1] <= o.y1) { overlapL = true; break; }
+      }
+      // booth — the booth door may sit on the plaza footprint (booth is on the plaza);
+      // other landmark kinds must not land inside another landmark footprint
+      const isBooth = l.kind === 'booth';
+      const plazaFootprint = lmRects.find((o) => o.id === 'kulatak_plaza');
+      const onPlaza = plazaFootprint && c[0] >= plazaFootprint.x0 && c[0] <= plazaFootprint.x1 && c[1] >= plazaFootprint.y0 && c[1] <= plazaFootprint.y1;
+      if (overlapB) continue;
+      if (overlapL && !(isBooth && onPlaza)) continue;
+      door = c; break;
+    }
+    if (!door) throw new Error(`landmark ${l.id}: no free BFS-reachable doorTile candidate`);
+    l.doorTile = [door[0], door[1]];
+    chosenDoors.add(door[0] + ',' + door[1]);
+    l.solid = l.kind === 'booth';
+    l.walkable = l.kind !== 'booth';
+    l.interaction = { kind: kindInteraction[l.kind] || l.kind, note: `${l.kind} — ${l.name_en}` };
+  }
+}
+
+// ---- B3: TRANSIT_DESTINATIONS ----
+function buildTransitDestinations(contract) {
+  const lm = (id) => contract.landmarks.find((l) => l.id === id);
+  const metro = contract.buildings.find((b) => b.id === 'metro_dejvicka');
+  return [
+    {
+      id: 'metro_dejvicka', kind: 'metro', name_cs: metro.name_cs, name_en: metro.name_en,
+      to: { type: 'landmark', id: 'kulatak_plaza', tile: [...lm('kulatak_plaza').tile] },
+      notes: 'Metro Dejvická (line A) — fast-travel node beneath the Kulaťák plaza; the through-destination is the plaza.',
+    },
+    {
+      id: 'tram_stop_dejvicka', kind: 'tram', name_cs: lm('tram_stop_dejvicka').name_cs, name_en: lm('tram_stop_dejvicka').name_en,
+      to: { type: 'landmark', id: 'tram_stop_thakurova', tile: [...lm('tram_stop_thakurova').tile] },
+      notes: 'Flavor hop along Evropská (lines 8/18/20/26) — Zastávka Dejvická ↔ Zastávka Thákurova.',
+    },
+    {
+      id: 'tram_stop_thakurova', kind: 'tram', name_cs: lm('tram_stop_thakurova').name_cs, name_en: lm('tram_stop_thakurova').name_en,
+      to: { type: 'landmark', id: 'tram_stop_dejvicka', tile: [...lm('tram_stop_dejvicka').tile] },
+      notes: 'Flavor hop along Evropská (lines 8/26) — Zastávka Thákurova ↔ Zastávka Dejvická.',
+    },
+  ];
+}
+
+// ---- B3: npc_slice homeTile slots (8–10) ----
+const SLICE_NPC_ANCHOR_IDS = ['metro_dejvicka', 'kulatak_plaza', 'ntk', 'fel', 'dejvicka_kolej'];
+function buildNpcSlice(contract, seen) {
+  const bKeys = new Set();
+  for (const b of contract.buildings) for (let y = b.tile[1]; y <= b.tile[1] + b.h - 1; y++) for (let x = b.tile[0]; x <= b.tile[0] + b.w - 1; x++) bKeys.add(x + ',' + y);
+  const dKeys = new Set(contract.buildings.map((b) => b.doorTile[0] + ',' + b.doorTile[1]));
+  const lKeys = new Set();
+  for (const l of contract.landmarks) for (let y = l.tile[1]; y <= l.tile[1] + l.h - 1; y++) for (let x = l.tile[0]; x <= l.tile[0] + l.w - 1; x++) lKeys.add(x + ',' + y);
+  const doorTileKeys = new Set(contract.landmarks.filter((l) => l.doorTile).map((l) => l.doorTile[0] + ',' + l.doorTile[1]));
+  const booth = contract.landmarks.find((l) => l.id === 'kulatak_booth');
+  const rival = contract.rival && contract.rival.homeTile ? contract.rival.homeTile : null;
+  const excluded = new Set([...bKeys, ...dKeys, ...lKeys, ...doorTileKeys]);
+  if (rival) excluded.add(rival[0] + ',' + rival[1]);
+  const anchors = SLICE_NPC_ANCHOR_IDS.map((id) => {
+    const b = contract.buildings.find((x) => x.id === id);
+    if (b) return { id, tile: b.doorTile };
+    const lm = contract.landmarks.find((l) => l.id === id);
+    if (lm) return { id, tile: [lm.tile[0] + Math.floor(lm.w / 2), lm.tile[1] + Math.floor(lm.h / 2)] };
+    throw new Error(`npc slice anchor ${id}: missing from contract`);
+  });
+  const slots = [];
+  const usedSlots = new Set();
+  for (const anchor of anchors) {
+    const cands = [];
+    for (let y = MARGIN; y < MAP_H - MARGIN; y++) for (let x = MARGIN; x < MAP_W - MARGIN; x++) {
+      const k = x + ',' + y;
+      if (!seen.has(k)) continue;
+      if (excluded.has(k)) continue;
+      if (usedSlots.has(k)) continue;
+      const d = manh(x, y, anchor.tile[0], anchor.tile[1]);
+      if (d <= 15) cands.push({ x, y, d });
+    }
+    cands.sort((p, q) => p.d - q.d || p.y - q.y || p.x - q.x);
+    for (const c of cands.slice(0, 2)) {
+      const k = c.x + ',' + c.y;
+      if (usedSlots.has(k)) continue;
+      usedSlots.add(k);
+      slots.push({
+        id: `npc_slice_${slots.length + 1}`,
+        anchor: anchor.id,
+        tile: [c.x, c.y],
+        zone: getZoneAtFirstMatch(c.x, c.y) || getZoneAt(c.x, c.y),
+        distance: c.d,
+      });
+    }
+  }
+  return {
+    count: slots.length,
+    semantics: '2 nearest free BFS-reachable tiles per slice anchor (8–10 slots); homeTile anchors: metro_dejvicka / kulatak_plaza / ntk / fel / dejvicka_kolej. Slots are pairwise distinct and do NOT overlap building footprints, building doorTiles, landmark footprints, landmark doorTiles, the booth, the rival slot, or each other.',
+    anchors: SLICE_NPC_ANCHOR_IDS,
+    slots,
+  };
+}
+
+// ---- B1: upstream parity matrix ----
+function buildUpstreamParity(contract) {
+  const ntk = contract.buildings.find((b) => b.id === 'ntk');
+  const kotlarka = contract.buildings.find((b) => b.id === 'kotlarka');
+  const utvs = contract.buildings.find((b) => b.id === 'utvs_pod_juliskou');
+  const stromovka = contract.landmarks.find((l) => l.id === 'park_stromovka');
+  const plaza = contract.landmarks.find((l) => l.id === 'kulatak_plaza');
+  return {
+    semantics: 'B1 — parity table against Berkeley Valley CONTRACT.md; statuses: unchanged | concrete | interface-unchanged',
+    rows: [
+      { area: 'Config exports', upstream: 'src/config.js (TILE_TYPES/ZONES/WEATHER_TYPES)', status: 'unchanged', note: 'game-code values unchanged; the contract records zone bounds + first-match order, not numeric tiers' },
+      { area: 'createWorldMap() arrays + helpers', upstream: 'src/world/mapData.js', status: 'unchanged', note: 'water = EMPTY in v1 (no creek), creekPoints = [], fountains deferred; collision/elevation unchanged; roofAnchors/isBuildingTile/isLowObstacle/getNearestRoofAnchor unchanged (anchors from Dejvice footprints)' },
+      { area: 'Module interfaces', upstream: '§5 — src/art/renderer.js, src/entities/*, src/gameplay/*, src/audio/*, src/ui/*', status: 'unchanged', note: 'renderer/player/npcSystem/wildlife/state/interactions/quests/soundEngine/UI unchanged; BERKELEY_ROSTER → DEJVICE_ROSTER (roster content T4, interface unchanged)' },
+      { area: 'Startup engine', upstream: '§6.3 — src/gameplay/startup.js', status: 'concrete', note: 'MAJORS {haas, engineering, met} → {fit, fel, hybrid} (concrete); QUALITY_TIERS 1/1.25/1.5/2.0× unchanged; REFINERY_STATIONS printer+packaging unchanged; BLUEPRINTS (8) + MILESTONES (5) + PARTNER_SHOPS (6) → feature keys reserved T5' },
+      { area: 'Studio interior', upstream: '§6.2 — src/art/studioRenderer.js', status: 'unchanged', note: 'API/grid/stations unchanged; cumulative visible_stations + spawnTile/exitTile semantics added (see §6)' },
+      { area: 'Studio renderer + UI', upstream: '§6.4–6.6 — src/art/studioRenderer.js, src/entities/*, src/ui/*', status: 'unchanged', note: 'createStudioRenderer + callback signatures + Stardew Startup UI unchanged' },
+      { area: 'QA hooks', upstream: '§6.7 / §7.7 — window.__BERKELEY_VALLEY__', status: 'unchanged', note: 'window.__DEJVICE_VALLEY__ — startGame/enterStudio/exitStudio/setHqTier/openMilestoneBoard/triggerStoryBeat/etc. unchanged signatures' },
+      { area: 'Roof anchors', upstream: '§7.1', status: 'unchanged', note: 'worldMap.roofAnchors/isBuildingTile/isLowObstacle/getNearestRoofAnchor unchanged' },
+      { area: 'Mobility', upstream: '§7.3 — src/entities/player.js', status: 'unchanged', note: '6 modes kept; glider flavor → "CIIRC rooftop glide"' },
+      { area: 'Skills / pitches', upstream: '§7.4 — src/gameplay/startup.js', status: 'interface-unchanged', note: 'gameState.startup extended fields unchanged; skill tree/pitches content T7' },
+      { area: 'Concrete tiles', upstream: '(Berkeley analogs)', status: 'concrete', note: `CTF Blue = Kulaťák plaza [${plaza.tile[0]},${plaza.tile[1]}] (6×6 footprint); CTF Gold = NTK forecourt (ntk doorTile [${ntk.doorTile[0]},${ntk.doorTile[1]}]); tennis = kotlarka door [${kotlarka.doorTile[0]},${kotlarka.doorTile[1]}]; soccer = utvs_pod_juliskou door [${utvs.doorTile[0]},${utvs.doorTile[1]}]; finals_week = NTK door [${ntk.doorTile[0]},${ntk.doorTile[1]}]; big_game = park_stromovka [${stromovka.tile[0]},${stromovka.tile[1]}] (campus lawn)` },
+    ],
+  };
+}
+
+// ---- B4: expansion registry ----
+function buildExpansionRegistry(contract) {
+  return {
+    semantics: 'B4 — v1 = the 23 T1-verified buildings frozen by this contract; waves A/B grow toward the 208-building list (design target ~30–40)',
+    v1_frozen: contract.buildings.map((b) => b.id),
+    waves: [
+      { id: 'wave_a', ticket: 'T4', scope: 'remaining T1-verified campus buildings outside the 4 slice buildings (23 − 4 = 19 ids; see note)', list: 'docs/research/osm/tile-coords.json (208-building list)', target: '~30–40 total' },
+      { id: 'wave_b', ticket: 'T5', scope: 'edges, food spots, rival arc, finale venues', list: 'docs/research/osm/tile-coords.json (208-building list)', target: '~30–40 total' },
+    ],
+    note: 'The design ticket graph counts 18 remaining buildings outside the slice, which subtracts 5 slice locations (incl. kulatak_plaza, a landmark — not a building). The honest T4 count is 19: the 4 slice buildings (ntk, fel, metro_dejvicka, dejvicka_kolej) are 4 of 23; 23 − 4 = 19 remaining.',
+    provenance_rule: 'every addition carries source_tile + http(s) sources + art_notes; curated placement if no OSM coordinate exists (documented as curated, never invented)',
+    addition_procedure: 'append the building row to BUILDING_SPEC in scripts/gen-world-contract.mjs, re-run the generator + checker (the generator IS the manifest); --wave mode is reserved for T4, not implemented',
+  };
+}
+
+// ---- derived sections (B1/B3/B4/B6) ----
+function attachDerivedSections(contract) {
+  const { seen } = computeWalkable(contract);
+  attachLandmarkSchema(contract, seen);
+  contract.npc_slice = buildNpcSlice(contract, seen);
+  contract.transit_destinations = buildTransitDestinations(contract);
+  contract.upstream_parity = buildUpstreamParity(contract);
+  contract.expansion_registry = buildExpansionRegistry(contract);
+  contract.slice_anchor_order = sliceAnchorOrder(contract.buildings, contract.landmarks);
+}
+
 // ---- landmark geometry (derived; per brief §4 + spec §5.2) ----// ---- landmark geometry (derived; per brief §4 + spec §5.2) ----
 function buildingKeys(bs) {
   const occ = new Set();
@@ -995,15 +1285,63 @@ function buildContract(bs, landmarks, corridors, doors, topology_exceptions = []
 }
 
 function buildInteriors() {
+  // Solidity (I3): verbatim upstream §6.2 — studio_exit + station_milestone_board are
+  // `solid: false`, everything else `solid: true`. Upstream computes bench solidity
+  // dynamically (`solid: tier >= unlockTier`); under the CUMULATIVE visibility rule every
+  // visible station at tier N is already unlocked (unlockTier <= N), so the recorded
+  // boolean is exactly the obstacle state a player meets at that tier.
+  const NOT_SOLID = new Set(['studio_exit', 'station_milestone_board']);
   const stations = STATIONS.map(([id, kind, tx, ty, w, h, doorX, doorY, unlockTier, slotIndex, stationKind]) => ({
     id, kind, tx, ty, w, h, doorX, doorY, unlockTier, slotIndex, stationKind: stationKind || null,
+    solid: !NOT_SOLID.has(id),
   }));
-  const tiers = [
-    { id: 'tier_1', name_cs: 'Studentský pokoj', name_en: 'Cozy Dorm Desk', entry: 'dejvicka_kolej', unlock: 1, notes: 'Tier 1 — private dorm studio behind Dejvická kolej.', visible_stations: ['studio_exit', 'studio_bed', 'station_milestone_board', 'bench_0', 'bench_1', 'bench_2', 'station_3d_printer', 'station_packaging', 'station_sweep_bell'] },
-    { id: 'tier_2', name_cs: 'Polytechnická dílna', name_en: 'Polytechnic Workshop Studio', entry: 'ntk', unlock: 2, notes: 'Tier 2 — in-building workshop studio behind NTK.', visible_stations: ['bench_3', 'bench_4', 'bench_5'] },
-    { id: 'tier_3', name_cs: 'Vector Space HQ', name_en: 'Vector Space HQ', entry: 'ntk', unlock: 3, notes: 'Tier 3 — Vector Space HQ on NTK ground floor.', visible_stations: ['bench_6', 'bench_7', 'bench_8'] },
+  // Per-tier OWN stations are the single source; `visible_stations` is emitted CUMULATIVE
+  // (I3): tier N shows all stations of tiers <= N — upstream tier 3 has all 9 benches +
+  // shared stations. Tier 1 = 9, tier 2 = 12, tier 3 = 15 (incl. studio_exit etc.).
+  const tierDefs = [
+    { id: 'tier_1', name_cs: 'Studentský pokoj', name_en: 'Cozy Dorm Desk', entry: 'dejvicka_kolej', unlock: 1, notes: 'Tier 1 — private dorm studio behind Dejvická kolej.', new_stations: ['studio_exit', 'studio_bed', 'station_milestone_board', 'bench_0', 'bench_1', 'bench_2', 'station_3d_printer', 'station_packaging', 'station_sweep_bell'] },
+    { id: 'tier_2', name_cs: 'Polytechnická dílna', name_en: 'Polytechnic Workshop Studio', entry: 'ntk', unlock: 2, notes: 'Tier 2 — in-building workshop studio behind NTK.', new_stations: ['bench_3', 'bench_4', 'bench_5'] },
+    { id: 'tier_3', name_cs: 'Vector Space HQ', name_en: 'Vector Space HQ', entry: 'ntk', unlock: 3, notes: 'Tier 3 — Vector Space HQ on NTK ground floor.', new_stations: ['bench_6', 'bench_7', 'bench_8'] },
   ];
-  return { grid: { w: 22, h: 16 }, stations, tiers };
+  // spawnTile/exitTile: verbatim upstream §6.2 (`spawnTile { x: 11, y: 13, dir: 'up' }`,
+  // `exitTile { x: 11, y: 14 }`) — identical for every tier (22×16 grid).
+  const acc = [];
+  const tiers = tierDefs.map((t) => {
+    acc.push(...t.new_stations);
+    return {
+      ...t,
+      spawnTile: { x: 11, y: 13, dir: 'up' },
+      exitTile: { x: 11, y: 14 },
+      visible_stations: [...acc],
+    };
+  });
+  return {
+    grid: { w: 22, h: 16 },
+    visible_stations_semantics: 'cumulative',
+    visible_stations_note: 'Tier N shows ALL stations of tiers <= N (I3): tier 1 = 9, tier 2 = 12, tier 3 = 15. `new_stations` records what the tier itself adds; upstream tier 3 has all 9 benches + shared stations + exits.',
+    stations,
+    tiers,
+    api_surface: {
+      function: 'createStudioInterior(tier = 1)',
+      unchanged_from_upstream: 'Berkeley Valley CONTRACT.md §6.2 — 22×16 grid, tileSize 16 (352×256 logical px), station ids/coordinates/doorTiles/solidity and every method signature are verbatim; only tier names and entry buildings are Dejvice-flavored.',
+      returns: {
+        tier: 'number 1..3',
+        tierName: "'Cozy Dorm Desk' | 'Polytechnic Workshop Studio' | 'Vector Space HQ'",
+        width: 22,
+        height: 16,
+        tileSize: 16,
+        spawnTile: { x: 11, y: 13, dir: 'up' },
+        exitTile: { x: 11, y: 14 },
+        stations: 'Array<InteriorStation>',
+        isBlocked: '(px, py, radius = 4.2) → boolean',
+        isTileBlocked: '(tx, ty) → boolean',
+        getTileAt: '(tx, ty) → tile',
+        findNearestWalkableTile: '(tx, ty) → tile',
+        getInteractableNear: "(px, py, dir = 'down', maxDist = 28) → station | null",
+        getStationById: '(id) → station | null',
+      },
+    },
+  };
 }
 
 function sha256File(file) {
@@ -1185,51 +1523,63 @@ function runCheck(contract, report = true) {
   }
   // 12) BFS from spawn: every building doorTile + booth tile must be reachable
   {
-    const walkable = new Set();
-    const plaza = contract.landmarks.find((l) => l.id === 'kulatak_plaza');
-    const booth = contract.landmarks.find((l) => l.id === 'kulatak_booth');
-    // rasterize corridors: roads 2-wide (along-axis + 1 perpendicular tile south/east), tram 1, paths 1
-    for (const c of contract.corridors) {
-      const pts = c.points;
-      for (let i = 0; i < pts.length - 1; i++) {
-        const [px, py] = pts[i], [qx, qy] = pts[i + 1];
-        const steps = Math.max(Math.abs(qx - px), Math.abs(qy - py));
-        for (let s = 0; s <= steps; s++) {
-          const t = steps === 0 ? [px, py] : [px + (qx - px) * s / steps, py + (qy - py) * s / steps];
-          const x = Math.round(t[0]), y = Math.round(t[1]);
-          walkable.add(x + ',' + y);
-          if (c.kind === 'road') {
-            // 2-wide: perpendicular tile (south for horizontal, east for vertical)
-            if (py === qy && px !== qx) { const y1 = y + 1; if (y1 < MAP_H) walkable.add(x + ',' + y1); }
-            else if (px === qx && py !== qy) { const x1 = x + 1; if (x1 < MAP_W) walkable.add(x1 + ',' + y); }
-          }
-        }
-      }
-    }
-    if (plaza) { for (let y = plaza.tile[1]; y <= plaza.tile[1] + plaza.h - 1; y++) for (let x = plaza.tile[0]; x <= plaza.tile[0] + plaza.w - 1; x++) walkable.add(x + ',' + y); }
-    if (booth) walkable.add(booth.tile[0] + ',' + booth.tile[1]);
-    const spawn = contract.spawn.tile;
-    walkable.add(spawn[0] + ',' + spawn[1]);
-    // BFS
-    const seen = new Set([spawn[0] + ',' + spawn[1]]);
-    const q = [[spawn[0], spawn[1]]];
-    while (q.length) {
-      const [x, y] = q.shift();
-      for (const [nx, ny] of [[x + 1, y], [x - 1, y], [x, y + 1], [x, y - 1]]) {
-        if (nx < 0 || ny < 0 || nx >= MAP_W || ny >= MAP_H) continue;
-        const k = nx + ',' + ny;
-        if (seen.has(k)) continue;
-        if (!walkable.has(k)) continue;
-        seen.add(k); q.push([nx, ny]);
-      }
-    }
+    const { seen } = computeWalkable(contract);
     for (const b of contract.buildings) {
       const k = b.doorTile[0] + ',' + b.doorTile[1];
-      if (!seen.has(k)) violations.push(`invariant-12: ${b.id} doorTile ${b.doorTile} not reachable from spawn [${spawn[0]},${spawn[1]}]`);
+      if (!seen.has(k)) violations.push(`invariant-12: ${b.id} doorTile ${b.doorTile} not reachable from spawn [${contract.spawn.tile[0]},${contract.spawn.tile[1]}]`);
     }
+    const booth = contract.landmarks.find((l) => l.id === 'kulatak_booth');
     if (booth) {
       const k = booth.tile[0] + ',' + booth.tile[1];
       if (!seen.has(k)) violations.push(`invariant-12: booth tile ${booth.tile} not reachable from spawn`);
+    }
+  }
+  // 14) landmark doorTiles + NPC slots: in-bounds, out of building footprints,
+  //     pairwise distinct (landmark doorTiles among landmarks), BFS-reachable
+  {
+    const { seen } = computeWalkable(contract);
+    const bldRects = [];
+    for (const b of contract.buildings) bldRects.push({ x0: b.tile[0], y0: b.tile[1], x1: b.tile[0] + b.w - 1, y1: b.tile[1] + b.h - 1 });
+    const landmarkRects = contract.landmarks.map((l) => ({ id: l.id, x0: l.tile[0], y0: l.tile[1], x1: l.tile[0] + l.w - 1, y1: l.tile[1] + l.h - 1 }));
+    const doorKeys = new Set();
+    for (const l of contract.landmarks) {
+      const d = l.doorTile;
+      if (!d) { if (l.kind !== 'park') violations.push(`invariant-14: ${l.id} has no doorTile`); continue; }
+      const k = d[0] + ',' + d[1];
+      // in-bounds
+      if (d[0] < 0 || d[1] < 0 || d[0] >= MAP_W || d[1] >= MAP_H) violations.push(`invariant-14: ${l.id} doorTile ${d} out of bounds`);
+      // outside every building footprint
+      for (const r of bldRects) {
+        // club sits inside a footprint by design (interior annex of the Dejvická kolej dorm)
+        if (l.kind === 'club') break;
+        if (d[0] >= r.x0 && d[0] <= r.x1 && d[1] >= r.y0 && d[1] <= r.y1) violations.push(`invariant-14: ${l.id} doorTile ${d} inside building footprint`);
+      }
+      // BFS-reachable
+      if (!seen.has(k)) violations.push(`invariant-14: ${l.id} doorTile ${d} not reachable from spawn`);
+      if (doorKeys.has(k)) violations.push(`invariant-14: ${l.id} doorTile ${d} collides with another landmark's doorTile`);
+      doorKeys.add(k);
+    }
+    if (contract.npc_slice && contract.npc_slice.slots) {
+      const slotKeys = new Set();
+      const rival = contract.rival && contract.rival.homeTile;
+      const booth = contract.landmarks.find((l) => l.id === 'kulatak_booth');
+      const excludedSet = new Set(doorKeys);
+      if (booth) {
+        const r = { x0: booth.tile[0], y0: booth.tile[1], x1: booth.tile[0] + booth.w - 1, y1: booth.tile[1] + booth.h - 1 };
+        for (let y = r.y0; y <= r.y1; y++) for (let x = r.x0; x <= r.x1; x++) excludedSet.add(x + ',' + y);
+      }
+      if (rival) excludedSet.add(rival[0] + ',' + rival[1]);
+      for (const s of contract.npc_slice.slots) {
+        const k = s.tile[0] + ',' + s.tile[1];
+        if (slotKeys.has(k)) violations.push(`invariant-14: NPC slot ${s.id} tile ${s.tile} duplicates another slot`);
+        slotKeys.add(k);
+        if (excludedSet.has(k)) violations.push(`invariant-14: NPC slot ${s.id} tile ${s.tile} collides with another landmark/booth/rival/door tile`);
+        let inBuilding = false, inLandmark = false;
+        for (const r of bldRects) { if (s.tile[0] >= r.x0 && s.tile[0] <= r.x1 && s.tile[1] >= r.y0 && s.tile[1] <= r.y1) inBuilding = true; }
+        for (const r of landmarkRects) { if (s.tile[0] >= r.x0 && s.tile[0] <= r.x1 && s.tile[1] >= r.y0 && s.tile[1] <= r.y1) inLandmark = true; }
+        if (inBuilding || inLandmark) violations.push(`invariant-14: NPC slot ${s.id} tile ${s.tile} inside a building/landmark footprint`);
+        if (!seen.has(k)) violations.push(`invariant-14: NPC slot ${s.id} tile ${s.tile} not reachable from spawn`);
+      }
     }
   }
   // 13) topology order: placed-center sign(s) must match source deltas,
@@ -1267,12 +1617,12 @@ function runCheck(contract, report = true) {
   // landmark buildings must also have both names — covered in 4
   const out = { violations, contract };
   if (report) {
-    console.log('=== invariants (13 checks) ===');
-    const names13 = ['bounds+margin', 'gap>=1', 'doorTile', 'metadata', 'displacement<=zone cap', 'zone first-match', 'corridor/plaza reach', 'names+Czech locale', 'determinism', 'door clearance', 'integer+axis-aligned', 'BFS reachability', 'topology order'];
-    for (let i = 1; i <= 13; i++) {
+    console.log('=== invariants (14 checks) ===');
+    const names14 = ['bounds+margin', 'gap>=1', 'doorTile', 'metadata', 'displacement<=zone cap', 'zone first-match', 'corridor/plaza reach', 'names+Czech locale', 'determinism', 'door clearance', 'integer+axis-aligned', 'BFS reachability', 'topology order', 'landmark doorTiles + NPC slots'];
+    for (let i = 1; i <= 14; i++) {
       if (i === 9) { console.log(`  [--] invariant 9 (determinism — checker-only)`); continue; }
       const fails = violations.filter((v) => v.startsWith(`invariant-${i}:`));
-      console.log(`  [${fails.length ? 'FAIL' : 'OK'}] invariant ${i} (${names13[i - 1]})${fails.length ? ' → ' + fails.length + ' violation(s)' : ''}`);
+      console.log(`  [${fails.length ? 'FAIL' : 'OK'}] invariant ${i} (${names14[i - 1]})${fails.length ? ' → ' + fails.length + ' violation(s)' : ''}`);
     }
   }
   return out;
@@ -1371,7 +1721,7 @@ function renderMarkdown(contract) {
   lines.push('');
   lines.push('## 3. Building Registry');
   lines.push('');
-  lines.push(`All ${contract.buildings.length} buildings are placed by the generator (greedy + worst-offender local search over the 13 invariants; deterministic; two deterministic starts — least-constrained-first and largest-footprint-first — keeping the lowest total-conflict assignment). Sizes are game-scale, not literal meters.`);
+  lines.push(`All ${contract.buildings.length} buildings are placed by the generator (greedy + worst-offender local search over the 14 invariants; deterministic; two deterministic starts — least-constrained-first and largest-footprint-first — keeping the lowest total-conflict assignment). Sizes are game-scale, not literal meters.`);
   lines.push('');
   lines.push('**Two-tier displacement policy.** Buildings are assigned a hard cap by zone class — campus zones (`technicka`, `thakurova`, `rektorat`, `vitezne_namesti`, `podbaba`) ≤ **14** tiles; edge zones (`evropska`, `letna_edge`, `sarka_edge`) ≤ **6** tiles. Soft target ≤6 stays documented as the preferred outcome. `displacement` is the Manhattan distance from the building\'s `source_tile` anchor to the **nearest tile of the placed footprint** (0 if the anchor is inside the footprint) — not to the footprint center. Each building carries `displacement_class`: `tight` (≤6) | `compressed` (7–14) | `over-cap` (>cap; never emitted — the validator fails instead).');
   lines.push('');
@@ -1395,14 +1745,38 @@ function renderMarkdown(contract) {
   lines.push('');
   lines.push('## 4. Micro-landmarks');
   lines.push('');
-  lines.push('| id | kind | tile | w x h | note |');
-  lines.push('|----|------|------|-------|------|');
+  lines.push('| id | kind | tile | w x h | doorTile | solid | walkable | interaction | note |');
+  lines.push('|----|------|------|-------|----------|-------|----------|------------|------|');
   for (const l of contract.landmarks) {
-    lines.push(`| ${l.id} | ${l.kind} | [${l.tile[0]},${l.tile[1]}] | ${l.w} x ${l.h} | ${l.notes} |`);
+    lines.push(`| ${l.id} | ${l.kind} | [${l.tile[0]},${l.tile[1]}] | ${l.w} x ${l.h} | ${l.doorTile ? `[${l.doorTile[0]},${l.doorTile[1]}]` : '—'} | ${l.solid ? 'true' : 'false'} | ${l.walkable ? 'true' : 'false'} | ${l.interaction && l.interaction.kind ? l.interaction.kind : '—'} | ${l.notes} |`);
   }
   lines.push('');
   lines.push('Tram stops are generator-synthesized (the T1 extract records the 10 tram line relations but no stop coordinates) — both stops carry `source_tile: null` + explicit `sources` (DPP accessibility page, FIT page, the T1 extract) and curated-placement notes.');
   lines.push('');
+  lines.push('`doorTile` semantics: nearest BFS-reachable ring tile outside the footprint, outside every building footprint, outside every other landmark footprint, not on the rival tile, pairwise distinct among landmarks (club = shared dorm entry with `dejvicka_kolej`, by design); park markers have **no** doorTile (point markers, ground/decor layer). `solid`/`walkable` per kind: booth is a stall (solid, not walkable); plaza is a ground space (walkable); tram stops/club/props are non-solid ground features; parks are non-solid markers. `interaction.kind` ∈ `plaza` | `booth` | `transit` | `club` | `props` | `park_marker`.');
+  lines.push('');
+  if (contract.transit_destinations && contract.transit_destinations.length) {
+    lines.push('### 4.1 TRANSIT_DESTINATIONS (B3)');
+    lines.push('');
+    lines.push('| id | kind | destination | tile | notes |');
+    lines.push('|----|------|-------------|------|-------|');
+    for (const t of contract.transit_destinations) {
+      lines.push(`| ${t.id} | ${t.kind} | ${t.to.type === 'landmark' ? t.to.id : t.to.type} | [${t.to.tile[0]},${t.to.tile[1]}] | ${t.notes} |`);
+    }
+    lines.push('');
+  }
+  if (contract.npc_slice && contract.npc_slice.slots && contract.npc_slice.slots.length) {
+    lines.push('### 4.2 NPC slice-1..N homeTile slots (B3)');
+    lines.push('');
+    lines.push(`${contract.npc_slice.count} slots (2 per slice anchor), pairwise distinct, BFS-reachable from spawn, clear of building footprints/doorTiles, landmark footprints/doorTiles, the booth, the rival tile, and each other — see \`npc_slice\` in the JSON. Names are T4 content; ids are placeholder-only.`);
+    lines.push('');
+    lines.push('| id | anchor | tile | zone | distance |');
+    lines.push('|----|--------|------|------|----------|');
+    for (const s of contract.npc_slice.slots) {
+      lines.push(`| ${s.id} | ${s.anchor} | [${s.tile[0]},${s.tile[1]}] | ${s.zone} | ${s.distance} |`);
+    }
+    lines.push('');
+  }
   lines.push('---');
   lines.push('');
   lines.push('## 5. Road Corridors & Transit');
@@ -1432,19 +1806,24 @@ function renderMarkdown(contract) {
   lines.push('');
   lines.push(`- Grid \`${contract.interiors.grid.w}×${contract.interiors.grid.h}\` (same as upstream).`);
   lines.push(`- Station ids (verbatim, identical coordinates/tiers to Berkeley Valley): \`studio_exit\`, \`studio_bed\`, \`station_milestone_board\`, \`bench_0..8\`, \`station_3d_printer\`, \`station_packaging\`, \`station_sweep_bell\` (${contract.interiors.stations.length} stations in total).`);
-  lines.push('| id | name_cs | name_en | entry | unlock | visible_stations |');
-  lines.push('|----|---------|---------|-------|--------|------------------|');
+  lines.push('');
+  lines.push('**Cumulative visibility (B2).** Tier N shows ALL stations of tiers ≤ N (tier 1 = 9, tier 2 = 12, tier 3 = 15) — \`visible_stations\` is the cumulative set at that tier; \`new_stations\` is the tier\'s own additions. Every station carries \`solid\` (static, from the station definition — \`studio_exit\` and \`station_milestone_board\` are walkable, the rest are solid). Every tier carries the upstream spawn/exit tile pair (\`spawnTile {x:11, y:13, dir:\'up\'}\`, \`exitTile {x:11, y:14}\`) — identical across tiers.');
+  lines.push('');
+  lines.push('| id | name_cs | name_en | entry | unlock | visible_stations (cumulative) | new_stations | spawnTile | exitTile |');
+  lines.push('|----|---------|---------|-------|--------|-------------------------------|--------------|----------|----------|');
   for (const t of contract.interiors.tiers) {
-    lines.push(`| ${t.id} | ${t.name_cs} | ${t.name_en} | ${t.entry} | ${t.unlock} | ${t.visible_stations.join(', ')} |`);
+    lines.push(`| ${t.id} | ${t.name_cs} | ${t.name_en} | ${t.entry} | ${t.unlock} | ${t.visible_stations.join(', ')} | ${(t.new_stations || []).join(', ')} | {x:${t.spawnTile.x}, y:${t.spawnTile.y}, dir:'${t.spawnTile.dir}'} | {x:${t.exitTile.x}, y:${t.exitTile.y}} |`);
   }
   lines.push('');
-  lines.push('(JSON field names: `id`, `name_cs`/`name_en`, `entry`, `unlock` — `entry` is the building id through which the tier is entered, `unlock` is the tier number. No invented station ids.)');
+  lines.push(`**Per-station solidity.** \`studio_exit\` (walkable exit) and \`station_milestone_board\` (walkable board) are solid: false; every other station is solid: true (uniform for all tiers — every visible station is already unlocked under the cumulative rule).`);
+  lines.push('');
+  lines.push('**API surface (unchanged from upstream §6.2).** The per-tier API is \`createStudioInterior(tier=1)\` — grid 22×16, \`tileSize 16\`, \`stationCount\` 15, \`stations\` as \`{id, kind, tile, w, h, entry, solid, unlock Tier, slotIndex, stationKind}\`. Coordinates/types verbatim; only the new \`solid\`/\`new_stations\` fields and cumulative \`visible_stations\` semantics are Dejvice additions. No invented station ids.');
   lines.push('');
   lines.push('---');
   lines.push('');
   lines.push('## 7. Invariants (the check script contract)');
   lines.push('');
-  lines.push('`scripts/check-world-contract.mjs` enforces **13 invariants** (exit 1 with violation list on any failure):');
+  lines.push('`scripts/check-world-contract.mjs` enforces **14 invariants** (exit 1 with violation list on any failure):');
   lines.push('');
   lines.push('1. All footprints in bounds with ≥2-tile margin.');
   lines.push('2. Zero footprint overlap AND ≥1 tile gap between buildings.');
@@ -1459,10 +1838,11 @@ function renderMarkdown(contract) {
   lines.push('11. Every corridor point is an integer and every segment is axis-aligned (all corridor kinds).');
   lines.push('12. BFS from the spawn tile reaches every building doorTile AND the booth tile (roads are rasterized 2-wide, tram/paths 1-wide; plaza + booth are walkable).');
   lines.push(`13. Topology order: placed-center signs of non-coincident source anchors must match the source deltas — except pairs documented in \`topology_exceptions\` (${contract.topology_exceptions.length} documented; 0 undocumented violations).`);
+  lines.push('14. Landmark doorTiles: present for every landmark except park markers (point markers, no footprint, no door). Present doorTiles are in-bounds, outside every building footprint, BFS-reachable from spawn, pairwise distinct among landmarks (club = shared building door, documented). NPC slots (\`npc_slice\`): pairwise distinct, BFS-reachable, clear of building footprints, building doorTiles, landmark footprints, landmark doorTiles, the booth, the rival tile, and each other.');
   lines.push('');
   lines.push('### Known deviations');
   lines.push('');
-  lines.push('**None at this commit.** `node scripts/gen-world-contract.mjs` and `node scripts/check-world-contract.mjs` both exit 0 (13/13 invariants pass); 0 gap violations, 0 doorSide mismatches, 0 corridor-reach violations, 0 BFS-connectivity violations.');
+  lines.push('**None at this commit.** `node scripts/gen-world-contract.mjs` and `node scripts/check-world-contract.mjs` both exit 0 (14/14 invariants pass); 0 gap violations, 0 doorSide mismatches, 0 corridor-reach violations, 0 BFS-connectivity violations.');
   lines.push('');
   lines.push("**i18n rule** (T3+): every display name consumed via the `t()` keys in T3 with cs/en parity.");
   lines.push('');
@@ -1487,18 +1867,113 @@ function renderMarkdown(contract) {
   lines.push('## 9. Topology Exceptions (documented)');
   lines.push('');
   if (contract.topology_exceptions && contract.topology_exceptions.length) {
-    lines.push(`${contract.topology_exceptions.length} pair(s) could not be placed while preserving the source direction; each is documented here:`);
+    const noiseCount = contract.topology_exceptions.filter((e) => e.class === 'noise').length;
+    const materialCount = contract.topology_exceptions.filter((e) => e.class === 'material').length;
+    lines.push(`${contract.topology_exceptions.length} pair(s) could not be placed while preserving the source direction; each is documented here with a class and an honest reason.`);
     lines.push('');
-    lines.push('| pair | source dx,dy | outcome dx,dy | reason |');
-    lines.push('|------|--------------|--------------|--------|');
+    lines.push('| pair | class | violated axes | source sep | outcome dx,dy | reason |');
+    lines.push('|------|-------|----------------|------------|--------------|--------|');
     for (const e of contract.topology_exceptions) {
-      lines.push(`| ${e.pair[0]} ↔ ${e.pair[1]} | ${e.source.dx},${e.source.dy} | ${e.outcome.dx},${e.outcome.dy} | ${e.reason} |`);
+      lines.push(`| ${e.pair[0]} ↔ ${e.pair[1]} | ${e.class} | ${(e.violatedAxes || []).join(',')} | ${e.maxSeparation} | ${e.outcome.dx},${e.outcome.dy} | ${e.reason} |`);
     }
+    lines.push('');
+    lines.push(`**Summary (B6).** ${contract.topology_exceptions.length} exception(s): ${noiseCount} \`noise\` (source separation ≤ 3 tiles on the flipped axis; anchor jitter / centroid-of-different-shapes noise — no named binding constraint) and ${materialCount} \`material\` (source separation > 3 tiles on the flipped axis — the documented zone-containment + 1-tile-gap + displacement-cap constraint is the binding one).`);
+    lines.push('');
   } else {
     lines.push('None — every non-coincident source pair preserved its direction.');
   }
-  lines.push('');
+  if (contract.slice_anchor_order) {
+    const sa = contract.slice_anchor_order;
+    if (sa.preserved) {
+      lines.push(`**Slice-order preservation (B6).** Slice-anchor order is preserved: every pair of slice anchors (${sa.ids.join(', ')}) preserved the source direction — ${sa.pairs.length}/${sa.pairs.length} pairs — verified against the placed contract (same comparison as invariant-13); nothing was hardcoded.`);
+    } else {
+      lines.push('**Slice-order preservation (B6).** Slice-anchor order is NOT preserved for the following pair(s) — the slice anchors must not claim preservation:');
+      for (const p of sa.pairs.filter((p) => !p.preserved)) lines.push(`- ${p.pair[0]} ↔ ${p.pair[1]}: source [${p.source[0]},${p.source[1]}] → outcome [${p.outcome[0]},${p.outcome[1]}]`);
+    }
+    lines.push('');
+  }
+  if (contract.upstream_parity && contract.upstream_parity.rows) {
+    lines.push('---');
+    lines.push('');
+    lines.push('## 10. Upstream Parity (B1)');
+    lines.push('');
+    lines.push(contract.upstream_parity.semantics);
+    lines.push('');
+    lines.push('| area | status | note |');
+    lines.push('|------|--------|------|');
+    for (const r of contract.upstream_parity.rows) lines.push(`| ${r.area} | ${r.status} | ${r.note} |`);
+    lines.push('');
+  }
+  if (contract.expansion_registry) {
+    lines.push('---');
+    lines.push('');
+    lines.push('## 11. Expansion Registry (B4)');
+    lines.push('');
+    lines.push(contract.expansion_registry.semantics);
+    lines.push('');
+    lines.push(`**v1 (frozen, ${contract.expansion_registry.v1_frozen.length} ids):** ${contract.expansion_registry.v1_frozen.join(', ')}`);
+    lines.push('');
+    lines.push('**Waves:**');
+    lines.push('');
+    lines.push('| wave | ticket | scope | target |');
+    lines.push('|------|--------|-------|--------|');
+    for (const w of contract.expansion_registry.waves) lines.push(`| ${w.id} | ${w.ticket} | ${w.scope} | ${w.target} |`);
+    lines.push('');
+    lines.push(`**Note.** ${contract.expansion_registry.note}`);
+    lines.push('');
+    lines.push(`**Provenance rule.** ${contract.expansion_registry.provenance_rule}`);
+    lines.push('');
+    lines.push(`**Addition procedure.** ${contract.expansion_registry.addition_procedure}`);
+    lines.push('');
+  }
   return lines.join('\n');
+}
+
+// B6: slice-anchor order verification (pure documentation over the placed contract).
+// Slice anchors: metro_dejvicka, kulatak_plaza (anchor = the OSM vitezne_namesti
+// centroid [77,83]; the plaza's own tile is the curated 6x6 footprint), ntk, fel,
+// dejvicka_kolej. Per pair, sign(placed-center deltas) vs sign(source deltas) —
+// the same comparison as invariant-13. Preservation is CLAIMED only if every pair
+// preserves; a flip is reported instead of asserted.
+const SLICE_ANCHOR_SRC_TILES = {
+  metro_dejvicka: [70, 79],
+  kulatak_plaza: [77, 83],
+  ntk: [64, 63],
+  fel: [70, 69],
+  dejvicka_kolej: [57, 72],
+};
+function sliceAnchorOrder(bs, landmarks) {
+  const ids = ['metro_dejvicka', 'kulatak_plaza', 'ntk', 'fel', 'dejvicka_kolej'];
+  const infos = ids.map((id) => {
+    const b = bs.find((x) => x.id === id);
+    if (b) return { id, src: b.source_tile, tile: b.tile, w: b.w, h: b.h, zone: b.zone };
+    const lm = landmarks.find((l) => l.id === id);
+    if (lm) return { id, src: SLICE_ANCHOR_SRC_TILES[id], tile: lm.tile, w: lm.w, h: lm.h, zone: lm.zone };
+    throw new Error(`slice anchor ${id}: missing from contract`);
+  });
+  const pairs = [];
+  for (let i = 0; i < infos.length; i++) for (let j = i + 1; j < infos.length; j++) {
+    const a = infos[i], b = infos[j];
+    const [sdx, sdy] = [a.src[0] - b.src[0], a.src[1] - b.src[1]];
+    const ci = [a.tile[0] + Math.floor(a.w / 2), a.tile[1] + Math.floor(a.h / 2)];
+    const cj = [b.tile[0] + Math.floor(b.w / 2), b.tile[1] + Math.floor(b.h / 2)];
+    const pdx = ci[0] - cj[0], pdy = ci[1] - cj[1];
+    const violDx = sdx !== 0 && Math.sign(pdx) !== Math.sign(sdx);
+    const violDy = sdy !== 0 && Math.sign(pdy) !== Math.sign(sdy);
+    pairs.push({
+      pair: [a.id, b.id],
+      source: [sdx, sdy],
+      outcome: [pdx, pdy],
+      preserved: !(violDx || violDy),
+    });
+  }
+  const preserved = pairs.every((p) => p.preserved);
+  return {
+    ids,
+    semantics: 'pairwise sign preservation of T1 source anchors (nonzero source deltas) — identical to invariant-13 over the 5 slice anchors',
+    preserved,
+    pairs,
+  };
 }
 
 function main() {
@@ -1532,6 +2007,7 @@ function main() {
   const stubs = buildPathStubs(bs, baseCorridors, plazaRect, doors);
   const corridors = [...baseCorridors, ...stubs];
   const contract = buildContract(bs, landmarks, corridors, doors, topology_exceptions);
+  attachDerivedSections(contract);
   printTable(contract);
   const { violations } = runCheck(contract, false);
   console.log('');

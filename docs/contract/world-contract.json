@@ -850,7 +850,17 @@
       ],
       "w": 6,
       "h": 6,
-      "notes": "Rounded plaza — the Sproul analog: crowds + player startup launch booth + rival slot. OSM centroid tile [77,83]; ring constructed explicitly (OSM polyline is noise-level)."
+      "notes": "Rounded plaza — the Sproul analog: crowds + player startup launch booth + rival slot. OSM centroid tile [77,83]; ring constructed explicitly (OSM polyline is noise-level).",
+      "doorTile": [
+        83,
+        85
+      ],
+      "solid": false,
+      "walkable": true,
+      "interaction": {
+        "kind": "plaza",
+        "note": "plaza — Victory Square plaza (Kulaťák)"
+      }
     },
     {
       "id": "kulatak_booth",
@@ -864,7 +874,17 @@
       ],
       "w": 2,
       "h": 1,
-      "notes": "Player startup launch booth (upgradable Tier 1→2→3) — on the plaza south edge (on the plaza footprint; documented). Rival startup-bro slot (name TBD T5)."
+      "notes": "Player startup launch booth (upgradable Tier 1→2→3) — on the plaza south edge (on the plaza footprint; documented). Rival startup-bro slot (name TBD T5).",
+      "doorTile": [
+        80,
+        86
+      ],
+      "solid": true,
+      "walkable": false,
+      "interaction": {
+        "kind": "booth",
+        "note": "booth — Kulaťák Launch Booth"
+      }
     },
     {
       "id": "tram_stop_dejvicka",
@@ -884,7 +904,17 @@
         "https://www.dpp.cz/cestovani/bezbarierove-cestovani/",
         "https://fit.cvut.cz/en/fit/",
         "docs/research/osm/extract-tram-lines.json (T1: 10 tram line relations; stop coordinates are not in the extract)"
-      ]
+      ],
+      "doorTile": [
+        76,
+        76
+      ],
+      "solid": false,
+      "walkable": true,
+      "interaction": {
+        "kind": "transit",
+        "note": "tram_stop — Dejvická tram stop"
+      }
     },
     {
       "id": "tram_stop_thakurova",
@@ -904,7 +934,17 @@
         "https://www.dpp.cz/cestovani/bezbarierove-cestovani/",
         "https://fit.cvut.cz/en/fit/",
         "docs/research/osm/extract-tram-lines.json (T1: 10 tram line relations; stop coordinates are not in the extract)"
-      ]
+      ],
+      "doorTile": [
+        55,
+        79
+      ],
+      "solid": false,
+      "walkable": true,
+      "interaction": {
+        "kind": "transit",
+        "note": "tram_stop — Thákurova tram stop"
+      }
     },
     {
       "id": "sincoolka_club",
@@ -918,7 +958,17 @@
       ],
       "w": 1,
       "h": 1,
-      "notes": "Sincoolka — dorm interaction: dialogue flavor for the Dejvická kolej dorm; no interior station in v1."
+      "notes": "Sincoolka — dorm interaction: dialogue flavor for the Dejvická kolej dorm; no interior station in v1.",
+      "doorTile": [
+        52,
+        70
+      ],
+      "solid": false,
+      "walkable": true,
+      "interaction": {
+        "kind": "club",
+        "note": "shared dorm entry doorTile (Sincoolka is an interior annex of the Dejvická kolej dorm)"
+      }
     },
     {
       "id": "sportoviste_sinkuleho",
@@ -932,7 +982,17 @@
       ],
       "w": 3,
       "h": 2,
-      "notes": "Multi-purpose sports court behind Sinkuleho kolej (per SUZ) — props-level ground feature."
+      "notes": "Multi-purpose sports court behind Sinkuleho kolej (per SUZ) — props-level ground feature.",
+      "doorTile": [
+        55,
+        70
+      ],
+      "solid": false,
+      "walkable": true,
+      "interaction": {
+        "kind": "props",
+        "note": "props — Sinkuleho sports court"
+      }
     },
     {
       "id": "park_letna",
@@ -946,7 +1006,14 @@
       ],
       "w": 1,
       "h": 1,
-      "notes": "Park flavor — ground/decor layer, no footprint (not in invariant checks)."
+      "notes": "Park flavor — ground/decor layer, no footprint (not in invariant checks).",
+      "doorTile": null,
+      "solid": false,
+      "walkable": true,
+      "interaction": {
+        "kind": "park_marker",
+        "note": "point marker — no door, no footprint (park is a ground/decor layer, not a building)"
+      }
     },
     {
       "id": "park_stromovka",
@@ -960,7 +1027,14 @@
       ],
       "w": 1,
       "h": 1,
-      "notes": "Park flavor — ground/decor layer, no footprint (not in invariant checks)."
+      "notes": "Park flavor — ground/decor layer, no footprint (not in invariant checks).",
+      "doorTile": null,
+      "solid": false,
+      "walkable": true,
+      "interaction": {
+        "kind": "park_marker",
+        "note": "point marker — no door, no footprint (park is a ground/decor layer, not a building)"
+      }
     }
   ],
   "corridors": [
@@ -1822,7 +1896,15 @@
         "ntk",
         "fs"
       ],
-      "reason": "no topology-preserving candidate survived placement; documented exception",
+      "class": "noise",
+      "violatedAxes": [
+        "dy"
+      ],
+      "sourceSeparation": {
+        "dy": 3
+      },
+      "maxSeparation": 3,
+      "reason": "anchor jitter on the flipped axis (source separation <= 3 tiles; centroid-of-different-shapes noise)",
       "source": {
         "dx": -2,
         "dy": -3
@@ -1837,7 +1919,15 @@
         "ntk",
         "menza_studentsky_dum"
       ],
-      "reason": "no topology-preserving candidate survived placement; documented exception",
+      "class": "material",
+      "violatedAxes": [
+        "dx"
+      ],
+      "sourceSeparation": {
+        "dx": 6
+      },
+      "maxSeparation": 6,
+      "reason": "placement retained the lowest-conflict candidate; final-assignment diagnosis: 206 of 329 gap-clean candidates preserve the source direction for ntk, 8 of 126 for menza_studentsky_dum",
       "source": {
         "dx": 6,
         "dy": 8
@@ -1852,7 +1942,15 @@
         "fel",
         "fs"
       ],
-      "reason": "no topology-preserving candidate survived placement; documented exception",
+      "class": "material",
+      "violatedAxes": [
+        "dx"
+      ],
+      "sourceSeparation": {
+        "dx": 4
+      },
+      "maxSeparation": 4,
+      "reason": "placement retained the lowest-conflict candidate; final-assignment diagnosis: 82 of 264 gap-clean candidates preserve the source direction for fel, 125 of 290 for fs",
       "source": {
         "dx": 4,
         "dy": 3
@@ -1867,7 +1965,15 @@
         "fel",
         "rektorat"
       ],
-      "reason": "no topology-preserving candidate survived placement; documented exception",
+      "class": "noise",
+      "violatedAxes": [
+        "dy"
+      ],
+      "sourceSeparation": {
+        "dy": 3
+      },
+      "maxSeparation": 3,
+      "reason": "anchor jitter on the flipped axis (source separation <= 3 tiles; centroid-of-different-shapes noise)",
       "source": {
         "dx": -5,
         "dy": 3
@@ -1882,7 +1988,15 @@
         "fel",
         "hotel_international"
       ],
-      "reason": "no topology-preserving candidate survived placement; documented exception",
+      "class": "noise",
+      "violatedAxes": [
+        "dx"
+      ],
+      "sourceSeparation": {
+        "dx": 2
+      },
+      "maxSeparation": 2,
+      "reason": "anchor jitter on the flipped axis (source separation <= 3 tiles; centroid-of-different-shapes noise)",
       "source": {
         "dx": -2,
         "dy": 30
@@ -1897,7 +2011,15 @@
         "fel",
         "cafe_prostoru"
       ],
-      "reason": "no topology-preserving candidate survived placement; documented exception",
+      "class": "material",
+      "violatedAxes": [
+        "dy"
+      ],
+      "sourceSeparation": {
+        "dy": 6
+      },
+      "maxSeparation": 6,
+      "reason": "placement retained the lowest-conflict candidate; final-assignment diagnosis: 151 of 340 gap-clean candidates preserve the source direction for fel, 180 of 312 for cafe_prostoru",
       "source": {
         "dx": 6,
         "dy": 6
@@ -1912,7 +2034,15 @@
         "fs",
         "ciirc"
       ],
-      "reason": "no topology-preserving candidate survived placement; documented exception",
+      "class": "noise",
+      "violatedAxes": [
+        "dy"
+      ],
+      "sourceSeparation": {
+        "dy": 2
+      },
+      "maxSeparation": 2,
+      "reason": "anchor jitter on the flipped axis (source separation <= 3 tiles; centroid-of-different-shapes noise)",
       "source": {
         "dx": -8,
         "dy": 2
@@ -1927,7 +2057,15 @@
         "fs",
         "hotel_international"
       ],
-      "reason": "no topology-preserving candidate survived placement; documented exception",
+      "class": "material",
+      "violatedAxes": [
+        "dx"
+      ],
+      "sourceSeparation": {
+        "dx": 6
+      },
+      "maxSeparation": 6,
+      "reason": "placement retained the lowest-conflict candidate; final-assignment diagnosis: 258 of 459 gap-clean candidates preserve the source direction for fs, 314 of 494 for hotel_international",
       "source": {
         "dx": -6,
         "dy": 27
@@ -1942,7 +2080,15 @@
         "fs",
         "technicka_menza"
       ],
-      "reason": "no topology-preserving candidate survived placement; documented exception",
+      "class": "noise",
+      "violatedAxes": [
+        "dy"
+      ],
+      "sourceSeparation": {
+        "dy": 3
+      },
+      "maxSeparation": 3,
+      "reason": "anchor jitter on the flipped axis (source separation <= 3 tiles; centroid-of-different-shapes noise)",
       "source": {
         "dx": -8,
         "dy": 3
@@ -1957,7 +2103,15 @@
         "fs",
         "cafe_prostoru"
       ],
-      "reason": "no topology-preserving candidate survived placement; documented exception",
+      "class": "noise",
+      "violatedAxes": [
+        "dy"
+      ],
+      "sourceSeparation": {
+        "dy": 3
+      },
+      "maxSeparation": 3,
+      "reason": "anchor jitter on the flipped axis (source separation <= 3 tiles; centroid-of-different-shapes noise)",
       "source": {
         "dx": 2,
         "dy": 3
@@ -1972,7 +2126,15 @@
         "fsv",
         "menza_studentsky_dum"
       ],
-      "reason": "no topology-preserving candidate survived placement; documented exception",
+      "class": "noise",
+      "violatedAxes": [
+        "dx"
+      ],
+      "sourceSeparation": {
+        "dx": 1
+      },
+      "maxSeparation": 1,
+      "reason": "anchor jitter on the flipped axis (source separation <= 3 tiles; centroid-of-different-shapes noise)",
       "source": {
         "dx": 1,
         "dy": 5
@@ -1987,7 +2149,15 @@
         "fsv",
         "bistro_muvs"
       ],
-      "reason": "no topology-preserving candidate survived placement; documented exception",
+      "class": "material",
+      "violatedAxes": [
+        "dx"
+      ],
+      "sourceSeparation": {
+        "dx": 8
+      },
+      "maxSeparation": 8,
+      "reason": "placement retained the lowest-conflict candidate; final-assignment diagnosis: 249 of 339 gap-clean candidates preserve the source direction for fsv, 147 of 369 for bistro_muvs",
       "source": {
         "dx": 8,
         "dy": -16
@@ -2002,7 +2172,15 @@
         "fit",
         "vscht"
       ],
-      "reason": "no topology-preserving candidate survived placement; documented exception",
+      "class": "noise",
+      "violatedAxes": [
+        "dx"
+      ],
+      "sourceSeparation": {
+        "dx": 1
+      },
+      "maxSeparation": 1,
+      "reason": "anchor jitter on the flipped axis (source separation <= 3 tiles; centroid-of-different-shapes noise)",
       "source": {
         "dx": 1,
         "dy": -18
@@ -2017,7 +2195,17 @@
         "fit",
         "menza_studentsky_dum"
       ],
-      "reason": "no topology-preserving candidate survived placement; documented exception",
+      "class": "noise",
+      "violatedAxes": [
+        "dx",
+        "dy"
+      ],
+      "sourceSeparation": {
+        "dx": 3,
+        "dy": 3
+      },
+      "maxSeparation": 3,
+      "reason": "anchor jitter on the flipped axis (source separation <= 3 tiles; centroid-of-different-shapes noise)",
       "source": {
         "dx": 3,
         "dy": 3
@@ -2032,7 +2220,17 @@
         "vscht",
         "sinkuleho_kolej"
       ],
-      "reason": "no topology-preserving candidate survived placement; documented exception",
+      "class": "noise",
+      "violatedAxes": [
+        "dx",
+        "dy"
+      ],
+      "sourceSeparation": {
+        "dx": 2,
+        "dy": 2
+      },
+      "maxSeparation": 2,
+      "reason": "anchor jitter on the flipped axis (source separation <= 3 tiles; centroid-of-different-shapes noise)",
       "source": {
         "dx": -2,
         "dy": 2
@@ -2047,7 +2245,15 @@
         "vscht",
         "menza_studentsky_dum"
       ],
-      "reason": "no topology-preserving candidate survived placement; documented exception",
+      "class": "noise",
+      "violatedAxes": [
+        "dx"
+      ],
+      "sourceSeparation": {
+        "dx": 2
+      },
+      "maxSeparation": 2,
+      "reason": "anchor jitter on the flipped axis (source separation <= 3 tiles; centroid-of-different-shapes noise)",
       "source": {
         "dx": 2,
         "dy": 21
@@ -2062,7 +2268,15 @@
         "rektorat",
         "ciirc"
       ],
-      "reason": "no topology-preserving candidate survived placement; documented exception",
+      "class": "noise",
+      "violatedAxes": [
+        "dx"
+      ],
+      "sourceSeparation": {
+        "dx": 1
+      },
+      "maxSeparation": 1,
+      "reason": "anchor jitter on the flipped axis (source separation <= 3 tiles; centroid-of-different-shapes noise)",
       "source": {
         "dx": 1,
         "dy": 2
@@ -2077,7 +2291,15 @@
         "ciirc",
         "bubeneska_kolej"
       ],
-      "reason": "no topology-preserving candidate survived placement; documented exception",
+      "class": "material",
+      "violatedAxes": [
+        "dx"
+      ],
+      "sourceSeparation": {
+        "dx": 9
+      },
+      "maxSeparation": 9,
+      "reason": "placement retained the lowest-conflict candidate; final-assignment diagnosis: 136 of 211 gap-clean candidates preserve the source direction for ciirc, 78 of 192 for bubeneska_kolej",
       "source": {
         "dx": -9,
         "dy": 8
@@ -2092,7 +2314,15 @@
         "ciirc",
         "cafe_prostoru"
       ],
-      "reason": "no topology-preserving candidate survived placement; documented exception",
+      "class": "noise",
+      "violatedAxes": [
+        "dy"
+      ],
+      "sourceSeparation": {
+        "dy": 1
+      },
+      "maxSeparation": 1,
+      "reason": "anchor jitter on the flipped axis (source separation <= 3 tiles; centroid-of-different-shapes noise)",
       "source": {
         "dx": 10,
         "dy": 1
@@ -2107,7 +2337,15 @@
         "dejvicka_kolej",
         "bistro_muvs"
       ],
-      "reason": "no topology-preserving candidate survived placement; documented exception",
+      "class": "material",
+      "violatedAxes": [
+        "dx"
+      ],
+      "sourceSeparation": {
+        "dx": 6
+      },
+      "maxSeparation": 6,
+      "reason": "placement retained the lowest-conflict candidate; final-assignment diagnosis: 212 of 340 gap-clean candidates preserve the source direction for dejvicka_kolej, 65 of 263 for bistro_muvs",
       "source": {
         "dx": 6,
         "dy": -4
@@ -2122,7 +2360,15 @@
         "sinkuleho_kolej",
         "masarykova_kolej"
       ],
-      "reason": "no topology-preserving candidate survived placement; documented exception",
+      "class": "noise",
+      "violatedAxes": [
+        "dy"
+      ],
+      "sourceSeparation": {
+        "dy": 2
+      },
+      "maxSeparation": 2,
+      "reason": "anchor jitter on the flipped axis (source separation <= 3 tiles; centroid-of-different-shapes noise)",
       "source": {
         "dx": 9,
         "dy": -2
@@ -2137,7 +2383,15 @@
         "sinkuleho_kolej",
         "metro_dejvicka"
       ],
-      "reason": "no topology-preserving candidate survived placement; documented exception",
+      "class": "material",
+      "violatedAxes": [
+        "dy"
+      ],
+      "sourceSeparation": {
+        "dy": 5
+      },
+      "maxSeparation": 5,
+      "reason": "placement retained the lowest-conflict candidate; final-assignment diagnosis: 188 of 284 gap-clean candidates preserve the source direction for sinkuleho_kolej, 133 of 195 for metro_dejvicka",
       "source": {
         "dx": -8,
         "dy": -5
@@ -2152,7 +2406,15 @@
         "sinkuleho_kolej",
         "menza_studentsky_dum"
       ],
-      "reason": "no topology-preserving candidate survived placement; documented exception",
+      "class": "material",
+      "violatedAxes": [
+        "dx"
+      ],
+      "sourceSeparation": {
+        "dx": 4
+      },
+      "maxSeparation": 4,
+      "reason": "no gap-clean topology-preserving candidate for sinkuleho_kolej survives zone containment ('thakurova' x40..58, y48..84) + 1-tile gap (invariant-2) + displacement cap <= 14; no gap-clean topology-preserving candidate for menza_studentsky_dum survives zone containment ('technicka' x56..80, y48..76) + 1-tile gap (invariant-2) + displacement cap <= 14; placement retained the lowest-conflict gap-clean candidate",
       "source": {
         "dx": 4,
         "dy": 19
@@ -2167,7 +2429,15 @@
         "masarykova_kolej",
         "bistro_muvs"
       ],
-      "reason": "no topology-preserving candidate survived placement; documented exception",
+      "class": "noise",
+      "violatedAxes": [
+        "dx"
+      ],
+      "sourceSeparation": {
+        "dx": 2
+      },
+      "maxSeparation": 2,
+      "reason": "anchor jitter on the flipped axis (source separation <= 3 tiles; centroid-of-different-shapes noise)",
       "source": {
         "dx": 2,
         "dy": 0
@@ -2182,7 +2452,15 @@
         "bubeneska_kolej",
         "menza_studentsky_dum"
       ],
-      "reason": "no topology-preserving candidate survived placement; documented exception",
+      "class": "noise",
+      "violatedAxes": [
+        "dy"
+      ],
+      "sourceSeparation": {
+        "dy": 1
+      },
+      "maxSeparation": 1,
+      "reason": "anchor jitter on the flipped axis (source separation <= 3 tiles; centroid-of-different-shapes noise)",
       "source": {
         "dx": 25,
         "dy": 1
@@ -2197,7 +2475,15 @@
         "metro_dejvicka",
         "hotel_international"
       ],
-      "reason": "no topology-preserving candidate survived placement; documented exception",
+      "class": "noise",
+      "violatedAxes": [
+        "dx"
+      ],
+      "sourceSeparation": {
+        "dx": 2
+      },
+      "maxSeparation": 2,
+      "reason": "anchor jitter on the flipped axis (source separation <= 3 tiles; centroid-of-different-shapes noise)",
       "source": {
         "dx": -2,
         "dy": 40
@@ -2212,7 +2498,15 @@
         "metro_dejvicka",
         "bistro_muvs"
       ],
-      "reason": "no topology-preserving candidate survived placement; documented exception",
+      "class": "noise",
+      "violatedAxes": [
+        "dy"
+      ],
+      "sourceSeparation": {
+        "dy": 3
+      },
+      "maxSeparation": 3,
+      "reason": "anchor jitter on the flipped axis (source separation <= 3 tiles; centroid-of-different-shapes noise)",
       "source": {
         "dx": 19,
         "dy": 3
@@ -2227,7 +2521,15 @@
         "menza_studentsky_dum",
         "cafe_prostoru"
       ],
-      "reason": "no topology-preserving candidate survived placement; documented exception",
+      "class": "material",
+      "violatedAxes": [
+        "dx"
+      ],
+      "sourceSeparation": {
+        "dx": 6
+      },
+      "maxSeparation": 6,
+      "reason": "placement retained the lowest-conflict candidate; final-assignment diagnosis: 36 of 191 gap-clean candidates preserve the source direction for menza_studentsky_dum, 131 of 320 for cafe_prostoru",
       "source": {
         "dx": -6,
         "dy": -8
@@ -2242,7 +2544,15 @@
         "menza_studentsky_dum",
         "utvs_pod_juliskou"
       ],
-      "reason": "no topology-preserving candidate survived placement; documented exception",
+      "class": "material",
+      "violatedAxes": [
+        "dx"
+      ],
+      "sourceSeparation": {
+        "dx": 7
+      },
+      "maxSeparation": 7,
+      "reason": "placement retained the lowest-conflict candidate; final-assignment diagnosis: 144 of 263 gap-clean candidates preserve the source direction for menza_studentsky_dum, 240 of 255 for utvs_pod_juliskou",
       "source": {
         "dx": -7,
         "dy": 22
@@ -2258,6 +2568,8 @@
       "w": 22,
       "h": 16
     },
+    "visible_stations_semantics": "cumulative",
+    "visible_stations_note": "Tier N shows ALL stations of tiers <= N (I3): tier 1 = 9, tier 2 = 12, tier 3 = 15. `new_stations` records what the tier itself adds; upstream tier 3 has all 9 benches + shared stations + exits.",
     "stations": [
       {
         "id": "studio_exit",
@@ -2270,7 +2582,8 @@
         "doorY": 14,
         "unlockTier": 1,
         "slotIndex": null,
-        "stationKind": null
+        "stationKind": null,
+        "solid": false
       },
       {
         "id": "studio_bed",
@@ -2283,7 +2596,8 @@
         "doorY": 5,
         "unlockTier": 1,
         "slotIndex": null,
-        "stationKind": null
+        "stationKind": null,
+        "solid": true
       },
       {
         "id": "station_milestone_board",
@@ -2296,7 +2610,8 @@
         "doorY": 3,
         "unlockTier": 1,
         "slotIndex": null,
-        "stationKind": null
+        "stationKind": null,
+        "solid": false
       },
       {
         "id": "bench_0",
@@ -2309,7 +2624,8 @@
         "doorY": 7,
         "unlockTier": 1,
         "slotIndex": 0,
-        "stationKind": null
+        "stationKind": null,
+        "solid": true
       },
       {
         "id": "bench_1",
@@ -2322,7 +2638,8 @@
         "doorY": 7,
         "unlockTier": 1,
         "slotIndex": 1,
-        "stationKind": null
+        "stationKind": null,
+        "solid": true
       },
       {
         "id": "bench_2",
@@ -2335,7 +2652,8 @@
         "doorY": 7,
         "unlockTier": 1,
         "slotIndex": 2,
-        "stationKind": null
+        "stationKind": null,
+        "solid": true
       },
       {
         "id": "bench_3",
@@ -2348,7 +2666,8 @@
         "doorY": 10,
         "unlockTier": 2,
         "slotIndex": 3,
-        "stationKind": null
+        "stationKind": null,
+        "solid": true
       },
       {
         "id": "bench_4",
@@ -2361,7 +2680,8 @@
         "doorY": 10,
         "unlockTier": 2,
         "slotIndex": 4,
-        "stationKind": null
+        "stationKind": null,
+        "solid": true
       },
       {
         "id": "bench_5",
@@ -2374,7 +2694,8 @@
         "doorY": 10,
         "unlockTier": 2,
         "slotIndex": 5,
-        "stationKind": null
+        "stationKind": null,
+        "solid": true
       },
       {
         "id": "bench_6",
@@ -2387,7 +2708,8 @@
         "doorY": 7,
         "unlockTier": 3,
         "slotIndex": 6,
-        "stationKind": null
+        "stationKind": null,
+        "solid": true
       },
       {
         "id": "bench_7",
@@ -2400,7 +2722,8 @@
         "doorY": 10,
         "unlockTier": 3,
         "slotIndex": 7,
-        "stationKind": null
+        "stationKind": null,
+        "solid": true
       },
       {
         "id": "bench_8",
@@ -2413,7 +2736,8 @@
         "doorY": 7,
         "unlockTier": 3,
         "slotIndex": 8,
-        "stationKind": null
+        "stationKind": null,
+        "solid": true
       },
       {
         "id": "station_3d_printer",
@@ -2426,7 +2750,8 @@
         "doorY": 5,
         "unlockTier": 1,
         "slotIndex": null,
-        "stationKind": "printer"
+        "stationKind": "printer",
+        "solid": true
       },
       {
         "id": "station_packaging",
@@ -2439,7 +2764,8 @@
         "doorY": 11,
         "unlockTier": 1,
         "slotIndex": null,
-        "stationKind": "packaging"
+        "stationKind": "packaging",
+        "solid": true
       },
       {
         "id": "station_sweep_bell",
@@ -2452,7 +2778,8 @@
         "doorY": 13,
         "unlockTier": 1,
         "slotIndex": null,
-        "stationKind": null
+        "stationKind": null,
+        "solid": true
       }
     ],
     "tiers": [
@@ -2463,6 +2790,26 @@
         "entry": "dejvicka_kolej",
         "unlock": 1,
         "notes": "Tier 1 — private dorm studio behind Dejvická kolej.",
+        "new_stations": [
+          "studio_exit",
+          "studio_bed",
+          "station_milestone_board",
+          "bench_0",
+          "bench_1",
+          "bench_2",
+          "station_3d_printer",
+          "station_packaging",
+          "station_sweep_bell"
+        ],
+        "spawnTile": {
+          "x": 11,
+          "y": 13,
+          "dir": "up"
+        },
+        "exitTile": {
+          "x": 11,
+          "y": 14
+        },
         "visible_stations": [
           "studio_exit",
           "studio_bed",
@@ -2482,7 +2829,30 @@
         "entry": "ntk",
         "unlock": 2,
         "notes": "Tier 2 — in-building workshop studio behind NTK.",
+        "new_stations": [
+          "bench_3",
+          "bench_4",
+          "bench_5"
+        ],
+        "spawnTile": {
+          "x": 11,
+          "y": 13,
+          "dir": "up"
+        },
+        "exitTile": {
+          "x": 11,
+          "y": 14
+        },
         "visible_stations": [
+          "studio_exit",
+          "studio_bed",
+          "station_milestone_board",
+          "bench_0",
+          "bench_1",
+          "bench_2",
+          "station_3d_printer",
+          "station_packaging",
+          "station_sweep_bell",
           "bench_3",
           "bench_4",
           "bench_5"
@@ -2495,13 +2865,66 @@
         "entry": "ntk",
         "unlock": 3,
         "notes": "Tier 3 — Vector Space HQ on NTK ground floor.",
+        "new_stations": [
+          "bench_6",
+          "bench_7",
+          "bench_8"
+        ],
+        "spawnTile": {
+          "x": 11,
+          "y": 13,
+          "dir": "up"
+        },
+        "exitTile": {
+          "x": 11,
+          "y": 14
+        },
         "visible_stations": [
+          "studio_exit",
+          "studio_bed",
+          "station_milestone_board",
+          "bench_0",
+          "bench_1",
+          "bench_2",
+          "station_3d_printer",
+          "station_packaging",
+          "station_sweep_bell",
+          "bench_3",
+          "bench_4",
+          "bench_5",
           "bench_6",
           "bench_7",
           "bench_8"
         ]
       }
-    ]
+    ],
+    "api_surface": {
+      "function": "createStudioInterior(tier = 1)",
+      "unchanged_from_upstream": "Berkeley Valley CONTRACT.md §6.2 — 22×16 grid, tileSize 16 (352×256 logical px), station ids/coordinates/doorTiles/solidity and every method signature are verbatim; only tier names and entry buildings are Dejvice-flavored.",
+      "returns": {
+        "tier": "number 1..3",
+        "tierName": "'Cozy Dorm Desk' | 'Polytechnic Workshop Studio' | 'Vector Space HQ'",
+        "width": 22,
+        "height": 16,
+        "tileSize": 16,
+        "spawnTile": {
+          "x": 11,
+          "y": 13,
+          "dir": "up"
+        },
+        "exitTile": {
+          "x": 11,
+          "y": 14
+        },
+        "stations": "Array<InteriorStation>",
+        "isBlocked": "(px, py, radius = 4.2) → boolean",
+        "isTileBlocked": "(tx, ty) → boolean",
+        "getTileAt": "(tx, ty) → tile",
+        "findNearestWalkableTile": "(tx, ty) → tile",
+        "getInteractableNear": "(px, py, dir = 'down', maxDist = 28) → station | null",
+        "getStationById": "(id) → station | null"
+      }
+    }
   },
   "provenance": [
     {
@@ -2519,5 +2942,446 @@
       "rows": "23 buildings",
       "sha256": null
     }
-  ]
+  ],
+  "npc_slice": {
+    "count": 10,
+    "semantics": "2 nearest free BFS-reachable tiles per slice anchor (8–10 slots); homeTile anchors: metro_dejvicka / kulatak_plaza / ntk / fel / dejvicka_kolej. Slots are pairwise distinct and do NOT overlap building footprints, building doorTiles, landmark footprints, landmark doorTiles, the booth, the rival slot, or each other.",
+    "anchors": [
+      "metro_dejvicka",
+      "kulatak_plaza",
+      "ntk",
+      "fel",
+      "dejvicka_kolej"
+    ],
+    "slots": [
+      {
+        "id": "npc_slice_1",
+        "anchor": "metro_dejvicka",
+        "tile": [
+          71,
+          76
+        ],
+        "zone": "technicka",
+        "distance": 1
+      },
+      {
+        "id": "npc_slice_2",
+        "anchor": "metro_dejvicka",
+        "tile": [
+          70,
+          76
+        ],
+        "zone": "technicka",
+        "distance": 2
+      },
+      {
+        "id": "npc_slice_3",
+        "anchor": "kulatak_plaza",
+        "tile": [
+          80,
+          88
+        ],
+        "zone": "vitezne_namesti",
+        "distance": 3
+      },
+      {
+        "id": "npc_slice_4",
+        "anchor": "kulatak_plaza",
+        "tile": [
+          80,
+          81
+        ],
+        "zone": "vitezne_namesti",
+        "distance": 4
+      },
+      {
+        "id": "npc_slice_5",
+        "anchor": "ntk",
+        "tile": [
+          58,
+          64
+        ],
+        "zone": "technicka",
+        "distance": 1
+      },
+      {
+        "id": "npc_slice_6",
+        "anchor": "ntk",
+        "tile": [
+          60,
+          64
+        ],
+        "zone": "technicka",
+        "distance": 1
+      },
+      {
+        "id": "npc_slice_7",
+        "anchor": "fel",
+        "tile": [
+          66,
+          68
+        ],
+        "zone": "technicka",
+        "distance": 1
+      },
+      {
+        "id": "npc_slice_8",
+        "anchor": "fel",
+        "tile": [
+          65,
+          69
+        ],
+        "zone": "technicka",
+        "distance": 1
+      },
+      {
+        "id": "npc_slice_9",
+        "anchor": "dejvicka_kolej",
+        "tile": [
+          52,
+          73
+        ],
+        "zone": "thakurova",
+        "distance": 3
+      },
+      {
+        "id": "npc_slice_10",
+        "anchor": "dejvicka_kolej",
+        "tile": [
+          55,
+          69
+        ],
+        "zone": "thakurova",
+        "distance": 4
+      }
+    ]
+  },
+  "transit_destinations": [
+    {
+      "id": "metro_dejvicka",
+      "kind": "metro",
+      "name_cs": "Stanice metra Dejvická",
+      "name_en": "Dejvická Metro Station (Line A)",
+      "to": {
+        "type": "landmark",
+        "id": "kulatak_plaza",
+        "tile": [
+          77,
+          82
+        ]
+      },
+      "notes": "Metro Dejvická (line A) — fast-travel node beneath the Kulaťák plaza; the through-destination is the plaza."
+    },
+    {
+      "id": "tram_stop_dejvicka",
+      "kind": "tram",
+      "name_cs": "Zastávka Dejvická",
+      "name_en": "Dejvická tram stop",
+      "to": {
+        "type": "landmark",
+        "id": "tram_stop_thakurova",
+        "tile": [
+          55,
+          80
+        ]
+      },
+      "notes": "Flavor hop along Evropská (lines 8/18/20/26) — Zastávka Dejvická ↔ Zastávka Thákurova."
+    },
+    {
+      "id": "tram_stop_thakurova",
+      "kind": "tram",
+      "name_cs": "Zastávka Thákurova",
+      "name_en": "Thákurova tram stop",
+      "to": {
+        "type": "landmark",
+        "id": "tram_stop_dejvicka",
+        "tile": [
+          76,
+          77
+        ]
+      },
+      "notes": "Flavor hop along Evropská (lines 8/26) — Zastávka Thákurova ↔ Zastávka Dejvická."
+    }
+  ],
+  "upstream_parity": {
+    "semantics": "B1 — parity table against Berkeley Valley CONTRACT.md; statuses: unchanged | concrete | interface-unchanged",
+    "rows": [
+      {
+        "area": "Config exports",
+        "upstream": "src/config.js (TILE_TYPES/ZONES/WEATHER_TYPES)",
+        "status": "unchanged",
+        "note": "game-code values unchanged; the contract records zone bounds + first-match order, not numeric tiers"
+      },
+      {
+        "area": "createWorldMap() arrays + helpers",
+        "upstream": "src/world/mapData.js",
+        "status": "unchanged",
+        "note": "water = EMPTY in v1 (no creek), creekPoints = [], fountains deferred; collision/elevation unchanged; roofAnchors/isBuildingTile/isLowObstacle/getNearestRoofAnchor unchanged (anchors from Dejvice footprints)"
+      },
+      {
+        "area": "Module interfaces",
+        "upstream": "§5 — src/art/renderer.js, src/entities/*, src/gameplay/*, src/audio/*, src/ui/*",
+        "status": "unchanged",
+        "note": "renderer/player/npcSystem/wildlife/state/interactions/quests/soundEngine/UI unchanged; BERKELEY_ROSTER → DEJVICE_ROSTER (roster content T4, interface unchanged)"
+      },
+      {
+        "area": "Startup engine",
+        "upstream": "§6.3 — src/gameplay/startup.js",
+        "status": "concrete",
+        "note": "MAJORS {haas, engineering, met} → {fit, fel, hybrid} (concrete); QUALITY_TIERS 1/1.25/1.5/2.0× unchanged; REFINERY_STATIONS printer+packaging unchanged; BLUEPRINTS (8) + MILESTONES (5) + PARTNER_SHOPS (6) → feature keys reserved T5"
+      },
+      {
+        "area": "Studio interior",
+        "upstream": "§6.2 — src/art/studioRenderer.js",
+        "status": "unchanged",
+        "note": "API/grid/stations unchanged; cumulative visible_stations + spawnTile/exitTile semantics added (see §6)"
+      },
+      {
+        "area": "Studio renderer + UI",
+        "upstream": "§6.4–6.6 — src/art/studioRenderer.js, src/entities/*, src/ui/*",
+        "status": "unchanged",
+        "note": "createStudioRenderer + callback signatures + Stardew Startup UI unchanged"
+      },
+      {
+        "area": "QA hooks",
+        "upstream": "§6.7 / §7.7 — window.__BERKELEY_VALLEY__",
+        "status": "unchanged",
+        "note": "window.__DEJVICE_VALLEY__ — startGame/enterStudio/exitStudio/setHqTier/openMilestoneBoard/triggerStoryBeat/etc. unchanged signatures"
+      },
+      {
+        "area": "Roof anchors",
+        "upstream": "§7.1",
+        "status": "unchanged",
+        "note": "worldMap.roofAnchors/isBuildingTile/isLowObstacle/getNearestRoofAnchor unchanged"
+      },
+      {
+        "area": "Mobility",
+        "upstream": "§7.3 — src/entities/player.js",
+        "status": "unchanged",
+        "note": "6 modes kept; glider flavor → \"CIIRC rooftop glide\""
+      },
+      {
+        "area": "Skills / pitches",
+        "upstream": "§7.4 — src/gameplay/startup.js",
+        "status": "interface-unchanged",
+        "note": "gameState.startup extended fields unchanged; skill tree/pitches content T7"
+      },
+      {
+        "area": "Concrete tiles",
+        "upstream": "(Berkeley analogs)",
+        "status": "concrete",
+        "note": "CTF Blue = Kulaťák plaza [77,82] (6×6 footprint); CTF Gold = NTK forecourt (ntk doorTile [59,64]); tennis = kotlarka door [40,55]; soccer = utvs_pod_juliskou door [65,36]; finals_week = NTK door [59,64]; big_game = park_stromovka [139,50] (campus lawn)"
+      }
+    ]
+  },
+  "expansion_registry": {
+    "semantics": "B4 — v1 = the 23 T1-verified buildings frozen by this contract; waves A/B grow toward the 208-building list (design target ~30–40)",
+    "v1_frozen": [
+      "bistro_muvs",
+      "bubeneska_kolej",
+      "cafe_prostoru",
+      "ciirc",
+      "dejvicka_kolej",
+      "fel",
+      "fit",
+      "fs",
+      "fsv",
+      "hotel_international",
+      "kotlarka",
+      "letensky_zamecek",
+      "masarykova_kolej",
+      "menza_studentsky_dum",
+      "metro_dejvicka",
+      "ntk",
+      "rektorat",
+      "sinkuleho_kolej",
+      "slechtovka",
+      "technicka_menza",
+      "utvs_pod_juliskou",
+      "vozovna_stromovka",
+      "vscht"
+    ],
+    "waves": [
+      {
+        "id": "wave_a",
+        "ticket": "T4",
+        "scope": "remaining T1-verified campus buildings outside the 4 slice buildings (23 − 4 = 19 ids; see note)",
+        "list": "docs/research/osm/tile-coords.json (208-building list)",
+        "target": "~30–40 total"
+      },
+      {
+        "id": "wave_b",
+        "ticket": "T5",
+        "scope": "edges, food spots, rival arc, finale venues",
+        "list": "docs/research/osm/tile-coords.json (208-building list)",
+        "target": "~30–40 total"
+      }
+    ],
+    "note": "The design ticket graph counts 18 remaining buildings outside the slice, which subtracts 5 slice locations (incl. kulatak_plaza, a landmark — not a building). The honest T4 count is 19: the 4 slice buildings (ntk, fel, metro_dejvicka, dejvicka_kolej) are 4 of 23; 23 − 4 = 19 remaining.",
+    "provenance_rule": "every addition carries source_tile + http(s) sources + art_notes; curated placement if no OSM coordinate exists (documented as curated, never invented)",
+    "addition_procedure": "append the building row to BUILDING_SPEC in scripts/gen-world-contract.mjs, re-run the generator + checker (the generator IS the manifest); --wave mode is reserved for T4, not implemented"
+  },
+  "slice_anchor_order": {
+    "ids": [
+      "metro_dejvicka",
+      "kulatak_plaza",
+      "ntk",
+      "fel",
+      "dejvicka_kolej"
+    ],
+    "semantics": "pairwise sign preservation of T1 source anchors (nonzero source deltas) — identical to invariant-13 over the 5 slice anchors",
+    "preserved": true,
+    "pairs": [
+      {
+        "pair": [
+          "metro_dejvicka",
+          "kulatak_plaza"
+        ],
+        "source": [
+          -7,
+          -4
+        ],
+        "outcome": [
+          -8,
+          -6
+        ],
+        "preserved": true
+      },
+      {
+        "pair": [
+          "metro_dejvicka",
+          "ntk"
+        ],
+        "source": [
+          6,
+          16
+        ],
+        "outcome": [
+          11,
+          19
+        ],
+        "preserved": true
+      },
+      {
+        "pair": [
+          "metro_dejvicka",
+          "fel"
+        ],
+        "source": [
+          0,
+          10
+        ],
+        "outcome": [
+          1,
+          12
+        ],
+        "preserved": true
+      },
+      {
+        "pair": [
+          "metro_dejvicka",
+          "dejvicka_kolej"
+        ],
+        "source": [
+          13,
+          7
+        ],
+        "outcome": [
+          24,
+          9
+        ],
+        "preserved": true
+      },
+      {
+        "pair": [
+          "kulatak_plaza",
+          "ntk"
+        ],
+        "source": [
+          13,
+          20
+        ],
+        "outcome": [
+          19,
+          25
+        ],
+        "preserved": true
+      },
+      {
+        "pair": [
+          "kulatak_plaza",
+          "fel"
+        ],
+        "source": [
+          7,
+          14
+        ],
+        "outcome": [
+          9,
+          18
+        ],
+        "preserved": true
+      },
+      {
+        "pair": [
+          "kulatak_plaza",
+          "dejvicka_kolej"
+        ],
+        "source": [
+          20,
+          11
+        ],
+        "outcome": [
+          32,
+          15
+        ],
+        "preserved": true
+      },
+      {
+        "pair": [
+          "ntk",
+          "fel"
+        ],
+        "source": [
+          -6,
+          -6
+        ],
+        "outcome": [
+          -10,
+          -7
+        ],
+        "preserved": true
+      },
+      {
+        "pair": [
+          "ntk",
+          "dejvicka_kolej"
+        ],
+        "source": [
+          7,
+          -9
+        ],
+        "outcome": [
+          13,
+          -10
+        ],
+        "preserved": true
+      },
+      {
+        "pair": [
+          "fel",
+          "dejvicka_kolej"
+        ],
+        "source": [
+          13,
+          -3
+        ],
+        "outcome": [
+          23,
+          -3
+        ],
+        "preserved": true
+      }
+    ]
+  }
 }

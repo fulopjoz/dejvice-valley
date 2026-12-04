@@ -251,11 +251,11 @@ The generator emits 8 base corridors — six roads (median-per-cell coverage, si
 
 ## 8. Off-map Destinations
 
-Divoká Šárka (the wild-boar ridge beyond the letna edge) is an **off-map, narrative destination** — reachable in story mode (T5), not an in-map marker. It carries 1 tile of wild-boar roaming flavor but NO footprint, NO corridor, and NO landmark marker in the contract:
+Divoká Šárka (the wild-boar ridge west beyond the `sarka_edge` zone — T1: ~3.5 km west, off-map) is an **off-map, narrative destination** — reachable in story mode (T5), not an in-map marker. It carries 1 tile of wild-boar roaming flavor but NO footprint, NO corridor, and NO landmark marker in the contract:
 
 | id | name_cs | name_en | kind | zone | note |
 |----|---------|---------|------|------|------|
-| divoka_sarka | Divoká Šárka | Divoká Šárka | park | sarka_edge | Off-map destination — reachable narratively (T5); wild boars roam the zone edge; NOT an in-map marker. |
+| divoka_sarka | Divoká Šárka | Divoká Šárka | park | sarka_edge | Off-map destination — reachable narratively (T5); wild boars roam the zone edge; NOT an in-map marker. West beyond the sarka_edge zone (T1: ~3.5 km west, off-map). |
 
 ---
 

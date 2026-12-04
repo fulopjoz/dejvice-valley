@@ -1897,7 +1897,7 @@
       "name_en": "Divoká Šárka",
       "kind": "park",
       "zone": "sarka_edge",
-      "notes": "Off-map destination — reachable narratively (T5); wild boars roam the zone edge; NOT an in-map marker."
+      "notes": "Off-map destination — reachable narratively (T5); wild boars roam the zone edge; NOT an in-map marker. West beyond the sarka_edge zone (T1: ~3.5 km west, off-map)."
     }
   ],
   "topology_exceptions": [

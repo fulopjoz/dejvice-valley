@@ -1008,7 +1008,13 @@ function bootBerkeleyValley() {
         }
         break;
       case 'transit_station':
-        hud.showToast(`🚇 ${res.title || ''} · ${t('interactions.transit.toast')}`, '🚇');
+        // Real trip — surface the trip's feedback and toast (quest, milestones, vibe).
+        if (res.transitTrip?.ok) {
+          surfaceQuestFeedback(res.questResult);
+          hud.showToast(res.transitTrip.toast || `🚇 ${res.title || ''}`, '🚌');
+        } else {
+          hud.showToast(`🚇 ${res.title || ''} · ${t('interactions.transit.toast')}`, '🚇');
+        }
         break;
       case 'event':
       default: {

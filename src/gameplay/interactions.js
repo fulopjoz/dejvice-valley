@@ -784,9 +784,18 @@ export function handleWorldInteraction(target, gameState, player, audio) {
     audio?.playClick?.();
     const questResult = checkQuestProgress(gameState, 'visit', { id });
     if (contractKind === 'transit' || contractCategory === 'transit' || contractKind === 'tram_stop' || contractCategory === 'tram_stop') {
-      // Transit station interaction — also fire the quest 'transit' event so the
-      // transit_hops quest steps tick (metro_dejvicka → ride_metro, tram_stop_dejvicka → ride_tram).
-      const transitQuest = checkQuestProgress(gameState, 'transit', { destId: id });
+      // Transit station interaction — ride HERE via executeTransitTrip so the
+      // quest advances only on REAL trips (transitTrips increments), not on
+      // mere visits (metro_dejvicka → ride_metro, tram_stop_dejvicka → ride_tram).
+      const trip = executeTransitTrip(gameState, id, audio);
+      if (!trip.ok) {
+        // Unknown/unsupported stop — fall through to the visit-only path below.
+        const merged = { ...questResult };
+        finalizeQuestFeedback(merged, audio);
+        saveGameState(gameState);
+        return { type: 'transit_station', id, title: locName(data), discovered: firstVisit, questResult: merged };
+      }
+      const transitQuest = trip.questResult;
       const merged = {
         ...questResult,
         completedSteps: [...questResult.completedSteps, ...transitQuest.completedSteps],
@@ -800,9 +809,15 @@ export function handleWorldInteraction(target, gameState, player, audio) {
         graduationJustUnlocked: questResult.graduationJustUnlocked || transitQuest.graduationJustUnlocked,
         milestoneResult: transitQuest.milestoneResult,
       };
-      finalizeQuestFeedback(merged, audio);
-      saveGameState(gameState);
-      return { type: 'transit_station', id, title: locName(data), discovered: firstVisit, questResult: merged };
+      // executeTransitTrip already finalized feedback and saved state.
+      return {
+        type: 'transit_station',
+        id,
+        title: locName(data),
+        discovered: firstVisit,
+        questResult: merged,
+        transitTrip: trip,
+      };
     }
     if (contractCategory === 'library') {
       // NTK — study spot (contract §3 / design §5.4). Mirrors the study-session

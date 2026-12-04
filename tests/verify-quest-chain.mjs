@@ -115,6 +115,11 @@ try {
   const q3count = await page.evaluate(readText('.sv-quest-count'));
   check('Q3 completes (riding metro + tram → 2/7)', q3count === '2/7', q3count);
 
+  // Q3 leg — real trips, not mere visits: the station interaction must ride
+  // (metro → tram = 2 trips) via executeTransitTrip.
+  const trips = await page.evaluate(() => window.__DEJVICE_VALLEY__.getState()?.gameState?.transitTrips);
+  check('Q3 trips (metro + tram → transitTrips === 2)', trips === 2, String(trips));
+
   // Q2: menza purchase — teleport → interact → shop modal → buy soup → bucks drop
   const bucksBefore = await page.evaluate(() => window.__DEJVICE_VALLEY__.getState()?.gameState?.bucks);
   await page.evaluate(() => __DEJVICE_VALLEY__.teleport('menza_studentsky_dum'));

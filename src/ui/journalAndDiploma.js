@@ -1,6 +1,6 @@
 // Berkeley Valley — Tabbed Student Journal ([J]), Milestones Board, Sleep Ledger & Founder Diploma
 // Features Stardew Community-Center-style MILESTONES (5) tab, Valuation vs. BlitzScale Hype bar,
-// Local Shop Partner Badges, Quests, 50+ Student & Chadwick/Oski Friends Directory, Landmarks
+// Local Shop Partner Badges, Quests, 50+ Student & Chadwick Friends Directory, Landmarks
 // Scrapbook, Starry-Night Startup Sleep Ledger, and Downloadable PNG Founder & Graduation Diploma!
 
 import { ZONES } from '../config.js';
@@ -8,7 +8,6 @@ import { DEJVICE_ROSTER, DEJVICE_ROSTER_ZONES, npcName as localNpcName, npcMajor
 import { t, L } from '../i18n.js';
 import {
   renderPortraitToCanvas,
-  renderOskiPortrait,
 } from '../entities/spriteGen.js';
 import { getActiveQuests, getCompletedQuests } from '../gameplay/quests.js';
 import { majorName, majorShortName } from '../nameAdapters.js';
@@ -130,7 +129,6 @@ export function renderBerkeleyValleyDiplomaCanvas(gameState = {}, worldMap = nul
   const totalPartners = PARTNER_SHOP_IDS.length || 6;
   const gpa = Number(gameState.gpa ?? 3.85).toFixed(2);
   const friendsMade = countFriendsMade(gameState);
-  const oskiHighFives = Number(gameState.oskiHighFives) || 0;
   const dateStr = new Date().toLocaleDateString('en-US', {
     year: 'numeric',
     month: 'long',
@@ -258,7 +256,6 @@ export function renderBerkeleyValleyDiplomaCanvas(gameState = {}, worldMap = nul
     { label: 'SHOP PARTNERS WON', value: `${partnersWon} / ${totalPartners} Shops` },
     { label: 'FINAL GPA', value: `${gpa} / 4.00` },
     { label: 'FRIENDS MADE', value: `${friendsMade} Bear${friendsMade === 1 ? '' : 's'}` },
-    { label: 'OSKI HIGH-FIVES', value: `${oskiHighFives} 🐻` },
   ];
 
   const cardW = 304;
@@ -332,7 +329,6 @@ export function renderBerkeleyValleyDiplomaCanvas(gameState = {}, worldMap = nul
   ctx.stroke();
   ctx.fillStyle = '#003262';
   ctx.font = 'italic 22px Georgia, serif';
-  ctx.fillText('Oski the Bear', 265, 610);
   ctx.fillStyle = '#6e4528';
   ctx.font = '700 11px "Trebuchet MS", system-ui, sans-serif';
   ctx.fillText('CAMPUS SPIRIT & DEMO DAY HOST', 265, 641);
@@ -943,30 +939,6 @@ export function createJournalAndDiplomaUI(container, worldMap, callbacks = {}) {
       const q = searchInput.value.trim().toLowerCase();
       const zoneFilter = zoneSelect.value;
       grid.innerHTML = '';
-
-      if (zoneFilter === 'all' && (!q || 'oski bear mascot'.includes(q))) {
-        const oskiPts = Number(currentGameState?.friendship?.oski) || 0;
-        const oskiCard = document.createElement('div');
-        oskiCard.className = 'sv-panel sv-friend-card';
-        const oskiCanvas = document.createElement('canvas');
-        oskiCanvas.className = 'sv-friend-portrait sv-pixel';
-        oskiCanvas.width = 48;
-        oskiCanvas.height = 48;
-        try {
-          renderOskiPortrait(oskiCanvas, 'happy');
-        } catch {
-          // ignore
-        }
-        const info = document.createElement('div');
-        info.innerHTML = `
-          <div class="sv-friend-name">🐻 Oski the Bear</div>
-          <div class="sv-friend-info">Class of 1941 · Campus Mascot</div>
-          ${renderHeartsHTML(oskiPts)}
-        `;
-        oskiCard.appendChild(oskiCanvas);
-        oskiCard.appendChild(info);
-        grid.appendChild(oskiCard);
-      }
 
       const filtered = DEJVICE_ROSTER.filter((npc) => {
         if (zoneFilter !== 'all' && npc.zone !== zoneFilter) return false;

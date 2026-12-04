@@ -75,7 +75,6 @@ export default {
   'hud.quest.badge': '★ ÚKOL',
   'hud.quest.completeTitle': 'Legend Golden Bera!',
   'hud.quest.completeDesc': 'Všechny úkoly v Berkeley Valley dokončeny — Go Bears!',
-  'hud.oski.roaming': 'Oski se pase',
   'hud.curse': '⚠ Prokletí UC pečeti! Vyleště 4.0 kouli',
   'hud.tag': '🏃 KAMPUSOVÝ TAG!',
   'hud.flow': '⚡ Aktivní Founder Flow',
@@ -102,8 +101,6 @@ export default {
   'hud.startup.title': 'Kliknutím otevřete panel milníků zakladatele [J]',
   'hud.tag.match': '🏃 TAG {name}! {secs}s zbývají',
   'hud.studio.tierPrefix': 'T',
-  'hud.oski.name': 'Oski',
-  'hud.oski.tileSuffix': 't',
   'hud.mobility.walk.hint': 'Klasický stroll po kampusu',
   'hud.hearts': 'Srdíčka přátelství',
 

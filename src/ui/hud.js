@@ -1,6 +1,6 @@
 // Berkeley Valley — Iconic Stardew Valley HUD, Pixel Item Icons & Touch Controls
 // Top-right wooden Clock/Weather/GPA/Credits/Bucks plaque, bottom-right vertical E/V bars,
-// bottom-center 9-slot wooden hotbar, top-left quest scroll + Oski Bear Radar,
+// bottom-center 9-slot wooden hotbar, top-left quest scroll + Quest Scroll,
 // sliding neighborhood zone banner, toasts, floating world text, photo mode & mobile stick.
 
 import { ITEM_CATALOG, getTimeOfDayInfo } from '../gameplay/state.js';
@@ -433,7 +433,7 @@ function buildItemIconBuffer(iconKey) {
 
     // Mega-Expansion 3D-Printed Blueprints & New Berkeley Food Icons
     case 'oski_figurine': {
-      // Articulated 3D-Printed Oski Figurine
+      // Articulated 3D-Printed Countertop Statue
       px(ctx, 4, 2, 3, 3, OUT);
       px(ctx, 9, 2, 3, 3, OUT);
       px(ctx, 5, 3, 1, 1, '#c98848');
@@ -681,7 +681,7 @@ export function createHud(container, callbacks = {}) {
   floatingLayer.className = 'sv-floating-layer';
 
   // --------------------------------------------------------------------------
-  // Top-Left: Active Quest Scroll + Oski Bear Radar + Curse/Tag badges
+  // Top-Left: Active Quest Scroll + Quest Scroll + Curse/Tag badges
   // --------------------------------------------------------------------------
   const topLeft = document.createElement('div');
   topLeft.className = 'sv-hud-topleft';
@@ -701,10 +701,6 @@ export function createHud(container, callbacks = {}) {
     e.stopPropagation();
     callbacks.onToggleJournal?.('quests');
   });
-
-  const oskiRadar = document.createElement('div');
-  oskiRadar.className = 'sv-oski-radar';
-  oskiRadar.innerHTML = `<span class="sv-oski-icon">🐻</span><span class="sv-oski-text">${t('hud.oski.roaming')}</span>`;
 
   const curseBadge = document.createElement('div');
   curseBadge.className = 'sv-curse-badge hidden';
@@ -729,7 +725,6 @@ export function createHud(container, callbacks = {}) {
 
   topLeft.appendChild(questScroll);
   topLeft.appendChild(studioBadge);
-  topLeft.appendChild(oskiRadar);
   topLeft.appendChild(flowBadge);
   topLeft.appendChild(curseBadge);
   topLeft.appendChild(tagBanner);
@@ -1047,7 +1042,6 @@ export function createHud(container, callbacks = {}) {
   const questCountEl = questScroll.querySelector('.sv-quest-count');
   const questTitleEl = questScroll.querySelector('.sv-quest-title');
   const questDescEl = questScroll.querySelector('.sv-quest-desc');
-  const oskiTextEl = oskiRadar.querySelector('.sv-oski-text');
 
   const zoneNameEl = zoneBanner.querySelector('.sv-zone-name');
   const zoneSubEl = zoneBanner.querySelector('.sv-zone-sub');
@@ -1378,7 +1372,6 @@ export function createHud(container, callbacks = {}) {
     currentSceneMode = scene === 'studio' ? 'studio' : 'overworld';
     const inStudio = currentSceneMode === 'studio';
     studioBadge.classList.toggle('hidden', !inStudio);
-    oskiRadar.classList.toggle('hidden', inStudio);
     mobilityBar.classList.toggle('hidden', inStudio);
     if (inStudio) mobHintPill.classList.add('hidden');
     else setMobility(lastMobility);
@@ -1494,29 +1487,6 @@ export function createHud(container, callbacks = {}) {
     } else {
       questTitleEl.textContent = t('hud.quest.completeTitle');
       questDescEl.textContent = t('hud.quest.completeDesc');
-    }
-
-    // 4. Oski Bear Radar
-    if (wildlife && player && wildlife.oski) {
-      const distPx =
-        typeof wildlife.getOskiDistance === 'function'
-          ? wildlife.getOskiDistance(player.x, player.y)
-          : Math.hypot((wildlife.oski.x || 0) - player.x, (wildlife.oski.y || 0) - player.y);
-      const distTiles = Math.round(distPx / 16);
-      const dirStr = compassDirection(
-        (wildlife.oski.x || 0) - player.x,
-        (wildlife.oski.y || 0) - player.y
-      );
-      if (distTiles <= 18) {
-        oskiRadar.classList.add('nearby');
-        oskiTextEl.textContent =
-          distTiles <= 4
-            ? 'Oski Right Here! [E]'
-            : `Oski Nearby! (${distTiles}t ${dirStr})`;
-      } else {
-        oskiRadar.classList.remove('nearby');
-        oskiTextEl.textContent = `${t('hud.oski.name')} · ${dirStr} (${distTiles}${t('hud.oski.tileSuffix')})`;
-      }
     }
 
     // UC Seal Curse indicator

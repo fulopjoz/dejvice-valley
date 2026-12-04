@@ -1270,46 +1270,6 @@ export function handleWorldInteraction(target, gameState, player, audio) {
     };
   }
 
-  if (id === 'sather_gate') {
-    addVibe(gameState, 12);
-    audio?.playPickup?.();
-    const questResult = checkQuestProgress(gameState, 'cross_sather', { id });
-    finalizeQuestFeedback(questResult, audio);
-    saveGameState(gameState);
-    return {
-      type: 'event',
-      id,
-      title: 'Sather Gate & Strawberry Creek Bridge',
-      subtitle: 'Iconic 1910 Campus Gateway · +12 Vibe',
-      icon: 'gate',
-      body: 'Weathered patina-green bronze arches overhead while Strawberry Creek babbles below. Generations of Golden Bears have marched through this gate into history!',
-      statsDelta: { vibe: 12 },
-      discovered: firstVisit,
-      questResult,
-    };
-  }
-
-  if (id === 'sproul_hall') {
-    addVibe(gameState, 14);
-    const bonus = firstVisit ? 10 : 0;
-    if (bonus) addBucks(gameState, bonus);
-    audio?.playPickup?.();
-    const questResult = checkQuestProgress(gameState, 'interact', { id });
-    finalizeQuestFeedback(questResult, audio);
-    saveGameState(gameState);
-    return {
-      type: 'event',
-      id,
-      title: 'Sproul Hall & Free Speech Steps',
-      subtitle: bonus ? '+14 Vibe · +$10 Club Tabling Stipend' : '+14 Vibe',
-      icon: 'landmark',
-      body: 'The heartbeat of campus life! Student clubs hand out colorful flyers under blue-and-gold canopies along Upper Sproul Plaza, honoring the 1964 Free Speech Movement.',
-      statsDelta: { vibe: 14, bucks: bonus },
-      discovered: firstVisit,
-      questResult,
-    };
-  }
-
   if (id === 'mlk_union') {
     addVibe(gameState, 12);
     addEnergy(gameState, 10);
@@ -1608,9 +1568,9 @@ export function handleWorldInteraction(target, gameState, player, audio) {
     type: 'event',
     id,
     title: fallbackName,
-    subtitle: firstVisit ? 'New Campus Stamp Collected! · +10 Vibe' : 'Berkeley Valley Landmark · +10 Vibe',
+    subtitle: firstVisit ? 'Nový razítko! · +10 Vibe' : 'Dejvice Landmark · +10 Vibe',
     icon: 'landmark',
-    body: `You take a cozy moment to soak in the California sunshine at ${fallbackName}.`,
+    body: `You take a cozy moment to soak in the sun over ${fallbackName}.`,
     statsDelta: { vibe: 10 },
     discovered: firstVisit,
     questResult,

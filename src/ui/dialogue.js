@@ -1,11 +1,10 @@
 // Berkeley Valley — Stardew Dialogue Box, General-Store Shops, BART Transit & Founder Craft Modals
-// Includes NPC dialogue (w/ Oski & Chadwick portraits), Pierre-style shops, BART transit board,
+// Includes NPC dialogue (Chadwick Vance portrait path), Pierre-style shops, BART transit board,
 // Story Cutscene Chapter Cards, Studio Workbench Crafting, Jacobs 3D Printer & Haas Packaging
 // Refiners, Sproul Plaza Launch Booth, and Dorm / Studio HQ Entry Modal.
 
 import {
   renderPortraitToCanvas,
-  renderOskiPortrait,
   renderChadwickPortrait,
 } from '../entities/spriteGen.js';
 import { DEJVICE_ROSTER, npcName, npcMajor, npcYear, npcGreeting, npcDialogue, npcAmbientChatter, npcZoneLabel } from '../entities/roster.js';
@@ -53,10 +52,6 @@ function renderSpeakerPortrait(canvas, speakerId, mood = 'happy', explicitAppear
   if (!canvas) return;
   const id = String(speakerId || '').toLowerCase();
   try {
-    if (id === 'oski' || explicitAppearance?.isOski) {
-      renderOskiPortrait(canvas, mood || 'happy');
-      return;
-    }
     if (id === 'chadwick' || id === 'chadwick-vance' || explicitAppearance?.isChadwick) {
       renderChadwickPortrait(canvas, mood || 'smug');
       return;
@@ -70,7 +65,7 @@ function renderSpeakerPortrait(canvas, speakerId, mood = 'happy', explicitAppear
       renderPortraitToCanvas(canvas, found.appearance, mood || 'happy');
       return;
     }
-    renderOskiPortrait(canvas, mood || 'happy');
+    renderPortraitToCanvas(canvas, {}, mood || 'happy');
   } catch {
     // safe canvas fallback
   }
@@ -215,7 +210,6 @@ export function createDialogueUI(container, callbacks = {}) {
     activeGameState = gameState || {};
     chatStep = 0;
 
-    const isOski = Boolean(npc.isOski || npc.id === 'oski' || npc.appearance?.isOski);
     const isChadwick = Boolean(npc.isChadwick || npc.id === 'chadwick-vance' || npc.appearance?.isChadwick);
     const friendPts = Number(activeGameState?.friendship?.[npc.id]) || 0;
     const heldGift = getHeldGiftItem(activeGameState);
@@ -267,7 +261,7 @@ export function createDialogueUI(container, callbacks = {}) {
     const chatBtn = document.createElement('button');
     chatBtn.type = 'button';
     chatBtn.className = 'sv-btn sv-btn-gold sv-btn-sm';
-    chatBtn.textContent = isOski ? '🐾 High-Five Oski!' : '💬 Chat';
+    chatBtn.textContent = '💬 Chat';
 
     const giftBtn = document.createElement('button');
     giftBtn.type = 'button';
@@ -285,10 +279,8 @@ export function createDialogueUI(container, callbacks = {}) {
     closeBtn.textContent = 'Close';
 
     actions.appendChild(chatBtn);
-    if (!isOski) {
-      actions.appendChild(giftBtn);
-      actions.appendChild(tagBtn);
-    }
+    actions.appendChild(giftBtn);
+    actions.appendChild(tagBtn);
     actions.appendChild(closeBtn);
 
     left.appendChild(kicker);
@@ -316,9 +308,7 @@ export function createDialogueUI(container, callbacks = {}) {
 
     function drawPortrait(mood) {
       try {
-        if (isOski) {
-          renderOskiPortrait(portraitCanvas, mood || 'happy');
-        } else if (isChadwick) {
+        if (isChadwick) {
           renderChadwickPortrait(portraitCanvas, mood || getChadwickMood());
         } else {
           renderPortraitToCanvas(portraitCanvas, npc.appearance || {}, mood || 'happy');
@@ -341,9 +331,7 @@ export function createDialogueUI(container, callbacks = {}) {
 
     const metaEl = document.createElement('div');
     metaEl.className = 'sv-npc-meta';
-    metaEl.textContent = isOski
-      ? t('hud.oski.name')
-      : [npcYear(npc), npcMajor(npc)].filter(Boolean).join(' · ') || t('npc.kicker');
+    metaEl.textContent = [npcYear(npc), npcMajor(npc)].filter(Boolean).join(' · ') || t('npc.kicker');
 
     const heartsEl = document.createElement('div');
     heartsEl.innerHTML = renderHeartsHTML(friendPts);
@@ -853,7 +841,7 @@ export function createDialogueUI(container, callbacks = {}) {
   }
 
   // --------------------------------------------------------------------------
-  // 5. Story Cutscene Chapter Modal (Oski, Maya, Ethan, Chadwick Vance)
+  // 5. Story Cutscene Chapter Modal (Maya, Ethan, Chadwick Vance)
   // --------------------------------------------------------------------------
   function openStoryBeatModal(beat, gameState, onClose) {
     if (!beat) return;
@@ -921,7 +909,7 @@ export function createDialogueUI(container, callbacks = {}) {
 
     const speakerMeta = document.createElement('div');
     speakerMeta.innerHTML = `
-      <div class="sv-npc-name">${escapeHtml(beat.speakerName || 'Golden Bear')}</div>
+      <div class="sv-npc-name">${escapeHtml(beat.speakerName || 'Nový student')}</div>
       <div class="sv-npc-meta">${escapeHtml(beat.speakerRole || 'UC Berkeley')}</div>
     `;
 
@@ -1531,7 +1519,7 @@ export function createDialogueUI(container, callbacks = {}) {
       header.className = 'sv-modal-header';
       header.innerHTML = `
         <div>
-          <h2 class="sv-modal-title">🎪 ${escapeHtml(startup.startupName || 'Golden Bear Labs')} — Sproul Booth</h2>
+          <h2 class="sv-modal-title">🎪 ${escapeHtml(startup.startupName || 'Dejvice Startup')} — Sproul Booth</h2>
           <div class="sv-modal-sub">${escapeHtml(tierLabels[boothTier] || tierLabels[1])} · Upper Sproul Plaza</div>
         </div>
       `;
@@ -1698,7 +1686,7 @@ export function createDialogueUI(container, callbacks = {}) {
     header.innerHTML = `
       <div>
         <h2 class="sv-modal-title">🏠 ${escapeHtml(dormName || 'Residence Hall')}</h2>
-        <div class="sv-modal-sub">${escapeHtml(startup.startupName || 'Golden Bear Labs')}</div>
+        <div class="sv-modal-sub">${escapeHtml(startup.startupName || 'Dejvice Startup')}</div>
       </div>
     `;
     const closeBtn = document.createElement('button');
@@ -1807,7 +1795,7 @@ export function createDialogueUI(container, callbacks = {}) {
       ribbon.className = 'sv-story-ribbon';
       ribbon.innerHTML = `
         <div>
-          <div class="sv-story-chapter">🎤 FOUNDER PITCH · ${escapeHtml(startup.startupName || 'Golden Bear Labs')}</div>
+          <div class="sv-story-chapter">🎤 FOUNDER PITCH · ${escapeHtml(startup.startupName || 'Dejvice Startup')}</div>
           <div class="sv-story-title">${escapeHtml(pitchData.title || 'Startup Pitch')}</div>
         </div>
       `;

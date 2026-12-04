@@ -884,8 +884,8 @@ export const MILESTONES = [
 // 9. NARRATIVE STORY BEATS
 // ---------------------------------------------------------------------------
 export const STORY_BEATS = {
-  intro_sather: {
-    id: 'intro_sather',
+  intro_dejvice: {
+    id: 'intro_dejvice',
     chapter: 'story.beat.intro.chapter',
     title: 'story.beat.intro.title',
     speakerId: 'dejvice_welcome',
@@ -1022,7 +1022,7 @@ export function createStartupState(major = 'hybrid', startupName = 'Dejvice Labs
     partnerProspects: [],
     milestonesCompleted: [],
     seenStoryBeats: [],
-    pendingStoryBeats: ['intro_sather'],
+    pendingStoryBeats: ['intro_dejvice'],
     autoBotUnlocked: false,
     sweepUnlocked: false,
     partnerIncomeUnlocked: false,
@@ -2234,8 +2234,8 @@ export function getMilestoneStatuses(state) {
 export function getStoryBeat(id, state = null) {
   const raw = STORY_BEATS[id];
   if (!raw) return null;
-  const playerName = state?.playerName || 'Golden Bear';
-  const startupName = state?.startup?.startupName || 'Golden Bear Labs';
+  const playerName = state?.playerName || 'Nový student';
+  const startupName = state?.startup?.startupName || 'Dejvice Startup';
   const majorName = MAJORS[state?.startup?.major]?.name_cs || MAJORS.hybrid.name_cs;
 
   const interpolate = (str) =>

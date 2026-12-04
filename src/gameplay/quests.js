@@ -9,13 +9,13 @@ import { t } from '../i18n.js';
 
 export const QUEST_DEFINITIONS = [
   {
-    id: 'through_sather_gate',
+    id: 'first_day_dejvice',
     milestoneId: 'm1_proof',
     tKey: 'quest.firstDay',
     icon: 'landmark',
     rewards: { credits: 10, bucks: 15, gpa: 0.06 },
     steps: [
-      { key: 'exit_dorm', label: 'Vyjdi z koleje / Exit the dorm', targetId: 'sincoolka_club' },
+      { key: 'exit_dorm', label: 'Vyjdi z koleje / Exit the dorm', targetId: 'dejvicka_kolej' },
       { key: 'talk_campus', label: 'Promluv si s někým na kampusu / Talk to someone on campus', targetId: 'kulatak_plaza' },
     ],
   },
@@ -54,18 +54,6 @@ export const QUEST_DEFINITIONS = [
     steps: [
       { key: 'buy_boba', label: 'Buy boba at Asha Tea House or Chicha San Chen', targetId: 'chicha_san_chen' },
       { key: 'gift_boba', label: 'Gift boba to a student on campus (e.g. Memorial Glade)', targetId: 'memorial_glade' },
-    ],
-  },
-  {
-    id: 'golden_bear_spirit',
-    milestoneId: 'm5_demo_day',
-    title: 'Golden Bear Spirit',
-    shortHint: 'Spot & High-Five Oski the Bear roaming campus!',
-    description: 'Look for Cal\'s beloved mascot Oski strolling in his gold cardigan between Sproul, Memorial Glade, Campanile, and Stadium — give him a high-five!',
-    icon: 'oski',
-    rewards: { credits: 12, bucks: 20, gpa: 0.08 },
-    steps: [
-      { key: 'highfive_oski', label: 'Find & High-Five Oski the Bear', targetId: 'memorial_glade' },
     ],
   },
   {
@@ -224,7 +212,7 @@ function hydrateQuest(def, qState) {
 
 export function getActiveQuests(gameState) {
   if (!gameState) return [];
-  if (!gameState.quests || !gameState.quests.through_sather_gate) {
+  if (!gameState.quests || !gameState.quests.first_day_dejvice) {
     initQuests(gameState);
   }
   const active = [];
@@ -247,7 +235,7 @@ export function getActiveQuests(gameState) {
 
 export function getCompletedQuests(gameState) {
   if (!gameState) return [];
-  if (!gameState.quests || !gameState.quests.through_sather_gate) {
+  if (!gameState.quests || !gameState.quests.first_day_dejvice) {
     initQuests(gameState);
   }
   const done = [];
@@ -262,7 +250,7 @@ export function getCompletedQuests(gameState) {
 
 export function getAllQuests(gameState) {
   if (!gameState) return [];
-  if (!gameState.quests || !gameState.quests.through_sather_gate) {
+  if (!gameState.quests || !gameState.quests.first_day_dejvice) {
     initQuests(gameState);
   }
   return QUEST_DEFINITIONS.map((def) => hydrateQuest(def, gameState.quests[def.id]));
@@ -325,7 +313,7 @@ export function checkQuestProgress(gameState, eventType, payload = {}) {
       graduationJustUnlocked: false,
     };
   }
-  if (!gameState.quests || !gameState.quests.through_sather_gate) {
+  if (!gameState.quests || !gameState.quests.first_day_dejvice) {
     initQuests(gameState);
   }
 
@@ -343,13 +331,13 @@ export function checkQuestProgress(gameState, eventType, payload = {}) {
 
   // 1. First Day in Dejvice (exit the dorm → talk to a campus student)
   if (ev === 'exit_dorm') {
-    markStep(gameState, 'through_sather_gate', 'exit_dorm', out);
+    markStep(gameState, 'first_day_dejvice', 'exit_dorm', out);
   }
   if (ev === 'talk_npc') {
     const npc = payload?.npc || payload || {};
     const npcId = String(npc.id || npc.npcId || payload?.npcId || '');
     if (npcId.startsWith('npc_slice_')) {
-      markStep(gameState, 'through_sather_gate', 'talk_campus', out);
+      markStep(gameState, 'first_day_dejvice', 'talk_campus', out);
     }
   }
 
@@ -379,11 +367,6 @@ export function checkQuestProgress(gameState, eventType, payload = {}) {
     if (isBoba || bobaBought) {
       markStep(gameState, 'boba_diplomacy', 'gift_boba', out);
     }
-  }
-
-  // 5. Golden Bear Spirit (Oski High-Five)
-  if (ev === 'highfive_oski' || ev === 'oski' || (ev === 'interact' && id === 'oski')) {
-    markStep(gameState, 'golden_bear_spirit', 'highfive_oski', out);
   }
 
   // 6. BART Grocery Run (Berkeley Bowl — via BART or walking straight to Oregon St!)

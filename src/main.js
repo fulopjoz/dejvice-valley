@@ -155,14 +155,14 @@ function bootBerkeleyValley() {
       dialogueUI.openInfoBox(
         title,
         summary.headline || summary.summary || `Great match! Earned +$${summary.bucksEarned || 0} Bear Bucks and +${summary.xpEarned || 0} Founder XP!`,
-        { subtitle: `Room ${onlineArena.getRoomCode()} · Go Bears!` }
+        { subtitle: `Room ${onlineArena.getRoomCode()} · Dejvická Valley!` }
       );
     },
   });
   // Join room automatically so ?room=BEAR-XXXX sharing works immediately!
   onlineArena.joinRoom();
 
-  // Initial scenic camera framing Sather Gate, Doe Library & sweeping Memorial Glade
+  // Initial scenic camera framing the Dejvice landmarks
   camera.snapTo(player.x, player.y - 24);
 
   let currentZoneId = '';
@@ -419,7 +419,7 @@ function bootBerkeleyValley() {
     audio.unlock();
     onlineArena.startCtfMatch();
     audio.playWhistle?.();
-    hud.showToast(`🚩 5v5 Capture the Flag LIVE! Blue (Sather Gate) vs. Gold (Memorial Glade)!`, '🚩');
+    hud.showToast(`🚩 5v5 Capture the Flag LIVE!`, '🚩');
     return onlineArena.getMatchState();
   }
 
@@ -590,11 +590,11 @@ function bootBerkeleyValley() {
       dialogueUI.openStoryBeatModal(res.beat, gameState, () => {
         markStoryBeatSeen(gameState, res.beat.id);
         saveGameState(gameState);
-        audio.playOskiFanfare();
+        audio.playDiplomaFanfare?.();
         journalUI.openDiploma(gameState);
       });
     } else {
-      audio.playOskiFanfare();
+      audio.playDiplomaFanfare?.();
       journalUI.openDiploma(gameState);
     }
     return res;
@@ -922,7 +922,7 @@ function bootBerkeleyValley() {
         });
         break;
       case 'diploma':
-        audio.playOskiFanfare();
+        audio.playDiplomaFanfare?.();
         journalUI.openDiploma(gameState);
         break;
       case 'toast':
@@ -962,15 +962,15 @@ function bootBerkeleyValley() {
               : mg === 'finals_week'
                 ? '📚 Play Finals Week: Seat Hunt!'
                 : '🎮 Play Minigame!');
-          dialogueUI.openInfoBox(res.title || 'Berkeley Valley', res.body || '', {
+          dialogueUI.openInfoBox(res.title || 'Dejvická Valley', res.body || '', {
             subtitle: res.subtitle || '',
             choices: [
               { label: mgLabel, variant: 'gold', onSelect: () => launchCampusMinigame(mg) },
-              { label: 'Awesome! (Go Bears)', variant: 'wood', onSelect: () => {} },
+              { label: 'Chválím!', variant: 'wood', onSelect: () => {} },
             ],
           });
         } else {
-          dialogueUI.openInfoBox(res.title || 'Berkeley Valley', res.body || '', {
+          dialogueUI.openInfoBox(res.title || 'Dejvická Valley', res.body || '', {
             subtitle: res.subtitle || '',
             icon: res.icon,
           });
@@ -998,18 +998,9 @@ function bootBerkeleyValley() {
       };
     }
 
-    const nearOski = wildlife.getNearestOski?.(player.x, player.y, 38) || null;
     const nearNpc = npcSystem.getNearestNpc?.(player.x, player.y, 34) || null;
     const nearWorld = worldMap.getInteractableNear(player.x, player.y, player.dir, 36) || null;
     const npcDist = nearNpc ? Math.hypot(nearNpc.x - player.x, nearNpc.y - player.y) : Infinity;
-
-    if (nearOski && (!nearWorld || nearWorld.dist > 14)) {
-      return {
-        type: 'oski',
-        target: nearOski,
-        hint: { kind: 'oski', id: 'oski', label: 'High-Five Oski!', x: nearOski.x, y: nearOski.y - 24 },
-      };
-    }
 
     if (nearWorld && (nearWorld.dist <= 16 || !nearNpc || nearWorld.dist < npcDist)) {
       return {
@@ -1059,45 +1050,6 @@ function bootBerkeleyValley() {
     if (resolved?.type === 'studio_station') {
       const res = handleStudioInteraction(resolved.target, gameState, audio);
       processInteractionResult(res);
-      return true;
-    }
-
-    if (resolved?.type === 'oski') {
-      const nearOski = resolved.target;
-      const oskiRes = wildlife.interactOski?.(gameState);
-      audio.playOskiFanfare();
-      camera.shake(2.5, 0.28);
-      addEnergy(gameState, 25);
-      addVibe(gameState, 30);
-      gameState.oskiHighFives = (gameState.oskiHighFives || 0) + 1;
-      if (gameState.todayStats) gameState.todayStats.oskiHighFives = (gameState.todayStats.oskiHighFives || 0) + 1;
-      addFriendship(gameState, 'oski', 80);
-      const qRes = checkQuestProgress(gameState, 'highfive_oski', { id: 'oski' });
-      surfaceQuestFeedback(qRes);
-      surfaceMilestoneFeedback(evaluateMilestones(gameState, audio));
-      saveGameState(gameState);
-
-      spawnFloatingWorldText(player.x, player.y - 24, 'GO BEARS! +25E +30V', '#fdb515');
-      hud.showToast('High-fived Oski the Bear! Golden Bear Spirit Boost!', '🐻');
-
-      dialogueUI.openNpcDialogue(
-        {
-          id: 'oski',
-          name: 'Oski the Bear',
-          year: 'Class of 1941',
-          major: 'Official UC Berkeley Mascot',
-          zone: 'Central Campus',
-          isOski: true,
-          appearance: nearOski.appearance || { isOski: true },
-          greeting:
-            oskiRes?.message ||
-            '*Enthusiastic bear wave & triumphant cardigan shimmy!* Go Bears! You just earned a Golden Bear Spirit Boost (+25 Energy, +30 Vibe)!',
-          motivation: 'Spreading Golden Bear pride from Sather Gate to Memorial Stadium!',
-          story: 'Born September 27, 1941 — Oski never speaks aloud, communicating purely through joyful gestures, high-fives, and pure Cal spirit.',
-          favoriteFood: 'berkeley_bowl_fruit',
-        },
-        gameState
-      );
       return true;
     }
 
@@ -1214,7 +1166,7 @@ function bootBerkeleyValley() {
       cycleWeather();
     },
     onOpenDiploma() {
-      audio.playOskiFanfare();
+      audio.playDiplomaFanfare?.();
       closeAllModals();
       journalUI.openDiploma(gameState);
     },
@@ -1254,7 +1206,7 @@ function bootBerkeleyValley() {
     },
     onStartTag(npc) {
       dialogueUI.close();
-      if (npc && !npc.isOski && typeof npcSystem.startTagGame === 'function') {
+      if (npc && typeof npcSystem.startTagGame === 'function') {
         npcSystem.startTagGame(npc, audio);
         hud.showToast(`🏃 Campus Tag started! Catch ${npcName(npc)} before time runs out!`, '🏃');
       }
@@ -1402,12 +1354,12 @@ function bootBerkeleyValley() {
     const storyBoot =
       opts.showIntro &&
       gameState.mode === 'story' &&
-      !gameState.startup?.seenStoryBeats?.includes('intro_sather');
+      !gameState.startup?.seenStoryBeats?.includes('intro_dejvice');
 
     if (storyBoot) {
       // Story boot: player wakes inside the dorm; intro beat shows on top of the dorm.
       enterStudio({ immediate: true });
-      showStoryBeatById('intro_sather', () => {
+      showStoryBeatById('intro_dejvice', () => {
         enterStudio();
         const questRes = checkQuestProgress(gameState, 'visit', { id: 'sincoolka_club' });
         surfaceQuestFeedback(questRes);
@@ -1599,7 +1551,7 @@ function bootBerkeleyValley() {
 
     if (!onTitle && clockRes.hourChanged) {
       audio.playCarillonChime(clockRes.newHour);
-      hud.showToast(`🔔 Sather Tower Carillon chimes ${timeOfDayInfo.hour12}:00 ${timeOfDayInfo.ampm}!`, '🔔');
+      hud.showToast(`🔔 ${timeOfDayInfo.hour12}:00 ${timeOfDayInfo.ampm}!`, '🔔');
     }
 
     if (!onTitle && !modalOpen && !isTransitioning && clockRes.passedOut && gameState.mode !== 'free') {
@@ -1845,7 +1797,7 @@ function bootBerkeleyValley() {
       openMilestoneBoard();
       return true;
     },
-    triggerStoryBeat(id = 'intro_sather') {
+    triggerStoryBeat(id = 'intro_dejvice') {
       closeAllModals();
       return showStoryBeatById(id);
     },
@@ -1992,7 +1944,7 @@ function bootBerkeleyValley() {
               demoDayCompleted: Boolean(gameState.startup.demoDayCompleted),
             }
           : null,
-        oski: wildlife.oski ? { x: Math.round(wildlife.oski.x), y: Math.round(wildlife.oski.y) } : null,
+
         npcCount: npcSystem.npcs?.length || 0,
         titleVisible: titleScreen.isVisible(),
         modalOpen: isAnyModalOpen(),

@@ -361,13 +361,13 @@ export function createOnlineArena(worldMap, initialGameState = null, callbacks =
     return resolveTilePx(fallbackTx, fallbackTy);
   }
 
-  // Canonical CTF Bases (CONTRACT Section 7.5: Sather Gate (88,93) vs Memorial Glade (88,48))
+  // Canonical CTF Bases (CONTRACT Section 7.5: North Base (88,93) vs Library Glade (88,48))
   const blueBase = resolveTilePx(88, 93);
   const goldBase = resolveTilePx(88, 48);
 
   // Scenic walkable campus waypoints for obstacle-aware AI pathing on 200×140 map!
   const campusWaypoints = [
-    resolveTilePx(88, 93), // Sather Gate / Upper Sproul
+    resolveTilePx(88, 93), // North Base
     resolveTilePx(88, 48), // Memorial Glade bowl center
     resolveLandmarkPx('doe_library', 88, 61),
     resolveLandmarkPx('campanile', 110, 62),
@@ -375,7 +375,6 @@ export function createOnlineArena(worldMap, initialGameState = null, callbacks =
     resolveLandmarkPx('moffitt_fsm', 70, 48),
     resolveLandmarkPx('south_hall', 100, 69),
     resolveLandmarkPx('dwinelle_hall', 74, 81),
-    resolveLandmarkPx('sproul_hall', 95, 97),
     resolveLandmarkPx('mlk_union', 80, 97),
   ];
 
@@ -423,7 +422,7 @@ export function createOnlineArena(worldMap, initialGameState = null, callbacks =
 
   function getLocalName(gs) {
     const s = gs || initialGameState;
-    return String(s?.playerName || 'Golden Bear').slice(0, 18);
+    return String(s?.playerName || 'Nový student').slice(0, 18);
   }
 
   function assignPeerTeam(peerId) {

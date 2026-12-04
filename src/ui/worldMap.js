@@ -1,7 +1,7 @@
 // Berkeley Valley — Interactive Illustrated Parchment World Map ([M]) — 200x140 Mega-Expansion
 // Pre-bakes a gorgeous Stardew-style miniature cartography canvas directly from worldMap (73 buildings,
 // 11 landmarks, true-to-life sweeping oval Memorial Glade, Gourmet Ghetto, Berkeley Bowl, Sports Courts),
-// layered with live pulsing Player pin, Oski golden bear pin, active quest '!' beacons,
+// layered with live pulsing Player pin, active quest '!' beacons,
 // Online Multiplayer Peer & CTF Flag pins, hover tooltips, and Bear Transit Fast Travel!
 
 import { TILE_TYPES, TILE_SIZE, ZONES } from '../config.js';
@@ -26,8 +26,6 @@ const CATEGORY_LABELS = {
 
 function buildingRoofColor(b) {
   switch (b.id) {
-    case 'sather_gate':
-      return { roof: '#5a9a82', trim: '#386352', accent: '#fdb515' };
     case 'campanile':
       return { roof: '#f0eadc', trim: '#7c7365', accent: '#fdb515' };
     case 'doe_library':
@@ -334,14 +332,7 @@ function buildStaticIllustratedMap(worldMap) {
       ctx.stroke();
       ctx.fillStyle = '#003262';
       ctx.fillRect(bx + bw / 2 - 1.5, by - 5, 3, 3);
-    } else if (b.id === 'sather_gate') {
-      ctx.fillStyle = '#386352';
-      ctx.fillRect(bx, by + 1, bw, bh - 1);
-      ctx.fillStyle = '#6db399';
-      ctx.fillRect(bx + 2, by + 2, bw - 4, 3);
-      ctx.fillStyle = '#fdb515';
-      ctx.fillRect(bx + 4, by + 2.5, bw - 8, 1.5);
-    } else if (b.id === 'ihouse') {
+        } else if (b.id === 'ihouse') {
       // Spanish Colonial stucco + colorful iconic tiled dome
       ctx.fillStyle = '#4a2511';
       ctx.fillRect(bx, by, bw, bh);
@@ -434,7 +425,7 @@ function buildStaticIllustratedMap(worldMap) {
       ctx.strokeStyle = '#4a2511';
       ctx.lineWidth = 1;
       ctx.stroke();
-    } else if (lm.id === 'sproul_booth' || lm.id === 'kulatak_booth') {
+    } else if (lm.id === 'kulatak_booth') {
       ctx.fillStyle = '#003262';
       ctx.fillRect(cx - 5, cy - 3.5, 10, 7);
       ctx.fillStyle = '#fdb515';
@@ -615,7 +606,6 @@ export function createWorldMapUI(container, worldMap, callbacks = {}) {
   footer.innerHTML = `
     <div class="sv-map-legend">
       <span class="sv-legend-item"><span class="sv-legend-dot" style="background:#1c75ff;"></span>You</span>
-      <span class="sv-legend-item"><span class="sv-legend-dot" style="background:#fdb515;"></span>Oski</span>
       <span class="sv-legend-item"><span class="sv-legend-dot" style="background:#ff5c38;"></span>Quest (!)</span>
       <span class="sv-legend-item"><span class="sv-legend-dot" style="background:#56c449;"></span>Visited</span>
       <span class="sv-legend-item"><span class="sv-legend-dot" style="background:#a35cff;"></span>Online Peers / Flags</span>
@@ -836,36 +826,6 @@ export function createWorldMapUI(container, worldMap, callbacks = {}) {
         drawMiniFlag(ctx, (bf.x / TILE_SIZE) * SCALE, (bf.y / TILE_SIZE) * SCALE, '#248bff');
         drawMiniFlag(ctx, (gf.x / TILE_SIZE) * SCALE, (gf.y / TILE_SIZE) * SCALE, '#fdb515');
       }
-    }
-
-    // 4. Oski Golden Bear Pin
-    if (curWildlife?.oski) {
-      const ox = (curWildlife.oski.x / TILE_SIZE) * SCALE;
-      const oy = (curWildlife.oski.y / TILE_SIZE) * SCALE;
-      ctx.strokeStyle = `rgba(253, 181, 21, ${0.45 + pulse * 0.45})`;
-      ctx.lineWidth = 2.2;
-      ctx.beginPath();
-      ctx.arc(ox, oy, 8 + pulse * 3.5, 0, Math.PI * 2);
-      ctx.stroke();
-
-      ctx.fillStyle = '#4a2511';
-      ctx.beginPath();
-      ctx.arc(ox - 4.5, oy - 5.5, 3, 0, Math.PI * 2);
-      ctx.arc(ox + 4.5, oy - 5.5, 3, 0, Math.PI * 2);
-      ctx.fill();
-
-      ctx.fillStyle = '#fdb515';
-      ctx.beginPath();
-      ctx.arc(ox, oy, 6.2, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.strokeStyle = '#003262';
-      ctx.lineWidth = 1.8;
-      ctx.stroke();
-
-      ctx.fillStyle = '#3b1e0e';
-      ctx.fillRect(ox - 2, oy - 1.5, 1.5, 1.5);
-      ctx.fillRect(ox + 0.8, oy - 1.5, 1.5, 1.5);
-      ctx.fillRect(ox - 1.2, oy + 1, 2.5, 1.2);
     }
 
     // 5. Pulsing Player Pin ("YOU") with automatic label-box avoidance

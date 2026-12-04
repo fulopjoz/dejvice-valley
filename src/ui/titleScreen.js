@@ -155,7 +155,7 @@ export function createTitleScreen(container, callbacks = {}) {
   nameInput.className = 'sv-text-input';
   nameInput.maxLength = 24;
   nameInput.value = 'Student';
-  nameInput.placeholder = 'Oski Fan';
+  nameInput.placeholder = 'Nový student';
   nameInput.autocomplete = 'off';
   nameRow.appendChild(nameLabel);
   nameRow.appendChild(nameInput);

@@ -43,14 +43,14 @@ function createAtmospherePools(worldMap) {
     : locCenter('memorial_glade', 96, 48);
   const fgC = locCenter('faculty_glade', 118, 78);
   const eucC = locCenter('eucalyptus_grove', 56, 62);
-  const sgC = locCenter('sather_gate', 94, 88);
+  const plazaC = locCenter('kulatak_plaza', 0, 0);
   const bigC = locCenter('big_c_hill', 180, 28);
 
   const fireflyAnchors = [
     { x: fgC.x, y: fgC.y, rx: 14 * T, ry: 8 * T },
     { x: gladeCenter.x, y: gladeCenter.y, rx: 16 * T, ry: 9 * T },
     { x: eucC.x, y: eucC.y, rx: 10 * T, ry: 8 * T },
-    { x: sgC.x, y: sgC.y - 2 * T, rx: 8 * T, ry: 4 * T },
+    { x: plazaC.x, y: plazaC.y - 2 * T, rx: 8 * T, ry: 4 * T },
     { x: bigC.x, y: bigC.y, rx: 9 * T, ry: 6 * T },
   ];
   const fireflies = Array.from({ length: 64 }, (_, i) => {
@@ -490,7 +490,7 @@ export function createRenderer(canvas, worldMap) {
     for (let i = 0; i < sortedStaticProps.length; i++) {
       const item = sortedStaticProps[i];
       // Dynamically reflect Sproul Launch Booth upgrade Tier 1 -> Tier 2 -> Tier 3 in real time!
-      const isBooth = item.id === 'sproul_booth' || item.id === 'kulatak_booth';
+      const isBooth = item.id === 'kulatak_booth';
       const sp = isBooth ? floraBank.getProp('kulatak_booth', boothTierIdx).sprite : item.sprite;
       const drawX = isBooth ? Math.round(item.x - sp.anchorX) : item.drawX;
       const drawY = isBooth ? Math.round(item.y + 2 - sp.anchorY) : item.drawY;

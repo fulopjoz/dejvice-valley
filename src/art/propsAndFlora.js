@@ -1279,172 +1279,6 @@ function bakeScenicPlaque(label = 'CAL', style = 'wood') {
   };
 }
 
-function bakeSproulBooth(tier = 1) {
-  // Upgradable Player Startup Launch Booth on Upper Sproul Plaza (Tier 1 -> Tier 2 -> Tier 3)!
-  const t = Math.max(1, Math.min(3, tier | 0));
-  const w = 48;
-  const h = 46;
-  const { canvas, ctx } = createPixelCanvas(w, h);
-  const night = createPixelCanvas(w, h);
-  const cx = 24;
-
-  if (t === 1) {
-    // TIER 1: Charming scrappy wooden folding table + hand-painted cardboard sign + sample gadget!
-    drawGroundShadow(ctx, 7, 34, 34, 8, 0.28);
-
-    // Metal/wood folding table legs
-    rect(ctx, 11, 29, 2, 10, PAL.outWood);
-    rect(ctx, 35, 29, 2, 10, PAL.outWood);
-    rect(ctx, 13, 33, 22, 1, PAL.woodDark);
-
-    // Warm wooden folding tabletop + taped craft-paper runner
-    box(ctx, 8, 23, 32, 8, PAL.woodLight, PAL.outWood);
-    rect(ctx, 9, 24, 30, 2, PAL.woodHi);
-    rect(ctx, 14, 24, 20, 6, PAL.creamHi);
-    rect(ctx, 14, 29, 20, 1, PAL.calBlue);
-
-    // Hand-painted cardboard easel sign propped behind left side ("DEMO!")
-    box(ctx, 9, 10, 18, 13, PAL.dirtLight, PAL.outWood);
-    rect(ctx, 10, 11, 16, 11, PAL.creamHi);
-    rect(ctx, 10, 11, 16, 2, PAL.calBlue);
-    drawCenteredPixelText(ctx, 'DEMO', 10, 15, 16, PAL.outWarm, 1);
-
-    // Sample prototype gadget (tiny glowing LED circuit board!) + flyer stack + tip jar
-    box(ctx, 29, 18, 7, 6, PAL.patinaMid, PAL.outSlate);
-    px(ctx, 31, 20, PAL.calGoldHi);
-    px(ctx, 33, 20, '#66e0ff');
-    rect(ctx, 16, 22, 5, 3, PAL.creamMid); // flyers
-    box(ctx, 23, 20, 4, 5, PAL.winDayHi, PAL.outSlate); // tip jar
-    px(ctx, 24, 23, PAL.calGoldHi);
-
-    // Tiny battery LED glint at night
-    px(night.ctx, 31, 20, PAL.winNightCore);
-    px(night.ctx, 33, 20, '#66e0ff');
-
-    return {
-      canvas,
-      nightCanvas: night.canvas,
-      w, h, anchorX: cx, anchorY: 39,
-      lights: [{ rx: 32, ry: 20, radius: 34, color: '#ffe182' }],
-    };
-  }
-
-  if (t === 2) {
-    // TIER 2: Custom Cal Blue & Gold Pop-Up Canopy + Banner + Glowing Display + Chalkboard!
-    drawGroundShadow(ctx, 4, 34, 40, 9, 0.30);
-
-    // Aluminum canopy poles
-    rect(ctx, 7, 17, 2, 22, PAL.outSlate);
-    rect(ctx, 8, 17, 1, 21, PAL.concHi);
-    rect(ctx, 39, 17, 2, 22, PAL.outSlate);
-    rect(ctx, 39, 17, 1, 21, PAL.concMid);
-
-    // Draped Berkeley Blue branded tablecloth + gold emblem front skirt
-    box(ctx, 10, 26, 28, 12, PAL.calBlue, PAL.outSlate);
-    rect(ctx, 11, 27, 26, 2, PAL.calGold);
-    drawCenteredPixelText(ctx, 'CAL', 11, 31, 26, PAL.calGoldHi, 1, PAL.calBlueDark);
-
-    // Glowing Acrylic Prototype Display Case + Boxed Merch on table!
-    box(ctx, 14, 19, 12, 8, PAL.winDayHi, PAL.outSlate);
-    rect(ctx, 16, 22, 8, 4, PAL.calGoldHi); // gleaming prototype inside
-    box(ctx, 28, 22, 8, 5, PAL.woodHi, PAL.outWood); // packaged launch box
-    rect(ctx, 31, 22, 2, 5, PAL.calBlueHi);
-
-    // Cute wooden A-frame price chalkboard beside right leg
-    box(ctx, 39, 28, 8, 11, PAL.charcoalDark, PAL.outWood);
-    rect(ctx, 41, 30, 4, 1, PAL.calGoldHi);
-    rect(ctx, 41, 33, 5, 1, PAL.creamHi);
-    rect(ctx, 41, 35, 3, 1, PAL.matchaHi);
-
-    // Striped Cal Blue & California Gold Peaked Canopy Roof!
-    for (let row = 0; row < 12; row++) {
-      const inset = Math.max(0, Math.round((11 - row) * 1.35));
-      const rx = 5 + inset;
-      const rw = w - 10 - inset * 2;
-      px(ctx, rx - 1, 4 + row, PAL.outSlate);
-      px(ctx, rx + rw, 4 + row, PAL.outSlate);
-      for (let x = rx; x < rx + rw; x++) {
-        const stripe = (((x - 5) / 6) | 0) & 1;
-        px(ctx, x, 4 + row, stripe ? (row < 4 ? PAL.calGoldHi : PAL.calGold) : (row < 4 ? PAL.calBlueHi : PAL.calBlue));
-      }
-    }
-    // Valance banner reading "LAUNCH"
-    box(ctx, 5, 15, 38, 7, PAL.calBlueDark, PAL.outSlate);
-    rect(ctx, 6, 16, 36, 1, PAL.calGold);
-    drawCenteredPixelText(ctx, 'LAUNCH', 6, 16, 36, PAL.calGoldHi, 1);
-
-    // Warm string lights + glowing acrylic display at night!
-    for (let lx = 9; lx <= 39; lx += 6) {
-      rect(night.ctx, lx, 22, 2, 2, PAL.winNightCore);
-    }
-    rect(night.ctx, 15, 20, 10, 6, PAL.winNightHi);
-    drawCenteredPixelText(night.ctx, 'LAUNCH', 6, 16, 36, PAL.calGoldHi, 1);
-
-    return {
-      canvas,
-      nightCanvas: night.canvas,
-      w, h, anchorX: cx, anchorY: 39,
-      lights: [{ rx: cx, ry: 22, radius: 62, color: '#ffd985' }],
-    };
-  }
-
-  // TIER 3: Sleek Solar-Powered Berkeley Founder Cart (SkyDeck Edition) w/ String Lights & Hologram Sign!
-  drawGroundShadow(ctx, 3, 35, 42, 9, 0.32);
-
-  // Rolling Cart Wheels + Brushed Steel & Warm Redwood Counter Cabinet
-  pixelEllipse(ctx, 12, 39, 3.2, 3.2, PAL.outSlate);
-  px(ctx, 12, 39, PAL.concHi);
-  pixelEllipse(ctx, 36, 39, 3.2, 3.2, PAL.outSlate);
-  px(ctx, 36, 39, PAL.concHi);
-
-  box(ctx, 7, 25, 34, 14, PAL.redwoodMid, PAL.outWood);
-  for (let x = 9; x < 39; x += 4) {
-    rect(ctx, x, 26, 2, 11, PAL.woodLight);
-  }
-  // Sleek illuminated gold trim strip + "SKYDECK" counter plaque
-  box(ctx, 11, 28, 26, 8, PAL.calBlueDark, PAL.calGold);
-  drawCenteredPixelText(ctx, 'SKYDECK', 11, 30, 26, PAL.calGoldHi, 1);
-  // Polished granite countertop + 3 gleaming boxed launch products!
-  box(ctx, 5, 23, 38, 3, PAL.graniteHi, PAL.outSlate);
-  for (const [bx, col] of [[10, PAL.calGoldHi], [21, '#72f0ff'], [32, PAL.matchaHi]]) {
-    box(ctx, bx, 18, 6, 5, col, PAL.outSlate);
-    px(ctx, bx + 2, 19, '#ffffff');
-  }
-
-  // Brushed Steel Uprights supporting Tilted Photovoltaic Solar Canopy!
-  rect(ctx, 8, 10, 2, 14, PAL.outSlate);
-  rect(ctx, 38, 10, 2, 14, PAL.outSlate);
-
-  // Gleaming Cal-Blue Tilted Solar Panel Roof Array!
-  box(ctx, 3, 2, 42, 9, PAL.calBlueDark, PAL.outSlate);
-  for (let px0 = 5; px0 < 42; px0 += 7) {
-    rect(ctx, px0, 3, 5, 7, PAL.calBlueHi);
-    rect(ctx, px0 + 1, 4, 3, 2, PAL.bartGlow);
-  }
-  rect(ctx, 4, 10, 40, 2, PAL.calGold);
-
-  // Floating Cyan-Gold Holographic Demo Badge hovering beneath solar roof!
-  box(ctx, 13, 12, 22, 6, '#133d5c', '#66e0ff');
-  drawCenteredPixelText(ctx, '4.0 HQ', 13, 13, 22, '#bdf7ff', 1);
-
-  // Warm Draped Edison String Lights across cart canopy
-  for (let lx = 8; lx <= 40; lx += 5) {
-    px(ctx, lx, 12, PAL.calGoldHi);
-    rect(night.ctx, lx - 1, 11, 2, 2, PAL.winNightCore);
-  }
-  // Radiant holographic + marquee glow at night!
-  rect(night.ctx, 13, 12, 22, 6, '#5ee6ff');
-  drawCenteredPixelText(night.ctx, '4.0 HQ', 13, 13, 22, '#ffffff', 1);
-  drawCenteredPixelText(night.ctx, 'SKYDECK', 11, 30, 26, PAL.calGoldHi, 1);
-
-  return {
-    canvas,
-    nightCanvas: night.canvas,
-    w, h, anchorX: cx, anchorY: 41,
-    lights: [{ rx: cx, ry: 18, radius: 84, color: '#8ae8ff' }],
-  };
-}
-
 function bakeSkydeckSign() {
   // Sleek Downtown Berkeley SkyDeck Penthouse Entry Monument Sign (near BART Plaza!)
   const w = 34;
@@ -1501,7 +1335,6 @@ export function createPropsAndFloraBank() {
   const umbTables = [bakeUmbrellaTable(0), bakeUmbrellaTable(1), bakeUmbrellaTable(2), bakeUmbrellaTable(3)];
   const lavenderSprites = [bakeLavenderPatch(0), bakeLavenderPatch(1)];
   const flowerBedSprite = bakeFlowerBed();
-  const sproulBoothTiers = [bakeSproulBooth(1), bakeSproulBooth(2), bakeSproulBooth(3)];
   const skydeckSignSprite = bakeSkydeckSign();
   function bakeBoothStall() {
     // Kulaťák Launch Booth (2x1 stall) — red/cream striped canopy over a wood counter
@@ -1589,7 +1422,6 @@ export function createPropsAndFloraBank() {
     memorial_glade: [bakeScenicPlaque('GLADE', 'glade')],
     eucalyptus_grove: [bakeScenicPlaque('GROVE', 'wood')],
     faculty_glade: [bakeScenicPlaque('CREEK', 'wood')],
-    sproul_booth: sproulBoothTiers,
     skydeck_hq: [skydeckSignSprite],
 
     sproul_canopy: [canopyBlue, canopyGold, canopyRed, canopyTeal],

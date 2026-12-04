@@ -1,11 +1,9 @@
 /**
  * Berkeley Valley — Photo-Accurate Tier-1 Campus Core Buildings (`src/art/buildings/campusCore.js`)
  *
- * All 8 iconic central UC Berkeley landmarks crafted directly from real photographs in
+ * All Tier-1 Campus Core landmarks crafted directly from real photographs in
  * `/Users/tiger/Documents/Berkeley Simulator/reference-images/` while preserving cohesive
  * 1× Stardew Valley pixel-art craft, warm colored outlines, and glowing night overlays:
- *   1. sather_gate   — 4 granite piers w/ ribbed globe lanterns, pale verdigris lattice arch,
- *                      "SATHER GATE" frieze, "FIAT LUX" oval starburst crest & side wicket gates
  *   2. campanile     — 307-ft pale Sierra granite shaft, 5 vertical slit windows, carved Roman
  *                      clock w/ patina-green hands, triple grilled belfry w/ bronze bells,
  *                      4 corner obelisk pinnacles & verdigris-silver pyramidal spire + spiked finial
@@ -14,8 +12,6 @@
  *                      curved granite steps & flanking glass-pyramid terrace skylights
  *   4. moffitt_fsm   — 1970 Brutalist cantilevered precast concrete slabs w/ notched slot railings,
  *                      blank stair towers, recessed triple bronze doors, blue book drop & FSM Café
- *   5. sproul_hall   — 1941 neoclassical pale granite, 4 tall Ionic columns & triangular pediment,
- *                      Juliet balconies, triple entry doors, Mario Savio steps & terracotta hip roof
  *   6. mlk_union     — Cantilevered steel-grid sun-trellis pergola roof, cream concrete fin piers
  *                      w/ warm terracotta spandrels, angled modern glass atrium & folded-plate canopy
  *   7. wheeler_hall  — Pale Sierra granite Beaux-Arts hall: twin end-pavilions w/ giant arched
@@ -69,7 +65,7 @@ const CORE_PAL = {
   sierraShade: '#b5b0a5',
   sierraDeep: '#8c877c',
 
-  // Real Sather Gate airy mint-verdigris patina bronze
+  // Airy mint-verdigris patina bronze
   verdigrisHi: '#b4e4d0',
   verdigrisLight: '#8cc9b2',
   verdigrisMid: '#63a38c',
@@ -111,227 +107,7 @@ const CORE_PAL = {
 };
 
 /* ============================================================================
- * 1. SATHER GATE (Split base piers + pass-under bronze arch, side wickets & 4 lanterns!)
- * ========================================================================== */
-
-function bakeSatherGate(b) {
-  // Footprint: (75, 74, w=7, h=2) -> 112x32 px; solidTiles at x=75 & x=81.
-  // Extra side padding holds the two real flanking pedestrian wicket gates & outer piers!
-  const padTop = 54;
-  const padSide = 26;
-  const padBot = 6;
-  const fw = b.w * T; // 112
-  const fh = b.h * T; // 32
-  const cw = fw + padSide * 2; // 164
-  const ch = fh + padTop + padBot; // 92
-
-  const base = createPixelCanvas(cw, ch);
-  const over = createPixelCanvas(cw, ch);
-  const nightOver = createPixelCanvas(cw, ch);
-  const ctx = base.ctx;
-  const octx = over.ctx;
-  const nctx = nightOver.ctx;
-
-  const ox = padSide;
-  const oy = padTop;
-
-  // Inner tall piers align to solidTiles x=75 (ox+2..16) and x=81 (ox+96..110)
-  const innerL = ox + 2;
-  const innerR = ox + fw - 16;
-  // Outer slightly shorter piers flanking the 2 side pedestrian wicket gates
-  const outerL = innerL - 22;
-  const outerR = innerR + 22;
-
-  const drawGranitePierBase = (px0, tall = true) => {
-    const w = tall ? 14 : 11;
-    const h = tall ? 24 : 21;
-    const topY = oy + 26 - h;
-    drawGroundShadow(ctx, px0 - 2, oy + 20, w + 4, 9, 0.26);
-    // Stepped white Sierra granite plinth
-    box(ctx, px0 - 1, oy + 22, w + 2, 5, CORE_PAL.sierraLight, PAL.outStone);
-    box(ctx, px0, topY, w, h - 3, CORE_PAL.sierraLight, PAL.outStone);
-    rect(ctx, px0 + 1, topY + 1, Math.max(2, w - 5), h - 5, CORE_PAL.sierraWhite);
-    rect(ctx, px0 + w - 3, topY + 1, 2, h - 5, CORE_PAL.sierraShade);
-    // Subtle carved dedication inscription lines on inner piers ("ERECTED BY JANE K. SATHER")
-    if (tall) {
-      rect(ctx, px0 + 3, oy + 11, 8, 1, CORE_PAL.sierraShade);
-      rect(ctx, px0 + 4, oy + 13, 6, 1, CORE_PAL.sierraDeep);
-      rect(ctx, px0 + 3, oy + 15, 8, 1, CORE_PAL.sierraShade);
-    }
-  };
-
-  // --- BASE LAYER: 4 Sierra Granite Pier Bases + Flanking Bridge Balustrades ---
-  drawGranitePierBase(innerL, true);
-  drawGranitePierBase(innerR, true);
-  drawGranitePierBase(outerL, false);
-  drawGranitePierBase(outerR, false);
-
-  // Subtle white granite stone balustrades hugging far left & far right outer edges
-  for (const bx of [outerL - 6, outerR + 11]) {
-    box(ctx, bx, oy + 14, 6, 11, CORE_PAL.sierraLight, PAL.outStone);
-    rect(ctx, bx + 1, oy + 15, 4, 2, CORE_PAL.sierraWhite);
-    rect(ctx, bx + 2, oy + 18, 2, 5, CORE_PAL.sierraDeep);
-  }
-
-  // Vertical pierced verdigris filigree pilasters hugging inside of main piers (lower halves on base)
-  for (const vx of [innerL + 14, innerR - 5]) {
-    rect(ctx, vx, oy + 3, 5, 22, CORE_PAL.verdigrisOut);
-    rect(ctx, vx + 1, oy + 4, 3, 20, CORE_PAL.verdigrisLight);
-    for (let fy = oy + 5; fy < oy + 23; fy += 3) {
-      px(ctx, vx + 2, fy, CORE_PAL.verdigrisOut);
-    }
-  }
-
-  // --- OVERHEAD LAYER (drawn ABOVE player & NPCs so you walk right underneath!) ---
-  const drawPierUpperAndLantern = (px0, tall = true) => {
-    const w = tall ? 14 : 11;
-    const capY = tall ? oy - 16 : oy - 11;
-    const shaftBot = tall ? oy + 3 : oy + 6;
-    // Upper white granite pier shaft & projecting Classical cap cornice
-    box(octx, px0, capY + 4, w, shaftBot - (capY + 4), CORE_PAL.sierraLight, PAL.outStone);
-    rect(octx, px0 + 1, capY + 5, Math.max(2, w - 5), shaftBot - (capY + 6), CORE_PAL.sierraWhite);
-    rect(octx, px0 + w - 3, capY + 5, 2, shaftBot - (capY + 6), CORE_PAL.sierraShade);
-    box(octx, px0 - 2, capY, w + 4, 5, CORE_PAL.sierraWhite, PAL.outStone);
-    rect(octx, px0 - 1, capY + 3, w + 2, 1, CORE_PAL.sierraShade);
-
-    // Ornate verdigris bronze pedestal + ribbed milk-glass globe lantern w/ pointed spire!
-    const lcx = px0 + (w >> 1);
-    const lcy = capY - 8;
-    rect(octx, lcx - 3, capY - 3, 6, 3, CORE_PAL.verdigrisDark);
-    rect(octx, lcx - 2, capY - 4, 4, 1, CORE_PAL.verdigrisHi);
-    pixelEllipse(octx, lcx, lcy, 5.2, 5.2, CORE_PAL.verdigrisOut);
-    pixelEllipse(octx, lcx, lcy, 4.1, 4.1, '#d8e3dc');
-    pixelEllipse(octx, lcx - 0.8, lcy - 0.8, 2.7, 2.7, '#f7faf5');
-    // Verdigris bronze ribs across glass globe
-    rect(octx, lcx - 4, lcy, 9, 1, CORE_PAL.verdigrisDark);
-    rect(octx, lcx, lcy - 4, 1, 9, CORE_PAL.verdigrisDark);
-    // Pointed finial spire on top of globe
-    rect(octx, lcx - 1, lcy - 7, 3, 2, CORE_PAL.verdigrisDark);
-    px(octx, lcx, lcy - 9, CORE_PAL.verdigrisHi);
-
-    // Warm golden milk-glass globe glow at dusk/night!
-    drawWarmGlow(nctx, lcx, lcy, 7, 7, PAL.winNightHi, 0.72);
-    pixelEllipse(nctx, lcx, lcy, 3.8, 3.8, PAL.winNightCore);
-  };
-
-  drawPierUpperAndLantern(innerL, true);
-  drawPierUpperAndLantern(innerR, true);
-  drawPierUpperAndLantern(outerL, false);
-  drawPierUpperAndLantern(outerR, false);
-
-  // Two Flanking Pale-Verdigris Pedestrian Side Wicket Gates (with circular ring transoms!)
-  const drawSideWicket = (wx, ww) => {
-    // Upper transom panel with ornate circular rings
-    box(octx, wx, oy - 7, ww, 9, CORE_PAL.verdigrisDark, CORE_PAL.verdigrisOut);
-    rect(octx, wx + 1, oy - 6, ww - 2, 1, CORE_PAL.verdigrisHi);
-    rect(octx, wx + 1, oy + 1, ww - 2, 1, CORE_PAL.verdigrisHi);
-    for (let rx = wx + 2; rx < wx + ww - 2; rx += 4) {
-      rect(octx, rx, oy - 4, 3, 4, CORE_PAL.verdigrisLight);
-      px(octx, rx + 1, oy - 3, CORE_PAL.verdigrisOut);
-    }
-    // Delicate filigree side jambs descending
-    rect(octx, wx, oy + 2, 3, 21, CORE_PAL.verdigrisLight);
-    rect(octx, wx + ww - 3, oy + 2, 3, 21, CORE_PAL.verdigrisLight);
-    for (let fy = oy + 4; fy < oy + 22; fy += 3) {
-      px(octx, wx + 1, fy, CORE_PAL.verdigrisOut);
-      px(octx, wx + ww - 2, fy, CORE_PAL.verdigrisOut);
-    }
-  };
-  drawSideWicket(outerL + 11, innerL - (outerL + 11));
-  drawSideWicket(innerR + 14, outerR - (innerR + 14));
-
-  // Sweeping Graceful Pale-Verdigris Bronze Archway spanning the 80px center!
-  const archL = innerL + 14;
-  const archR = innerR;
-  const archSpan = archR - archL;
-  const archMid = (archL + archR) * 0.5;
-
-  // Upper pierced vertical pilasters meeting the arch springline
-  for (const vx of [archL, archR - 5]) {
-    rect(octx, vx, oy - 13, 5, 17, CORE_PAL.verdigrisOut);
-    rect(octx, vx + 1, oy - 12, 3, 15, CORE_PAL.verdigrisLight);
-    for (let fy = oy - 10; fy < oy + 2; fy += 3) {
-      px(octx, vx + 2, fy, CORE_PAL.verdigrisOut);
-    }
-  }
-
-  for (let x = archL; x < archR; x++) {
-    const norm = (x - archMid) / (archSpan * 0.5); // -1..1
-    const rise = Math.round((1 - norm * norm) * 14);
-    const yBot = oy - 11 - rise;
-    const yTop = yBot - 11;
-
-    // Outer border & bright sunlit verdigris top crest
-    rect(octx, x, yTop - 1, 1, 2, CORE_PAL.verdigrisOut);
-    rect(octx, x, yTop + 1, 1, 2, CORE_PAL.verdigrisHi);
-    rect(octx, x, yTop + 3, 1, 5, CORE_PAL.verdigrisMid);
-    rect(octx, x, yBot - 3, 1, 2, CORE_PAL.verdigrisLight);
-    rect(octx, x, yBot - 1, 1, 2, CORE_PAL.verdigrisOut);
-
-    // Open filigree scrollwork rings along flanks of arch
-    if (Math.abs(x - archMid) > 22) {
-      if (((x - archL) % 4) === 1) {
-        rect(octx, x, yTop + 4, 2, 3, CORE_PAL.verdigrisOut);
-        px(octx, x, yTop + 5, CORE_PAL.verdigrisHi);
-      }
-    }
-  }
-
-  // Curved "SATHER GATE" Bronze Lettering Panel in center of arch!
-  const bannerW = 48;
-  const bannerX = Math.floor(archMid - bannerW * 0.5);
-  const bannerY = oy - 34;
-  box(octx, bannerX, bannerY, bannerW, 9, CORE_PAL.verdigrisDark, CORE_PAL.verdigrisOut);
-  rect(octx, bannerX + 1, bannerY + 1, bannerW - 2, 1, CORE_PAL.verdigrisHi);
-  drawCenteredPixelText(octx, 'SATHER GATE', bannerX + 1, bannerY + 2, bannerW - 2, CORE_PAL.verdigrisHi, 1, CORE_PAL.verdigrisOut);
-
-  // Iconic Oval Laurel-Wreath Starburst Crest ("FIAT LUX" 5-pointed star & radiating sunbeams!)
-  const crestY = bannerY - 8;
-  // Flanking laurel foliage leaves hugging the oval crest
-  pixelEllipse(octx, archMid - 10, crestY + 3, 6, 5, CORE_PAL.verdigrisOut);
-  pixelEllipse(octx, archMid - 10, crestY + 3, 5, 4, CORE_PAL.verdigrisMid);
-  pixelEllipse(octx, archMid + 10, crestY + 3, 6, 5, CORE_PAL.verdigrisOut);
-  pixelEllipse(octx, archMid + 10, crestY + 3, 5, 4, CORE_PAL.verdigrisMid);
-  px(octx, archMid - 12, crestY + 1, CORE_PAL.verdigrisHi);
-  px(octx, archMid + 12, crestY + 1, CORE_PAL.verdigrisHi);
-
-  // Oval beaded verdigris medallion frame
-  pixelEllipse(octx, archMid, crestY, 9.5, 11.5, CORE_PAL.verdigrisOut);
-  pixelEllipse(octx, archMid, crestY, 8.2, 10.2, CORE_PAL.verdigrisLight);
-  pixelEllipse(octx, archMid, crestY, 6.6, 8.6, CORE_PAL.verdigrisDark);
-  // Radiating sunburst beams + central 5-pointed star!
-  for (let a = 0; a < 8; a++) {
-    const ang = (a / 8) * Math.PI * 2;
-    for (let r = 2; r <= 6; r += 2) {
-      px(octx, Math.round(archMid + Math.cos(ang) * r), Math.round(crestY + Math.sin(ang) * (r * 1.15)), CORE_PAL.verdigrisHi);
-    }
-  }
-  // Star center glint
-  rect(octx, Math.round(archMid) - 1, crestY - 2, 3, 3, '#e4f7ee');
-  px(octx, Math.round(archMid), crestY - 3, '#ffffff');
-
-  // Subtle golden uplighting on "SATHER GATE" & starburst crest at night!
-  nctx.save();
-  nctx.globalAlpha = 0.80;
-  drawCenteredPixelText(nctx, 'SATHER GATE', bannerX + 1, bannerY + 2, bannerW - 2, PAL.winNightHi, 1);
-  drawWarmGlow(nctx, archMid, crestY, 7, 8, PAL.winNightHi, 0.35);
-  nctx.restore();
-
-  return {
-    baseCanvas: base.canvas,
-    nightCanvas: null,
-    overCanvas: over.canvas,
-    overNightCanvas: nightOver.canvas,
-    worldX: b.tx * T - padSide,
-    worldY: b.ty * T - padTop,
-    sortY: (b.ty + 1) * T + 4,
-    overSortY: (b.ty + b.h + 1) * T + 22,
-    passUnder: true,
-  };
-}
-
-/* ============================================================================
- * 2. SATHER TOWER / THE CAMPANILE (307-ft Sierra Granite + Roman Clock + Corner Obelisks!)
+ * 2. THE CAMPANILE (307-ft Sierra Granite + Roman Clock + Corner Obelisks!)
  * ========================================================================== */
 
 function bakeCampanile(b) {
@@ -768,100 +544,17 @@ function bakeMoffittFsm(b) {
 }
 
 /* ============================================================================
- * 5. SPROUL HALL (1941 Classical Granite, 4 Ionic Columns, Triangular Pediment & Steps!)
- * ========================================================================== */
-
-function bakeSproulHall(b) {
-  // Footprint: (86, 77, w=9, h=7) -> 144x112 px; Iconic Mario Savio steps face Sproul Plaza!
-  const g = makeBuildingCanvases(b, 38, 12, 8);
-  const { ctx, nctx, ox, oy, fw, fh } = g;
-  const cx = ox + (fw >> 1) + 2;
-
-  drawGroundShadow(ctx, ox - 6, oy + fh - 14, fw + 12, 18, 0.28);
-
-  // Terracotta Mission Barrel-Tile Hip Roof peeking over Classical White Attic Parapet (`sproul-plaza/front_01.jpg`!)
-  drawTiledRoof(ctx, ox + 2, oy - 22, fw - 2, 22, 'terracotta', 10);
-  // Classical pale gray-ivory attic story & parapet
-  box(ctx, ox + 4, oy - 4, fw - 4, 12, CORE_PAL.sierraLight, PAL.outStone);
-  rect(ctx, ox + 5, oy - 3, fw - 6, 2, CORE_PAL.sierraWhite);
-  for (let awx = ox + 16; awx < ox + fw - 14; awx += 22) {
-    rect(ctx, awx, oy, 8, 4, PAL.winDayDark);
-  }
-  drawCornice(ctx, ox + 1, oy + 6, fw + 2, 5, { hi: CORE_PAL.sierraWhite, mid: CORE_PAL.sierraLight });
-
-  // Main 1941 Neoclassical Pale Granite Body
-  const wallY = oy + 11;
-  const wallH = fh - 16;
-  box(ctx, ox + 4, wallY, fw - 4, wallH, CORE_PAL.sierraLight, PAL.outStone);
-  drawGraniteWall(ctx, ox + 5, wallY + 1, fw - 6, wallH - 2, 1212);
-
-  // Symmetrical Wing Windows (3 stories: small square top, tall multi-pane 2nd & 1st!)
-  for (const wx of [ox + 12, ox + 27, ox + fw - 36, ox + fw - 21]) {
-    drawWindow(ctx, nctx, wx, wallY + 8, 9, 10, { frame: CORE_PAL.sierraWhite, sill: CORE_PAL.sierraShade, mullions: true });
-    drawWindow(ctx, nctx, wx, wallY + 26, 9, 18, { frame: CORE_PAL.sierraWhite, sill: CORE_PAL.sierraShade, mullions: true });
-    drawWindow(ctx, nctx, wx, wallY + 54, 9, 20, { frame: CORE_PAL.sierraWhite, sill: CORE_PAL.sierraShade, mullions: true });
-  }
-
-  // ICONIC PROJECTING CENTRAL PORTICO: 4 Monumental Ionic Columns + Bold Triangular Pediment!
-  const portW = 64;
-  const portX = cx - (portW >> 1);
-  // Dark shadowed recessed portico backdrop behind the 4 Ionic columns
-  box(ctx, portX, wallY + 6, portW, wallH - 12, CORE_PAL.sierraShade, PAL.outStone);
-
-  // Bold Classical Triangular Pediment rising proud above cornice!
-  drawPediment(ctx, cx, oy - 12, portW + 10, 19, {
-    trim: CORE_PAL.sierraWhite,
-    fill: CORE_PAL.sierraLight,
-    shadow: CORE_PAL.sierraShade,
-  });
-  box(ctx, portX - 4, wallY + 3, portW + 8, 8, CORE_PAL.sierraLight, PAL.outStone);
-  rect(ctx, portX - 3, wallY + 4, portW + 6, 1, CORE_PAL.sierraWhite);
-  drawCenteredPixelText(ctx, 'SPROUL HALL', portX, wallY + 5, portW, PAL.outStone, 1);
-
-  // 3 Recessed Central Bays: upper windows, middle doors w/ iron Juliet balconies, 3 tall entry doors!
-  const bayXs = [cx - 21, cx - 5, cx + 11];
-  for (const bx of bayXs) {
-    drawWindow(ctx, nctx, bx, wallY + 14, 10, 10, { frame: CORE_PAL.sierraLight, mullions: false });
-    drawWindow(ctx, nctx, bx, wallY + 30, 10, 18, { frame: CORE_PAL.sierraLight, mullions: true, warmColor: PAL.winNightHi });
-    // Ornate dark wrought-iron Juliet balcony railing (`sproul-plaza/front_01.jpg`!)
-    rect(ctx, bx - 1, wallY + 44, 12, 5, PAL.outSlate);
-    for (let ix = bx; ix < bx + 11; ix += 2) px(ctx, ix, wallY + 46, CORE_PAL.sierraMid);
-    // Tall glass-paned entry door
-    drawDoor(ctx, nctx, bx, wallY + 56, 10, 24, { frame: CORE_PAL.sierraLight, panel: PAL.winDayDark, doubleDoor: false, steps: false });
-  }
-
-  // 4 Towering Fluted Ionic Columns standing proud across the portico!
-  const colXs = [portX + 1, portX + 19, portX + 39, portX + 57];
-  for (const x of colXs) {
-    drawColumn(ctx, x, wallY + 10, 6, wallH - 22, {
-      hi: CORE_PAL.sierraWhite,
-      light: CORE_PAL.sierraLight,
-      mid: CORE_PAL.sierraMid,
-      dark: CORE_PAL.sierraShade,
-      order: 'ionic',
-    });
-  }
-
-  // Wide Famous Mario Savio Free Speech Movement Granite Steps!
-  // Both front grand steps AND west terrace approach steps connecting cleanly to Sproul Plaza (`doorTile: 85,80`)!
-  drawStairs(ctx, portX - 8, oy + fh - 11, portW + 16, 4, { stepDepth: 2, flared: true, treadHi: CORE_PAL.sierraWhite });
-  drawStairs(ctx, ox - 5, wallY + 26, wallH - 34, 3, { orientation: 'vertical', stepDepth: 3, treadHi: CORE_PAL.sierraWhite });
-
-  return { baseCanvas: g.base.canvas, nightCanvas: g.night.canvas, worldX: g.worldX, worldY: g.worldY, sortY: g.sortY };
-}
-
-/* ============================================================================
  * 6. MLK JR. STUDENT UNION (Steel-Grid Sun-Trellis Roof + Fin Piers + Glass Atrium!)
  * ========================================================================== */
 
 function bakeMlkUnion(b) {
-  // Footprint: (61, 77, w=9, h=6) -> 144x96 px; Faces EAST onto Sproul Plaza (`doorTile: 70,80`)!
+  // Footprint: (61, 77, w=9, h=6) -> 144x96 px; Faces EAST onto Plaza East (`doorTile: 70,80`)!
   const g = makeBuildingCanvases(b, 38, 10, 6);
   const { ctx, nctx, ox, oy, fw, fh } = g;
 
   drawGroundShadow(ctx, ox - 4, oy + fh - 12, fw + 10, 16, 0.28);
 
-  // Upper Modernist 4-Story Block (`sproul-plaza/side_01.jpg` & `side_02.jpg`)
+  // Upper Modernist 4-Story Block
   const bodyW = fw - 26;
 
   // Dramatic Cantilevered Steel-Grid Sun-Trellis Pergola Overhang crowning the roof!
@@ -923,7 +616,7 @@ function bakeMlkUnion(b) {
   }
   drawDoor(ctx, nctx, ox + 30, oy + fh - 22, 18, 19, { frame: PAL.outSlate, panel: PAL.charcoalMid });
 
-  // East Sproul-Facing Signature White Zig-Zag Folded-Plate Golden Bear Canopy (`sproul-plaza/front_02.jpg`!)
+  // East-Facing Signature White Zig-Zag Folded-Plate Signature Canopy
   const gbX = ox + bodyW - 2;
   const gbW = fw - bodyW + 4;
   box(ctx, gbX, oy + 36, gbW, fh - 39, PAL.winDayDark, PAL.outSlate);
@@ -1189,11 +882,9 @@ function bakeSouthHall(b) {
 }
 
 export const CAMPUS_CORE_BUILDERS = {
-  sather_gate: bakeSatherGate,
   campanile: bakeCampanile,
   doe_library: bakeDoeLibrary,
   moffitt_fsm: bakeMoffittFsm,
-  sproul_hall: bakeSproulHall,
   mlk_union: bakeMlkUnion,
   wheeler_hall: bakeWheelerHall,
   south_hall: bakeSouthHall,

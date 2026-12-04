@@ -75,7 +75,6 @@ export default {
   'hud.quest.badge': '★ QUEST',
   'hud.quest.completeTitle': 'Golden Bear Legend!',
   'hud.quest.completeDesc': 'All Berkeley Valley quests complete — Go Bears!',
-  'hud.oski.roaming': 'Oski Roaming',
   'hud.curse': '⚠ UC Seal Curse! Rub 4.0 Ball',
   'hud.tag': '🏃 CAMPUS TAG!',
   'hud.flow': '⚡ Founder Flow Active',
@@ -102,8 +101,6 @@ export default {
   'hud.startup.title': 'Click to open Founder Milestones Board [J]',
   'hud.tag.match': '🏃 TAG {name}! {secs}s left',
   'hud.studio.tierPrefix': 'T',
-  'hud.oski.name': 'Oski',
-  'hud.oski.tileSuffix': 't',
   'hud.mobility.walk.hint': 'Classic campus stroll',
   'hud.hearts': 'Friendship Hearts',
 

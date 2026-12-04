@@ -25,6 +25,7 @@ import { CAMPUS_OUTER_BUILDERS } from './buildings/campusOuter.js';
 import { DOWNTOWN_BUILDERS } from './buildings/downtownShops.js';
 import { SOUTHSIDE_DORM_BUILDERS } from './buildings/southsideAndDorms.js';
 import { DEJVICE_SLICE_BUILDERS } from './buildings/dejviceSlice.js';
+import { DEJVICE_WAVE_A_BUILDERS } from './buildings/dejviceWaveA.js';
 import { locShortName } from '../nameAdapters.js';
 
 function bakeFallbackBuilding(b) {
@@ -46,6 +47,7 @@ export const BUILDING_BUILDERS = {
   ...DOWNTOWN_BUILDERS,
   ...SOUTHSIDE_DORM_BUILDERS,
   ...DEJVICE_SLICE_BUILDERS,
+  ...DEJVICE_WAVE_A_BUILDERS,
 };
 
 /**

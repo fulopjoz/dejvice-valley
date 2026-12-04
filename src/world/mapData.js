@@ -375,8 +375,14 @@ export function createWorldMap() {
       const clampedY = Math.max(by1, Math.min(by2, probeY));
       const dBox = Math.hypot(probeX - clampedX, probeY - clampedY);
 
+      // On an exact tie (shared doorTile, e.g. the dorm + its annex club) the
+      // building wins: the dorm is the primary door interaction.
       const effectiveDist = Math.min(dDoor, dPlayerDoor, dBox + 10);
-      if (effectiveDist <= maxDist && effectiveDist < bestScore) {
+      const win =
+        effectiveDist <= maxDist &&
+        (effectiveDist < bestScore ||
+          (effectiveDist === bestScore && kind === 'building' && best?.kind !== 'building'));
+      if (win) {
         bestScore = effectiveDist;
         best = { kind, id: item.id, data: item, dist: effectiveDist, x: doorPx, y: doorPy };
       }

@@ -31,14 +31,14 @@ const SKIP_BUILD = process.argv.includes('--skip-build');
 const EXPECT = {
   questTitle: { en: 'First Day in Dejvice', cs: 'První den v Dejvicích' },
   questStep: { en: 'Exit the dorm', cs: 'Vyjdi z koleje' },
-  bucks: { en: 'CREDITS', cs: 'KREDITY' },
+  bucks: { en: 'Crowns', cs: 'Koruny' },
   phase: { en: 'Morning', cs: 'Ráno' },
   mobility: { en: 'Walk', cs: 'Chůze' },
   bannerPlaza: { en: 'Victory Square plaza (Kulaťák)', cs: 'Kulaťák náměstí' },
   bannerDorm: { en: 'Dejvice Dormitory', cs: 'Dejvická kolej' },
   bannerBooth: { en: 'Kulaťák Launch Booth', cs: 'Kulaťák Launch Booth' },
   tier1: { en: 'Cozy Dorm Desk', cs: 'Studentský pokoj' },
-  storyChapter: { en: 'Chapter 1 · Morning in the dorm', cs: 'Kapitola 1 · Ráno v koleji' },
+  storyChapter: { en: 'Chapter 1 · Morning at the Dorm', cs: 'Kapitola 1 · Ráno na koleji' },
 };
 
 const failures = [];

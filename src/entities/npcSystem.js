@@ -48,7 +48,6 @@ const BIG_GAME_LINES = [
   'npc.big_game.2',
   'npc.big_game.3',
   'npc.big_game.4',
-  'npc.big_game.5',
 ];
 
 function createPixelCanvasSafe(w, h) {

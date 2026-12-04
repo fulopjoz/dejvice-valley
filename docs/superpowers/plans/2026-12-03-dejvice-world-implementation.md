@@ -198,14 +198,22 @@ git commit -m "T3: slice buildings + corridors + plaza/booth"
 ### T3.4 — Tier-1 dorm interior
 
 **Files:**
-- Modify: `src/world/studioInterior.js` (tier 1 from `contract.interiors.tiers[0]` — `visible_stations` = cumulative tier-1 set; `station.solid` from contract; `spawnTile`/`exitTile` verbatim)
+- Modify: `src/world/studioInterior.js` (tier 1 from `contract.interiors.tiers[0]` — `visible_stations` = cumulative tier-1 set; `station.solid` from contract; `spawnTile`/`exitTile` verbatim; the `contractStationToStudio()` adapter)
+- Create: `tests/verify-station-adapter.mjs` (T3-owned adapter test)
 
-- [ ] **Step 1: Wire Tier-1 interior** — render `contract.interiors.stations` (15 ids, `solid` flag, coordinates) with only `visible_stations` of tier 1 (9 stations) actually present. Keep the unchanged upstream API shape (`createStudioInterior(tier=1)`).
-- [ ] **Step 2: Verify** — `npm run build` exit 0; interior renders (manual: enter Dejvická kolej → Tier-1 dorm desk; NPCs present).
-- [ ] **Step 3: Commit**
+- [ ] **Step 1: Adapter step — convert contract station records to the upstream shape.** The inherited `src/world/studioInterior.js` (upstream §6.2, lines 59-~200) requires stations as `{id, kind, tx, ty, w, h, doorTile:{x,y}, solid, unlocked, slotIndex?, stationKind?}`. The contract JSON emits `{id, kind, tx, ty, w, h, doorX, doorY, unlockTier, slotIndex, stationKind, solid}` — `doorX`/`doorY` must become `doorTile:{x: doorX, y: doorY}` and `unlockTier` must become `unlocked` (`unlocked: tier >= unlockTier` under the cumulative visibility rule). Write ONE named adapter — `contractStationToStudio(record, tier)` in `src/world/studioInterior.js` (or `src/world/studioAdapter.js`) — that maps every record and fails loudly (undefined `doorTile`/`tx`/`ty`/`id` → throw, never silently coerced). Bench doors follow the upstream convention `{x: tx, y: ty + 1}` (`studioInterior.js` bench map: `doorTile: { x: b.tx, y: b.ty + 1 }`) — the contract's `doorX`/`doorY` are emitted exactly that way (e.g. bench_0 `[6,7]`).
+- [ ] **Step 1b: Test the adapter.** `tests/verify-station-adapter.mjs` (T3-owned): imports the contract JSON + the adapter, asserts all 15 contract stations convert without undefined door access (`doorTile` defined, `tx/ty/w/h` numeric, `id`/`kind` non-empty) and every `doorTile` is walkable per the studio grid (22×16; spawnTile/exitTile/`studio_exit`/`station_milestone_board` walkable; no other station's `doorTile` on another station's footprint). Expected: exit 0.
 
 ```bash
-git add src/world/studioInterior.js
+node tests/verify-station-adapter.mjs
+```
+
+- [ ] **Step 2: Wire Tier-1 interior** — render `contract.interiors.stations` (15 ids, `solid` flag, coordinates) with only `visible_stations` of tier 1 (9 stations) actually present. Keep the unchanged upstream API shape (`createStudioInterior(tier=1)`).
+- [ ] **Step 3: Verify** — `npm run build` exit 0; interior renders (manual: enter Dejvická kolej → Tier-1 dorm desk; NPCs present).
+- [ ] **Step 4: Commit**
+
+```bash
+git add src/world/studioInterior.js tests/verify-station-adapter.mjs
 git commit -m "T3: tier-1 dorm interior (cumulative stations)"
 ```
 

@@ -213,7 +213,7 @@ The generator emits 8 base corridors — six roads (median-per-cell coverage, si
 
 **Per-station solidity.** `studio_exit` (walkable exit) and `station_milestone_board` (walkable board) are solid: false; every other station is solid: true (uniform for all tiers — every visible station is already unlocked under the cumulative rule).
 
-**API surface (unchanged from upstream §6.2).** The per-tier API is `createStudioInterior(tier=1)` — grid 22×16, `tileSize 16`, `stationCount` 15, `stations` as `{id, kind, tile, w, h, entry, solid, unlock Tier, slotIndex, stationKind}`. Coordinates/types verbatim; only the new `solid`/`new_stations` fields and cumulative `visible_stations` semantics are Dejvice additions. No invented station ids.
+**API surface (unchanged from upstream §6.2).** The per-tier API is `createStudioInterior(tier=1)` — grid 22×16, `tileSize 16`, `stationCount` 15, `stations` as `{id, kind, tx, ty, w, h, doorTile:{x,y}, solid, unlockTier, slotIndex?, stationKind?}`. Coordinates/types verbatim; the contract JSON emits `doorX`/`doorY`/`unlockTier` per station (T3.4’s adapter maps them into `doorTile:{x,y}` + `unlocked`); only the new `solid`/`new_stations` fields and cumulative `visible_stations` semantics are Dejvice additions. No invented station ids.
 
 ---
 

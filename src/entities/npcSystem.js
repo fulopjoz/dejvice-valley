@@ -892,12 +892,12 @@ export function createNpcSystem(worldMap, gameState) {
       npc.emoteTimer = 5.5;
       // Show 2 crisp, light customer feedback bubbles (keep screen clean & legible!)
       if (idx === 0) {
-        npc.speechText = t(SPROUL_BUZZ_LINES[Math.floor(Math.random() * 2)]);
+        npc.speechText = t(SPROUL_BUZZ_LINES[Math.floor(Math.random() * 3)]);
         npc.speechTimer = 4.6;
       } else if (idx === 1) {
         npc.speechText = cleanProd && Math.random() < 0.5
           ? t('npc.booth.love').replace('{product}', cleanProd)
-          : t(SPROUL_BUZZ_LINES[2 + (Math.floor(Math.random() * 2))]);
+          : t(SPROUL_BUZZ_LINES[2 + (Math.floor(Math.random() * 3))]);
         npc.speechTimer = 4.6;
       } else if (idx === 2) {
         npc.speechText = t('npc.booth.fresh');

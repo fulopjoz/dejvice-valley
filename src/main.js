@@ -1295,6 +1295,10 @@ function bootBerkeleyValley() {
       }
       return giftRes;
     },
+    onJoinWaitlist(npc) {
+      hud.showToast(t('session.rival-join-waitlist'), '🎟️');
+      return { ok: true };
+    },
     onStartTag(npc) {
       dialogueUI.close();
       if (npc && typeof npcSystem.startTagGame === 'function') {

@@ -276,6 +276,13 @@ export function createDialogueUI(container, callbacks = {}) {
     tagBtn.className = 'sv-btn sv-btn-blue sv-btn-sm';
     tagBtn.textContent = t('dialogue.play-tag');
 
+    const joinBtn = document.createElement('button');
+    joinBtn.type = 'button';
+    joinBtn.className = 'sv-btn sv-btn-wood sv-btn-sm';
+    joinBtn.textContent = t('dialogue.join-waitlist');
+    const demoDayDone = Boolean(activeGameState?.startup?.demoDayCompleted);
+    if (isRival && !demoDayDone) actions.appendChild(joinBtn);
+
     const closeBtn = document.createElement('button');
     closeBtn.type = 'button';
     closeBtn.className = 'sv-btn sv-btn-wood sv-btn-sm';
@@ -453,6 +460,12 @@ export function createDialogueUI(container, callbacks = {}) {
       const targetNpc = activeNpc;
       close(true);
       callbacks.onStartTag?.(targetNpc);
+    });
+
+    joinBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      if (!isRival) return;
+      callbacks.onJoinWaitlist?.(npc);
     });
 
     closeBtn.addEventListener('click', (e) => {

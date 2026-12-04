@@ -376,34 +376,49 @@ export const SHOP_MENUS = {
 
 export const TRANSIT_DESTINATIONS = [
   {
-    id: 'berkeley_bowl',
-    name: 'Berkeley Bowl Original',
-    line: 'AC Transit Line 18 / Ashby BART',
-    address: '2020 Oregon St · South Berkeley',
+    id: 'metro_dejvicka',
+    name: 'Dejvická Metro A',
+    line: 'Metro line A',
+    address: 'Stanice Dejvická → Kulaťák',
     fare: 0,
-    fareLabel: 'Free w/ Cal Class Pass',
-    travelMinutes: 15,
-    icon: 'strawberries',
-    badge: 'Produce Paradise',
-    shopId: 'berkeley_bowl',
-    vibeGain: 15,
-    spiritGain: 6,
-    description: 'Hop south to Berkeley\'s world-famous produce supermarket! Pick up Heirloom Strawberries (+45 Energy, +40 Vibe, beloved NPC gift!) & dorm groceries.',
+    fareLabel: 'Free',
+    travelMinutes: 5,
+    icon: 'metro',
+    badge: 'Metro A',
+    shopId: null,
+    vibeGain: 12,
+    spiritGain: 5,
+    description: 'Metro A ze stanice Dejvická přímo pod Kulaťák — rychle přeletíš pod kampus.',
   },
   {
-    id: 'cheese_board',
-    name: 'Cheese Board Collective',
-    line: 'AC Transit Line 18 · North Shattuck',
-    address: '1512 Shattuck Ave · Gourmet Ghetto',
+    id: 'tram_stop_dejvicka',
+    name: 'Dejvická Tram Stop',
+    line: 'Tram 8/26',
+    address: 'Zastávka Dejvická → Thákurova',
     fare: 0,
-    fareLabel: 'Free w/ Cal Class Pass',
-    travelMinutes: 15,
-    icon: 'cheese_board',
-    badge: 'Live Jazz & Sourdough',
-    shopId: 'cheese_board',
-    vibeGain: 25,
-    spiritGain: 10,
-    description: 'Ride north up Shattuck to the iconic worker-owned pizzeria! Grab a legendary Cheese Board Collective Pie (+50 Vibe, universal favorite gift!) & enjoy sidewalk jazz.',
+    fareLabel: 'Free',
+    travelMinutes: 12,
+    icon: 'tram',
+    badge: 'Tram 8/26',
+    shopId: null,
+    vibeGain: 14,
+    spiritGain: 6,
+    description: 'Tramvaj 8 nebo 26 z Dejvické vás po Evropské doveze zpátky k Thákurově.',
+  },
+  {
+    id: 'tram_stop_thakurova',
+    name: 'Thákurova Tram Stop',
+    line: 'Tram 8/26',
+    address: 'Zastávka Thákurova → Dejvická',
+    fare: 0,
+    fareLabel: 'Free',
+    travelMinutes: 12,
+    icon: 'tram',
+    badge: 'Tram 8/26',
+    shopId: null,
+    vibeGain: 14,
+    spiritGain: 6,
+    description: 'Tramvaj 8 nebo 26 z Thákurově zpátky k Dejvické — flavor hop pod Evropské.',
   },
 ];
 
@@ -763,7 +778,8 @@ export function handleWorldInteraction(target, gameState, player, audio) {
     contractCategory === 'canteen' ||
     contractCategory === 'cafe' ||
     contractCategory === 'restaurant' ||
-    contractCategory === 'hotel'
+    contractCategory === 'hotel' ||
+    contractCategory === 'athletics'
   ) {
     audio?.playClick?.();
     const questResult = checkQuestProgress(gameState, 'visit', { id });
@@ -843,6 +859,25 @@ export function handleWorldInteraction(target, gameState, player, audio) {
         questResult: mergedStudy,
       };
     }
+    // Athletics — minimal completable path for the Q5 steps (T7 owns the
+    // minigames; this wiring exists so Kotlářka/Pod Juliskou launch them via
+    // the contract dispatch — do NOT treat this as the final T7 minigame flow).
+    if (contractCategory === 'athletics') {
+      const gameType = id === 'utvs_pod_juliskou' ? 'soccer' : 'tennis';
+      const questResult = checkQuestProgress(gameState, 'visit', { id });
+      finalizeQuestFeedback(questResult, audio);
+      saveGameState(gameState);
+      return {
+        type: 'minigame',
+        game: gameType,
+        id,
+        title: locName(data) || id,
+        subtitle: gameType === 'tennis' ? 'Tenis na Kotlářce · Win 45 Kč & Studio Tennis Trophy!' : 'Fotbal Pod Juliskou · Win 50 Kč & Golden Boot Trophy!',
+        discovered: firstVisit,
+        questResult,
+      };
+    }
+
     // Partner shop block — contract food & drink buildings (bible §4.1):
     // signing on visit; menza & hotel open their keyed menu via the shop modal.
     if (contractCategory === 'canteen' || contractCategory === 'cafe' || contractCategory === 'restaurant' || contractCategory === 'hotel') {
@@ -1800,30 +1835,19 @@ export function executeTransitTrip(gameState, destId, audio) {
   gameState.transitTrips = (gameState.transitTrips || 0) + 1;
   discoverLandmark(gameState, dest.id);
 
-  let partnerResult = null;
-  if (dest.id === 'berkeley_bowl') {
-    gameState.hasBerkeleyBowlGroceries = true;
-    partnerResult = unlockShopPartner(gameState, 'berkeley_bowl', audio);
-  }
-
   audio?.playTransitChime?.();
   const questResult = checkQuestProgress(gameState, 'transit', { destId: dest.id });
   const milestoneResult = evaluateMilestones(gameState, audio);
   finalizeQuestFeedback(questResult, audio);
   saveGameState(gameState);
 
-  const shop = SHOP_MENUS[dest.shopId] || null;
   return {
     ok: true,
-    type: 'shop',
+    type: 'transit',
     destination: dest,
-    shop,
     questResult,
-    partnerResult,
     milestoneResult,
-    toast: partnerResult?.unlocked
-      ? `🚌 Arrived at ${dest.name}! ${partnerResult.toast}`
-      : `🚌 Arrived at ${dest.name} via ${dest.line}! (+${dest.vibeGain} Vibe)`,
+    toast: `🚌 Arrived at ${dest.name} via ${dest.line}! (+${dest.vibeGain} Vibe)`,
   };
 }
 

@@ -175,8 +175,8 @@ export const BLUEPRINTS = {
   },
   bearmap_app: {
     id: 'bearmap_app',
-    name: 'BearMap & TopDog Radar App',
-    shortName: 'BearMap App',
+    name: 'Dejvice mapa',
+    shortName: 'Dejvice Map',
     icon: 'bearmap_app',
     color: '#4e8fd6',
     buildDays: 2,
@@ -184,8 +184,8 @@ export const BLUEPRINTS = {
     basePrice: 66,
     tier: 1,
     unlockMilestone: null,
-    tagline: 'Live boba queues, open Doe desks & Oski sightings!',
-    description: 'Built by Berkeley students for Berkeley students — routes you safely around the Bronze UC Seal!',
+    tagline: 'Live cafés, open study desks & Kulaťák sightings!',
+    description: 'Built by Dejvice students for Dejvice students — printed campus map routes you around the Kulaťák plaza!',
   },
   matcha_kit: {
     id: 'matcha_kit',
@@ -203,8 +203,8 @@ export const BLUEPRINTS = {
   },
   squirrel_box: {
     id: 'squirrel_box',
-    name: 'Anti-Squirrel Lunchbox',
-    shortName: 'Squirrel Box',
+    name: 'Holubí krmítko',
+    shortName: 'Pigeon Feeder',
     icon: 'squirrel_box',
     color: '#c97b3e',
     buildDays: 3,
@@ -212,8 +212,8 @@ export const BLUEPRINTS = {
     basePrice: 92,
     tier: 2,
     unlockMilestone: 'm2_partners',
-    tagline: 'Biometric clasp tested against feisty Dejvice campus critters',
-    description: 'Field-tested beside Eucalyptus Grove! Keeps your Top Dog and Berkeley Bowl berries 100% safe.',
+    tagline: 'Smart clasp tested against Kulaťák pigeons',
+    description: 'Field-tested beside the Kulaťák! Keeps your snacks 100% safe from the campus pigeons.',
   },
   lofi_synth: {
     id: 'lofi_synth',

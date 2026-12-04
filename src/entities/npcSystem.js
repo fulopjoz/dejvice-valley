@@ -6,7 +6,8 @@
 // walkers, Downtown roamers, emotes, speech bubbles, and 25s Campus Tag!
 // ============================================================================
 
-import { BERKELEY_ROSTER, getChadwickState } from './roster.js';
+import { DEJVICE_ROSTER, npcName } from './roster.js';
+import { t } from '../i18n.js';
 import { drawCharacterSprite, CAL_BLUE, CAL_GOLD } from './spriteGen.js';
 import { addFriendship, addVibe } from '../gameplay/state.js';
 
@@ -15,38 +16,38 @@ const TAG_CATCH_DIST = 18; // pixels
 const NPC_RADIUS = 4.0;
 
 const TAG_BANTER = [
-  'Too slow!',
-  'Catch me!',
-  'Go Bears speed!',
-  'Nice try!',
-  'Berkeley Time!',
-  'Missed me!',
+  'npc.tag.0',
+  'npc.tag.1',
+  'npc.tag.2',
+  'npc.tag.3',
+  'npc.tag.4',
+  'npc.tag.5',
 ];
 
 const SPROUL_BUZZ_LINES = [
-  'Shut up & take my Bear Bucks!',
-  'Way cooler than BlitzScale!',
-  'Wait this is 4.0 quality!',
-  'Go Bears!!',
-  'Need one for my dorm!',
+  'npc.booth.0',
+  'npc.booth.1',
+  'npc.booth.2',
+  'npc.booth.3',
+  'npc.booth.4',
 ];
 
 const FINALS_WEEK_LINES = [
-  'NO SEATS IN MOFFITT!!',
-  'Need Strada espresso NOW!',
-  'Is Doe 4th floor full?!',
-  'Praying to the 4.0 Ball!',
-  'CS 61A finals tomorrow!!',
-  'Running on boba & hope!',
+  'npc.finals.0',
+  'npc.finals.1',
+  'npc.finals.2',
+  'npc.finals.3',
+  'npc.finals.4',
+  'npc.finals.5',
 ];
 
 const BIG_GAME_LINES = [
-  'BEAT STANFURD!!',
-  'KEEP THE AXE!!',
-  'ROLL ON YOU BEARS!!',
-  'YOU KNOW IT!!',
-  'Go Bears! Defend the Axe!',
-  'Big Game at Memorial!!',
+  'npc.big_game.0',
+  'npc.big_game.1',
+  'npc.big_game.2',
+  'npc.big_game.3',
+  'npc.big_game.4',
+  'npc.big_game.5',
 ];
 
 function dirFromVec(dx, dy, fallback = 'down') {
@@ -181,7 +182,7 @@ export function createNpcSystem(worldMap, gameState) {
   };
 
   // Build live runtime instances for all 50 UC Berkeley characters
-  const npcs = BERKELEY_ROSTER.map((def, idx) => {
+  const npcs = DEJVICE_ROSTER.map((def, idx) => {
     const safeHome = resolveTile(def.homeTile.x, def.homeTile.y);
     const homeX = (safeHome.x + 0.5) * tileSize;
     const homeY = (safeHome.y + 0.5) * tileSize;
@@ -286,7 +287,7 @@ export function createNpcSystem(worldMap, gameState) {
     // Periodic playful Tag banter!
     if (activeTag.banterTimer <= 0) {
       activeTag.banterTimer = 4.2;
-      npc.speechText = TAG_BANTER[Math.floor(Math.random() * TAG_BANTER.length)];
+      npc.speechText = t(TAG_BANTER[Math.floor(Math.random() * TAG_BANTER.length)]);
       npc.speechTimer = 2.2;
       audio?.playTagBeep?.();
     }
@@ -317,7 +318,7 @@ export function createNpcSystem(worldMap, gameState) {
           npc,
           rewardBucks: 15,
           friendshipDelta: 60,
-          message: `${npc.name}: "${npc.tagLoseLine}" (+$15 Bear Bucks, +Friendship!)`,
+          message: `${npcName(npc)}: "${t('npc.tag.lose')}" (+$15 Bear Bucks, +Friendship!)`,
         });
       }
       return;
@@ -334,7 +335,7 @@ export function createNpcSystem(worldMap, gameState) {
       npc.returningHome = true;
       npc.moving = false;
       npc.dir = dirFromVec(player.x - npc.x, player.y - npc.y, 'down');
-      npc.speechText = 'Time up! Fun race!';
+      npc.speechText = t('npc.tag.timeUp');
       npc.speechTimer = 3.0;
       npc.emote = 'heart';
       npc.emoteTimer = 2.4;
@@ -351,7 +352,7 @@ export function createNpcSystem(worldMap, gameState) {
           npc,
           rewardBucks: 0,
           friendshipDelta: 25,
-          message: `${npc.name}: "${npc.tagWinLine}" (+Friendship for playing!)`,
+          message: `${npcName(npc)}: "${t('npc.tag.win')}" (+Friendship for playing!)`,
         });
       }
       return;
@@ -442,16 +443,6 @@ export function createNpcSystem(worldMap, gameState) {
     globalTime += clampedDt;
     const map = activeMap || worldMap;
     const liveState = activeState || gameState;
-
-    // Keep corporate rival Chadwick Vance dynamically reactive to Founder Storyline milestones!
-    const chadwick = npcById.get('chadwick-vance');
-    if (chadwick && liveState) {
-      const cState = getChadwickState(liveState);
-      chadwick.mood = cState.mood;
-      chadwick.greeting = cState.greeting;
-      chadwick.story = cState.story;
-      chadwick.ambientChatter = cState.ambientChatter;
-    }
 
     // Update active Campus Tag chase first
     if (activeTag) {
@@ -562,13 +553,13 @@ export function createNpcSystem(worldMap, gameState) {
         distToPlayer < 155 &&
         activeBubblesNearPlayer < 2
       ) {
-        let pool = npc.ambientChatter;
+        let pool = (Array.isArray(npc.ambientChatter) ? npc.ambientChatter : []).map((k) => t(k));
         if (activeEvent === 'finals_week' && Math.random() < 0.72) {
-          pool = FINALS_WEEK_LINES;
+          pool = FINALS_WEEK_LINES.map((k) => t(k));
           npc.emote = Math.random() < 0.5 ? 'exclaim' : 'zzz';
           npc.emoteTimer = 2.4;
         } else if (activeEvent === 'big_game' && Math.random() < 0.78) {
-          pool = BIG_GAME_LINES;
+          pool = BIG_GAME_LINES.map((k) => t(k));
           npc.emote = Math.random() < 0.5 ? 'note' : 'heart';
           npc.emoteTimer = 2.4;
         }
@@ -783,31 +774,20 @@ export function createNpcSystem(worldMap, gameState) {
       };
       npc.emote = idx % 2 === 0 ? 'coin' : 'heart';
       npc.emoteTimer = 5.5;
-      // Show 2 crisp, hilarious Berkeley customer feedback bubbles (keep screen clean & legible!)
+      // Show 2 crisp, light customer feedback bubbles (keep screen clean & legible!)
       if (idx === 0) {
-        npc.speechText = SPROUL_BUZZ_LINES[Math.floor(Math.random() * 2)];
+        npc.speechText = t(SPROUL_BUZZ_LINES[Math.floor(Math.random() * 2)]);
         npc.speechTimer = 4.6;
       } else if (idx === 1) {
         npc.speechText = cleanProd && Math.random() < 0.5
-          ? `Love this ${cleanProd}!`
-          : SPROUL_BUZZ_LINES[2 + (Math.floor(Math.random() * 2))];
+          ? t('npc.booth.love').replace('{product}', cleanProd)
+          : t(SPROUL_BUZZ_LINES[2 + (Math.floor(Math.random() * 2))]);
         npc.speechTimer = 4.6;
       } else if (idx === 2) {
-        npc.speechText = 'Go Bears!!';
+        npc.speechText = t('npc.booth.fresh');
         npc.speechTimer = 3.8;
       }
     });
-
-    // Also make rival Chadwick Vance react dramatically if he's watching on Sproul!
-    const chadwick = npcById.get('chadwick-vance');
-    if (chadwick && !chadwick.isTaggedTarget && Math.hypot(chadwick.x - boothWorldX, chadwick.y - boothWorldY) < 200) {
-      chadwick.dir = dirFromVec(boothWorldX - chadwick.x, boothWorldY - chadwick.y, 'left');
-      chadwick.emote = 'exclaim';
-      chadwick.emoteTimer = 4.2;
-      chadwick.speechText =
-        chadwick.mood === 'happy' ? 'Okay, that IS clean!' : 'Wait—real customers?!';
-      chadwick.speechTimer = 4.2;
-    }
 
     return candidates;
   }

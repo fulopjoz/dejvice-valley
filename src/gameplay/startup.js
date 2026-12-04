@@ -6,6 +6,8 @@
 // 5 Storyline Milestones, HQ Tier 1->2->3 Upgrades & Act I-III Story Beats.
 // Aligned 1:1 with CONTRACT.md Sections 6 & 7.4.
 
+import { t } from '../i18n.js';
+
 function clamp(v, min, max) {
   return Math.max(min, Math.min(max, v));
 }
@@ -872,14 +874,19 @@ export const MILESTONES = [
 export const STORY_BEATS = {
   intro_sather: {
     id: 'intro_sather',
-    chapter: 'Act I · Welcome Week',
-    title: 'From Dorm 3D Printer to SkyDeck',
-    speakerId: 'oski',
-    speakerName: 'Oski the Bear',
-    speakerRole: 'Cal Mascot & Chief Cheerleader',
+    chapter: 'story.beat.intro.chapter',
+    title: 'story.beat.intro.title',
+    speakerId: 'dejvice_welcome',
+    speakerName: 'story.beat.intro.speakerName',
+    speakerRole: 'story.beat.intro.speakerRole',
     mood: 'happy',
-    ctaLabel: "Let's Build, Go Bears!",
-    body: 'Welcome to Berkeley Valley, {playerName}! You\'ve enrolled in {majorName} with a single dorm 3D printer and a bold dream: growing {startupName} into UC Berkeley\'s most beloved student startup!\n\nStep inside any Dorm (Unit 1–3, Blackwell, Foothill, Bowles, I-House) or Downtown SkyDeck Tower to craft & 3D-print creations, unlock Skills in [J] → Skills, pitch local shops & Haas angels, play Tennis/Soccer/Big Game, or swing over rooftops as Spider-Bear!',
+    ctaLabel: 'story.beat.intro.cta',
+    body: 'story.beat.intro.body',
+    appearance: {
+      skinTone: 0xecc09d, hairStyle: 'short', hairColor: 0x241b15,
+      outfitType: 'hoodie', topColor: 0x003262, bottomColor: 0x242c3a,
+      shoeColor: 0x2a2722, accessory: 'lanyard', prop: 'none',
+    },
   },
   m1_proof: {
     id: 'm1_proof',
@@ -2224,11 +2231,17 @@ export function getStoryBeat(id, state = null) {
       .replace(/\{playerName\}/g, playerName)
       .replace(/\{startupName\}/g, startupName)
       .replace(/\{majorName\}/g, majorName);
+  const resolve = (str) => interpolate(t(String(str || '')));
 
   return {
     ...raw,
-    title: interpolate(raw.title),
-    body: interpolate(raw.body),
+    chapter: resolve(raw.chapter),
+    title: resolve(raw.title),
+    ctaLabel: resolve(raw.ctaLabel),
+    body: resolve(raw.body),
+    speakerName: raw.speakerName ? resolve(raw.speakerName) : '',
+    speakerRole: raw.speakerRole ? resolve(raw.speakerRole) : '',
+    appearance: raw.appearance || null,
   };
 }
 

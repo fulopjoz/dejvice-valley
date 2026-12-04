@@ -4,11 +4,11 @@
 // Scrapbook, Starry-Night Startup Sleep Ledger, and Downloadable PNG Founder & Graduation Diploma!
 
 import { ZONES } from '../config.js';
-import { BERKELEY_ROSTER, ROSTER_ZONES } from '../entities/roster.js';
+import { DEJVICE_ROSTER, DEJVICE_ROSTER_ZONES, npcName as localNpcName, npcMajor as localNpcMajor, npcYear as localNpcYear, npcZoneLabel as localNpcZoneLabel } from '../entities/roster.js';
+import { t, L } from '../i18n.js';
 import {
   renderPortraitToCanvas,
   renderOskiPortrait,
-  renderChadwickPortrait,
 } from '../entities/spriteGen.js';
 import { getActiveQuests, getCompletedQuests } from '../gameplay/quests.js';
 import {
@@ -477,7 +477,7 @@ export function createJournalAndDiplomaUI(container, worldMap, callbacks = {}) {
       { id: 'milestones', label: `🏆 MILESTONES (${doneMilestones}/5)` },
       { id: 'skills', label: `⚡ SKILLS${spAvail > 0 ? ` (${spAvail} SP)` : ''}` },
       { id: 'quests', label: '★ Quests' },
-      { id: 'friends', label: `♥ Friends (${BERKELEY_ROSTER.length})` },
+      { id: 'friends', label: `♥ Friends (${DEJVICE_ROSTER.length})` },
       { id: 'landmarks', label: '🗺 Landmarks' },
     ];
 
@@ -918,19 +918,19 @@ export function createJournalAndDiplomaUI(container, worldMap, callbacks = {}) {
     const searchInput = document.createElement('input');
     searchInput.type = 'text';
     searchInput.className = 'sv-friends-search';
-    searchInput.placeholder = 'Search UC Berkeley students, mentors & Chadwick by name or major...';
+    searchInput.placeholder = L('Hledat studenty podle jména nebo oboru...', 'Search students by name or major...');
 
     const zoneSelect = document.createElement('select');
     zoneSelect.className = 'sv-friends-search';
     zoneSelect.style.flex = '0 0 auto';
-    zoneSelect.innerHTML = `<option value="all">All Campus Zones (${BERKELEY_ROSTER.length})</option>`;
-    for (const [zKey, zLabel] of Object.entries(ROSTER_ZONES || {})) {
-      zoneSelect.innerHTML += `<option value="${escapeHtml(zKey)}">${escapeHtml(zLabel)}</option>`;
+    zoneSelect.innerHTML = `<option value="all">${L('Všechny zóny', 'All Zones')} (${DEJVICE_ROSTER.length})</option>`;
+    for (const zKey of Object.keys(DEJVICE_ROSTER_ZONES || {})) {
+      zoneSelect.innerHTML += `<option value="${escapeHtml(zKey)}">${escapeHtml(t('npc.zone.' + zKey))}</option>`;
     }
 
     const summaryPill = document.createElement('span');
     summaryPill.className = 'sv-buff-tag vibe';
-    summaryPill.textContent = `♥ Friends Met: ${friendsMade} / ${BERKELEY_ROSTER.length}`;
+    summaryPill.textContent = `♥ Friends Met: ${friendsMade} / ${DEJVICE_ROSTER.length}`;
 
     controls.appendChild(searchInput);
     controls.appendChild(zoneSelect);
@@ -970,10 +970,10 @@ export function createJournalAndDiplomaUI(container, worldMap, callbacks = {}) {
         grid.appendChild(oskiCard);
       }
 
-      const filtered = BERKELEY_ROSTER.filter((npc) => {
+      const filtered = DEJVICE_ROSTER.filter((npc) => {
         if (zoneFilter !== 'all' && npc.zone !== zoneFilter) return false;
         if (!q) return true;
-        const hay = `${npc.name} ${npc.major} ${npc.year} ${ROSTER_ZONES?.[npc.zone] || npc.zone}`.toLowerCase();
+        const hay = `${localNpcName(npc)} ${localNpcMajor(npc)} ${localNpcYear(npc)} ${localNpcZoneLabel(npc)}`.toLowerCase();
         return hay.includes(q);
       }).sort((a, b) => {
         const pa = Number(currentGameState?.friendship?.[a.id]) || 0;
@@ -991,24 +991,18 @@ export function createJournalAndDiplomaUI(container, worldMap, callbacks = {}) {
         pCanvas.width = 48;
         pCanvas.height = 48;
         try {
-          if (npc.id === 'chadwick-vance' || npc.isChadwick || npc.appearance?.isChadwick) {
-            const done = currentGameState?.startup?.milestonesCompleted || [];
-            const mood = currentGameState?.startup?.demoDayCompleted ? 'happy' : done.length >= 2 ? 'shocked' : 'smug';
-            renderChadwickPortrait(pCanvas, mood);
-          } else {
-            renderPortraitToCanvas(pCanvas, npc.appearance || {}, pts >= 100 ? 'happy' : 'neutral');
-          }
+          renderPortraitToCanvas(pCanvas, npc.appearance || {}, pts >= 100 ? 'happy' : 'neutral');
         } catch {
           // ignore
         }
 
         const info = document.createElement('div');
         info.style.minWidth = '0';
-        const zoneName = ROSTER_ZONES?.[npc.zone] || npc.zone || 'UC Berkeley';
-        const mentorTag = npc.isMentor ? ' ⭐' : npc.id === 'chadwick-vance' ? ' 💼' : '';
+        const zoneName = localNpcZoneLabel(npc);
+        const mentorTag = npc.isMentor ? ' ⭐' : '';
         info.innerHTML = `
-          <div class="sv-friend-name">${escapeHtml(npc.name)}${mentorTag}</div>
-          <div class="sv-friend-info">${escapeHtml(npc.year)} · ${escapeHtml(npc.major)}</div>
+          <div class="sv-friend-name">${escapeHtml(localNpcName(npc))}${mentorTag}</div>
+          <div class="sv-friend-info">${escapeHtml(localNpcYear(npc))} · ${escapeHtml(localNpcMajor(npc))}</div>
           <div style="font-size:10.5px;color:var(--cal-blue);margin-bottom:4px;">📍 ${escapeHtml(zoneName)}</div>
           <div style="display:flex;align-items:center;justify-content:space-between;gap:4px;">
             ${renderHeartsHTML(pts)}

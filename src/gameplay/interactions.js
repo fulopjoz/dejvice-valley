@@ -16,7 +16,8 @@ import {
   getTimeOfDayInfo,
 } from './state.js';
 import { checkQuestProgress } from './quests.js';
-import { formatDayLabel } from '../i18n.js';
+import { formatDayLabel, L } from '../i18n.js';
+import { npcName as localNpcName } from '../entities/roster.js';
 import { HQ_TIER_NAMES } from '../world/studioInterior.js';
 import {
   PARTNER_SHOPS,
@@ -1776,16 +1777,16 @@ export function executeGiftNpc(gameState, npc, slotIndex, audio) {
   finalizeQuestFeedback(questResult, audio);
   saveGameState(gameState);
 
-  const npcName = npc.name || 'Friend';
+  const npcName = localNpcName(npc) || 'Friend';
   let reactionLine;
   if (isLegendary) {
-    reactionLine = `Wait — is that ${item.name}?! From North Shattuck?! You are officially my favorite Golden Bear on earth!`;
+    reactionLine = L(`Počkej — je to ${item.name}?! Tohle je víc než jen dárek — jsi můj nejoblíbenější student!`, `Wait — is that ${item.name}?! This is more than a gift — you are my favorite student!`);
   } else if (isNpcFav) {
-    reactionLine = `OMG!! How did you know ${item.name} is my absolute favorite in Berkeley?! You totally made my whole week!`;
+    reactionLine = L(`OMG!! Jak jsi tušil, že mi ${item.name} je nejoblíbenější v Dejvicích?! Učinil jsi mi tento den skvělým!`, `OMG!! How did you know ${item.name} is my absolute favorite in Dejvice?! You totally made my whole week!`);
   } else if (isBeloved) {
-    reactionLine = `Heirloom strawberries from Berkeley Bowl?! These are literally liquid sunshine — thank you so much!!`;
+    reactionLine = L(`Koblihy z naší kavárny?! To je radost — děkuji mockrát!!`, `Coffee from our campus cafe?! This is joy — thank you so much!!`);
   } else {
-    reactionLine = `Whoa, ${item.name} for me?! Thank you — that's so thoughtful! Go Bears!`;
+    reactionLine = L(`Wow, ${item.name} pro mě?! Děkuji — je to tolik důležité!`, `Wow, ${item.name} for me?! Thank you — that is so thoughtful!`);
   }
 
   return {
@@ -1798,8 +1799,8 @@ export function executeGiftNpc(gameState, npc, slotIndex, audio) {
     leveledUp: friendRes.leveledUp,
     reactionLine,
     toast: friendRes.leveledUp
-      ? `❤️ ${npcName} LOVED ${item.shortName}! Friendship reached ${friendRes.hearts} ${friendRes.hearts === 1 ? 'Heart' : 'Hearts'}!`
-      : `💛 Gifted ${item.shortName} to ${npcName} (+${friendRes.delta} Friendship)!`,
+      ? L(`❤️ ${npcName} miloval: ${item.shortName}! Přátelství: ${friendRes.hearts}`, `❤️ ${npcName} loved: ${item.shortName}! Friendship: ${friendRes.hearts}`)
+      : L(`💛 Získal ${item.shortName} od ${npcName} (+${friendRes.delta} přátelství)!`, `💛 ${item.shortName} given to ${npcName} (+${friendRes.delta} Friendship)!`),
     questResult,
   };
 }

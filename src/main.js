@@ -78,7 +78,8 @@ import { createHud } from './ui/hud.js';
 import { createDialogueUI } from './ui/dialogue.js';
 import { createWorldMapUI } from './ui/worldMap.js';
 import { createJournalAndDiplomaUI } from './ui/journalAndDiploma.js';
-import { formatDayLabel } from './i18n.js';
+import { formatDayLabel, L, t } from './i18n.js';
+import { npcName, npcGreeting } from './entities/roster.js';
 
 function bootBerkeleyValley() {
   const canvas = document.getElementById('game-canvas');
@@ -1219,13 +1220,11 @@ function bootBerkeleyValley() {
       addVibe(gameState, 5);
       if (res.leveledUp) {
         audio.playPickup();
-        hud.showToast(`❤️ Friendship with ${npc.name} reached ${res.hearts} Hearts!`, '❤️');
+        hud.showToast(`❤️ Friendship with ${npcName(npc)} reached ${res.hearts} Hearts!`, '❤️');
       }
       saveGameState(gameState);
-      const majorKey = gameState.startup?.major || 'met';
-      const majorLine = npc.majorReaction?.[majorKey] || npc.founderTip;
       return {
-        line: majorLine || npc.story || npc.motivation || `${npc.name} smiles warmly in the Berkeley sunshine!`,
+        line: npcGreeting(npc) || L(`${npcName(npc)} se usmívá v čistém světle Dejvicích!`, `${npcName(npc)} smiles warmly in the Dejvice sunshine!`),
         hearts: res.hearts,
       };
     },
@@ -1244,7 +1243,7 @@ function bootBerkeleyValley() {
       dialogueUI.close();
       if (npc && !npc.isOski && typeof npcSystem.startTagGame === 'function') {
         npcSystem.startTagGame(npc, audio);
-        hud.showToast(`🏃 Campus Tag started! Catch ${npc.name} before time runs out!`, '🏃');
+        hud.showToast(`🏃 Campus Tag started! Catch ${npcName(npc)} before time runs out!`, '🏃');
       }
     },
     onBuyItem(itemId) {
@@ -1305,7 +1304,7 @@ function bootBerkeleyValley() {
       journalUI.close();
       if (npc?.homeTile) {
         teleportTo(npc.homeTile.x, npc.homeTile.y);
-        hud.showToast(`Headed over to find ${npc.name}!`, '🧭');
+        hud.showToast(`Headed over to find ${npcName(npc)}!`, '🧭');
       }
     },
     onUnlockSkill(skillId) {
@@ -1394,8 +1393,8 @@ function bootBerkeleyValley() {
     currentZoneId = zone.id;
     const majorLabel = MAJORS[gameState.startup?.major]?.name || 'M.E.T. Hybrid';
     hud.showZoneBanner(
-      'Sather Gate & Sproul Plaza',
-      `${gameState.startup?.startupName || 'Golden Bear Labs'} (${majorLabel}) · Walk through Sather Gate!`
+      t('session.zoneBanner.title'),
+      `${gameState.startup?.startupName || 'Dejvice'} (${majorLabel}) · ${t('session.zoneBanner.subtitle')}`
     );
     saveGameState(gameState);
 

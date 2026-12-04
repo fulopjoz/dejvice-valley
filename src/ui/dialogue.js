@@ -8,7 +8,8 @@ import {
   renderOskiPortrait,
   renderChadwickPortrait,
 } from '../entities/spriteGen.js';
-import { BERKELEY_ROSTER } from '../entities/roster.js';
+import { DEJVICE_ROSTER, npcName, npcMajor, npcYear, npcGreeting, npcDialogue, npcAmbientChatter, npcZoneLabel } from '../entities/roster.js';
+import { t, L } from '../i18n.js';
 import { ITEM_CATALOG } from '../gameplay/state.js';
 import {
   BLUEPRINTS,
@@ -64,7 +65,7 @@ function renderSpeakerPortrait(canvas, speakerId, mood = 'happy', explicitAppear
       renderPortraitToCanvas(canvas, explicitAppearance, mood || 'happy');
       return;
     }
-    const found = BERKELEY_ROSTER.find((n) => n.id === speakerId);
+    const found = DEJVICE_ROSTER.find((n) => n.id === speakerId);
     if (found?.appearance) {
       renderPortraitToCanvas(canvas, found.appearance, mood || 'happy');
       return;
@@ -234,21 +235,15 @@ export function createDialogueUI(container, callbacks = {}) {
     const box = document.createElement('div');
     box.className = 'sv-panel sv-dialogue-box';
     box.setAttribute('role', 'dialog');
-    box.setAttribute('aria-label', `Conversation with ${npc.name || 'Student'}`);
+    box.setAttribute('aria-label', `Conversation with ${npcName(npc) || 'Student'}`);
 
     const left = document.createElement('div');
     left.className = 'sv-dialogue-left';
 
     const kicker = document.createElement('div');
     kicker.className = 'sv-dialogue-kicker';
-    const zoneLabel = String(npc.zoneLabel || npc.zone || 'UC Berkeley')
-      .replace(/_/g, ' ')
-      .replace(/\b\w/g, (c) => c.toUpperCase());
-    const kickerLeft = isOski
-      ? '🐻 CAMPUS SPIRIT MASCOT'
-      : isChadwick
-        ? '💼 BLITZSCALE RIVAL CEO'
-        : '💬 CAMPUS CONVERSATION';
+    const zoneLabel = npcZoneLabel(npc);
+    const kickerLeft = t('npc.kicker');
     kicker.innerHTML = `<span>${kickerLeft}</span><span>${escapeHtml(zoneLabel)}</span>`;
 
     const textBox = document.createElement('div');
@@ -263,14 +258,7 @@ export function createDialogueUI(container, callbacks = {}) {
     const snippetEl = document.createElement('div');
     snippetEl.className = 'sv-dialogue-snippet';
     const majorKey = activeGameState?.startup?.major;
-    const majorTip = npc.majorReaction?.[majorKey] || npc.founderTip || '';
-    const snippetText = majorTip
-      ? `Founder Tip: ${majorTip}`
-      : npc.motivation
-        ? `Currently: ${npc.motivation}`
-        : npc.lookingFor
-          ? `Looking for: ${npc.lookingFor}`
-          : npc.story || 'Enjoying a sunny California afternoon at Berkeley Valley.';
+    const snippetText = L(npc.archetype_cs, npc.archetype_en);
     snippetEl.textContent = snippetText;
 
     const actions = document.createElement('div');
@@ -349,13 +337,13 @@ export function createDialogueUI(container, callbacks = {}) {
 
     const nameEl = document.createElement('div');
     nameEl.className = 'sv-npc-name';
-    nameEl.textContent = npc.name || 'Golden Bear';
+    nameEl.textContent = npcName(npc) || t('npc.default.greeting');
 
     const metaEl = document.createElement('div');
     metaEl.className = 'sv-npc-meta';
     metaEl.textContent = isOski
-      ? 'UC Berkeley Mascot'
-      : [npc.year, npc.major].filter(Boolean).join(' · ') || 'UC Berkeley Student';
+      ? t('hud.oski.name')
+      : [npcYear(npc), npcMajor(npc)].filter(Boolean).join(' · ') || t('npc.kicker');
 
     const heartsEl = document.createElement('div');
     heartsEl.innerHTML = renderHeartsHTML(friendPts);
@@ -381,21 +369,12 @@ export function createDialogueUI(container, callbacks = {}) {
 
     function buildLocalChatLines() {
       const lines = [];
-      if (typeof npc.getReactiveGreeting === 'function') {
-        lines.push(npc.getReactiveGreeting(activeGameState));
-      }
-      if (npc.founderTip) lines.push(npc.founderTip);
-      if (npc.story) lines.push(npc.story);
-      if (Array.isArray(npc.ambientChatter)) {
-        for (const c of npc.ambientChatter) lines.push(c);
-      }
-      if (npc.lookingFor) lines.push(`Honestly right now I'm looking for ${npc.lookingFor.toLowerCase()}.`);
-      if (npc.favoriteFood) {
-        const prettyFood = String(npc.favoriteFood).replace(/_/g, ' ');
-        lines.push(`If you ever swing by campus food spots, I'm obsessed with ${prettyFood}!`);
-      }
+      const g = npcGreeting(npc);
+      if (g) lines.push(g);
+      lines.push(...npcDialogue(npc));
+      lines.push(...npcAmbientChatter(npc));
       if (!lines.length) {
-        lines.push('Nothing beats golden hour on Memorial Glade with the Campanile ringing!');
+        lines.push(t('npc.default.chat'));
       }
       return lines;
     }
@@ -455,15 +434,9 @@ export function createDialogueUI(container, callbacks = {}) {
       close();
     });
 
-    const reactiveGreeting =
-      typeof npc.getReactiveGreeting === 'function'
-        ? npc.getReactiveGreeting(activeGameState)
-        : npc.greeting;
     const initialLine =
-      reactiveGreeting ||
-      (isOski
-        ? '*Oski throws up a cheerful Golden Bear paw and does a joyful little jig! Go Bears!*'
-        : 'Hey there! Welcome to Berkeley Valley — Go Bears!');
+      npcGreeting(npc) ||
+      t('npc.default.greeting');
     startTypewriter(textBox, initialLine);
   }
 

@@ -732,6 +732,82 @@ export function handleWorldInteraction(target, gameState, player, audio) {
   ) {
     audio?.playClick?.();
     const questResult = checkQuestProgress(gameState, 'visit', { id });
+    if (contractKind === 'transit' || contractCategory === 'transit') {
+      // Transit station interaction — also fire the quest 'transit' event so the
+      // transit_hops quest steps tick (metro_dejvicka → ride_metro, tram_stop_dejvicka → ride_tram).
+      const transitQuest = checkQuestProgress(gameState, 'transit', { destId: id });
+      const merged = {
+        ...questResult,
+        completedSteps: [...questResult.completedSteps, ...transitQuest.completedSteps],
+        completedQuests: [...questResult.completedQuests, ...transitQuest.completedQuests],
+        rewardsGranted: {
+          credits: questResult.rewardsGranted.credits + transitQuest.rewardsGranted.credits,
+          bucks: questResult.rewardsGranted.bucks + transitQuest.rewardsGranted.bucks,
+          gpa: questResult.rewardsGranted.gpa + transitQuest.rewardsGranted.gpa,
+        },
+        updated: questResult.updated || transitQuest.updated,
+        graduationJustUnlocked: questResult.graduationJustUnlocked || transitQuest.graduationJustUnlocked,
+        milestoneResult: transitQuest.milestoneResult,
+      };
+      finalizeQuestFeedback(merged, audio);
+      saveGameState(gameState);
+      return { type: 'transit_station', id, title: locName(data), discovered: firstVisit, questResult: merged };
+    }
+    if (contractCategory === 'library') {
+      // NTK — study spot (contract §3 / design §5.4). Mirrors the study-session
+      // analog: fire 'study' (zapoctovy_tyzden → study_ntk) with the finals_week
+      // option at the door (Zápočtový týden → win_seat_hunt).
+      const energyCost = 10;
+      if (gameState.mode !== 'free' && (gameState.energy || 0) < energyCost) {
+        audio?.playClick?.();
+        return {
+          type: 'event',
+          id,
+          title: t('interactions.study.low-energy-title'),
+          subtitle: locShortName(data) || id,
+          icon: 'coffee_latte',
+          body: t('interactions.study.low-energy-body'),
+          discovered: firstVisit,
+        };
+      }
+      if (gameState.mode !== 'free') addEnergy(gameState, -energyCost);
+      addVibe(gameState, 6);
+      addBucks(gameState, 8);
+      addGpa(gameState, 0.18);
+      const credRes = addCredits(gameState, 12);
+      const xpResult = addFounderXp(gameState, 18, audio);
+      gameState.studySessions = (gameState.studySessions || 0) + 1;
+      if (gameState.todayStats) gameState.todayStats.studySessions = (gameState.todayStats.studySessions || 0) + 1;
+      audio?.playPickup?.();
+      const studyQuest = checkQuestProgress(gameState, 'study', { id });
+      const mergedStudy = {
+        ...questResult,
+        completedSteps: [...questResult.completedSteps, ...studyQuest.completedSteps],
+        completedQuests: [...questResult.completedQuests, ...studyQuest.completedQuests],
+        rewardsGranted: {
+          credits: questResult.rewardsGranted.credits + studyQuest.rewardsGranted.credits,
+          bucks: questResult.rewardsGranted.bucks + studyQuest.rewardsGranted.bucks,
+          gpa: questResult.rewardsGranted.gpa + studyQuest.rewardsGranted.gpa,
+        },
+        updated: questResult.updated || studyQuest.updated,
+        graduationJustUnlocked: questResult.graduationJustUnlocked || studyQuest.graduationJustUnlocked,
+        milestoneResult: studyQuest.milestoneResult,
+      };
+      finalizeQuestFeedback(mergedStudy, audio);
+      saveGameState(gameState);
+      return {
+        type: 'event',
+        id,
+        title: `${t('interactions.study.title')} · ${locShortName(data) || 'NTK'}`,
+        subtitle: t('interactions.study.subtitle').replace('{credits}', '12').replace('{gpa}', '0.18').replace('{xp}', '18'),
+        icon: 'notebook',
+        body: t('interactions.study.body'),
+        minigameOption: { game: 'finals_week', label: '📚 Play Zápočtový týden: seat hunt!' },
+        xpResult,
+        discovered: firstVisit,
+        questResult: mergedStudy,
+      };
+    }
     finalizeQuestFeedback(questResult, audio);
     saveGameState(gameState);
     if (contractKind === 'booth') {
@@ -746,15 +822,6 @@ export function handleWorldInteraction(target, gameState, player, audio) {
     }
     if (contractCategory === 'dorm') {
       return { type: 'enter_studio', id, discovered: firstVisit, questResult };
-    }
-    if (contractKind === 'transit' || contractCategory === 'transit') {
-      return {
-        type: 'transit_station',
-        id,
-        title: locName(data),
-        discovered: firstVisit,
-        questResult,
-      };
     }
     return {
       type: 'event',

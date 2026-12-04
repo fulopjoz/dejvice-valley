@@ -1,8 +1,8 @@
 // Dejvická Valley — Quests & Journal Engine
-// Only the active starter quest is live: wake at the dorm → step onto the Kulaťák
-// plaza → see a student outside the Dejvická metro. Legacy Berkeley quest definitions
-// were removed (T3 fix round 2) — future Dejvice ids (dejvice_*) can be added back
-// one re-themed entry at a time.
+// Seven bible §3 quests, all mapping to the existing checkQuestProgress event
+// vocabulary (visit/interact/buy_item/gift_npc/talk_npc/transit/study/
+// minigame_win/wildlife/graduate). Step keys and labels live in locale files
+// as quest.<name>.* — never hardcoded. Legacy Berkeley defs are gone (T5).
 
 import { addBucks, addCredits, addGpa } from './state.js';
 import { evaluateMilestones } from './startup.js';
@@ -18,6 +18,73 @@ export const QUEST_DEFINITIONS = [
     steps: [
       { key: 'exit_dorm', label: 'Vyjdi z koleje', targetId: 'dejvicka_kolej' },
       { key: 'talk_campus', label: 'Promluv si s někým na kampusu', targetId: 'kulatak_plaza' },
+    ],
+  },
+  {
+    id: 'lunch_at_menza',
+    milestoneId: 'm2_partners',
+    tKey: 'quest.lunchAtMenza',
+    icon: 'lunch',
+    rewards: { credits: 12, bucks: 18, gpa: 0.08 },
+    steps: [
+      { key: 'buy_lunch', label: 'Kup oběd v menze Studentský dům', targetId: 'menza_studentsky_dum' },
+      { key: 'treat_student', label: 'Pohostěj spolužáka na Kulaťáku', targetId: 'kulatak_plaza' },
+    ],
+  },
+  {
+    id: 'transit_hops',
+    milestoneId: 'm2_partners',
+    tKey: 'quest.transitHops',
+    icon: 'transit',
+    rewards: { credits: 10, bucks: 14, gpa: 0.04 },
+    steps: [
+      { key: 'ride_metro', label: 'Projeď se metrem ze stanice Dejvická', targetId: 'metro_dejvicka' },
+      { key: 'ride_tram', label: 'Přesedni na tramvaj 8 nebo 26', targetId: 'tram_stop_dejvicka' },
+    ],
+  },
+  {
+    id: 'zapoctovy_tyzden',
+    milestoneId: 'm3_lab_stacks',
+    tKey: 'quest.zapoctovyTyzden',
+    icon: 'book',
+    rewards: { credits: 15, bucks: 35, gpa: 0.15 },
+    steps: [
+      { key: 'study_ntk', label: 'Zaskoč si studovat do NTK', targetId: 'ntk' },
+      { key: 'win_seat_hunt', label: 'Vyhraj hon na židle v NTK', targetId: 'ntk' },
+    ],
+  },
+  {
+    id: 'utvs_match_day',
+    milestoneId: 'm4_berkeley_soul',
+    tKey: 'quest.utvsMatchDay',
+    icon: 'trophy',
+    rewards: { credits: 14, bucks: 20, gpa: 0.06 },
+    steps: [
+      { key: 'play_tennis', label: 'Zahraj si tenis na Kotlářce', targetId: 'kotlarka' },
+      { key: 'play_soccer', label: 'Kopni si s Matfyzem Pod Juliskou', targetId: 'utvs_pod_juliskou' },
+    ],
+  },
+  {
+    id: 'sarka_boars',
+    milestoneId: 'm4_berkeley_soul',
+    tKey: 'quest.sarkaBoars',
+    icon: 'paw',
+    rewards: { credits: 12, bucks: 20, gpa: 0.05 },
+    steps: [
+      { key: 'visit_sarka', label: 'Dojdi k okraji Divoké Šárky', targetId: 'divoka_sarka' },
+      { key: 'boar_highfive', label: 'Dej Borkovi pět', targetId: 'divoka_sarka' },
+    ],
+  },
+  {
+    id: 'road_to_demo_day',
+    milestoneId: 'm5_demo_day',
+    tKey: 'quest.roadToDemoDay',
+    icon: 'flag',
+    rewards: { credits: 15, bucks: 50, gpa: 0.10 },
+    steps: [
+      { key: 'visit_ciirc', label: 'Proklep si CIIRC', targetId: 'ciirc' },
+      { key: 'check_rival', label: 'Koukni na Vojtův stánek', targetId: 'rival_vojtech' },
+      { key: 'pitch_finale', label: 'Prezentuj na demo day', targetId: 'ciirc' },
     ],
   },
 ];
@@ -198,17 +265,69 @@ export function checkQuestProgress(gameState, eventType, payload = {}) {
   const ev = String(eventType || '').toLowerCase();
   const id = payload?.id || payload?.landmarkId || payload?.locationId || payload?.shopId || '';
   const itemId = payload?.itemId || payload?.item?.id || '';
+  const npc = payload?.npc || payload?.npcId || {};
+  const npcId = typeof npc === 'string' ? npc : (String(npc?.id || npc?.npcId || payload?.npcId || ''));
 
   // 1. First Day in Dejvice (exit the dorm → talk to a campus student)
   if (ev === 'exit_dorm') {
     markStep(gameState, 'first_day_dejvice', 'exit_dorm', out);
   }
-  if (ev === 'talk_npc') {
-    const npc = payload?.npc || payload || {};
-    const npcId = String(npc.id || npc.npcId || payload?.npcId || '');
-    if (npcId.startsWith('npc_slice_')) {
-      markStep(gameState, 'first_day_dejvice', 'talk_campus', out);
+  if (ev === 'talk_npc' && npcId.startsWith('npc_slice_')) {
+    markStep(gameState, 'first_day_dejvice', 'talk_campus', out);
+  }
+
+  // 2. Lunch at the Canteen (buy lunch → treat a fellow student)
+  if (ev === 'buy_item' && (payload?.shopId || payload?.shop?.id) === 'menza_studentsky_dum') {
+    markStep(gameState, 'lunch_at_menza', 'buy_lunch', out);
+  }
+  if (ev === 'gift_npc' && npcId.startsWith('npc_slice_')) {
+    markStep(gameState, 'lunch_at_menza', 'treat_student', out);
+  }
+
+  // 3. Transit hops (metro Dejvická → tram 8/26)
+  if (ev === 'transit') {
+    const destId = payload?.destId || payload?.id || '';
+    if (destId === 'metro_dejvicka') {
+      markStep(gameState, 'transit_hops', 'ride_metro', out);
     }
+    if (destId === 'tram_stop_dejvicka') {
+      markStep(gameState, 'transit_hops', 'ride_tram', out);
+    }
+  }
+
+  // 4. Zápočtový týden (study at NTK → win the seat hunt)
+  if (ev === 'study' && id === 'ntk') {
+    markStep(gameState, 'zapoctovy_tyzden', 'study_ntk', out);
+  }
+  if (ev === 'minigame_win' && (id === 'finals_week' || payload?.gameType === 'finals_week')) {
+    markStep(gameState, 'zapoctovy_tyzden', 'win_seat_hunt', out);
+  }
+
+  // 5. ÚTVS Match Day (tennis at Kotlářka → soccer at Pod Juliskou)
+  if (ev === 'minigame_win' && (id === 'tennis' || payload?.gameType === 'tennis')) {
+    markStep(gameState, 'utvs_match_day', 'play_tennis', out);
+  }
+  if (ev === 'minigame_win' && (id === 'soccer' || payload?.gameType === 'soccer')) {
+    markStep(gameState, 'utvs_match_day', 'play_soccer', out);
+  }
+
+  // 6. Divoká Šárka boars (reach the edge → high five Borek)
+  if ((ev === 'visit' || ev === 'discover') && id === 'divoka_sarka') {
+    markStep(gameState, 'sarka_boars', 'visit_sarka', out);
+  }
+  if (ev === 'wildlife' && id === 'borek') {
+    markStep(gameState, 'sarka_boars', 'boar_highfive', out);
+  }
+
+  // 7. Road to Demo Day (CIIRC → check Vojta → pitch the finale)
+  if ((ev === 'visit' || ev === 'discover') && id === 'ciirc') {
+    markStep(gameState, 'road_to_demo_day', 'visit_ciirc', out);
+  }
+  if (ev === 'talk_npc' && npcId === 'rival_vojtech') {
+    markStep(gameState, 'road_to_demo_day', 'check_rival', out);
+  }
+  if (ev === 'graduate' && id === 'ciirc') {
+    markStep(gameState, 'road_to_demo_day', 'pitch_finale', out);
   }
 
   // Evaluate the 5 Story Milestones whenever campus quest progress updates!

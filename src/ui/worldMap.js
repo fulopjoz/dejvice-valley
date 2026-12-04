@@ -6,22 +6,23 @@
 
 import { TILE_TYPES, TILE_SIZE, ZONES } from '../config.js';
 import { getActiveQuests } from '../gameplay/quests.js';
-import { zoneName, locName } from '../nameAdapters.js';
+import { zoneName, locName, locDescription } from '../nameAdapters.js';
+import { t } from '../i18n.js';
 
 const { GROUND, PATH, WATER } = TILE_TYPES;
 const SCALE = 4; // 200*4 = 800, 140*4 = 560 crisp illustrated cartography canvas
 
-const CATEGORY_LABELS = {
-  shop: 'Food & Boba',
-  transit: 'BART Transit',
-  academic: 'Lecture Hall',
-  library: 'Library & Study',
-  dorm: 'Residence Hall & Studio HQ',
-  event: 'Cal Event Venue',
-  athletics: 'Athletics & Sports',
-  culture: 'Arts & Culture',
-  startup: 'Founder Startup HQ',
-  landmark: 'Campus Landmark',
+const CATEGORY_LABEL_KEYS = {
+  shop: 'worldMap.category.shop',
+  transit: 'worldMap.category.transit',
+  academic: 'worldMap.category.academic',
+  library: 'worldMap.category.library',
+  dorm: 'worldMap.category.dorm',
+  event: 'worldMap.category.event',
+  athletics: 'worldMap.category.athletics',
+  culture: 'worldMap.category.culture',
+  startup: 'worldMap.category.startup',
+  landmark: 'worldMap.category.landmark',
 };
 
 function buildingRoofColor(b) {
@@ -556,7 +557,7 @@ export function createWorldMapUI(container, worldMap, callbacks = {}) {
   const backdrop = document.createElement('div');
   backdrop.className = 'sv-modal-backdrop hidden';
   backdrop.setAttribute('role', 'dialog');
-  backdrop.setAttribute('aria-label', 'Illustrated Berkeley Valley Map');
+  backdrop.setAttribute('aria-label', t('worldMap.aria'));
 
   const modal = document.createElement('div');
   modal.className = 'sv-panel sv-map-modal';
@@ -565,8 +566,8 @@ export function createWorldMapUI(container, worldMap, callbacks = {}) {
   header.className = 'sv-modal-header';
   header.innerHTML = `
     <div>
-      <h2 class="sv-modal-title">🗺 Berkeley Valley Illustrated Map (${worldMap?.buildings?.length || 73} Locations!)</h2>
-      <div class="sv-modal-sub">Hover any building or court to inspect · Click any spot for Bear Transit Fast Travel!</div>
+      <h2 class="sv-modal-title">🗺 ${t('worldMap.title')} (${worldMap?.buildings?.length || 73} ${t('worldMap.locations')}!)</h2>
+      <div class="sv-modal-sub">${t('worldMap.subtitle')}</div>
     </div>
   `;
 
@@ -574,7 +575,7 @@ export function createWorldMapUI(container, worldMap, callbacks = {}) {
   headerRight.className = 'sv-map-header-meta';
   const counterEl = document.createElement('div');
   counterEl.className = 'sv-map-counter';
-  counterEl.textContent = `Discovered: 0 / ${allLocations.length}`;
+  counterEl.textContent = `${t('worldMap.discovered')} 0 / ${allLocations.length}`;
 
   const closeBtn = document.createElement('button');
   closeBtn.type = 'button';
@@ -657,13 +658,13 @@ export function createWorldMapUI(container, worldMap, callbacks = {}) {
     if (hoveredLoc) {
       stage.style.cursor = 'pointer';
       const discovered = isDiscovered(curState, hoveredLoc.id);
-      const cat = CATEGORY_LABELS[hoveredLoc.category] || 'Landmark';
+      const cat = CATEGORY_LABEL_KEYS[hoveredLoc.category] ? t(CATEGORY_LABEL_KEYS[hoveredLoc.category]) : t('worldMap.category.landmark');
       const zoneTxt = zoneName(ZONES[hoveredLoc.zone]) || hoveredLoc.zone || '';
       tooltip.innerHTML = `
         <strong>${escapeHtml(locName(hoveredLoc) || '???')}</strong>
         <div style="color:#ffd873;font-size:10.5px;margin-bottom:3px;">${escapeHtml(cat)} · ${escapeHtml(zoneTxt)} ${discovered ? '✓' : ''}</div>
-        <div>${escapeHtml(hoveredLoc.description || '')}</div>
-        <div style="margin-top:4px;color:#9ce69c;font-size:10.5px;">🚌 Click to Bear Transit here!</div>
+        <div>${escapeHtml(locDescription(hoveredLoc))}</div>
+        <div style="margin-top:4px;color:#9ce69c;font-size:10.5px;">🚌 ${t('worldMap.clickToTransit')}</div>
       `;
       tooltip.classList.remove('hidden');
 
@@ -886,7 +887,7 @@ export function createWorldMapUI(container, worldMap, callbacks = {}) {
         : Array.isArray(discoveredList)
           ? discoveredList.length
           : 0;
-    counterEl.textContent = `Discovered: ${count} / ${allLocations.length}`;
+    counterEl.textContent = `${t('worldMap.discovered')} ${count} / ${allLocations.length}`;
   }
 
   function open(gameState, player, wildlife, arena = null) {

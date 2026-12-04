@@ -6,6 +6,7 @@
 import { ZONES } from '../config.js';
 import { DEJVICE_ROSTER, DEJVICE_ROSTER_ZONES, npcName as localNpcName, npcMajor as localNpcMajor, npcYear as localNpcYear, npcZoneLabel as localNpcZoneLabel } from '../entities/roster.js';
 import { t, L } from '../i18n.js';
+import { locName, locShortName, zoneName } from '../nameAdapters.js';
 import {
   renderPortraitToCanvas,
 } from '../entities/spriteGen.js';
@@ -51,10 +52,10 @@ function computeFavoriteHangout(gameState, worldMap) {
     }
     if (bestId && worldMap?.getLocationById) {
       const loc = worldMap.getLocationById(bestId);
-      if (loc?.shortName || loc?.name) return loc.shortName || loc.name;
+      if (loc?.shortName || loc?.name) return locShortName(loc);
     }
   }
-  return gameState?.favoriteHangout || 'Memorial Glade';
+  return gameState?.favoriteHangout || t('journal.defaultHangout');
 }
 
 function countFriendsMade(gameState) {
@@ -1041,14 +1042,14 @@ export function createJournalAndDiplomaUI(container, worldMap, callbacks = {}) {
 
     for (const loc of locations) {
       const isFound = discovered.has(loc.id);
-      const zoneName = ZONES[loc.zone]?.name || loc.zone || 'UC Berkeley';
+      const zoneTxt = zoneName(ZONES[loc.zone]) || loc.zone || '';
       const card = document.createElement('div');
       card.className = `sv-panel sv-stamp-card ${isFound ? 'discovered' : 'undiscovered'}`;
       card.innerHTML = `
         <div class="sv-stamp-icon">${isFound ? '★' : '?'}</div>
         <div style="min-width:0;">
-          <div style="font-family:var(--font-pixel);font-size:9.5px;color:${isFound ? 'var(--cal-blue)' : 'var(--sv-ink-muted)'};">${escapeHtml(loc.name)}</div>
-          <div style="font-size:11px;color:var(--sv-ink-muted);margin-top:2px;">${escapeHtml(zoneName)}</div>
+          <div style="font-family:var(--font-pixel);font-size:9.5px;color:${isFound ? 'var(--cal-blue)' : 'var(--sv-ink-muted)'};">${escapeHtml(locName(loc))}</div>
+          <div style="font-size:11px;color:var(--sv-ink-muted);margin-top:2px;">${escapeHtml(zoneTxt)}</div>
         </div>
       `;
       grid.appendChild(card);

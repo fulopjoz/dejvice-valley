@@ -22,6 +22,7 @@ import {
   drawEavesShadow,
   drawWarmGlow,
 } from './helpers.js';
+import { locShortName } from '../../nameAdapters.js';
 
 export const T = 16;
 
@@ -57,7 +58,7 @@ function bakeDejvickaKolej(b) {
   }
 
   drawDoor(ctx, nctx, centerX(g) - 8, oy + fh - 14, 16, 14, { arched: true });
-  drawSignboard(ctx, nctx, ox + 12, oy - 6, fw - 24, 9, b.shortName || b.name, PAL.redwoodMid, PAL.creamHi, PAL.outDark);
+  drawSignboard(ctx, nctx, ox + 12, oy - 6, fw - 24, 9, locShortName(b) || b.id, PAL.redwoodMid, PAL.creamHi, PAL.outDark);
 
   return { baseCanvas: g.base.canvas, nightCanvas: g.night.canvas, worldX: g.worldX, worldY: g.worldY, sortY: g.sortY };
 }

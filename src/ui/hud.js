@@ -6,8 +6,8 @@
 import { ITEM_CATALOG, getTimeOfDayInfo } from '../gameplay/state.js';
 import { getActiveQuests } from '../gameplay/quests.js';
 import { t, onChange, formatDayLabel, formatTagBanner } from '../i18n.js';
-import { HQ_TIER_NAMES } from '../world/studioInterior.js';
-import { majorShortName } from '../nameAdapters.js';
+import { majorShortName, tierName } from '../nameAdapters.js';
+import { npcName } from '../entities/roster.js';
 
 // ============================================================================
 // Crisp 16x16 Pixel-Art Item Icons (cached onto offscreen canvases)
@@ -1283,7 +1283,7 @@ export function createHud(container, callbacks = {}) {
   function setActiveTag(tagState) {
     if (tagState && tagState.active) {
       const secs = Math.max(0, Math.ceil(tagState.timeLeft || 0));
-      const targetName = tagState.npc?.name || 'Student';
+      const targetName = npcName(tagState.npc) || t('hud.tag.student');
       tagBanner.textContent = formatTagBanner(targetName, secs);
       tagBanner.classList.remove('hidden');
     } else {
@@ -1376,8 +1376,7 @@ export function createHud(container, callbacks = {}) {
     if (inStudio) mobHintPill.classList.add('hidden');
     else setMobility(lastMobility);
     if (inStudio) {
-      const tierNames = HQ_TIER_NAMES;
-      studioBadge.textContent = `🏠 ${t('hud.studio.hq')} (${t('hud.studio.tierPrefix')}${hqTier} · ${tierNames[hqTier] || t('hud.studio.tierFallback')}) · ${t('hud.studio.exit')}`;
+      studioBadge.textContent = `🏠 ${t('hud.studio.hq')} (${t('hud.studio.tierPrefix')}${hqTier} · ${tierName(hqTier) || t('hud.studio.tierFallback')}) · ${t('hud.studio.exit')}`;
       keybindHint.innerHTML = t('hud.keybind.studio');
     } else {
       keybindHint.innerHTML = t('hud.keybind.overworld');
@@ -1421,7 +1420,7 @@ export function createHud(container, callbacks = {}) {
     // Major & Startup Valuation compact strip
     const startup = gameState.startup || null;
     if (startup) {
-      startupMajorEl.textContent = majorShortName(startup.major) || 'Hybrid';
+      startupMajorEl.textContent = majorShortName(startup.major);
       startupValEl.textContent = `${t('hud.valuation')} ${formatCompactMoney(startup.valuation ?? 100)}`;
       startupRowEl.classList.remove('hidden');
     } else {
@@ -1432,8 +1431,7 @@ export function createHud(container, callbacks = {}) {
     if (gameState.activeScene && gameState.activeScene !== currentSceneMode) {
       setSceneMode(gameState.activeScene, startup?.hqTier || 1);
     } else if (currentSceneMode === 'studio' && startup?.hqTier) {
-      const tierNames = HQ_TIER_NAMES;
-      studioBadge.textContent = `🏠 ${t('hud.studio.hq')} (${t('hud.studio.tierPrefix')}${startup.hqTier} · ${tierNames[startup.hqTier] || t('hud.studio.tierFallback')}) · ${t('hud.studio.exit')}`;
+      studioBadge.textContent = `🏠 ${t('hud.studio.hq')} (${t('hud.studio.tierPrefix')}${startup.hqTier} · ${tierName(startup.hqTier) || t('hud.studio.tierFallback')}) · ${t('hud.studio.exit')}`;
     }
 
     // Active Founder Flow Buff badge

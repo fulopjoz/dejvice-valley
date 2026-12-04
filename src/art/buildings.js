@@ -25,6 +25,7 @@ import { CAMPUS_OUTER_BUILDERS } from './buildings/campusOuter.js';
 import { DOWNTOWN_BUILDERS } from './buildings/downtownShops.js';
 import { SOUTHSIDE_DORM_BUILDERS } from './buildings/southsideAndDorms.js';
 import { DEJVICE_SLICE_BUILDERS } from './buildings/dejviceSlice.js';
+import { locShortName } from '../nameAdapters.js';
 
 function bakeFallbackBuilding(b) {
   const g = makeBuildingCanvases(b, 24, 8, 6);
@@ -34,7 +35,7 @@ function bakeFallbackBuilding(b) {
   drawTiledRoof(ctx, ox - 2, oy - 8, fw + 4, 20, 'terracotta', 6);
   box(ctx, ox, oy + 12, fw, fh - 15, PAL.graniteMid, PAL.outStone);
   drawGraniteWall(ctx, ox + 1, oy + 13, fw - 2, fh - 17, 3333);
-  drawSignboard(ctx, nctx, cx - 28, oy + 16, 56, 10, (b.shortName || b.id).slice(0, 10), PAL.calBlue, PAL.calGoldHi, PAL.outSlate);
+  drawSignboard(ctx, nctx, cx - 28, oy + 16, 56, 10, (locShortName(b) || b.id).slice(0, 10), PAL.calBlue, PAL.calGoldHi, PAL.outSlate);
   drawDoor(ctx, nctx, cx - 9, oy + fh - 21, 18, 18, { frame: PAL.outWood, panel: PAL.woodMid });
   return { baseCanvas: g.base.canvas, nightCanvas: g.night.canvas, worldX: g.worldX, worldY: g.worldY, sortY: g.sortY };
 }

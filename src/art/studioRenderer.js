@@ -15,6 +15,8 @@
  */
 
 import { TILE_SIZE } from '../config.js';
+import { locShortName } from '../nameAdapters.js';
+import { t } from '../i18n.js';
 import {
   PAL,
   createPixelCanvas,
@@ -1081,7 +1083,7 @@ export function createStudioRenderer(canvas) {
     const sx = Math.round((target.x - camX) * zoom + viewW * 0.5);
     const sy = Math.round((target.y - camY) * zoom + viewH * 0.5 - 12 + bob);
 
-    const label = String(target.label || target.data?.shortName || 'Interact');
+    const label = String(target.label || (target.data ? locShortName(target.data) : '') || t('studio.interact'));
     ctx.save();
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.font = 'bold 12px "Fredoka", "Nunito", system-ui, sans-serif';

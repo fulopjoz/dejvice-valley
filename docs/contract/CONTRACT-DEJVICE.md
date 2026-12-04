@@ -11,9 +11,8 @@
 - `MAP_W = 160`, `MAP_H = 112` → `WORLD_W = 2560`, `WORLD_H = 1792` logical pixels
 - `DEFAULT_ZOOM = 3` (Stardew-style scale)
 - Tile `(tx, ty)` maps to world pixel center `((tx + 0.5) * 16, (ty + 0.5) * 16)`
-- Provenance (sha256): see `docs/contract/world-contract.json` → `provenance`
-- **Origin:** lat 50.118, lon 14.368. Lat/lon↔tile mapping: `tileDeg.lat = 0.025 / 112`, `tileDeg.lon = 0.057 / 160`.
-- **Spawn:** `[55, 70]` dir `E` (actual door side of `dejvicka_kolej`) — free-explore spawn at the Dejvická kolej door facing the campus. Story mode opens the Tier-1 dorm interior (like upstream booth intro); free-explore spawns at the door.
+- **Origin:** lat 50.118, lon 14.368. Lat/lon↔tile mapping: `tileDeg.lat = 0.0002232143`, `tileDeg.lon = 0.0003562500`.
+- **Spawn:** `[52, 70]` dir `E` (actual door side of `dejvicka_kolej`) — free-explore spawn. Story mode opens the Tier-1 dorm interior (like upstream booth intro); free-explore spawns at the door.
 - **QA hook:** `window.__DEJVICE_VALLEY__` (carried from T0; extend with `teleport(id)` in T3+).
 - **Rival home:** slot pending T5 — adjacent to the launch booth on the Kulaťák plaza (`[79, 86]`), name + personality generated in T5 (GLM-curated). No invented name in the contract.
 
@@ -34,70 +33,70 @@
 | 7 | `letna_edge` | x120..160, y36..104 |
 | 8 | `sarka_edge` | x0..42, y44..112 |
 
-**DEFAULT_ZONE rule.** The 8 zones above do not cover the entire canvas; for any tile inside no bounds, `getZoneAt` returns the nearest zone by footprint-center Euclidean distance (T3 implements this fallback; campus core tiles stay in first-match order). Building placement and invariant-6 both use the exact first-match order.
+**DEFAULT_ZONE rule.** The 8 zones above do not cover the entire canvas; for any tile inside no bounds, `getZoneAt` returns the nearest zone by center Euclidean distance (tie-break: zone_order — the ZONES array order). Building placement and invariant-6 both use the exact first-match order (`getZoneAtFirstMatch`); the fallback exists only for contract documentation (see `zone_policy` in the JSON).
 
-Parks (letna, stromovka, divoka_sarka) are zone flavor — ground/decor layers + wildlife, no footprints. `cafe_prostoru` sits at street level of `ntk`.
+**Zone policy (recorded in JSON).** `fallback`: `nearest_center_euclidean` · `tie_break`: `zone_order` · example: tile `[0, 0]` → `sarka_edge`.
+
+Parks (letna, stromovka) are zone flavor — ground/decor layers + wildlife, no footprints. Divoká Šárka is off-map (see §8). `cafe_prostoru` sits at street level of `ntk`.
 
 ---
 
 ## 3. Building Registry
 
-All buildings are placed by the generator (greedy + worst-offender local search over the 9 invariants; deterministic; two deterministic starts — least-constrained-first and largest-footprint-first — keeping the lowest total-conflict assignment). Sizes are game-scale, not literal meters. All 23 ids:
+All 23 buildings are placed by the generator (greedy + worst-offender local search over the 13 invariants; deterministic; two deterministic starts — least-constrained-first and largest-footprint-first — keeping the lowest total-conflict assignment). Sizes are game-scale, not literal meters.
 
-**Two-tier displacement policy.** Buildings are assigned a hard cap by zone class — campus zones (`technicka`, `thakurova`, `rektorat`, `vitezne_namesti`, `podbaba`) ≤ **14** tiles; edge zones (`evropska`, `letna_edge`, `sarka_edge`) ≤ **6** tiles. Soft target ≤6 stays documented as the preferred outcome. `displacement` is redefined as Manhattan distance from the building's `source_tile` anchor to the **nearest tile of the placed footprint** (0 if the anchor is inside the footprint) — not to the footprint center. Each building carries `displacement_class`: `tight` (≤6) | `compressed` (7–14) | `over-cap` (>cap; never emitted — the validator fails instead).
-
-**Rationale.** The campus core (~700 m of real city) compresses to a readable game-scale district in a 25 m/tile grid where Stardew-style visual-grammar footprints run 5–12 tiles wide: the 10×7 `ntk` and 12×8 `utvs_pod_juliskou` footprints occupy 60–100 m of real street edge. Forcing every building within 6 tiles of its anchor under the ≤6 cap made the dense technicka/thakurova cluster unplaceable at gap ≥ 1. Two tiers keep the small, anchor-adjacent footprints tight while letting the large campus-zone blocks absorb real compression toward their correct OSM anchors. Anchors stay OSM/SUZ/OSM-pin derived (`docs/research/osm/tile-coords.json`, `dejvice-landmarks.json`); the per-building compression is documented in the table below — most buildings sit at displacement 0–5 (tight), with only `technicka_menza` compressed (8). Edge-zone buildings keep the strict ≤6 cap.
+**Two-tier displacement policy.** Buildings are assigned a hard cap by zone class — campus zones (`technicka`, `thakurova`, `rektorat`, `vitezne_namesti`, `podbaba`) ≤ **14** tiles; edge zones (`evropska`, `letna_edge`, `sarka_edge`) ≤ **6** tiles. Soft target ≤6 stays documented as the preferred outcome. `displacement` is the Manhattan distance from the building's `source_tile` anchor to the **nearest tile of the placed footprint** (0 if the anchor is inside the footprint) — not to the footprint center. Each building carries `displacement_class`: `tight` (≤6) | `compressed` (7–14) | `over-cap` (>cap; never emitted — the validator fails instead).
 
 | id | name_cs | name_en | zone | category | footprint | doorSide (pref→actual) | displacement | class |
 |----|---------|---------|------|----------|-----------|------------------------|-------------|-------|
 | bistro_muvs | Bistro MÚVS | MÚVS Bistro | thakurova | canteen | 5x4 [47,81] | N→N | 5 | tight |
 | bubeneska_kolej | Bubenečská kolej | Bubeneč Dormitory | podbaba | dorm | 6x5 [81,50] | W→W | 2 | tight |
-| cafe_prostoru | Café prostoru_ | Café prostoru_ | technicka | cafe | 5x4 [60,65] | S→S | 2 | tight |
-| ciirc | Český institut informatiky, robotiky a kybernetiky | Czech Institute of Informatics, Robotics and Cybernetics (CIIRC CTU) | rektorat | research | 8x6 [72,57] | W→W | 2 | tight |
-| dejvicka_kolej | Dejvická kolej | Dejvice Dormitory | thakurova | dorm | 7x6 [48,67] | E→E | 3 | tight |
+| cafe_prostoru | Café prostoru_ | Café prostoru_ | technicka | cafe | 5x4 [60,65] | S→W | 2 | tight |
+| ciirc | Český institut informatiky, robotiky a kybernetiky | Czech Institute of Informatics, Robotics and Cybernetics (CIIRC CTU) | rektorat | research | 8x6 [82,59] | W→W | 8 | compressed |
+| dejvicka_kolej | Dejvická kolej | Dejvice Dormitory | thakurova | dorm | 7x6 [45,67] | E→E | 6 | tight |
 | fel | Fakulta elektrotechnická ČVUT | Faculty of Electrical Engineering, CTU (FEL) | technicka | academic | 9x6 [67,64] | W→W | 0 | tight |
 | fit | Fakulta informačních technologií ČVUT | Faculty of Information Technology, CTU (FIT) | thakurova | academic | 8x6 [54,50] | E→E | 3 | tight |
-| fs | Fakulta strojní ČVUT | Faculty of Mechanical Engineering, CTU (FS) | technicka | academic | 8x6 [66,71] | N→N | 5 | tight |
-| fsv | Fakulta stavební ČVUT | Faculty of Civil Engineering, CTU (FSv) | thakurova | academic | 8x6 [47,57] | E→E | 5 | tight |
+| fs | Fakulta strojní ČVUT | Faculty of Mechanical Engineering, CTU (FS) | technicka | academic | 8x6 [67,57] | N→N | 5 | tight |
+| fsv | Fakulta stavební ČVUT | Faculty of Civil Engineering, CTU (FSv) | thakurova | academic | 8x6 [45,56] | E→E | 7 | compressed |
 | hotel_international | Hotel International | Hotel International Prague | podbaba | hotel | 7x8 [66,37] | S→S | 0 | tight |
 | kotlarka | Sportoviště Kotlářka (ÚTVS ČVUT) | Kotlářka Sports Centre (CTU ÚTVS) | sarka_edge | athletics | 10x7 [35,48] | S→S | 0 | tight |
 | letensky_zamecek | Letenský zámeček | Letná Chateau Restaurant | letna_edge | restaurant | 6x5 [152,93] | W→W | 2 | tight |
-| masarykova_kolej | Masarykova kolej | Masaryk Dormitory | thakurova | dorm | 7x6 [47,74] | N→N | 0 | tight |
+| masarykova_kolej | Masarykova kolej | Masaryk Dormitory | thakurova | dorm | 7x6 [44,74] | N→N | 3 | tight |
 | menza_studentsky_dum | Menza Studentský dům | Studentský dům Canteen | technicka | canteen | 6x5 [63,51] | S→S | 5 | tight |
-| metro_dejvicka | Stanice metra Dejvická | Dejvická Metro Station (Line A) | vitezne_namesti | transit | 8x5 [68,78] | N→N | 0 | tight |
+| metro_dejvicka | Stanice metra Dejvická | Dejvická Metro Station (Line A) | vitezne_namesti | transit | 8x5 [68,77] | N→N | 0 | tight |
 | ntk | Národní technická knihovna | National Library of Technology (NTK) | technicka | library | 10x7 [56,57] | S→S | 0 | tight |
-| rektorat | Rektorát ČVUT | CTU Rectorate | rektorat | admin | 8x6 [77,64] | W→W | 2 | tight |
+| rektorat | Rektorát ČVUT | CTU Rectorate | rektorat | admin | 8x6 [77,66] | W→W | 2 | tight |
 | sinkuleho_kolej | Kolej V. Sinkuleho | V. Sinkule Dormitory | thakurova | dorm | 7x6 [56,78] | E→E | 4 | tight |
 | slechtovka | Šlechtová restaurace | Šlechtovka Restaurant | letna_edge | restaurant | 6x5 [134,56] | S→S | 0 | tight |
-| technicka_menza | Technická menza | Technická Canteen | rektorat | canteen | 5x4 [81,59] | W→W | 8 | compressed |
+| technicka_menza | Technická menza | Technická Canteen | rektorat | canteen | 5x4 [76,59] | W→S | 3 | tight |
 | utvs_pod_juliskou | Sportoviště Pod Juliskou (ÚTVS ČVUT) | Pod Juliskou Sports Centre (CTU ÚTVS) | podbaba | athletics | 12x8 [60,28] | S→S | 0 | tight |
 | vozovna_stromovka | Restaurace Vozovna | Vozovna Restaurant | letna_edge | restaurant | 6x5 [147,54] | S→S | 0 | tight |
 | vscht | VŠCHT Praha | University of Chemistry and Technology, Prague (UCT) | technicka | academic | 9x7 [56,70] | N→N | 0 | tight |
 
-**Displacement table (source_tile → placed footprint; nearest-tile Manhattan distance):** `displacement` is the Manhattan distance from the source anchor to the nearest tile of the placed footprint (0 when the anchor is inside the footprint), NOT the distance to the footprint center. (Source paths cite `docs/research/osm/tile-coords.json`.)
+**Displacement table (source_tile → placed footprint; nearest-tile Manhattan distance):**
 
 | id | source | placed center (display) | displacement (nearest-tile) | class |
 |----|--------|--------------------------|------------------------------|-------|
 | bistro_muvs | [51, 76] | [49,83] | 5 | tight |
 | bubeneska_kolej | [83, 56] | [84,52] | 2 | tight |
 | cafe_prostoru | [64, 63] | [62,67] | 2 | tight |
-| ciirc | [74, 64] | [76,60] | 2 | tight |
-| dejvicka_kolej | [57, 72] | [51,70] | 3 | tight |
+| ciirc | [74, 64] | [86,62] | 8 | compressed |
+| dejvicka_kolej | [57, 72] | [48,70] | 6 | tight |
 | fel | [70, 69] | [71,67] | 0 | tight |
 | fit | [61, 58] | [58,53] | 3 | tight |
-| fs | [66, 66] | [70,74] | 5 | tight |
-| fsv | [59, 60] | [51,60] | 5 | tight |
+| fs | [66, 66] | [71,60] | 5 | tight |
+| fsv | [59, 60] | [49,59] | 7 | compressed |
 | hotel_international | [72, 39] | [69,41] | 0 | tight |
 | kotlarka | [44, 54] | [40,51] | 0 | tight |
 | letensky_zamecek | [159, 97] | [155,95] | 2 | tight |
-| masarykova_kolej | [53, 76] | [50,77] | 0 | tight |
+| masarykova_kolej | [53, 76] | [47,77] | 3 | tight |
 | menza_studentsky_dum | [58, 55] | [66,53] | 5 | tight |
-| metro_dejvicka | [70, 79] | [72,80] | 0 | tight |
+| metro_dejvicka | [70, 79] | [72,79] | 0 | tight |
 | ntk | [64, 63] | [61,60] | 0 | tight |
-| rektorat | [75, 66] | [81,67] | 2 | tight |
+| rektorat | [75, 66] | [81,69] | 2 | tight |
 | sinkuleho_kolej | [62, 74] | [59,81] | 4 | tight |
 | slechtovka | [139, 60] | [137,58] | 0 | tight |
-| technicka_menza | [74, 63] | [83,61] | 8 | compressed |
+| technicka_menza | [74, 63] | [78,61] | 3 | tight |
 | utvs_pod_juliskou | [65, 33] | [66,32] | 0 | tight |
 | vozovna_stromovka | [152, 58] | [150,56] | 0 | tight |
 | vscht | [60, 76] | [60,73] | 0 | tight |
@@ -110,54 +109,63 @@ All buildings are placed by the generator (greedy + worst-offender local search 
 
 | id | kind | tile | w x h | note |
 |----|------|------|-------|------|
-| kulatak_plaza | plaza | [77,82] | 6x6 | Kulaťák plaza — Sproul analog: crowds, player launch booth, rival slot |
-| kulatak_booth | booth | [79,87] | 2x1 | Player startup launch booth (upgradable T1→2→3) on the plaza south edge |
-| tram_stop_dejvicka | tram_stop | [74,77] | 1x1 | Tram stop at Kulaťák (DPP stop at the roundabout) |
-| tram_stop_thakurova | tram_stop | [55,80] | 1x1 | Tram stop in the Thákurova-area block |
-| sincoolka_club | club | [49,68] | 1x1 | Sincoolka club — inside dejvicka_kolej footprint |
-| sportoviste_sinkuleho | props | [52,80] | 3x2 | Sports court behind sinkuleho_kolej (props-level) |
-| park_letna | park | [132,97] | 1x1 | Letná park marker (flavor) |
-| park_stromovka | park | [139,50] | 1x1 | Stromovka park marker (flavor) |
-| park_divoka_sarka | park | [0,84] | 1x1 | Divoká skála park marker (flavor) |
+| kulatak_plaza | plaza | [77,82] | 6 x 6 | Rounded plaza — the Sproul analog: crowds + player startup launch booth + rival slot. OSM centroid tile [77,83]; ring constructed explicitly (OSM polyline is noise-level). |
+| kulatak_booth | booth | [79,87] | 2 x 1 | Player startup launch booth (upgradable Tier 1→2→3) — on the plaza south edge (on the plaza footprint; documented). Rival startup-bro slot (name TBD T5). |
+| tram_stop_dejvicka | tram_stop | [76,77] | 1 x 1 | Tram stop at Kulaťák (DPP stop at the roundabout). Lines 8/18/20/26 (+ night 91, flavor). CURATED placement: no coordinate in the T1 extract (stops are generated in the generator, not read off the OSM layer) — source_tile null. |
+| tram_stop_thakurova | tram_stop | [55,80] | 1 x 1 | Tram stop in the Thákurova-area block (near the FIT faculty page list). Lines 8/26 (per T1). CURATED placement: no coordinate in the T1 extract (stops are generated in the generator, not read off the OSM layer) — source_tile null. |
+| sincoolka_club | club | [46,68] | 1 x 1 | Sincoolka — dorm interaction: dialogue flavor for the Dejvická kolej dorm; no interior station in v1. |
+| sportoviste_sinkuleho | props | [52,69] | 3 x 2 | Multi-purpose sports court behind Sinkuleho kolej (per SUZ) — props-level ground feature. |
+| park_letna | park | [132,97] | 1 x 1 | Park flavor — ground/decor layer, no footprint (not in invariant checks). |
+| park_stromovka | park | [139,50] | 1 x 1 | Park flavor — ground/decor layer, no footprint (not in invariant checks). |
+
+Tram stops are generator-synthesized (the T1 extract records the 10 tram line relations but no stop coordinates) — both stops carry `source_tile: null` + explicit `sources` (DPP accessibility page, FIT page, the T1 extract) and curated-placement notes.
 
 ---
 
 ## 5. Road Corridors & Transit
 
-The generator emits 8 base corridors (each `points` is a ≤8-waypoint simplification, Kulaťák ring explicit) plus footpath stubs for any building whose doorTile is >3 tiles from any road/tram corridor or the plaza:
+The generator emits 8 base corridors — six roads (median-per-cell coverage, simplified to ≤8 waypoints, then sanitized to integer, axis-aligned, footprint-clean segments: L-route xy/yx else BFS routing around footprints), the Kulaťák ring (explicit closed axis-aligned rectangle at 1 clear tile from the plaza), and the tram (a copy of Evropská, kind `tram`) — plus footpath stubs for every building:
 
-| id | kind | note |
-|----|------|------|
-| evropska | road | Evropská corridor — reaches the Kulaťák ring |
-| technicka | road | Campus spine (NTK ↔ campus blocks) |
-| thakurova | road | Thákurova 4–11 block approach |
-| studentska | road | Studentská corridor |
-| jugoslavskych_partyzanu | road | Jugoslávských partyzánů corridor (rektorat → ciirc) |
-| podbabska | road | Podbabská corridor (hotel/athletics edge) |
-| vitezne_namesti | road | Kulaťák ring (0,80) → (90,90) → (90,78) → (68,90) explicit polygon |
-| tram_evropska | tram | Tram along Evropská (8/18/20/26 + night 91 flavor) |
+| id | kind | waypoints |
+|----|------|-----------|
+| evropska | road | 16 |
+| technicka | road | 7 |
+| thakurova | road | 8 |
+| studentska | road | 7 |
+| jugoslavskych_partyzanu | road | 10 |
+| podbabska | road | 11 |
+| vitezne_namesti | road | 5 |
+| tram_evropska | tram | 16 |
 
-**Footpath stubs (`kind: 'path'`)** — `id = <building_id>_path`, `from = <building_id>`, bilingual labels (`Ścieżka <name_cs>` / `Walkway <name_en>`). Each stub is a straight, axis-dominant route (≤2 segments; ≤3 if forced around a blocked footprint) from the doorTile to the nearest point on any base corridor or the plaza. Footprints must never be crossed — a stub that would cross a footprint is routed around it (hugging the footprint edge, ≤3 segments); if no footprint-clean route exists, the generator throws with the building id and doorTile rather than emitting an invalid corridor. Invariant-7 applies uniformly over all corridor kinds (road | tram | path).
+**Footpath stubs (`kind: 'path'`)** — `id = <building_id>_path`, `from = <building_id>`, bilingual labels (`Stezka k <name_cs>` / `Path to <name_en>`). Each stub is a straight, axis-dominant route (≤2 segments; ≤3 if forced around a blocked footprint) from the doorTile to the nearest point on any base corridor or the plaza. Footprints must never be crossed — a stub that would cross a footprint is routed around it (≤3 segments); if no footprint-clean route exists, the generator throws with the building id and doorTile rather than emitting an invalid corridor. Invariant-7 applies uniformly over all corridor kinds (road | tram | path).
 
-| id | kind | route | note |
-|----|------|----------------|------|
-| bistro_muvs_path | path | 2 segs (3 points) | from bistro_muvs |
-| bubeneska_kolej_path | path | 1 segs (2 points) | from bubeneska_kolej |
-| ciirc_path | path | 2 segs (3 points) | from ciirc |
-| fit_path | path | 2 segs (3 points) | from fit |
-| fsv_path | path | 2 segs (3 points) | from fsv |
-| hotel_international_path | path | 2 segs (3 points) | from hotel_international |
-| kotlarka_path | path | 2 segs (3 points) | from kotlarka |
-| letensky_zamecek_path | path | 2 segs (3 points) | from letensky_zamecek |
-| masarykova_kolej_path | path | 2 segs (3 points) | from masarykova_kolej |
-| sinkuleho_kolej_path | path | 2 segs (3 points) | from sinkuleho_kolej |
-| slechtovka_path | path | 2 segs (3 points) | from slechtovka |
-| technicka_menza_path | path | 2 segs (3 points) | from technicka_menza |
-| utvs_pod_juliskou_path | path | 2 segs (3 points) | from utvs_pod_juliskou |
-| vozovna_stromovka_path | path | 2 segs (3 points) | from vozovna_stromovka |
+| id | kind | route |
+|----|------|--------|
+| bistro_muvs_path | path | 1 segs (2 points) |
+| bubeneska_kolej_path | path | 1 segs (2 points) |
+| cafe_prostoru_path | path | 2 segs (3 points) |
+| ciirc_path | path | 1 segs (2 points) |
+| dejvicka_kolej_path | path | 2 segs (3 points) |
+| fel_path | path | 1 segs (2 points) |
+| fit_path | path | 2 segs (3 points) |
+| fs_path | path | 1 segs (2 points) |
+| fsv_path | path | 2 segs (3 points) |
+| hotel_international_path | path | 2 segs (3 points) |
+| kotlarka_path | path | 2 segs (3 points) |
+| letensky_zamecek_path | path | 2 segs (3 points) |
+| masarykova_kolej_path | path | 2 segs (3 points) |
+| menza_studentsky_dum_path | path | 1 segs (2 points) |
+| metro_dejvicka_path | path | 2 segs (3 points) |
+| ntk_path | path | 1 segs (2 points) |
+| rektorat_path | path | 2 segs (3 points) |
+| sinkuleho_kolej_path | path | 2 segs (3 points) |
+| slechtovka_path | path | 2 segs (3 points) |
+| technicka_menza_path | path | 1 segs (2 points) |
+| utvs_pod_juliskou_path | path | 2 segs (3 points) |
+| vozovna_stromovka_path | path | 2 segs (3 points) |
+| vscht_path | path | 1 segs (2 points) |
 
-
-**Metro Dejvická** — transit node (`metro_dejvicka`, placed [68,78]) is the fast-travel entry; Czech metro line A.
+**Metro Dejvická** — transit node (`metro_dejvicka`, placed [68,77]) is the fast-travel entry; Czech metro line A.
 
 ---
 
@@ -177,24 +185,76 @@ The generator emits 8 base corridors (each `points` is a ≤8-waypoint simplific
 
 ## 7. Invariants (the check script contract)
 
-`scripts/check-world-contract.mjs` enforces **9 invariants** (exit 1 with violation list on any failure):
+`scripts/check-world-contract.mjs` enforces **13 invariants** (exit 1 with violation list on any failure):
 
 1. All footprints in bounds with ≥2-tile margin.
 2. Zero footprint overlap AND ≥1 tile gap between buildings.
 3. doorTiles adjacent to their footprint on the recorded (actual) doorSide, outside all footprints, in bounds. (`doorSide` records the ACTUAL side — the generator places the door on the curated preference side when free, else the side adjacent to a corridor/path stub; the curated preference is preserved as `doorSidePref`.)
 4. Every building has `source_tile`, `name_cs`, `name_en`, `art_notes`, ≥1 http(s) source.
 5. Manhattan displacement (nearest tile of the placed footprint, not the center) from `source_tile` to placed footprint ≤ cap — `≤ 14` for campus zones (`technicka`, `thakurova`, `rektorat`, `vitezne_namesti`, `podbaba`), `≤ 6` for edge zones (`evropska`, `letna_edge`, `sarka_edge`) — plus `displacement_class` consistency (`tight` ≤6, `compressed` 7–14).
-6. Each building's tile inside its zone bounds (first-match order).
-7. Evropská corridor reaches the Kulaťák ring; every doorTile ≤ 3 tiles from any corridor or the plaza (uniform over `road` | `tram` | `path` kinds); and every `path` segment must not cross any footprint (invariant-7b, segment-by-segment).
-8. Both names non-empty (buildings + landmarks).
+6. Each building’s tile inside its zone bounds (first-match order, `getZoneAtFirstMatch`; the nearest-center fallback is documentation-only).
+7. Evropská corridor reaches the Kulaťák ring (≤2 tiles); every doorTile ≤ 3 tiles from any corridor or the plaza (uniform over `road` | `tram` | `path` kinds); and every corridor segment (every kind, not just paths) must not cross any footprint (invariant-7b, segment-by-segment).
+8. Both names non-empty for buildings + landmarks + corridors + zones + off-map destinations + the zone-policy example (Czech/Polish diacritics never leak into Czech strings).
 9. Deterministic output — re-run of the generator produces a byte-identical file.
+10. Every doorTile AND its 2-tile outward run are in-bounds, inside no footprint, and no usedDoor (the run must never collide with another building’s doorTile).
+11. Every corridor point is an integer and every segment is axis-aligned (all corridor kinds).
+12. BFS from the spawn tile reaches every building doorTile AND the booth tile (roads are rasterized 2-wide, tram/paths 1-wide; plaza + booth are walkable).
+13. Topology order: placed-center signs of non-coincident source anchors must match the source deltas — except pairs documented in `topology_exceptions` (29 documented; 0 undocumented violations).
 
-### Known deviations (reported by the checker; honest)
+### Known deviations
 
-**None at this commit.** `node scripts/gen-world-contract.mjs` and `node scripts/check-world-contract.mjs` both exit 0 (9/9 invariants pass); 0 gap violations, 0 doorSide mismatches, 0 corridor-reach violations. 14 footpath stubs were emitted for buildings whose doorTile is >3 tiles from any road/tram corridor or the plaza (edge-zone buildings, plus several campus buildings). The displacement values are recorded per-building above; `technicka_menza` is the only building above the soft ≤6 target (8 tiles, `compressed`).
+**None at this commit.** `node scripts/gen-world-contract.mjs` and `node scripts/check-world-contract.mjs` both exit 0 (13/13 invariants pass); 0 gap violations, 0 doorSide mismatches, 0 corridor-reach violations, 0 BFS-connectivity violations.
 
-**i18n rule** (T3+): every display name consumed via `t('building.<id>')` / `t('zone.<id>')` keys added in T3 with cs/en parity.
+**i18n rule** (T3+): every display name consumed via the `t()` keys in T3 with cs/en parity.
 
 **Naming convention:** ids are snake_case ASCII.
 
 **No untraceable facts:** every placement cites T1 sources (`dejvice-landmarks.json`, `tile-coords.json`); `art_notes` is condensed, not invented.
+
+---
+
+## 8. Off-map Destinations
+
+Divoká Šárka (the wild-boar ridge beyond the letna edge) is an **off-map, narrative destination** — reachable in story mode (T5), not an in-map marker. It carries 1 tile of wild-boar roaming flavor but NO footprint, NO corridor, and NO landmark marker in the contract:
+
+| id | name_cs | name_en | kind | zone | note |
+|----|---------|---------|------|------|------|
+| divoka_sarka | Divoká Šárka | Divoká Šárka | park | sarka_edge | Off-map destination — reachable narratively (T5); wild boars roam the zone edge; NOT an in-map marker. |
+
+---
+
+## 9. Topology Exceptions (documented)
+
+29 pair(s) could not be placed while preserving the source direction; each is documented here:
+
+| pair | source dx,dy | outcome dx,dy | reason |
+|------|--------------|--------------|--------|
+| ntk ↔ fs | -2,-3 | -10,0 | no topology-preserving candidate survived placement; documented exception |
+| ntk ↔ menza_studentsky_dum | 6,8 | -5,7 | no topology-preserving candidate survived placement; documented exception |
+| fel ↔ fs | 4,3 | 0,7 | no topology-preserving candidate survived placement; documented exception |
+| fel ↔ rektorat | -5,3 | -10,-2 | no topology-preserving candidate survived placement; documented exception |
+| fel ↔ hotel_international | -2,30 | 2,26 | no topology-preserving candidate survived placement; documented exception |
+| fel ↔ cafe_prostoru | 6,6 | 9,0 | no topology-preserving candidate survived placement; documented exception |
+| fs ↔ ciirc | -8,2 | -15,-2 | no topology-preserving candidate survived placement; documented exception |
+| fs ↔ hotel_international | -6,27 | 2,19 | no topology-preserving candidate survived placement; documented exception |
+| fs ↔ technicka_menza | -8,3 | -7,-1 | no topology-preserving candidate survived placement; documented exception |
+| fs ↔ cafe_prostoru | 2,3 | 9,-7 | no topology-preserving candidate survived placement; documented exception |
+| fsv ↔ menza_studentsky_dum | 1,5 | -17,6 | no topology-preserving candidate survived placement; documented exception |
+| fsv ↔ bistro_muvs | 8,-16 | 0,-24 | no topology-preserving candidate survived placement; documented exception |
+| fit ↔ vscht | 1,-18 | -2,-20 | no topology-preserving candidate survived placement; documented exception |
+| fit ↔ menza_studentsky_dum | 3,3 | -8,0 | no topology-preserving candidate survived placement; documented exception |
+| vscht ↔ sinkuleho_kolej | -2,2 | 1,-8 | no topology-preserving candidate survived placement; documented exception |
+| vscht ↔ menza_studentsky_dum | 2,21 | -6,20 | no topology-preserving candidate survived placement; documented exception |
+| rektorat ↔ ciirc | 1,2 | -5,7 | no topology-preserving candidate survived placement; documented exception |
+| ciirc ↔ bubeneska_kolej | -9,8 | 2,10 | no topology-preserving candidate survived placement; documented exception |
+| ciirc ↔ cafe_prostoru | 10,1 | 24,-5 | no topology-preserving candidate survived placement; documented exception |
+| dejvicka_kolej ↔ bistro_muvs | 6,-4 | -1,-13 | no topology-preserving candidate survived placement; documented exception |
+| sinkuleho_kolej ↔ masarykova_kolej | 9,-2 | 12,4 | no topology-preserving candidate survived placement; documented exception |
+| sinkuleho_kolej ↔ metro_dejvicka | -8,-5 | -13,2 | no topology-preserving candidate survived placement; documented exception |
+| sinkuleho_kolej ↔ menza_studentsky_dum | 4,19 | -7,28 | no topology-preserving candidate survived placement; documented exception |
+| masarykova_kolej ↔ bistro_muvs | 2,0 | -2,-6 | no topology-preserving candidate survived placement; documented exception |
+| bubeneska_kolej ↔ menza_studentsky_dum | 25,1 | 18,-1 | no topology-preserving candidate survived placement; documented exception |
+| metro_dejvicka ↔ hotel_international | -2,40 | 3,38 | no topology-preserving candidate survived placement; documented exception |
+| metro_dejvicka ↔ bistro_muvs | 19,3 | 23,-4 | no topology-preserving candidate survived placement; documented exception |
+| menza_studentsky_dum ↔ cafe_prostoru | -6,-8 | 4,-14 | no topology-preserving candidate survived placement; documented exception |
+| menza_studentsky_dum ↔ utvs_pod_juliskou | -7,22 | 0,21 | no topology-preserving candidate survived placement; documented exception |

@@ -64,8 +64,11 @@ try {
 }
 
 const names = [
-  'bounds+margin', 'gap>=1', 'doorTile', 'metadata', 'displacement<=6',
-  'zone first-match', 'corridor/plaza reach', 'names', 'determinism',
+  'bounds+margin', 'gap>=1', 'doorTile', 'metadata', 'displacement<=zone cap',
+  'zone first-match', 'corridor/plaza reach + footprint non-crossing (7b)',
+  'names + Czech locale', 'determinism', 'door clearance',
+  'integer + axis-aligned corridors', 'BFS spawn→every door/booth',
+  'topology order',
 ];
 
 console.log(`=== CHECK (${names.length} invariants) — ${path.relative(ROOT, inArg)} ===`);
@@ -74,5 +77,5 @@ if (violations.length) {
   for (const v of violations) console.log('  - ' + v);
   process.exit(1);
 }
-console.log('PASS: all 9 invariants hold');
+console.log(`PASS: all ${names.length} invariants hold`);
 process.exit(0);

@@ -25,7 +25,7 @@
   "spawn": {
     "id": "spawn",
     "tile": [
-      55,
+      52,
       70
     ],
     "dir": "E",
@@ -157,7 +157,7 @@
       "doorSide": "N",
       "doorSidePref": "N",
       "doorTile": [
-        49,
+        51,
         80
       ],
       "source_tile": [
@@ -213,11 +213,11 @@
       ],
       "w": 5,
       "h": 4,
-      "doorSide": "S",
+      "doorSide": "W",
       "doorSidePref": "S",
       "doorTile": [
-        62,
-        69
+        59,
+        67
       ],
       "source_tile": [
         64,
@@ -238,23 +238,23 @@
       "name_en": "Czech Institute of Informatics, Robotics and Cybernetics (CIIRC CTU)",
       "zone": "rektorat",
       "tile": [
-        72,
-        57
+        82,
+        59
       ],
       "w": 8,
       "h": 6,
       "doorSide": "W",
       "doorSidePref": "W",
       "doorTile": [
-        71,
-        60
+        81,
+        63
       ],
       "source_tile": [
         74,
         64
       ],
-      "displacement": 2,
-      "displacement_class": "tight",
+      "displacement": 8,
+      "displacement_class": "compressed",
       "art_notes": "Two linked buildings (official GPS 50.1037711N, 14.3945119E): budova A is a ten-floor tower with three underground levels holding a 188-space parking stack (OSM way/405845545: 7 above-ground levels, blue glass facade), budova B is the rebuilt former Technická menza (seven floors of offices, labs, lecture and presentation spaces, computer rooms and a working menza). A ground-level walkway and a double-height bridge (floors 6/7 of B to 7/8 of A) connect them. Conference venues: the tiered Červená posluchárna (120), the Respirium (~100, stage and piano) and the 10th-floor Penthouse (60, terrace with Prague Castle view).",
       "sources": [
         "https://www.ciirc.cvut.cz/cs/about/ciirc-contact/",
@@ -269,7 +269,7 @@
       "name_en": "Dejvice Dormitory",
       "zone": "thakurova",
       "tile": [
-        48,
+        45,
         67
       ],
       "w": 7,
@@ -277,14 +277,14 @@
       "doorSide": "E",
       "doorSidePref": "E",
       "doorTile": [
-        55,
+        52,
         70
       ],
       "source_tile": [
         57,
         72
       ],
-      "displacement": 3,
+      "displacement": 6,
       "displacement_class": "tight",
       "art_notes": "Dormitory in the university campus proper at Zikova 538/19 (SUZ pin 50.1019166N, 14.3883286E; OSM way/26476987), next to Kolej V. Sinkuleho. Per SUZ: metro Dejvická is ~3 minutes away, meals in the Menza Studentský dům (plus the more distant Technická menza), a multi-purpose sports court sits behind Sinkuleho kolej, and the students' club Sincoolka is in the building. Recommended player-spawn substitute for the nonexistent 'Kolej Podbaba'.",
       "sources": [
@@ -308,7 +308,7 @@
       "doorSidePref": "W",
       "doorTile": [
         66,
-        67
+        69
       ],
       "source_tile": [
         70,
@@ -339,7 +339,7 @@
       "doorSidePref": "E",
       "doorTile": [
         62,
-        53
+        50
       ],
       "source_tile": [
         61,
@@ -361,16 +361,16 @@
       "name_en": "Faculty of Mechanical Engineering, CTU (FS)",
       "zone": "technicka",
       "tile": [
-        66,
-        71
+        67,
+        57
       ],
       "w": 8,
       "h": 6,
       "doorSide": "N",
       "doorSidePref": "N",
       "doorTile": [
-        70,
-        70
+        71,
+        56
       ],
       "source_tile": [
         66,
@@ -392,23 +392,23 @@
       "name_en": "Faculty of Civil Engineering, CTU (FSv)",
       "zone": "thakurova",
       "tile": [
-        47,
-        57
+        45,
+        56
       ],
       "w": 8,
       "h": 6,
       "doorSide": "E",
       "doorSidePref": "E",
       "doorTile": [
-        55,
-        60
+        53,
+        59
       ],
       "source_tile": [
         59,
         60
       ],
-      "displacement": 5,
-      "displacement_class": "tight",
+      "displacement": 7,
+      "displacement_class": "compressed",
       "art_notes": "Occupies a cluster of three linked buildings on Thákurova 7/2077: budova A (TH:A, a 15-storey tower whose floors 9-14 are shared with FIT), budova B (TH:B, 8 levels) and budova C (TH:C, 2 levels). The TH:A tower is the vertical dominant of the Thákurova campus row. OSM POI node 9566872590 carries the faculty name.",
       "sources": [
         "https://www.fsv.cvut.cz/",
@@ -513,7 +513,7 @@
       "name_en": "Masaryk Dormitory",
       "zone": "thakurova",
       "tile": [
-        47,
+        44,
         74
       ],
       "w": 7,
@@ -521,14 +521,14 @@
       "doorSide": "N",
       "doorSidePref": "N",
       "doorTile": [
-        50,
+        44,
         73
       ],
       "source_tile": [
         53,
         76
       ],
-      "displacement": 0,
+      "displacement": 3,
       "displacement_class": "tight",
       "art_notes": "Long five-storey dormitory block (OSM way/8062297: ~91x151 m, 5 levels) at the foot of Thákurova. The design doc's 'Thákurova 50' is corrected to Thákurova 550/1 per the official SUZ page (map pin 50.1010659N, 14.3870564E). The building also houses a congress centre (kongresové centrum), a hotel and the Akademická restaurace (currently out of operation).",
       "sources": [
@@ -574,7 +574,7 @@
       "zone": "vitezne_namesti",
       "tile": [
         68,
-        78
+        77
       ],
       "w": 8,
       "h": 5,
@@ -582,7 +582,7 @@
       "doorSidePref": "N",
       "doorTile": [
         72,
-        77
+        76
       ],
       "source_tile": [
         70,
@@ -611,7 +611,7 @@
       "doorSide": "S",
       "doorSidePref": "S",
       "doorTile": [
-        61,
+        59,
         64
       ],
       "source_tile": [
@@ -635,7 +635,7 @@
       "zone": "rektorat",
       "tile": [
         77,
-        64
+        66
       ],
       "w": 8,
       "h": 6,
@@ -643,7 +643,7 @@
       "doorSidePref": "W",
       "doorTile": [
         76,
-        67
+        70
       ],
       "source_tile": [
         75,
@@ -723,23 +723,23 @@
       "name_en": "Technická Canteen",
       "zone": "rektorat",
       "tile": [
-        81,
+        76,
         59
       ],
       "w": 5,
       "h": 4,
-      "doorSide": "W",
+      "doorSide": "S",
       "doorSidePref": "W",
       "doorTile": [
-        80,
-        61
+        78,
+        63
       ],
       "source_tile": [
         74,
         63
       ],
-      "displacement": 8,
-      "displacement_class": "compressed",
+      "displacement": 3,
+      "displacement_class": "tight",
       "art_notes": "Second CTU canteen at Jugoslávských partyzánů 3 (agata pin 50.103927N, 14.394534E). It operates inside CIIRC budova B - the building originally built as the Technická menza and later rebuilt into a seven-floor research building that still includes a canteen (per the CIIRC building page).",
       "sources": [
         "https://agata.suz.cvut.cz/jidelnicky/kontakty.php?lang=cs",
@@ -761,7 +761,7 @@
       "doorSide": "S",
       "doorSidePref": "S",
       "doorTile": [
-        66,
+        65,
         36
       ],
       "source_tile": [
@@ -820,7 +820,7 @@
       "doorSide": "N",
       "doorSidePref": "N",
       "doorTile": [
-        60,
+        58,
         69
       ],
       "source_tile": [
@@ -873,12 +873,18 @@
       "name_en": "Dejvická tram stop",
       "zone": "vitezne_namesti",
       "tile": [
-        74,
+        76,
         77
       ],
       "w": 1,
       "h": 1,
-      "notes": "Tram stop at Kulaťák (DPP stop at the roundabout). Lines 8/18/20/26 (+ night 91, flavor)."
+      "notes": "Tram stop at Kulaťák (DPP stop at the roundabout). Lines 8/18/20/26 (+ night 91, flavor). CURATED placement: no coordinate in the T1 extract (stops are generated in the generator, not read off the OSM layer) — source_tile null.",
+      "source_tile": null,
+      "sources": [
+        "https://www.dpp.cz/cestovani/bezbarierove-cestovani/",
+        "https://fit.cvut.cz/en/fit/",
+        "docs/research/osm/extract-tram-lines.json (T1: 10 tram line relations; stop coordinates are not in the extract)"
+      ]
     },
     {
       "id": "tram_stop_thakurova",
@@ -892,7 +898,13 @@
       ],
       "w": 1,
       "h": 1,
-      "notes": "Tram stop in the Thákurova-area block (near the FIT faculty page list). Lines 8/26 (per T1)."
+      "notes": "Tram stop in the Thákurova-area block (near the FIT faculty page list). Lines 8/26 (per T1). CURATED placement: no coordinate in the T1 extract (stops are generated in the generator, not read off the OSM layer) — source_tile null.",
+      "source_tile": null,
+      "sources": [
+        "https://www.dpp.cz/cestovani/bezbarierove-cestovani/",
+        "https://fit.cvut.cz/en/fit/",
+        "docs/research/osm/extract-tram-lines.json (T1: 10 tram line relations; stop coordinates are not in the extract)"
+      ]
     },
     {
       "id": "sincoolka_club",
@@ -901,12 +913,12 @@
       "name_en": "Sincoolka students club",
       "zone": "thakurova",
       "tile": [
-        49,
+        46,
         68
       ],
       "w": 1,
       "h": 1,
-      "notes": "Students club inside Dejvická kolej (per SUZ dormitory page) — 1x1 club annex inside the footprint; see interior contract."
+      "notes": "Sincoolka — dorm interaction: dialogue flavor for the Dejvická kolej dorm; no interior station in v1."
     },
     {
       "id": "sportoviste_sinkuleho",
@@ -916,7 +928,7 @@
       "zone": "thakurova",
       "tile": [
         52,
-        80
+        69
       ],
       "w": 3,
       "h": 2,
@@ -949,20 +961,6 @@
       "w": 1,
       "h": 1,
       "notes": "Park flavor — ground/decor layer, no footprint (not in invariant checks)."
-    },
-    {
-      "id": "park_divoka_sarka",
-      "kind": "park",
-      "name_cs": "Divoká Šárka",
-      "name_en": "Divoká Šárka Nature Reserve",
-      "zone": "sarka_edge",
-      "tile": [
-        0,
-        84
-      ],
-      "w": 1,
-      "h": 1,
-      "notes": "Park flavor — ground/decor layer, no footprint (not in invariant checks)."
     }
   ],
   "corridors": [
@@ -973,7 +971,7 @@
       "name_en": "Evropská",
       "points": [
         [
-          1,
+          9,
           85
         ],
         [
@@ -982,6 +980,14 @@
         ],
         [
           20,
+          84
+        ],
+        [
+          20,
+          83
+        ],
+        [
+          30,
           83
         ],
         [
@@ -990,19 +996,43 @@
         ],
         [
           46,
-          81
+          82
+        ],
+        [
+          46,
+          80
         ],
         [
           55,
-          79.5
+          80
+        ],
+        [
+          55,
+          77
+        ],
+        [
+          65,
+          77
         ],
         [
           65,
           79
         ],
         [
-          75,
-          78
+          67,
+          79
+        ],
+        [
+          67,
+          82
+        ],
+        [
+          76,
+          82
+        ],
+        [
+          76,
+          81
         ]
       ]
     },
@@ -1013,32 +1043,28 @@
       "name_en": "Technická",
       "points": [
         [
-          58,
-          62
-        ],
-        [
           60,
-          63
-        ],
-        [
-          61,
           64
         ],
         [
-          63,
-          67
+          65,
+          64
         ],
         [
-          64,
+          65,
           66
         ],
         [
-          67,
-          69
+          66,
+          66
         ],
         [
-          68,
-          70.5
+          66,
+          71
+        ],
+        [
+          70,
+          71
         ],
         [
           70,
@@ -1053,16 +1079,16 @@
       "name_en": "Thákurova",
       "points": [
         [
-          65,
-          58
-        ],
-        [
-          63,
+          66,
           61
         ],
         [
-          61.5,
-          63
+          66,
+          64
+        ],
+        [
+          56,
+          64
         ],
         [
           56,
@@ -1070,14 +1096,14 @@
         ],
         [
           55,
-          71
+          69
         ],
         [
-          54.5,
-          74
+          55,
+          77
         ],
         [
-          54.5,
+          54,
           77
         ],
         [
@@ -1093,36 +1119,32 @@
       "name_en": "Studentská",
       "points": [
         [
-          68,
-          61
-        ],
-        [
           66,
           63
         ],
         [
-          64,
+          66,
           66
         ],
         [
-          60,
-          70
+          65,
+          66
         ],
         [
-          60,
-          71
+          65,
+          69
         ],
         [
-          59,
-          73
+          55,
+          69
         ],
         [
-          59,
+          55,
           77
         ],
         [
           59,
-          79
+          77
         ]
       ]
     },
@@ -1133,12 +1155,8 @@
       "name_en": "Jugoslávských partyzánů",
       "points": [
         [
-          75,
-          38
-        ],
-        [
           74,
-          42
+          38
         ],
         [
           74,
@@ -1146,23 +1164,35 @@
         ],
         [
           75,
+          47
+        ],
+        [
+          75,
           52
         ],
         [
-          75.5,
+          76,
+          52
+        ],
+        [
+          76,
           56
         ],
         [
-          75.5,
-          65
+          75,
+          56
         ],
         [
-          76.5,
-          72
+          75,
+          63
         ],
         [
-          77,
-          76
+          76,
+          63
+        ],
+        [
+          76,
+          81
         ]
       ]
     },
@@ -1174,10 +1204,10 @@
       "points": [
         [
           67,
-          2
+          6
         ],
         [
-          67,
+          71,
           6
         ],
         [
@@ -1186,6 +1216,14 @@
         ],
         [
           73,
+          11
+        ],
+        [
+          73,
+          16
+        ],
+        [
+          74,
           16
         ],
         [
@@ -1194,14 +1232,18 @@
         ],
         [
           73,
-          24
+          20
         ],
         [
           73,
           29
         ],
         [
-          73.5,
+          74,
+          29
+        ],
+        [
+          74,
           34
         ]
       ]
@@ -1213,36 +1255,24 @@
       "name_en": "Victory Square (Kulaťák)",
       "points": [
         [
-          80,
-          78
-        ],
-        [
-          79,
-          80
-        ],
-        [
-          77,
+          76,
           81
         ],
         [
-          75,
-          80
+          83,
+          81
         ],
         [
-          74,
-          78
+          83,
+          88
         ],
         [
-          75,
-          76
+          76,
+          88
         ],
         [
-          77,
-          75
-        ],
-        [
-          79,
-          76
+          76,
+          81
         ]
       ]
     },
@@ -1253,7 +1283,7 @@
       "name_en": "Evropská tram",
       "points": [
         [
-          1,
+          9,
           85
         ],
         [
@@ -1262,6 +1292,14 @@
         ],
         [
           20,
+          84
+        ],
+        [
+          20,
+          83
+        ],
+        [
+          30,
           83
         ],
         [
@@ -1270,39 +1308,59 @@
         ],
         [
           46,
-          81
+          82
+        ],
+        [
+          46,
+          80
         ],
         [
           55,
-          79.5
+          80
+        ],
+        [
+          55,
+          77
+        ],
+        [
+          65,
+          77
         ],
         [
           65,
           79
         ],
         [
-          75,
-          78
+          67,
+          79
+        ],
+        [
+          67,
+          82
+        ],
+        [
+          76,
+          82
+        ],
+        [
+          76,
+          81
         ]
       ]
     },
     {
       "id": "bistro_muvs_path",
       "kind": "path",
-      "name_cs": "Ścieżka Bistro MÚVS",
-      "name_en": "Walkway MÚVS Bistro",
+      "name_cs": "Stezka k Bistro MÚVS",
+      "name_en": "Path to MÚVS Bistro",
       "points": [
         [
-          49,
+          51,
           80
         ],
         [
-          46,
+          54,
           80
-        ],
-        [
-          46,
-          81
         ]
       ],
       "from": "bistro_muvs"
@@ -1310,78 +1368,150 @@
     {
       "id": "bubeneska_kolej_path",
       "kind": "path",
-      "name_cs": "Ścieżka Bubenečská kolej",
-      "name_en": "Walkway Bubeneč Dormitory",
+      "name_cs": "Stezka k Bubenečská kolej",
+      "name_en": "Path to Bubeneč Dormitory",
       "points": [
         [
           80,
           52
         ],
         [
-          75,
+          76,
           52
         ]
       ],
       "from": "bubeneska_kolej"
     },
     {
-      "id": "ciirc_path",
+      "id": "cafe_prostoru_path",
       "kind": "path",
-      "name_cs": "Ścieżka Český institut informatiky, robotiky a kybernetiky",
-      "name_en": "Walkway Czech Institute of Informatics, Robotics and Cybernetics (CIIRC CTU)",
+      "name_cs": "Stezka k Café prostoru_",
+      "name_en": "Path to Café prostoru_",
       "points": [
         [
-          71,
-          60
+          59,
+          67
         ],
         [
-          68,
-          60
+          59,
+          64
         ],
         [
-          68,
-          61
+          60,
+          64
+        ]
+      ],
+      "from": "cafe_prostoru"
+    },
+    {
+      "id": "ciirc_path",
+      "kind": "path",
+      "name_cs": "Stezka k Český institut informatiky, robotiky a kybernetiky",
+      "name_en": "Path to Czech Institute of Informatics, Robotics and Cybernetics (CIIRC CTU)",
+      "points": [
+        [
+          81,
+          63
+        ],
+        [
+          76,
+          63
         ]
       ],
       "from": "ciirc"
     },
     {
+      "id": "dejvicka_kolej_path",
+      "kind": "path",
+      "name_cs": "Stezka k Dejvická kolej",
+      "name_en": "Path to Dejvice Dormitory",
+      "points": [
+        [
+          52,
+          70
+        ],
+        [
+          55,
+          70
+        ],
+        [
+          55,
+          69
+        ]
+      ],
+      "from": "dejvicka_kolej"
+    },
+    {
+      "id": "fel_path",
+      "kind": "path",
+      "name_cs": "Stezka k Fakulta elektrotechnická ČVUT",
+      "name_en": "Path to Faculty of Electrical Engineering, CTU (FEL)",
+      "points": [
+        [
+          66,
+          69
+        ],
+        [
+          65,
+          69
+        ]
+      ],
+      "from": "fel"
+    },
+    {
       "id": "fit_path",
       "kind": "path",
-      "name_cs": "Ścieżka Fakulta informačních technologií ČVUT",
-      "name_en": "Walkway Faculty of Information Technology, CTU (FIT)",
+      "name_cs": "Stezka k Fakulta informačních technologií ČVUT",
+      "name_en": "Path to Faculty of Information Technology, CTU (FIT)",
       "points": [
         [
           62,
-          53
+          50
         ],
         [
-          62,
-          56
+          74,
+          50
         ],
         [
-          75.5,
-          56
+          74,
+          47
         ]
       ],
       "from": "fit"
     },
     {
-      "id": "fsv_path",
+      "id": "fs_path",
       "kind": "path",
-      "name_cs": "Ścieżka Fakulta stavební ČVUT",
-      "name_en": "Walkway Faculty of Civil Engineering, CTU (FSv)",
+      "name_cs": "Stezka k Fakulta strojní ČVUT",
+      "name_en": "Path to Faculty of Mechanical Engineering, CTU (FS)",
       "points": [
         [
-          55,
-          60
+          71,
+          56
         ],
         [
-          55,
+          75,
+          56
+        ]
+      ],
+      "from": "fs"
+    },
+    {
+      "id": "fsv_path",
+      "kind": "path",
+      "name_cs": "Stezka k Fakulta stavební ČVUT",
+      "name_en": "Path to Faculty of Civil Engineering, CTU (FSv)",
+      "points": [
+        [
+          53,
+          59
+        ],
+        [
+          53,
           64
         ],
         [
-          61,
+          56,
           64
         ]
       ],
@@ -1390,8 +1520,8 @@
     {
       "id": "hotel_international_path",
       "kind": "path",
-      "name_cs": "Ścieżka Hotel International",
-      "name_en": "Walkway Hotel International Prague",
+      "name_cs": "Stezka k Hotel International",
+      "name_en": "Path to Hotel International Prague",
       "points": [
         [
           69,
@@ -1411,8 +1541,8 @@
     {
       "id": "kotlarka_path",
       "kind": "path",
-      "name_cs": "Ścieżka Sportoviště Kotlářka (ÚTVS ČVUT)",
-      "name_en": "Walkway Kotlářka Sports Centre (CTU ÚTVS)",
+      "name_cs": "Stezka k Sportoviště Kotlářka (ÚTVS ČVUT)",
+      "name_en": "Path to Kotlářka Sports Centre (CTU ÚTVS)",
       "points": [
         [
           40,
@@ -1423,7 +1553,7 @@
           64
         ],
         [
-          61,
+          56,
           64
         ]
       ],
@@ -1432,20 +1562,20 @@
     {
       "id": "letensky_zamecek_path",
       "kind": "path",
-      "name_cs": "Ścieżka Letenský zámeček",
-      "name_en": "Walkway Letná Chateau Restaurant",
+      "name_cs": "Stezka k Letenský zámeček",
+      "name_en": "Path to Letná Chateau Restaurant",
       "points": [
         [
           151,
           95
         ],
         [
-          82,
+          83,
           95
         ],
         [
-          82,
-          87
+          83,
+          88
         ]
       ],
       "from": "letensky_zamecek"
@@ -1453,29 +1583,105 @@
     {
       "id": "masarykova_kolej_path",
       "kind": "path",
-      "name_cs": "Ścieżka Masarykova kolej",
-      "name_en": "Walkway Masaryk Dormitory",
+      "name_cs": "Stezka k Masarykova kolej",
+      "name_en": "Path to Masaryk Dormitory",
       "points": [
         [
-          50,
+          44,
           73
         ],
         [
-          54.5,
+          54,
           73
         ],
         [
-          54.5,
-          74
+          54,
+          77
         ]
       ],
       "from": "masarykova_kolej"
     },
     {
+      "id": "menza_studentsky_dum_path",
+      "kind": "path",
+      "name_cs": "Stezka k Menza Studentský dům",
+      "name_en": "Path to Studentský dům Canteen",
+      "points": [
+        [
+          66,
+          56
+        ],
+        [
+          66,
+          61
+        ]
+      ],
+      "from": "menza_studentsky_dum"
+    },
+    {
+      "id": "metro_dejvicka_path",
+      "kind": "path",
+      "name_cs": "Stezka k Stanice metra Dejvická",
+      "name_en": "Path to Dejvická Metro Station (Line A)",
+      "points": [
+        [
+          72,
+          76
+        ],
+        [
+          70,
+          76
+        ],
+        [
+          70,
+          72
+        ]
+      ],
+      "from": "metro_dejvicka"
+    },
+    {
+      "id": "ntk_path",
+      "kind": "path",
+      "name_cs": "Stezka k Národní technická knihovna",
+      "name_en": "Path to National Library of Technology (NTK)",
+      "points": [
+        [
+          59,
+          64
+        ],
+        [
+          60,
+          64
+        ]
+      ],
+      "from": "ntk"
+    },
+    {
+      "id": "rektorat_path",
+      "kind": "path",
+      "name_cs": "Stezka k Rektorát ČVUT",
+      "name_en": "Path to CTU Rectorate",
+      "points": [
+        [
+          76,
+          70
+        ],
+        [
+          70,
+          70
+        ],
+        [
+          70,
+          71
+        ]
+      ],
+      "from": "rektorat"
+    },
+    {
       "id": "sinkuleho_kolej_path",
       "kind": "path",
-      "name_cs": "Ścieżka Kolej V. Sinkuleho",
-      "name_en": "Walkway V. Sinkule Dormitory",
+      "name_cs": "Stezka k Kolej V. Sinkuleho",
+      "name_en": "Path to V. Sinkule Dormitory",
       "points": [
         [
           63,
@@ -1495,8 +1701,8 @@
     {
       "id": "slechtovka_path",
       "kind": "path",
-      "name_cs": "Ścieżka Šlechtová restaurace",
-      "name_en": "Walkway Šlechtovka Restaurant",
+      "name_cs": "Stezka k Šlechtová restaurace",
+      "name_en": "Path to Šlechtovka Restaurant",
       "points": [
         [
           137,
@@ -1504,11 +1710,11 @@
         ],
         [
           137,
-          72
+          81
         ],
         [
-          76.5,
-          72
+          83,
+          81
         ]
       ],
       "from": "slechtovka"
@@ -1516,20 +1722,16 @@
     {
       "id": "technicka_menza_path",
       "kind": "path",
-      "name_cs": "Ścieżka Technická menza",
-      "name_en": "Walkway Technická Canteen",
+      "name_cs": "Stezka k Technická menza",
+      "name_en": "Path to Technická Canteen",
       "points": [
         [
-          80,
-          61
+          78,
+          63
         ],
         [
-          80,
-          56
-        ],
-        [
-          75.5,
-          56
+          76,
+          63
         ]
       ],
       "from": "technicka_menza"
@@ -1537,20 +1739,20 @@
     {
       "id": "utvs_pod_juliskou_path",
       "kind": "path",
-      "name_cs": "Ścieżka Sportoviště Pod Juliskou (ÚTVS ČVUT)",
-      "name_en": "Walkway Pod Juliskou Sports Centre (CTU ÚTVS)",
+      "name_cs": "Stezka k Sportoviště Pod Juliskou (ÚTVS ČVUT)",
+      "name_en": "Path to Pod Juliskou Sports Centre (CTU ÚTVS)",
       "points": [
         [
-          66,
+          65,
           36
         ],
         [
-          73.5,
+          74,
           36
         ],
         [
-          73.5,
-          34
+          74,
+          38
         ]
       ],
       "from": "utvs_pod_juliskou"
@@ -1558,8 +1760,8 @@
     {
       "id": "vozovna_stromovka_path",
       "kind": "path",
-      "name_cs": "Ścieżka Restaurace Vozovna",
-      "name_en": "Walkway Vozovna Restaurant",
+      "name_cs": "Stezka k Restaurace Vozovna",
+      "name_en": "Path to Vozovna Restaurant",
       "points": [
         [
           150,
@@ -1567,14 +1769,488 @@
         ],
         [
           150,
-          72
+          81
         ],
         [
-          76.5,
-          72
+          83,
+          81
         ]
       ],
       "from": "vozovna_stromovka"
+    },
+    {
+      "id": "vscht_path",
+      "kind": "path",
+      "name_cs": "Stezka k VŠCHT Praha",
+      "name_en": "Path to University of Chemistry and Technology, Prague (UCT)",
+      "points": [
+        [
+          58,
+          69
+        ],
+        [
+          56,
+          69
+        ]
+      ],
+      "from": "vscht"
+    }
+  ],
+  "zone_policy": {
+    "note": "First-match walk: a tile returns the FIRST ZONES entry whose inclusive bounds contain it (deterministic tie-break). A tile outside every zone falls back to the NEAREST zone by center Euclidean distance, tie-broken by ZONES array order. Buildings must stay on first-match tiles (getZoneAtFirstMatch); the fallback is used for contract documentation only, never for placement.",
+    "fallback": "nearest_center_euclidean",
+    "tie_break": "zone_order",
+    "example_tile": [
+      0,
+      0
+    ],
+    "example_zone": "sarka_edge"
+  },
+  "offmap_destinations": [
+    {
+      "id": "divoka_sarka",
+      "name_cs": "Divoká Šárka",
+      "name_en": "Divoká Šárka",
+      "kind": "park",
+      "zone": "sarka_edge",
+      "notes": "Off-map destination — reachable narratively (T5); wild boars roam the zone edge; NOT an in-map marker."
+    }
+  ],
+  "topology_exceptions": [
+    {
+      "pair": [
+        "ntk",
+        "fs"
+      ],
+      "reason": "no topology-preserving candidate survived placement; documented exception",
+      "source": {
+        "dx": -2,
+        "dy": -3
+      },
+      "outcome": {
+        "dx": -10,
+        "dy": 0
+      }
+    },
+    {
+      "pair": [
+        "ntk",
+        "menza_studentsky_dum"
+      ],
+      "reason": "no topology-preserving candidate survived placement; documented exception",
+      "source": {
+        "dx": 6,
+        "dy": 8
+      },
+      "outcome": {
+        "dx": -5,
+        "dy": 7
+      }
+    },
+    {
+      "pair": [
+        "fel",
+        "fs"
+      ],
+      "reason": "no topology-preserving candidate survived placement; documented exception",
+      "source": {
+        "dx": 4,
+        "dy": 3
+      },
+      "outcome": {
+        "dx": 0,
+        "dy": 7
+      }
+    },
+    {
+      "pair": [
+        "fel",
+        "rektorat"
+      ],
+      "reason": "no topology-preserving candidate survived placement; documented exception",
+      "source": {
+        "dx": -5,
+        "dy": 3
+      },
+      "outcome": {
+        "dx": -10,
+        "dy": -2
+      }
+    },
+    {
+      "pair": [
+        "fel",
+        "hotel_international"
+      ],
+      "reason": "no topology-preserving candidate survived placement; documented exception",
+      "source": {
+        "dx": -2,
+        "dy": 30
+      },
+      "outcome": {
+        "dx": 2,
+        "dy": 26
+      }
+    },
+    {
+      "pair": [
+        "fel",
+        "cafe_prostoru"
+      ],
+      "reason": "no topology-preserving candidate survived placement; documented exception",
+      "source": {
+        "dx": 6,
+        "dy": 6
+      },
+      "outcome": {
+        "dx": 9,
+        "dy": 0
+      }
+    },
+    {
+      "pair": [
+        "fs",
+        "ciirc"
+      ],
+      "reason": "no topology-preserving candidate survived placement; documented exception",
+      "source": {
+        "dx": -8,
+        "dy": 2
+      },
+      "outcome": {
+        "dx": -15,
+        "dy": -2
+      }
+    },
+    {
+      "pair": [
+        "fs",
+        "hotel_international"
+      ],
+      "reason": "no topology-preserving candidate survived placement; documented exception",
+      "source": {
+        "dx": -6,
+        "dy": 27
+      },
+      "outcome": {
+        "dx": 2,
+        "dy": 19
+      }
+    },
+    {
+      "pair": [
+        "fs",
+        "technicka_menza"
+      ],
+      "reason": "no topology-preserving candidate survived placement; documented exception",
+      "source": {
+        "dx": -8,
+        "dy": 3
+      },
+      "outcome": {
+        "dx": -7,
+        "dy": -1
+      }
+    },
+    {
+      "pair": [
+        "fs",
+        "cafe_prostoru"
+      ],
+      "reason": "no topology-preserving candidate survived placement; documented exception",
+      "source": {
+        "dx": 2,
+        "dy": 3
+      },
+      "outcome": {
+        "dx": 9,
+        "dy": -7
+      }
+    },
+    {
+      "pair": [
+        "fsv",
+        "menza_studentsky_dum"
+      ],
+      "reason": "no topology-preserving candidate survived placement; documented exception",
+      "source": {
+        "dx": 1,
+        "dy": 5
+      },
+      "outcome": {
+        "dx": -17,
+        "dy": 6
+      }
+    },
+    {
+      "pair": [
+        "fsv",
+        "bistro_muvs"
+      ],
+      "reason": "no topology-preserving candidate survived placement; documented exception",
+      "source": {
+        "dx": 8,
+        "dy": -16
+      },
+      "outcome": {
+        "dx": 0,
+        "dy": -24
+      }
+    },
+    {
+      "pair": [
+        "fit",
+        "vscht"
+      ],
+      "reason": "no topology-preserving candidate survived placement; documented exception",
+      "source": {
+        "dx": 1,
+        "dy": -18
+      },
+      "outcome": {
+        "dx": -2,
+        "dy": -20
+      }
+    },
+    {
+      "pair": [
+        "fit",
+        "menza_studentsky_dum"
+      ],
+      "reason": "no topology-preserving candidate survived placement; documented exception",
+      "source": {
+        "dx": 3,
+        "dy": 3
+      },
+      "outcome": {
+        "dx": -8,
+        "dy": 0
+      }
+    },
+    {
+      "pair": [
+        "vscht",
+        "sinkuleho_kolej"
+      ],
+      "reason": "no topology-preserving candidate survived placement; documented exception",
+      "source": {
+        "dx": -2,
+        "dy": 2
+      },
+      "outcome": {
+        "dx": 1,
+        "dy": -8
+      }
+    },
+    {
+      "pair": [
+        "vscht",
+        "menza_studentsky_dum"
+      ],
+      "reason": "no topology-preserving candidate survived placement; documented exception",
+      "source": {
+        "dx": 2,
+        "dy": 21
+      },
+      "outcome": {
+        "dx": -6,
+        "dy": 20
+      }
+    },
+    {
+      "pair": [
+        "rektorat",
+        "ciirc"
+      ],
+      "reason": "no topology-preserving candidate survived placement; documented exception",
+      "source": {
+        "dx": 1,
+        "dy": 2
+      },
+      "outcome": {
+        "dx": -5,
+        "dy": 7
+      }
+    },
+    {
+      "pair": [
+        "ciirc",
+        "bubeneska_kolej"
+      ],
+      "reason": "no topology-preserving candidate survived placement; documented exception",
+      "source": {
+        "dx": -9,
+        "dy": 8
+      },
+      "outcome": {
+        "dx": 2,
+        "dy": 10
+      }
+    },
+    {
+      "pair": [
+        "ciirc",
+        "cafe_prostoru"
+      ],
+      "reason": "no topology-preserving candidate survived placement; documented exception",
+      "source": {
+        "dx": 10,
+        "dy": 1
+      },
+      "outcome": {
+        "dx": 24,
+        "dy": -5
+      }
+    },
+    {
+      "pair": [
+        "dejvicka_kolej",
+        "bistro_muvs"
+      ],
+      "reason": "no topology-preserving candidate survived placement; documented exception",
+      "source": {
+        "dx": 6,
+        "dy": -4
+      },
+      "outcome": {
+        "dx": -1,
+        "dy": -13
+      }
+    },
+    {
+      "pair": [
+        "sinkuleho_kolej",
+        "masarykova_kolej"
+      ],
+      "reason": "no topology-preserving candidate survived placement; documented exception",
+      "source": {
+        "dx": 9,
+        "dy": -2
+      },
+      "outcome": {
+        "dx": 12,
+        "dy": 4
+      }
+    },
+    {
+      "pair": [
+        "sinkuleho_kolej",
+        "metro_dejvicka"
+      ],
+      "reason": "no topology-preserving candidate survived placement; documented exception",
+      "source": {
+        "dx": -8,
+        "dy": -5
+      },
+      "outcome": {
+        "dx": -13,
+        "dy": 2
+      }
+    },
+    {
+      "pair": [
+        "sinkuleho_kolej",
+        "menza_studentsky_dum"
+      ],
+      "reason": "no topology-preserving candidate survived placement; documented exception",
+      "source": {
+        "dx": 4,
+        "dy": 19
+      },
+      "outcome": {
+        "dx": -7,
+        "dy": 28
+      }
+    },
+    {
+      "pair": [
+        "masarykova_kolej",
+        "bistro_muvs"
+      ],
+      "reason": "no topology-preserving candidate survived placement; documented exception",
+      "source": {
+        "dx": 2,
+        "dy": 0
+      },
+      "outcome": {
+        "dx": -2,
+        "dy": -6
+      }
+    },
+    {
+      "pair": [
+        "bubeneska_kolej",
+        "menza_studentsky_dum"
+      ],
+      "reason": "no topology-preserving candidate survived placement; documented exception",
+      "source": {
+        "dx": 25,
+        "dy": 1
+      },
+      "outcome": {
+        "dx": 18,
+        "dy": -1
+      }
+    },
+    {
+      "pair": [
+        "metro_dejvicka",
+        "hotel_international"
+      ],
+      "reason": "no topology-preserving candidate survived placement; documented exception",
+      "source": {
+        "dx": -2,
+        "dy": 40
+      },
+      "outcome": {
+        "dx": 3,
+        "dy": 38
+      }
+    },
+    {
+      "pair": [
+        "metro_dejvicka",
+        "bistro_muvs"
+      ],
+      "reason": "no topology-preserving candidate survived placement; documented exception",
+      "source": {
+        "dx": 19,
+        "dy": 3
+      },
+      "outcome": {
+        "dx": 23,
+        "dy": -4
+      }
+    },
+    {
+      "pair": [
+        "menza_studentsky_dum",
+        "cafe_prostoru"
+      ],
+      "reason": "no topology-preserving candidate survived placement; documented exception",
+      "source": {
+        "dx": -6,
+        "dy": -8
+      },
+      "outcome": {
+        "dx": 4,
+        "dy": -14
+      }
+    },
+    {
+      "pair": [
+        "menza_studentsky_dum",
+        "utvs_pod_juliskou"
+      ],
+      "reason": "no topology-preserving candidate survived placement; documented exception",
+      "source": {
+        "dx": -7,
+        "dy": 22
+      },
+      "outcome": {
+        "dx": 0,
+        "dy": 21
+      }
     }
   ],
   "interiors": {

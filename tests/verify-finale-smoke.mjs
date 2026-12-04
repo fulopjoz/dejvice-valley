@@ -176,6 +176,11 @@ try {
     check(`${lang}: m5_demo_day milestone completes on the ciirc visit`, m5DoneAfterVisit === true, `m5Done=${m5DoneAfterVisit}`);
     check(`${lang}: demoDayReady set`, readyAfterVisit === true, String(readyAfterVisit));
 
+    // R1 — the demo pitch requires the SkyDeck skill (requiresSkill restored):
+    // equip it before the pass so the modal guard actually opens the demo pitch.
+    await page.evaluate(() => __DEJVICE_VALLEY__.unlockSkill('pitch_charm'));
+    await page.evaluate(() => __DEJVICE_VALLEY__.unlockSkill('angel_pitch'));
+
     // 8. interact again — the finale must NOT fire without the pitch (B3):
     // the CIIRC interact only opens the pitch modal; a passing pitch triggers
     // the finale via evaluatePitchResult -> triggerDemoDayFinale.
@@ -266,6 +271,83 @@ try {
     check(`${lang}: Q7 (road_to_demo_day) completes after the passing pitch`, chainAfterPass.completed.some((t) => /Road to Demo Day|Cesta na demo day/i.test(t)), JSON.stringify(chainAfterPass.completed));
 
     check(`${lang}: no console errors`, errors.length === 0, errors.slice(0, 3).join(' | '));
+    await ctx.close();
+  }
+
+  // -------------------------------------------------------------------
+  // R1 — finale-gating matrix: negative (not armed → no finale) and
+  // double-win idempotence (armed once → finale exactly once, one grant).
+  // -------------------------------------------------------------------
+  {
+    const ctx = await browser.newContext();
+    const page = await ctx.newPage();
+    page.setDefaultTimeout(20000);
+    const errors = [];
+    page.on('console', (msg) => { if (msg.type() === 'error') errors.push(msg.text()); });
+    page.on('pageerror', (err) => errors.push(String(err)));
+    await page.addInitScript((l) => { window.localStorage.setItem('dejvice_valley_lang_v1', l); }, 'en');
+    await page.goto(URL, { waitUntil: 'load' });
+    await page.waitForFunction(`Boolean(window.__DEJVICE_VALLEY__)`);
+    await page.evaluate(() => __DEJVICE_VALLEY__.startGame('story', 'Student', 'hybrid', 'Dejvice Labs', { showIntro: false }));
+    await page.waitForTimeout(500);
+    // HQ tier 3, no angel skill, demoDayReady=false → winning the pitch must NOT fire the finale
+    await page.evaluate(() => __DEJVICE_VALLEY__.setHqTier(3));
+    await page.waitForTimeout(200);
+    const skillsBefore = await page.evaluate(() => __DEJVICE_VALLEY__.getStartupState()?.skills || []);
+    check('R1 setup: no angel_pitch skill', !skillsBefore.includes('angel_pitch'), JSON.stringify(skillsBefore));
+    const ready = await page.evaluate(() => __DEJVICE_VALLEY__.getStartupState()?.demoDayReady);
+    check('R1 setup: demoDayReady false', ready === false, String(ready));
+    const neg = await page.evaluate(() => __DEJVICE_VALLEY__.evaluatePitchResult('skydeck_demo_pitch', 6));
+    check('R1 negative: winning pitch wins the round', neg?.won === true, JSON.stringify(neg));
+    check('R1 negative: no finale fires', neg?.finale === null, String(neg?.finale));
+    const negState = await page.evaluate(() => __DEJVICE_VALLEY__.getStartupState());
+    check('R1 negative: demoDayCompleted stays false', negState?.demoDayCompleted === false, String(negState?.demoDayCompleted));
+    check('R1 negative: m5 stays incomplete', !((negState?.milestonesCompleted || []).includes('m5_demo_day')), JSON.stringify(negState?.milestonesCompleted));
+    const negGrad = await page.evaluate(() => __DEJVICE_VALLEY__.getState()?.gameState?.graduated);
+    check('R1 negative: graduated stays false', negGrad === false, String(negGrad));
+    await ctx.close();
+  }
+
+  {
+    const ctx = await browser.newContext();
+    const page = await ctx.newPage();
+    page.setDefaultTimeout(20000);
+    const errors = [];
+    page.on('console', (msg) => { if (msg.type() === 'error') errors.push(msg.text()); });
+    page.on('pageerror', (err) => errors.push(String(err)));
+    await page.addInitScript((l) => { window.localStorage.setItem('dejvice_valley_lang_v1', l); }, 'en');
+    await page.goto(URL, { waitUntil: 'load' });
+    await page.waitForFunction(`Boolean(window.__DEJVICE_VALLEY__)`);
+    await page.evaluate(() => __DEJVICE_VALLEY__.startGame('story', 'Student', 'hybrid', 'Dejvice Labs', { showIntro: false }));
+    await page.waitForTimeout(500);
+    // arm the demo day: rival talk + revenue + ciirc visit (m5 → demoDayReady)
+    await page.evaluate(() => __DEJVICE_VALLEY__.talkNpc('rival_vojtech'));
+    await page.waitForTimeout(300);
+    await page.evaluate(() => __DEJVICE_VALLEY__.closeModals?.());
+    for (let i = 0; i < 2; i++) {
+      await page.evaluate(() => __DEJVICE_VALLEY__.craftAndSellDemo('boba_coaster'));
+      await page.waitForTimeout(200);
+    }
+    await page.evaluate(() => {
+      __DEJVICE_VALLEY__.teleport('ciirc');
+      __DEJVICE_VALLEY__.interact();
+    });
+    await page.waitForTimeout(700);
+    await page.evaluate(() => __DEJVICE_VALLEY__.closeModals?.());
+    const armedState = await page.evaluate(() => __DEJVICE_VALLEY__.getStartupState());
+    check('R1 setup: demoDayReady armed', armedState?.demoDayReady === true, String(armedState?.demoDayReady));
+    const bucksBefore = await page.evaluate(() => __DEJVICE_VALLEY__.getState()?.gameState?.bucks);
+    const win1 = await page.evaluate(() => __DEJVICE_VALLEY__.evaluatePitchResult('skydeck_demo_pitch', 6));
+    check('R1 double-win: first win fires the finale', win1?.finale != null, String(win1?.finale));
+    const bucksMid = await page.evaluate(() => __DEJVICE_VALLEY__.getState()?.gameState?.bucks);
+    check('R1 double-win: first win grants bucks exactly once', bucksMid > bucksBefore, `${bucksBefore} -> ${bucksMid} (granted ${win1?.bucksEarned})`);
+    const win2 = await page.evaluate(() => __DEJVICE_VALLEY__.evaluatePitchResult('skydeck_demo_pitch', 6));
+    const bucksAfter = await page.evaluate(() => __DEJVICE_VALLEY__.getState()?.gameState?.bucks);
+    check('R1 double-win: repeated win grants nothing', win2?.bucksEarned === 0 && bucksAfter === bucksMid, `${bucksMid} -> ${bucksAfter} (granted ${win2?.bucksEarned})`);
+    check('R1 double-win: repeated win does not re-fire the finale', win2?.finale === null, String(win2?.finale));
+    const afterState = await page.evaluate(() => __DEJVICE_VALLEY__.getStartupState());
+    check('R1 double-win: demoDayCompleted stays true (single grant)', afterState?.demoDayCompleted === true, String(afterState?.demoDayCompleted));
+    check('R1 double-win: zero console errors', errors.length === 0, errors.slice(0, 3).join(' | '));
     await ctx.close();
   }
 } finally {

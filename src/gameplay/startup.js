@@ -576,7 +576,7 @@ export const PITCH_CHALLENGES = {
     rewardBucks: 600,
     valuationBonus: 8500,
     xpReward: 100,
-    requiresSkill: null,
+    requiresSkill: 'angel_pitch',
     questions: [
       {
         prompt: 'pitch.ciircDemo.q1.prompt',
@@ -1363,11 +1363,16 @@ export function evaluatePitchResult(state, pitchId, score = 0, audio = null) {
   const passed = numScore >= 3; // 3+/6 wins the round!
   const bonusMult = hasSkill(state, 'pitch_charm') ? 1.25 : 1.0;
 
+  // The finale is the demo day's only door (bible §1.6). Once it has fired the
+  // demo day is complete — a repeated passing win must neither re-fire it nor
+  // re-grant the win's bucks/valuation/xp (the probe showed a 750→1500 double-grant).
+  const demoAlreadyCompleted = pitch.id === 'skydeck_demo_pitch' && st.demoDayCompleted === true;
+
   let bucksEarned = 0;
   let valuationGain = 0;
   let xpEarned = 20;
 
-  if (passed) {
+  if (passed && !demoAlreadyCompleted) {
     const perfectBonus = numScore >= maxScore ? 1.25 : 1.0;
     bucksEarned = Math.round(pitch.rewardBucks * bonusMult * perfectBonus);
     valuationGain = Math.round(pitch.valuationBonus * perfectBonus);
@@ -1381,6 +1386,10 @@ export function evaluatePitchResult(state, pitchId, score = 0, audio = null) {
     st.pitchesWon = (st.pitchesWon || 0) + 1;
     if (!st.completedPitches.includes(pitch.id)) st.completedPitches.push(pitch.id);
     audio?.playMilestoneFanfare?.();
+  } else if (passed && demoAlreadyCompleted) {
+    bucksEarned = 0;
+    valuationGain = 0;
+    xpEarned = 0;
   } else {
     bucksEarned = 25; // Encouraging stipend for pitching!
     adjustBucks(state, bucksEarned);
@@ -1393,9 +1402,10 @@ export function evaluatePitchResult(state, pitchId, score = 0, audio = null) {
 
   // The CIIRC demo pitch is the only door to the finale (bible §1.6): a passing
   // pitch calls triggerDemoDayFinale right here, so the win path does not depend
-  // on main.js wiring (the QA hook + smoke test both rely on it).
+  // on main.js wiring (the QA hook + smoke test both rely on it). The finale
+  // fires only while the demo day is armed (demoDayReady) and not yet completed.
   let finale = null;
-  if (passed && pitch.id === 'skydeck_demo_pitch') {
+  if (passed && !demoAlreadyCompleted && pitch.id === 'skydeck_demo_pitch' && st.demoDayReady === true) {
     finale = triggerDemoDayFinale(state, audio);
   }
 

@@ -501,6 +501,11 @@ function bootBerkeleyValley() {
       pitchId && PITCH_CHALLENGES[pitchId]
         ? pitchId
         : (gameState.startup?.hqTier || 1) >= 3
+          // Generic route must not select the demo pitch unless the demo day is
+          // armed (demoDayReady) and not yet completed — otherwise it could
+          // complete the demo day bypassing the ciirc path.
+          && gameState.startup?.demoDayReady === true
+          && gameState.startup?.demoDayCompleted !== true
           ? 'skydeck_demo_pitch'
           : (gameState.startup?.skills || []).includes('angel_pitch')
             ? 'haas_angel_pitch'
@@ -525,8 +530,10 @@ function bootBerkeleyValley() {
           hud.showToast(t('session.pitch-funded').replace('{bucks}', res.bucksEarned).replace('{valuation}', res.valuationGain), '💰');
           spawnFloatingWorldText(player.x, player.y - 24, `+${formatKoruny(res.bucksEarned)} FUNDED!`, '#ffd954');
           // The CIIRC demo pitch is the only door to the finale — a passing
-          // pitch calls the finale; the CIIRC interact never does.
-          if (id === 'skydeck_demo_pitch') {
+          // pitch calls the finale; the CIIRC interact never does. The finale
+          // fires only when the demo day is armed and not yet completed (an
+          // idempotent re-win must not re-open the reward or re-fire the quest).
+          if (id === 'skydeck_demo_pitch' && res?.finale) {
             const qRes = checkQuestProgress(gameState, 'graduate', { id: 'ciirc' });
             surfaceQuestFeedback(qRes);
             surfaceMilestoneFeedback(qRes?.milestoneResult);
@@ -1895,6 +1902,18 @@ function bootBerkeleyValley() {
     triggerDemoDayFinale() {
       return Boolean(runDemoDayFinale());
     },
+    evaluatePitchResult(pitchId, score = 0) {
+      // QA/test hook — bypasses the modal guard so the finale-gating matrix
+      // (ready/not-ready, first-win/double-win) can be driven deterministically.
+      const res = evaluatePitchResult(gameState, pitchId, score, audio);
+      saveGameState(gameState);
+      return res;
+    },
+    openTransitModal() {
+      // QA/test hook — opens the real transit modal over TRANSIT_DESTINATIONS.
+      dialogueUI.openTransitModal(TRANSIT_DESTINATIONS, gameState);
+      return true;
+    },
     getStartupState() {
       return gameState.startup ? JSON.parse(JSON.stringify(gameState.startup)) : null;
     },
@@ -2039,6 +2058,8 @@ function bootBerkeleyValley() {
           ucSealCursed: gameState.ucSealCursed,
           fourOhBlessed: gameState.fourOhBlessed,
           founderBuff: gameState.founderBuff || null,
+          graduated: Boolean(gameState.graduated),
+          transitTrips: gameState.transitTrips || 0,
         },
         startup: gameState.startup
           ? {

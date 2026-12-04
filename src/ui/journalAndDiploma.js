@@ -11,8 +11,8 @@ import {
   renderOskiPortrait,
 } from '../entities/spriteGen.js';
 import { getActiveQuests, getCompletedQuests } from '../gameplay/quests.js';
+import { majorName, majorShortName } from '../nameAdapters.js';
 import {
-  MAJORS,
   PARTNER_SHOPS,
   PARTNER_SHOP_IDS,
   SKILL_BRANCHES,
@@ -122,10 +122,9 @@ export function renderBerkeleyValleyDiplomaCanvas(gameState = {}, worldMap = nul
   const ctx = canvas.getContext('2d');
 
   const startup = gameState.startup || {};
-  const playerName = String(gameState.playerName || 'Golden Bear').slice(0, 28);
-  const startupName = String(startup.startupName || 'Golden Bear Labs').slice(0, 28);
-  const majorInfo = MAJORS[startup.major] || MAJORS.met;
-  const majorName = majorInfo?.name || 'M.E.T. Hybrid';
+  const playerName = String(gameState.playerName || 'Student').slice(0, 28);
+  const startupName = String(startup.startupName || 'Dejvice Labs').slice(0, 28);
+  const majorNameCs = majorName(startup.major);
   const valuation = Math.floor(Number(startup.valuation) || 500);
   const partnersWon = Array.isArray(startup.partners) ? startup.partners.length : 0;
   const totalPartners = PARTNER_SHOP_IDS.length || 6;
@@ -222,7 +221,7 @@ export function renderBerkeleyValleyDiplomaCanvas(gameState = {}, worldMap = nul
 
   ctx.fillStyle = '#3b1e0e';
   ctx.font = 'italic 20px Georgia, "Times New Roman", serif';
-  ctx.fillText('Official Unofficial Founder & Golden Bear Commencement Diploma', W / 2, 206);
+  ctx.fillText('Founder & Commencement Diploma', W / 2, 206);
 
   // 5. Recipient & Startup Line
   ctx.fillStyle = '#6e4528';
@@ -242,7 +241,7 @@ export function renderBerkeleyValleyDiplomaCanvas(gameState = {}, worldMap = nul
 
   ctx.fillStyle = '#7c431d';
   ctx.font = '700 19px Georgia, "Times New Roman", serif';
-  ctx.fillText(`Founder of "${startupName}"  ·  ${majorName}`, W / 2, 344);
+  ctx.fillText(`Founder of "${startupName}"  ·  ${majorNameCs}`, W / 2, 344);
 
   ctx.fillStyle = '#3b1e0e';
   ctx.font = '400 17px Georgia, "Times New Roman", serif';
@@ -254,7 +253,7 @@ export function renderBerkeleyValleyDiplomaCanvas(gameState = {}, worldMap = nul
 
   // 6. Six Rich Founder & Academic Stats Cards (2 rows of 3 — spacious & legible!)
   const cards = [
-    { label: 'CAL MAJOR TRACK', value: majorName },
+    { label: 'MAJOR TRACK', value: majorNameCs },
     { label: 'FINAL VALUATION', value: `$${valuation.toLocaleString()}` },
     { label: 'SHOP PARTNERS WON', value: `${partnersWon} / ${totalPartners} Shops` },
     { label: 'FINAL GPA', value: `${gpa} / 4.00` },
@@ -431,15 +430,14 @@ export function createJournalAndDiplomaUI(container, worldMap, callbacks = {}) {
     header.className = 'sv-modal-header';
 
     const startup = currentGameState.startup || {};
-    const majorDef = MAJORS[startup.major] || MAJORS.met;
     const gpa = Number(currentGameState.gpa ?? 3.2).toFixed(2);
     const credits = Math.floor(Number(currentGameState.credits) || 0);
     const goal = Number(currentGameState.graduationCredits) || 120;
 
     const titleWrap = document.createElement('div');
     titleWrap.innerHTML = `
-      <h2 class="sv-modal-title">📖 ${escapeHtml(startup.startupName || 'Golden Bear Labs')} · Founder Journal</h2>
-      <div class="sv-modal-sub">${escapeHtml(currentGameState.playerName || 'Golden Bear')} · ${escapeHtml(majorDef.name)} · GPA ${gpa} · ${credits}/${goal} Cr · Day ${currentGameState.day || 1}</div>
+      <h2 class="sv-modal-title">📖 ${escapeHtml(startup.startupName || 'Dejvice Labs')} · Founder Journal</h2>
+      <div class="sv-modal-sub">${escapeHtml(currentGameState.playerName || 'Student')} · ${escapeHtml(majorShortName(startup.major))} · GPA ${gpa} · ${credits}/${goal} Cr · Day ${currentGameState.day || 1}</div>
     `;
 
     const rightControls = document.createElement('div');
@@ -1269,9 +1267,9 @@ export function createJournalAndDiplomaUI(container, worldMap, callbacks = {}) {
       const st = currentGameState.startup || {};
       const gpa = Number(currentGameState.gpa ?? 3.85).toFixed(2);
       const val = Math.floor(Number(st.valuation) || 500).toLocaleString();
-      const sName = st.startupName || 'Golden Bear Labs';
-      const mName = MAJORS[st.major]?.name || 'M.E.T. Hybrid';
-      const text = `I grew "${sName}" (${mName}) to a $${val} valuation & graduated from Berkeley Valley with a ${gpa} GPA! 🐻🎓 Outshined BlitzScale at Greek Theatre Demo Day! #BerkeleyValley #GoBears`;
+      const sName = st.startupName || 'Dejvice Labs';
+      const mName = majorShortName(st.major);
+      const text = `I grew "${sName}" (${mName}) to a $${val} valuation & graduated from Dejvická Valley with a ${gpa} GPA! 🐻🎓 Outshined BlitzScale at Greek Theatre Demo Day! #DejvickáValley #Dejvice`;
       try {
         await navigator.clipboard.writeText(text);
         statusLine.textContent = '📋 Copied Founder share caption to clipboard!';

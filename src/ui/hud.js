@@ -7,6 +7,7 @@ import { ITEM_CATALOG, getTimeOfDayInfo } from '../gameplay/state.js';
 import { getActiveQuests } from '../gameplay/quests.js';
 import { t, onChange, formatDayLabel, formatTagBanner } from '../i18n.js';
 import { HQ_TIER_NAMES } from '../world/studioInterior.js';
+import { majorShortName } from '../nameAdapters.js';
 
 // ============================================================================
 // Crisp 16x16 Pixel-Art Item Icons (cached onto offscreen canvases)
@@ -1427,8 +1428,7 @@ export function createHud(container, callbacks = {}) {
     // Major & Startup Valuation compact strip
     const startup = gameState.startup || null;
     if (startup) {
-      const majorMap = { haas: '💼 HAAS', engineering: '⚙️ EECS', met: '⚡ M.E.T.' };
-      startupMajorEl.textContent = majorMap[startup.major] || '⚡ M.E.T.';
+      startupMajorEl.textContent = majorShortName(startup.major) || 'Hybrid';
       startupValEl.textContent = `${t('hud.valuation')} ${formatCompactMoney(startup.valuation ?? 100)}`;
       startupRowEl.classList.remove('hidden');
     } else {

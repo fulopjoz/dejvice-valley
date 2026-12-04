@@ -6,6 +6,7 @@
 
 import { TILE_TYPES, TILE_SIZE, ZONES } from '../config.js';
 import { getActiveQuests } from '../gameplay/quests.js';
+import { zoneName, locName } from '../nameAdapters.js';
 
 const { GROUND, PATH, WATER } = TILE_TYPES;
 const SCALE = 4; // 200*4 = 800, 140*4 = 560 crisp illustrated cartography canvas
@@ -433,7 +434,7 @@ function buildStaticIllustratedMap(worldMap) {
       ctx.strokeStyle = '#4a2511';
       ctx.lineWidth = 1;
       ctx.stroke();
-    } else if (lm.id === 'sproul_booth') {
+    } else if (lm.id === 'sproul_booth' || lm.id === 'kulatak_booth') {
       ctx.fillStyle = '#003262';
       ctx.fillRect(cx - 5, cy - 3.5, 10, 7);
       ctx.fillStyle = '#fdb515';
@@ -666,12 +667,12 @@ export function createWorldMapUI(container, worldMap, callbacks = {}) {
     if (hoveredLoc) {
       stage.style.cursor = 'pointer';
       const discovered = isDiscovered(curState, hoveredLoc.id);
-      const zoneName = ZONES[hoveredLoc.zone]?.name || hoveredLoc.zone || 'UC Berkeley';
       const cat = CATEGORY_LABELS[hoveredLoc.category] || 'Landmark';
+      const zoneTxt = zoneName(ZONES[hoveredLoc.zone]) || hoveredLoc.zone || '';
       tooltip.innerHTML = `
-        <strong>${escapeHtml(hoveredLoc.name)}</strong>
-        <div style="color:#ffd873;font-size:10.5px;margin-bottom:3px;">${escapeHtml(cat)} · ${escapeHtml(zoneName)} ${discovered ? '✓' : ''}</div>
-        <div>${escapeHtml(hoveredLoc.description || 'Explore this iconic Berkeley spot!')}</div>
+        <strong>${escapeHtml(locName(hoveredLoc) || '???')}</strong>
+        <div style="color:#ffd873;font-size:10.5px;margin-bottom:3px;">${escapeHtml(cat)} · ${escapeHtml(zoneTxt)} ${discovered ? '✓' : ''}</div>
+        <div>${escapeHtml(hoveredLoc.description || '')}</div>
         <div style="margin-top:4px;color:#9ce69c;font-size:10.5px;">🚌 Click to Bear Transit here!</div>
       `;
       tooltip.classList.remove('hidden');

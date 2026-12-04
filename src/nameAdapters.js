@@ -9,6 +9,7 @@
 //   buildings: { id, category, name_cs, name_en, zone, ... }
 //   interiors tiers: { id, unlock, name_cs, name_en, ... }
 import { getLang } from './i18n.js';
+import { MAJORS } from './gameplay/startup.js';
 import contract from '../docs/contract/world-contract.json' with { type: 'json' };
 
 const isEn = () => getLang() === 'en';
@@ -69,4 +70,14 @@ export function tierLabel(tier) {
   const t = Number(tier);
   if (!Number.isFinite(t) || t < 1) return '';
   return isEn() ? `Tier ${t}` : `T${t}`;
+}
+
+export function majorName(major) {
+  const m = MAJORS[major] || MAJORS.hybrid;
+  return getLang() === 'en' ? (m.name_en || m.name) : (m.name_cs || m.name);
+}
+
+export function majorShortName(major) {
+  const m = MAJORS[major] || MAJORS.hybrid;
+  return getLang() === 'en' ? (m.shortName_en || m.shortName) : (m.shortName_cs || m.shortName);
 }

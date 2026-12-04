@@ -61,13 +61,17 @@ function adjustVibe(state, delta) {
 }
 
 // ---------------------------------------------------------------------------
-// 1. THREE SELECTABLE UC BERKELEY FOUNDER MAJORS
+// 1. THREE SELECTABLE DEJVICE FOUNDER MAJORS
 // ---------------------------------------------------------------------------
 export const MAJORS = {
-  haas: {
-    id: 'haas',
-    name: 'Haas Business',
-    shortName: 'Haas',
+  fit: {
+    id: 'fit',
+    name: 'FIT (Computer Science)',
+    name_cs: 'FIT (informatika)',
+    name_en: 'FIT (Computer Science)',
+    shortName: 'FIT',
+    shortName_cs: 'FIT',
+    shortName_en: 'FIT',
     icon: '💼',
     color: '#FDB515',
     perkSummary: '+20% Sproul Sales & Faster Shop Partners',
@@ -78,12 +82,16 @@ export const MAJORS = {
     partnerDailyMult: 1.15,
     instantPartnerPitch: true,
     starterBlueprints: ['riso_zine', 'boba_coaster'],
-    description: 'Master Berkeley pricing, retail storytelling & Haas pitch craft. Earn +20% Bear Bucks on Sproul sales and lock in Local Shop Partners faster!',
+    description: 'FIT — build and ship software from Dejvice. Earn +20% Kredit-Gold on sales and lock in Local Shop Partners faster!',
   },
-  engineering: {
-    id: 'engineering',
-    name: 'Engineering / EECS',
-    shortName: 'EECS',
+  fel: {
+    id: 'fel',
+    name: 'FEL (Electrical Engineering)',
+    name_cs: 'FEL (elektrotechnika)',
+    name_en: 'FEL (Electrical Engineering)',
+    shortName: 'FEL',
+    shortName_cs: 'FEL',
+    shortName_en: 'FEL',
     icon: '⚙️',
     color: '#3B7EA1',
     perkSummary: '+20% Gold/4.0 Quality & Free Tinker Energy',
@@ -94,12 +102,16 @@ export const MAJORS = {
     partnerDailyMult: 1.0,
     instantPartnerPitch: false,
     starterBlueprints: ['solar_lamp', 'bearmap_app'],
-    description: 'Build precision 3D-printed hardware & apps from Jacobs to Soda Hall. Tinkering costs zero Energy and rolls +20% higher Gold & 4.0 Quality prototypes!',
+    description: 'FEL — build precision 3D-printed hardware & apps from FEL. Tinkering costs zero Energy and rolls +20% higher Quality prototypes!',
   },
-  met: {
-    id: 'met',
-    name: 'M.E.T. Hybrid',
-    shortName: 'M.E.T.',
+  hybrid: {
+    id: 'hybrid',
+    name: 'Hybrid FIT+FEL',
+    name_cs: 'Hybridní FIT+FEL',
+    name_en: 'Hybrid FIT+FEL',
+    shortName: 'Hybrid',
+    shortName_cs: 'Hybrid',
+    shortName_en: 'Hybrid',
     icon: '⚡',
     color: '#9b6ad6',
     perkSummary: '+10% Sales, +10% 4.0 Quality & Balanced Perks',
@@ -110,7 +122,7 @@ export const MAJORS = {
     partnerDailyMult: 1.08,
     instantPartnerPitch: false,
     starterBlueprints: ['boba_coaster', 'bearmap_app'],
-    description: 'UC Berkeley\'s famed Management, Entrepreneurship & Technology dual track — blending Haas pitch power with Engineering 3D-printer brilliance!',
+    description: 'Dejvice\'s famed FIT+FEL dual track — blending FIT pitch power with FEL 3D-printer brilliance!',
   },
 };
 
@@ -318,8 +330,8 @@ export const REFINERY_STATIONS = {
   printer: {
     kind: 'printer',
     stationId: 'station_3d_printer',
-    name: 'Jacobs 3D Printer & Laser',
-    shortName: 'Jacobs 3D Printer',
+    name: 'FEL 3D Printer & Laser',
+    shortName: 'FEL 3D Printer',
     outputStage: 'polished',
     outputLabel: 'Polished Hardware',
     badge: '3D Polished',
@@ -330,8 +342,8 @@ export const REFINERY_STATIONS = {
   packaging: {
     kind: 'packaging',
     stationId: 'station_packaging',
-    name: 'Haas Design & Packaging Desk',
-    shortName: 'Haas Packaging Desk',
+    name: 'FIT Design & Packaging Desk',
+    shortName: 'FIT Packaging Desk',
     outputStage: 'boxed',
     outputLabel: 'Boxed Launch Edition',
     badge: 'Launch Box',
@@ -352,7 +364,7 @@ export const REFINEMENT_TIERS = {
 // ---------------------------------------------------------------------------
 export const SKILL_BRANCHES = [
   { id: 'cad', name: 'CAD & 3D Printing', icon: '🖨️', color: '#3B7EA1' },
-  { id: 'haas', name: 'Haas Pitch & Deals', icon: '💼', color: '#FDB515' },
+  { id: 'fit', name: 'FIT Pitch & Deals', icon: '💼', color: '#FDB515' },
   { id: 'office', name: 'Scaling & Office', icon: '🏢', color: '#5a9a6e' },
 ];
 
@@ -397,7 +409,7 @@ export const SKILL_TREE = {
   // Branch 2: Haas Pitch & Deals
   pitch_charm: {
     id: 'pitch_charm',
-    branch: 'haas',
+    branch: 'fit',
     tier: 1,
     name: 'Storytelling Edge',
     icon: '🎤',
@@ -408,7 +420,7 @@ export const SKILL_TREE = {
   },
   angel_pitch: {
     id: 'angel_pitch',
-    branch: 'haas',
+    branch: 'fit',
     tier: 2,
     name: 'SkyDeck Pitch Deck',
     icon: '📊',
@@ -419,7 +431,7 @@ export const SKILL_TREE = {
   },
   retail_empire: {
     id: 'retail_empire',
-    branch: 'haas',
+    branch: 'fit',
     tier: 3,
     name: 'Berkeley Retail Empire',
     icon: '🏪',
@@ -976,12 +988,12 @@ function xpThresholdForLevel(level) {
   return 100 + (lv - 1) * 45;
 }
 
-export function createStartupState(major = 'met', startupName = 'Golden Bear Labs') {
-  const majorKey = MAJORS[major] ? major : 'met';
+export function createStartupState(major = 'hybrid', startupName = 'Dejvice Labs') {
+  const majorKey = MAJORS[major] ? major : 'hybrid';
   const majorDef = MAJORS[majorKey];
   const cleanName = (typeof startupName === 'string' && startupName.trim())
     ? startupName.trim().slice(0, 28)
-    : 'Golden Bear Labs';
+    : 'Dejvice Labs';
 
   return {
     major: majorKey,
@@ -1069,7 +1081,7 @@ function normalizeRefinerSlot(r, fallbackStage) {
   };
 }
 
-export function normalizeStartupState(existing, fallbackMajor = 'met', fallbackName = 'Golden Bear Labs') {
+export function normalizeStartupState(existing, fallbackMajor = 'hybrid', fallbackName = 'Dejvice Labs') {
   const base = createStartupState(existing?.major || fallbackMajor, existing?.startupName || fallbackName);
   if (!existing || typeof existing !== 'object') return base;
 
@@ -1158,7 +1170,7 @@ export function normalizeStartupState(existing, fallbackMajor = 'met', fallbackN
 function ensureStartup(state) {
   if (!state) return null;
   if (!state.startup) {
-    state.startup = createStartupState(state.major || 'met', state.startupName || 'Golden Bear Labs');
+    state.startup = createStartupState(state.major || 'hybrid', state.startupName || 'Dejvice Labs');
   }
   if (!Array.isArray(state.startup.skills)) state.startup.skills = [];
   if (!Array.isArray(state.startup.trophies)) state.startup.trophies = [];
@@ -1498,7 +1510,7 @@ export function estimateProductValue(state, productOrBlueprintId, quality = null
   const basePrice = bp ? bp.basePrice : 26;
   const starMult = QUALITY_TIERS[q]?.mult || 1.0;
   const refineMult = REFINEMENT_TIERS[ref]?.mult || 1.0;
-  const majorDef = MAJORS[state?.startup?.major] || MAJORS.met;
+  const majorDef = MAJORS[state?.startup?.major] || MAJORS.hybrid;
   const majorMult = majorDef.saleMult || 1.0;
   const partnerCount = state?.startup?.partners?.length || 0;
   const partnerMult = 1 + partnerCount * 0.05;
@@ -1509,7 +1521,7 @@ export function estimateProductValue(state, productOrBlueprintId, quality = null
 export const computeProductPrice = estimateProductValue;
 
 function rollQualityStars(state, currentQuality = 1) {
-  const majorDef = MAJORS[state?.startup?.major] || MAJORS.met;
+  const majorDef = MAJORS[state?.startup?.major] || MAJORS.hybrid;
   let founderBonus = 0;
   if (state?.founderBuff && (!state.founderBuff.expiresAt || state.founderBuff.expiresAt > Date.now())) {
     founderBonus = Number(state.founderBuff.qualityBonus) || 0;
@@ -1604,7 +1616,7 @@ export function tinkerWorkbenchSlot(state, slotIdx, audio = null) {
     return { ok: false, reason: 'Already tinkered today! Sleep at your Dorm bed to continue tomorrow.' };
   }
 
-  const majorDef = MAJORS[st.major] || MAJORS.met;
+  const majorDef = MAJORS[st.major] || MAJORS.hybrid;
   const rawCost = state.mode === 'free' ? 0 : majorDef.tinkerEnergyCost;
   const energyCost = Math.round(rawCost * getEnergyDrainMultiplier(state));
   if (energyCost > 0 && (state.energy || 0) < energyCost) {
@@ -1966,7 +1978,7 @@ export function unlockShopPartner(state, shopId, audio = null) {
     return { unlocked: false, alreadyPartner: true, partner };
   }
 
-  const majorDef = MAJORS[st.major] || MAJORS.met;
+  const majorDef = MAJORS[st.major] || MAJORS.hybrid;
   const hasTraction =
     majorDef.instantPartnerPitch ||
     hasSkill(state, 'pitch_charm') ||
@@ -2014,7 +2026,7 @@ export function advanceStartupMorning(state) {
   const st = ensureStartup(state);
   if (!st) return null;
 
-  const majorDef = MAJORS[st.major] || MAJORS.met;
+  const majorDef = MAJORS[st.major] || MAJORS.hybrid;
   const unlockedCount = getUnlockedBenchCount(state);
 
   // 1. Reset daily tinker flags & run Maya's Solar Auto-Builder Bot (unlocked at Milestone 3 or Jacobs Lease!)
@@ -2224,7 +2236,7 @@ export function getStoryBeat(id, state = null) {
   if (!raw) return null;
   const playerName = state?.playerName || 'Golden Bear';
   const startupName = state?.startup?.startupName || 'Golden Bear Labs';
-  const majorName = MAJORS[state?.startup?.major]?.name || 'M.E.T. Hybrid';
+  const majorName = MAJORS[state?.startup?.major]?.name_cs || MAJORS.hybrid.name_cs;
 
   const interpolate = (str) =>
     String(str || '')

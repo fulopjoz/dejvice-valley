@@ -73,9 +73,9 @@ const FALLBACK_PRESETS = [
 ];
 
 const MAJOR_OPTIONS = [
-  { id: 'haas', icon: '💼' },
-  { id: 'engineering', icon: '⚙️' },
-  { id: 'met', icon: '⚡' },
+  { id: 'fit', icon: '💼' },
+  { id: 'fel', icon: '⚙️' },
+  { id: 'hybrid', icon: '⚡' },
 ];
 
 export function createTitleScreen(container, callbacks = {}) {
@@ -85,7 +85,7 @@ export function createTitleScreen(container, callbacks = {}) {
     : FALLBACK_PRESETS;
 
   let selectedPresetIdx = 0;
-  let selectedMajor = 'met';
+  let selectedMajor = 'hybrid';
   let visible = true;
 
   const overlay = document.createElement('div');
@@ -154,7 +154,7 @@ export function createTitleScreen(container, callbacks = {}) {
   nameInput.type = 'text';
   nameInput.className = 'sv-text-input';
   nameInput.maxLength = 24;
-  nameInput.value = 'Golden Bear';
+  nameInput.value = 'Student';
   nameInput.placeholder = 'Oski Fan';
   nameInput.autocomplete = 'off';
   nameRow.appendChild(nameLabel);
@@ -172,8 +172,8 @@ export function createTitleScreen(container, callbacks = {}) {
   startupInput.type = 'text';
   startupInput.className = 'sv-text-input';
   startupInput.maxLength = 26;
-  startupInput.value = 'Golden Bear Labs';
-  startupInput.placeholder = 'Golden Bear Labs';
+  startupInput.value = 'Dejvice Labs';
+  startupInput.placeholder = 'Dejvice Labs';
   startupInput.autocomplete = 'off';
   startupRow.appendChild(startupLabel);
   startupRow.appendChild(startupInput);
@@ -349,8 +349,8 @@ export function createTitleScreen(container, callbacks = {}) {
   function getSelectedProfile() {
     const rawName = (nameInput.value || '').trim();
     const rawStartup = (startupInput.value || '').trim();
-    const studentName = rawName ? rawName.slice(0, 24) : 'Golden Bear';
-    const startupName = rawStartup ? rawStartup.slice(0, 26) : 'Golden Bear Labs';
+    const studentName = rawName ? rawName.slice(0, 24) : 'Student';
+    const startupName = rawStartup ? rawStartup.slice(0, 26) : 'Dejvice Labs';
     const preset = presets[selectedPresetIdx] || presets[0];
     return {
       name: studentName,

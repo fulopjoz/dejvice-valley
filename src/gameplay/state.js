@@ -582,9 +582,9 @@ export function createGameState(options = {}) {
   const mode = options.mode === 'free' ? 'free' : 'story';
   const playerName = (typeof options.playerName === 'string' && options.playerName.trim())
     ? options.playerName.trim().slice(0, 24)
-    : 'Golden Bear';
-  const major = options.major || 'met';
-  const startupName = options.startupName || 'Golden Bear Labs';
+    : 'Student';
+  const major = options.major || 'hybrid';
+  const startupName = options.startupName || 'Dejvice Labs';
 
   const hotbar = Array(9).fill(null);
   hotbar[0] = { itemId: 'cal_notebook', qty: 1 };
@@ -740,8 +740,8 @@ export function loadGameState() {
       mode: parsed.mode,
       playerName: parsed.playerName,
       avatarPreset: parsed.avatarPreset,
-      major: parsed.startup?.major || parsed.major || 'met',
-      startupName: parsed.startup?.startupName || parsed.startupName || 'Golden Bear Labs',
+      major: parsed.startup?.major || parsed.major || 'hybrid',
+      startupName: parsed.startup?.startupName || parsed.startupName || 'Dejvice Labs',
     });
 
     const merged = {
@@ -749,8 +749,8 @@ export function loadGameState() {
       ...parsed,
       startup: normalizeStartupState(
         parsed.startup,
-        parsed.major || 'met',
-        parsed.startupName || 'Golden Bear Labs'
+        parsed.major || 'hybrid',
+        parsed.startupName || 'Dejvice Labs'
       ),
       founderBuff: (parsed.founderBuff && (!parsed.founderBuff.expiresAt || parsed.founderBuff.expiresAt > Date.now()))
         ? { ...parsed.founderBuff }

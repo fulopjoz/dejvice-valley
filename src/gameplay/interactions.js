@@ -16,9 +16,9 @@ import {
   getTimeOfDayInfo,
 } from './state.js';
 import { checkQuestProgress } from './quests.js';
-import { formatDayLabel, L } from '../i18n.js';
+import { formatDayLabel, L, t } from '../i18n.js';
 import { npcName as localNpcName } from '../entities/roster.js';
-import { tierName, locName } from '../nameAdapters.js';
+import { tierName, locName, locShortName, zoneName } from '../nameAdapters.js';
 import {
   PARTNER_SHOPS,
   unlockShopPartner,
@@ -715,17 +715,54 @@ export function handleWorldInteraction(target, gameState, player, audio) {
   const visits = gameState.visitCounts?.[id] || 1;
   const timeInfo = getTimeOfDayInfo(gameState);
 
-  // 0A. YOUR SPROUL PLAZA POP-UP LAUNCH BOOTH
-  if (id === 'sproul_booth') {
+  // 0A. DEJVICE CONTRACT DISPATCH — the slice's one live branch.
+  // Read the landmark/building's contract kind/category, never hardcoded ids.
+  const data = (target && typeof target === 'object') ? (target.data ?? target) : null;
+  const contractKind = data?.kind || data?.interaction?.kind;
+  const contractCategory = data?.category;
+  if (
+    contractKind === 'booth' ||
+    contractKind === 'transit' ||
+    contractKind === 'plaza' ||
+    contractKind === 'club' ||
+    contractKind === 'props' ||
+    contractKind === 'park_marker' ||
+    contractCategory === 'transit' ||
+    contractCategory === 'dorm'
+  ) {
     audio?.playClick?.();
     const questResult = checkQuestProgress(gameState, 'visit', { id });
     finalizeQuestFeedback(questResult, audio);
     saveGameState(gameState);
+    if (contractKind === 'booth') {
+      return {
+        type: 'booth',
+        id,
+        title: `${gameState.startup?.startupName || 'Startup'} — ${locShortName(data) || 'Booth'}`,
+        boothTier: gameState.startup?.boothTier || 1,
+        discovered: firstVisit,
+        questResult,
+      };
+    }
+    if (contractCategory === 'dorm') {
+      return { type: 'enter_studio', id, discovered: firstVisit, questResult };
+    }
+    if (contractKind === 'transit' || contractCategory === 'transit') {
+      return {
+        type: 'transit_station',
+        id,
+        title: locName(data),
+        discovered: firstVisit,
+        questResult,
+      };
+    }
     return {
-      type: 'sproul_booth',
-      id: 'sproul_booth',
-      title: `${gameState.startup?.startupName || 'Your'} Sproul Launch Booth`,
-      boothTier: gameState.startup?.boothTier || 1,
+      type: 'event',
+      id,
+      title: locName(data),
+      subtitle: firstVisit ? t('interactions.plaza.new') : t('interactions.plaza.again'),
+      icon: 'landmark',
+      body: t('interactions.plaza.body'),
       discovered: firstVisit,
       questResult,
     };
@@ -837,20 +874,6 @@ export function handleWorldInteraction(target, gameState, player, audio) {
       title: 'Downtown Berkeley BART & AC Transit',
       subtitle: '2160 Shattuck Ave · Free Rides with Your Cal 1 Card!',
       destinations: TRANSIT_DESTINATIONS,
-      discovered: firstVisit,
-      questResult,
-    };
-  }
-
-  // 3A. DEJVICE DORM DOOR — enter the Studio HQ straight away (no modal, no sleep prompt)
-  if (id === 'sincoolka_club') {
-    audio?.playClick?.();
-    const questResult = checkQuestProgress(gameState, 'visit', { id });
-    finalizeQuestFeedback(questResult, audio);
-    saveGameState(gameState);
-    return {
-      type: 'enter_studio',
-      id,
       discovered: firstVisit,
       questResult,
     };
@@ -1575,7 +1598,7 @@ export function handleWorldInteraction(target, gameState, player, audio) {
   }
 
   // Graceful fallback for any other custom landmark/prop
-  const fallbackName = locName(target?.data) || target?.name || id.replace(/_/g, ' ');
+  const fallbackName = locName(target?.data ?? target) || id.replace(/_/g, ' ');
   addVibe(gameState, 10);
   audio?.playPickup?.();
   const questResult = checkQuestProgress(gameState, 'visit', { id });

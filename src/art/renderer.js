@@ -490,9 +490,10 @@ export function createRenderer(canvas, worldMap) {
     for (let i = 0; i < sortedStaticProps.length; i++) {
       const item = sortedStaticProps[i];
       // Dynamically reflect Sproul Launch Booth upgrade Tier 1 -> Tier 2 -> Tier 3 in real time!
-      const sp = item.id === 'sproul_booth' ? floraBank.getProp('sproul_booth', boothTierIdx).sprite : item.sprite;
-      const drawX = item.id === 'sproul_booth' ? Math.round(item.x - sp.anchorX) : item.drawX;
-      const drawY = item.id === 'sproul_booth' ? Math.round(item.y + 2 - sp.anchorY) : item.drawY;
+      const isBooth = item.id === 'sproul_booth' || item.id === 'kulatak_booth';
+      const sp = isBooth ? floraBank.getProp('kulatak_booth', boothTierIdx).sprite : item.sprite;
+      const drawX = isBooth ? Math.round(item.x - sp.anchorX) : item.drawX;
+      const drawY = isBooth ? Math.round(item.y + 2 - sp.anchorY) : item.drawY;
 
       if (drawX + sp.w < viewLeft - 24 || drawX > viewRight + 24 ||
           drawY + sp.h < viewTop - 24 || drawY > viewBottom + 64) continue;

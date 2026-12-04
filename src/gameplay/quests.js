@@ -5,20 +5,18 @@
 
 import { addBucks, addCredits, addGpa } from './state.js';
 import { evaluateMilestones } from './startup.js';
+import { t } from '../i18n.js';
 
 export const QUEST_DEFINITIONS = [
   {
     id: 'through_sather_gate',
     milestoneId: 'm1_proof',
-    title: 'First Day in Dejvice',
-    shortHint: 'Wake at the dorm → step onto the plaza → see a metro student',
-    description: 'Your freshman week begins: open your eyes in Dejvická kolej, step out onto the Kulaťák plaza, and say hi to a student waiting outside the Dejvická metro.',
+    tKey: 'quest.firstDay',
     icon: 'landmark',
     rewards: { credits: 10, bucks: 15, gpa: 0.06 },
     steps: [
-      { key: 'wake_in_dorm', label: 'Wake in your dorm room', targetId: 'sincoolka_club' },
-      { key: 'step_onto_plaza', label: 'Step out onto the Kulaťák plaza', targetId: 'kulatak_plaza' },
-      { key: 'see_metro_student', label: 'Say hi to a student by the Dejvická metro', targetId: 'metro_dejvicka' },
+      { key: 'exit_dorm', label: 'Vyjdi z koleje / Exit the dorm', targetId: 'sincoolka_club' },
+      { key: 'talk_campus', label: 'Promluv si s někým na kampusu / Talk to someone on campus', targetId: 'kulatak_plaza' },
     ],
   },
   {
@@ -197,9 +195,10 @@ export function initQuests(gameState) {
 
 function hydrateQuest(def, qState) {
   const stepMap = qState?.steps || {};
+  const pick = (key, fallback) => (def.tKey ? t(`${def.tKey}.${key}`) : fallback);
   const steps = def.steps.map((s) => ({
     key: s.key,
-    label: s.label,
+    label: pick(`step.${s.key}`, s.label),
     targetId: s.targetId,
     done: Boolean(stepMap[s.key]),
   }));
@@ -209,9 +208,9 @@ function hydrateQuest(def, qState) {
   return {
     id: def.id,
     milestoneId: def.milestoneId || null,
-    title: def.title,
-    shortHint: def.shortHint,
-    description: def.description,
+    title: def.tKey ? t(`${def.tKey}.title`) : def.title,
+    shortHint: def.tKey ? t(`${def.tKey}.shortHint`) : def.shortHint,
+    description: def.tKey ? t(`${def.tKey}.description`) : def.description,
     icon: def.icon,
     rewards: { ...def.rewards },
     completed: Boolean(qState?.completed),
@@ -342,19 +341,15 @@ export function checkQuestProgress(gameState, eventType, payload = {}) {
   const id = payload?.id || payload?.landmarkId || payload?.locationId || payload?.shopId || '';
   const itemId = payload?.itemId || payload?.item?.id || '';
 
-  // 1. First Day in Dejvice (wake in dorm → step onto plaza → see metro student)
-  if ((ev === 'visit' || ev === 'interact' || ev === 'discover') && id === 'sincoolka_club') {
-    markStep(gameState, 'through_sather_gate', 'wake_in_dorm', out);
-  }
-  if ((ev === 'visit' || ev === 'interact' || ev === 'discover') && id === 'kulatak_plaza') {
-    markStep(gameState, 'through_sather_gate', 'step_onto_plaza', out);
+  // 1. First Day in Dejvice (exit the dorm → talk to a campus student)
+  if (ev === 'exit_dorm') {
+    markStep(gameState, 'through_sather_gate', 'exit_dorm', out);
   }
   if (ev === 'talk_npc') {
     const npc = payload?.npc || payload || {};
-    const loc = String(npc.location || payload?.location || '').toLowerCase();
-    const zone = String(npc.zone || payload?.zone || '').toLowerCase();
-    if (loc.includes('metro_dejvicka') || zone.includes('metro')) {
-      markStep(gameState, 'through_sather_gate', 'see_metro_student', out);
+    const npcId = String(npc.id || npc.npcId || payload?.npcId || '');
+    if (npcId.startsWith('npc_slice_')) {
+      markStep(gameState, 'through_sather_gate', 'talk_campus', out);
     }
   }
 

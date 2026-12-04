@@ -102,9 +102,9 @@ function bootBerkeleyValley() {
 
   let gameState = createGameState({
     mode: 'story',
-    playerName: 'Golden Bear',
-    major: 'met',
-    startupName: 'Golden Bear Labs',
+    playerName: 'Student',
+    major: 'hybrid',
+    startupName: 'Dejvice Labs',
   });
   gameState.activeScene = 'overworld';
   initQuests(gameState);
@@ -284,6 +284,11 @@ function bootBerkeleyValley() {
         currentZoneId = zone.id;
         hud.showZoneBanner(zoneName(zone), zoneSubtitle(zone));
       }
+
+      // C2 — mark the starter quest's exit_dorm step on studio exit
+      const qRes = checkQuestProgress(gameState, 'exit_dorm');
+      surfaceQuestFeedback(qRes);
+      saveGameState(gameState);
     }, immediate);
     return true;
   }
@@ -667,7 +672,9 @@ function bootBerkeleyValley() {
 
   const sproulBoothCallbacks = {
     onSellProduct(productIdx) {
-      const boothLoc = worldMap.getLocationById('sproul_booth');
+      const boothLoc = (worldMap.landmarks || []).find(
+        (l) => (l.kind || l.interaction?.kind) === 'booth'
+      );
       const bx = boothLoc ? (boothLoc.tx + boothLoc.w * 0.5) * TILE_SIZE : player.x;
       const by = boothLoc ? (boothLoc.ty + boothLoc.h * 0.5) * TILE_SIZE : player.y;
 
@@ -679,7 +686,7 @@ function bootBerkeleyValley() {
         npcSystem.triggerSproulBoothBuzz?.(bx, by, res.product?.shortName || 'prototype');
         camera.shake(2.0, 0.22);
         hud.showToast(res.toast, '💰');
-        spawnFloatingWorldText(bx, by - 18, `+$${res.price} SPROUL SALE!`, '#ffd954');
+        spawnFloatingWorldText(bx, by - 18, `+$${res.price} SOLD!`, '#ffd954');
 
         if (Array.isArray(res.newlySignedPartners)) {
           for (const p of res.newlySignedPartners) {
@@ -871,7 +878,7 @@ function bootBerkeleyValley() {
       case 'refiner':
         dialogueUI.openRefinerModal(res.stationKind || 'printer', gameState, refinerCallbacks);
         break;
-      case 'sproul_booth':
+      case 'booth':
         dialogueUI.openSproulBoothModal(gameState, sproulBoothCallbacks);
         break;
       case 'minigame':
@@ -923,6 +930,9 @@ function bootBerkeleyValley() {
         if (res.sweepResult?.ok) {
           spawnFloatingWorldText(player.x, player.y - 22, `SWEEP +${res.sweepResult.harvestedCount}!`, '#fdb515');
         }
+        break;
+      case 'transit_station':
+        hud.showToast(`🚇 ${res.title || ''} · ${t('interactions.transit.toast')}`, '🚇');
         break;
       case 'event':
       default: {
@@ -1105,7 +1115,7 @@ function bootBerkeleyValley() {
         gameState.talkedNpcs.push(nearNpc.id);
       }
       addFriendship(gameState, nearNpc.id, 20);
-      const nearSproul = currentZoneId === 'sproul' || String(nearNpc.zone || '').toLowerCase().includes('sproul');
+      const nearSproul = String(nearNpc.zone || '').toLowerCase().includes('booth') || (worldMap.landmarks || []).some((l) => (l.kind || l.interaction?.kind) === 'booth' && String(l.zone).toLowerCase() === String(nearNpc.zone || '').toLowerCase());
       const qRes = checkQuestProgress(gameState, 'talk_npc', { npc: nearNpc, zone: nearNpc.zone, nearSproul });
       surfaceQuestFeedback(qRes);
       surfaceMilestoneFeedback(evaluateMilestones(gameState, audio));
@@ -1338,7 +1348,7 @@ function bootBerkeleyValley() {
         addVibe(gameState, 20);
         if (res.npc?.id) addFriendship(gameState, res.npc.id, res.friendshipDelta || 60);
         gameState.tagWins = (gameState.tagWins || 0) + 1;
-        hud.showToast(`🏆 Tagged ${npcName(res.npc) || t('hud.tag.student')}! +$${res.rewardBucks || 15} ${t('hud.currency')} & +Friendship!`, '🏆');
+        hud.showToast(`🏆 Tagged ${npcName(res.npc) || t('hud.tag.student')}! +$${res.rewardBucks || 15} ${t('hud.bucks')} & +Friendship!`, '🏆');
         spawnFloatingWorldText(player.x, player.y - 24, `+$${res.rewardBucks || 15} TAG WIN!`, '#ffd954');
       } else {
         hud.showToast(`🏃 ${npcName(res.npc) || t('hud.tag.student')} escaped! +Friendship for playing!`, '🏃');
@@ -1352,8 +1362,8 @@ function bootBerkeleyValley() {
     studentName,
     appearance,
     presetIndex = 0,
-    major = 'met',
-    startupName = 'Golden Bear Labs',
+    major = 'hybrid',
+    startupName = 'Dejvice Labs',
     loadedState = null,
     opts = {}
   ) {
@@ -1363,10 +1373,10 @@ function bootBerkeleyValley() {
     } else {
       gameState = createGameState({
         mode: mode === 'free' ? 'free' : 'story',
-        playerName: studentName || 'Golden Bear',
+        playerName: studentName || 'Student',
         avatarPreset: presetIndex,
-        major: MAJORS[major] ? major : 'met',
-        startupName: startupName || 'Golden Bear Labs',
+        major: MAJORS[major] ? major : 'hybrid',
+        startupName: startupName || 'Dejvice Labs',
       });
     }
     gameState.activeScene = 'overworld';
@@ -1441,7 +1451,7 @@ function bootBerkeleyValley() {
         );
         hud.showToast(`Welcome back, ${saved.playerName}!`, '🐻');
       } else {
-        startSession('story', 'Golden Bear', null, 0, 'met', 'Golden Bear Labs', null, { showIntro: false });
+        startSession('story', 'Student', null, 0, 'hybrid', 'Dejvice Labs', null, { showIntro: false });
       }
     },
   });
@@ -1625,7 +1635,8 @@ function bootBerkeleyValley() {
           nearLandmark &&
           nearLandmark.kind === 'landmark' &&
           nearLandmark.id !== 'uc_seal' &&
-          nearLandmark.id !== 'sproul_booth' &&
+          (nearLandmark.data?.kind || nearLandmark.data?.interaction?.kind) !== 'booth' &&
+          (nearLandmark.data?.category) !== 'dorm' &&
           nearLandmark.id !== 'skydeck_hq'
         ) {
           const isNew = discoverLandmark(gameState, nearLandmark.id);
@@ -1633,7 +1644,7 @@ function bootBerkeleyValley() {
             const qRes = checkQuestProgress(gameState, 'discover', { id: nearLandmark.id });
             surfaceQuestFeedback(qRes);
             surfaceMilestoneFeedback(evaluateMilestones(gameState, audio));
-            hud.showToast(`Discovered ${nearLandmark.data.name}!`, '🗺️');
+            hud.showToast(`Discovered ${locName(nearLandmark.data) || '???'}!`, '🗺️');
             saveGameState(gameState);
           }
         }
@@ -1739,7 +1750,7 @@ function bootBerkeleyValley() {
   // 5. DETERMINISTIC QA & DEBUG HOOK (`window.__DEJVICE_VALLEY__`)
   // ---------------------------------------------------------------------------
   window.__DEJVICE_VALLEY__ = {
-    startGame(mode = 'story', studentName = 'Golden Bear', major = 'met', startupName = 'Golden Bear Labs', opts = {}) {
+    startGame(mode = 'story', studentName = 'Student', major = 'hybrid', startupName = 'Dejvice Labs', opts = {}) {
       startSession(mode, studentName, null, 0, major, startupName, null, { showIntro: Boolean(opts?.showIntro) });
       return true;
     },
@@ -1755,7 +1766,7 @@ function bootBerkeleyValley() {
     setHqTier(tier) {
       const clamped = Math.max(1, Math.min(3, Math.floor(Number(tier) || 1)));
       if (!gameState.startup) {
-        gameState.startup = createStartupState('met', 'Golden Bear Labs');
+        gameState.startup = createStartupState('hybrid', 'Dejvice Labs');
       }
       gameState.startup.hqTier = clamped;
       if (clamped >= 2) {

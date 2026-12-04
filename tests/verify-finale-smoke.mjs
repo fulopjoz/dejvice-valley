@@ -157,6 +157,7 @@ try {
     check(`${lang}: Q3 (transit_hops) completes in-chain`, chain.completed >= 1, `active=${chain.active} completed=${chain.completed}`);
     const boarStepDone = /visit_sarka|Dojdi|přestupy|Přestupy/i.test(chain.text);
     check(`${lang}: Q3 (transit_hops) card visible with step progress`, /Přestupy|Transfers/i.test(chain.text), chain.text.match(/(Přestupy|Transfers)[^\n]*/)?.[0]);
+    check(`${lang}: Q6 (sarka_boars) completes via boar interact + zone hook`, chain.completedTitles?.some((t) => /Za kanci|Boar/i.test(t)) ?? false, JSON.stringify(chain.completedTitles));
     await page.evaluate(() => __DEJVICE_VALLEY__.closeModals?.());
     console.log(`pre-ciirc state: revenue=${st.totalRevenue} valuation=${st.valuation} unitsSold=${st.unitsSold} credits=${st.credits} partners=${st.partners.length} milestones=${JSON.stringify(st.milestones)}`);
 

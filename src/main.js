@@ -806,6 +806,24 @@ function bootBerkeleyValley() {
     }
   }
 
+  function detectZoneChange(tx, ty) {
+    const zone = worldMap.getZoneAt(tx, ty);
+    if (!zone || zone.id === currentZoneId) return;
+    currentZoneId = zone.id;
+    showBanner('zone');
+    // Zone-arrival hook: first arrival at sarka_edge discovers divoka_sarka (bible §4.5)
+    if (zone.id === 'sarka_edge') {
+      const isNewSarka = discoverLandmark(gameState, 'divoka_sarka');
+      if (isNewSarka) {
+        const sRes = checkQuestProgress(gameState, 'visit', { id: 'divoka_sarka' });
+        surfaceQuestFeedback(sRes);
+        surfaceMilestoneFeedback(evaluateMilestones(gameState, audio));
+        hud.showToast(t('wildlife.boar.spotted'), '🐗');
+        saveGameState(gameState);
+      }
+    }
+  }
+
   function teleportTo(targetIdOrTx, ty) {
     if (activeScene === 'studio') {
       exitStudio({ immediate: true });
@@ -826,10 +844,10 @@ function bootBerkeleyValley() {
     player.setPosition(safe.x, safe.y);
     camera.snapTo(player.x, player.y);
 
-    // NB: do NOT set currentZoneId here — the update loop's zone detection
-    // drives the banner + the sarka_edge zone-arrival hook (the hook must fire
-    // on a teleport too). The loc/zone banner still shows via the update loop.
     if (typeof targetIdOrTx === 'string') showBanner('loc', targetIdOrTx);
+    // Fire the zone-arrival hook synchronously on arrival (the hook must fire
+    // on teleport too, regardless of whether the frame loop has run).
+    detectZoneChange(safe.x, safe.y);
     return true;
   }
 
@@ -1627,22 +1645,7 @@ function bootBerkeleyValley() {
           exitStudio();
         }
       } else {
-        const zone = worldMap.getZoneAt(player.tx, player.ty);
-        if (zone && zone.id !== currentZoneId) {
-          currentZoneId = zone.id;
-          showBanner('zone');
-          // Zone-arrival hook: first arrival at sarka_edge discovers divoka_sarka (bible §4.5)
-          if (zone.id === 'sarka_edge') {
-            const isNewSarka = discoverLandmark(gameState, 'divoka_sarka');
-            if (isNewSarka) {
-              const sRes = checkQuestProgress(gameState, 'visit', { id: 'divoka_sarka' });
-              surfaceQuestFeedback(sRes);
-              surfaceMilestoneFeedback(evaluateMilestones(gameState, audio));
-              hud.showToast(t('wildlife.boar.spotted'), '🐗');
-              saveGameState(gameState);
-            }
-          }
-        }
+        detectZoneChange(player.tx, player.ty);
 
         const nearLandmark = worldMap.getInteractableNear(player.x, player.y, player.dir, 26);
         if (

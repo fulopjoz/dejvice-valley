@@ -204,7 +204,7 @@ export default {
   'wildlife.boar.highfive': 'You high-fived Borek. Šárka likes you now.',
   'wildlife.boar.chatter.0': 'Borek grunted in agreement.',
   'wildlife.boar.chatter.1': 'Grass on his snout, not a care in the world.',
-  'interactions.partner.body': 'A lively café, slightly noisy — people are talking about you here.',
+  'interactions.partner.body': 'A lively café — people are talking about you here, and your products sit on the counter next to the Kofola.',
   'interactions.fs.title': 'FS 8:00 AM Lecture',
   'interactions.fs.subtitle': 'Fighting sleep — the fourth row at the back',
   'interactions.fs.body': 'It is 8:00. The lights in the FS lecture hall buzz and the professor keeps drawing on the board. My eyelids weigh ten kilograms, and Greta in the back row keeps snapping awake.\n\nWhat do you do?',

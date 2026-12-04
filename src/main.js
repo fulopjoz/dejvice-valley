@@ -751,7 +751,7 @@ function bootBerkeleyValley() {
 
         if (Array.isArray(res.newlySignedPartners)) {
           for (const p of res.newlySignedPartners) {
-            hud.showToast(t('session.partner-signed').replace('{name}', p.name).replace('{revenue}', p.dailyRevenue), '🤝');
+            hud.showToast(t('session.partner-signed').replace('{name}', t(p.name)).replace('{revenue}', formatKoruny(p.dailyRevenue)), '🤝');
           }
         }
         surfaceMilestoneFeedback(res.milestoneRes);

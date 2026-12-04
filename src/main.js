@@ -1888,7 +1888,7 @@ function bootBerkeleyValley() {
     },
     openNpcDialogue(npcId) {
       if (activeScene === 'studio') exitStudio({ immediate: true });
-      const list = npcSystem.npcs || [];
+      const list = npcSystem.getAllNpcs ? npcSystem.getAllNpcs() : (npcSystem.npcs || []);
       const target = (npcId ? list.find((n) => n.id === npcId) : list[0]) || list[0];
       if (!target) return false;
       const safe = worldMap.findNearestWalkableTile(Math.round(target.x / TILE_SIZE), Math.round(target.y / TILE_SIZE) + 1);
@@ -1902,7 +1902,7 @@ function bootBerkeleyValley() {
       // Faithful overworld talk path: records talkedNpcs, friendship, quest
       // progression and milestones — then opens the dialogue.
       if (activeScene === 'studio') exitStudio({ immediate: true });
-      const list = npcSystem.npcs || [];
+      const list = npcSystem.getAllNpcs ? npcSystem.getAllNpcs() : (npcSystem.npcs || []);
       const target = (npcId ? list.find((n) => n.id === npcId) : list[0]) || list[0];
       if (!target) return false;
       if (!Array.isArray(gameState.talkedNpcs)) gameState.talkedNpcs = [];
@@ -2004,7 +2004,7 @@ function bootBerkeleyValley() {
             }
           : null,
 
-        npcCount: npcSystem.npcs?.length || 0,
+        npcCount: npcSystem.getAllNpcs ? npcSystem.getAllNpcs().length : (npcSystem.npcs?.length || 0),
         titleVisible: titleScreen.isVisible(),
         modalOpen: isAnyModalOpen(),
         buildings: worldMap.buildings.map((b) => b.id),

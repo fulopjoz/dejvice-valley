@@ -866,16 +866,14 @@ export const MILESTONES = [
     storyBeatId: 'm5_demo_day',
     requirements: [
       {
-        key: 'highfive_oski',
-        label: 'milestone.m5_demo_day.req.highfive_oski',
-        check: (s) => (s.oskiHighFives || 0) >= 1,
+        key: 'check_rival',
+        label: 'milestone.m5_demo_day.req.check_rival',
+        check: (s) => Array.isArray(s.talkedNpcs) && s.talkedNpcs.includes('rival_vojtech'),
       },
       {
-        key: 'stadium_or_greek',
-        label: 'milestone.m5_demo_day.req.stadium_or_greek',
-        check: (s) =>
-          Array.isArray(s.discoveredLandmarks) &&
-          (s.discoveredLandmarks.includes('memorial_stadium') || s.discoveredLandmarks.includes('greek_theatre')),
+        key: 'visit_ciirc',
+        label: 'milestone.m5_demo_day.req.visit_ciirc',
+        check: (s) => Array.isArray(s.discoveredLandmarks) && s.discoveredLandmarks.includes('ciirc'),
       },
       {
         key: 'revenue_or_credits',
@@ -1022,7 +1020,7 @@ export function createStartupState(major = 'hybrid', startupName = 'Dejvice Labs
     boothTier: 1,
     totalRevenue: 0,
     valuation: 1000,
-    chadwickHype: 5000,
+    rivalWaitlist: 5000,
     unitsSold: 0,
     productsRefined: 0,
     itemsCrafted: 0,
@@ -1144,7 +1142,7 @@ export function normalizeStartupState(existing, fallbackMajor = 'hybrid', fallba
     boothTier: clamp(Number(existing.boothTier) || 1, 1, 3),
     totalRevenue: Math.max(0, Number(existing.totalRevenue) || 0),
     valuation: Math.max(500, Number(existing.valuation) || 1000),
-    chadwickHype: Math.max(1000, Number(existing.chadwickHype) || 5000),
+    rivalWaitlist: Math.max(1000, Number(existing.rivalWaitlist ?? existing.chadwickHype) || 5000),
     unitsSold: Math.max(0, Number(existing.unitsSold) || 0),
     productsRefined: Math.max(0, Number(existing.productsRefined ?? existing.itemsRefined) || 0),
     itemsCrafted: Math.max(0, Number(existing.itemsCrafted) || 0),
@@ -2081,7 +2079,7 @@ export function advanceStartupMorning(state) {
   }
 
   if (!st.demoDayCompleted) {
-    st.chadwickHype = Math.min(6400, (st.chadwickHype || 5000) + 250);
+    st.rivalWaitlist = Math.min(6400, (st.rivalWaitlist || 5000) + 250);
   }
 
   const morningSummary = {
@@ -2097,7 +2095,7 @@ export function advanceStartupMorning(state) {
     autoBotUnlocked: Boolean(st.autoBotUnlocked),
     valuation: st.valuation || 1000,
     valuationGain: (st.todayValuationGain || 0) + partnerIncome * 2,
-    chadwickHype: st.chadwickHype || 5000,
+    rivalWaitlist: st.rivalWaitlist || 5000,
     totalRevenue: st.totalRevenue || 0,
     partnersCount: st.partners.length,
     milestonesCount: st.milestonesCompleted.length,

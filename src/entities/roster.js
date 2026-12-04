@@ -6,7 +6,7 @@
 // Names are fictional campus-archetype characters (no real people).
 // ============================================================================
 
-import { sliceNpcSlots } from '../world/sliceData.js';
+import { sliceNpcSlots, RIVAL_TILE } from '../world/sliceData.js';
 import { t } from '../i18n.js';
 
 export const DEJVICE_ROSTER_ZONES = {
@@ -50,6 +50,37 @@ const PROFILES = {
 };
 
 const PROFILE_BY_ID = PROFILES;
+
+// ---------------------------------------------------------------------------
+// Rival — Vojtěch Král of Shipnul.to (bible §1). NOT a contract npc_slice slot:
+// the rival is a distinct appended entry, kept out of sliceNpcSlots() so the
+// 20-slot roster gate stays untouched. Home comes from the contract's rival
+// slot (sliceData.RIVAL_TILE) — never hand-edited.
+// ---------------------------------------------------------------------------
+export const RIVAL_ID = 'rival_vojtech';
+
+export const RIVAL_DEF = {
+  id: RIVAL_ID,
+  isRival: true,
+  name: `npc.${RIVAL_ID}.name`,
+  major: `npc.${RIVAL_ID}.major`,
+  year: `npc.${RIVAL_ID}.year`,
+  zone: 'vitezne_namesti',
+  homeTile: RIVAL_TILE ? { ...RIVAL_TILE } : null,
+  behavior: 'idle',
+  facing: 'left',
+  greeting: `npc.${RIVAL_ID}.greeting`,
+  dialogue: [],
+  ambientChatter: [],
+  archetype_cs: 'zakladatel a CEO Shipnul.to',
+  archetype_en: 'Shipnul.to founder & CEO',
+  appearance: {
+    skinTone: 0xe8c19a, hairStyle: 'short', hairColor: 0x241b15,
+    outfitType: 'jacket', topColor: 0x7c3aed, bottomColor: 0x2c3a5c,
+    shoeColor: 0xf2f0eb, accessory: 'headphones', prop: 'flyer',
+  },
+};
+
 
 export const DEJVICE_ROSTER = sliceNpcSlots().map((slot) => {
   const profile = PROFILE_BY_ID[slot.id];

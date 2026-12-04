@@ -8,7 +8,7 @@ import {
   renderChadwickPortrait,
 } from '../entities/spriteGen.js';
 import { DEJVICE_ROSTER, npcName, npcMajor, npcYear, npcGreeting, npcDialogue, npcAmbientChatter, npcZoneLabel } from '../entities/roster.js';
-import { t, L } from '../i18n.js';
+import { t, L, formatNumber } from '../i18n.js';
 import { ITEM_CATALOG } from '../gameplay/state.js';
 import {
   BLUEPRINTS,
@@ -211,6 +211,7 @@ export function createDialogueUI(container, callbacks = {}) {
     chatStep = 0;
 
     const isChadwick = Boolean(npc.isChadwick || npc.id === 'chadwick-vance' || npc.appearance?.isChadwick);
+    const isRival = Boolean(npc.isRival || npc.id === 'rival_vojtech');
     const friendPts = Number(activeGameState?.friendship?.[npc.id]) || 0;
     const heldGift = getHeldGiftItem(activeGameState);
 
@@ -282,7 +283,7 @@ export function createDialogueUI(container, callbacks = {}) {
 
     actions.appendChild(chatBtn);
     actions.appendChild(giftBtn);
-    actions.appendChild(tagBtn);
+    if (!isRival) actions.appendChild(tagBtn);
     actions.appendChild(closeBtn);
 
     left.appendChild(kicker);
@@ -308,10 +309,39 @@ export function createDialogueUI(container, callbacks = {}) {
       return 'smug';
     }
 
+    // Rival taunt tier — gated on completed milestones (bible §1.7):
+    // 0–1 -> tier 1 (smug) · 2–3 -> tier 2 (rattled) · 4 -> tier 3 (desperate) ·
+    // demoDayCompleted -> friendly.
+    function rivalTauntTier() {
+      const startup = activeGameState?.startup || {};
+      const done = startup.milestonesCompleted || [];
+      if (startup.demoDayCompleted) return 'friendly';
+      if (done.length >= 4) return 3;
+      if (done.length >= 2) return 2;
+      return 1;
+    }
+
+    function rivalWaitlist() {
+      const startup = activeGameState?.startup || {};
+      return Math.floor(Number(startup.rivalWaitlist) || 5000);
+    }
+
+    function rivalLines() {
+      const startup = activeGameState?.startup || {};
+      const panel = t('npc.rival_vojtech.panel').replace('{waitlist}', formatNumber(rivalWaitlist()));
+      const tier = rivalTauntTier();
+      const prefix = tier === 'friendly' ? `npc.rival_vojtech.friendly` : `npc.rival_vojtech.taunt.${tier}`;
+      const keys = tier === 'friendly' ? [0, 1] : tier === 3 ? [0, 1] : [0, 1, 2];
+      const tierLines = keys.map((n) => t(`${prefix}.${n}`)).filter((line) => line && !line.startsWith(`npc.rival_vojtech.taunt.`));
+      return [panel, ...tierLines];
+    }
+
     function drawPortrait(mood) {
       try {
         if (isChadwick) {
           renderChadwickPortrait(portraitCanvas, mood || getChadwickMood());
+        } else if (isRival) {
+          renderPortraitToCanvas(portraitCanvas, npc.appearance || {}, mood || getChadwickMood());
         } else {
           renderPortraitToCanvas(portraitCanvas, npc.appearance || {}, mood || 'happy');
         }
@@ -319,7 +349,7 @@ export function createDialogueUI(container, callbacks = {}) {
         // safe fallback
       }
     }
-    drawPortrait(isChadwick ? getChadwickMood() : 'happy');
+    drawPortrait(isChadwick || isRival ? getChadwickMood() : 'happy');
 
     const metaWrap = document.createElement('div');
     metaWrap.style.display = 'flex';
@@ -360,6 +390,9 @@ export function createDialogueUI(container, callbacks = {}) {
     }
 
     function buildLocalChatLines() {
+      if (isRival) {
+        return rivalLines();
+      }
       const lines = [];
       const g = npcGreeting(npc);
       if (g) lines.push(g);
@@ -378,19 +411,19 @@ export function createDialogueUI(container, callbacks = {}) {
       if (chatStep === 0 && res) {
         chatStep += 1;
         if (typeof res === 'string' && res.trim()) {
-          drawPortrait(isChadwick ? getChadwickMood() : 'happy');
+          drawPortrait(isChadwick || isRival ? getChadwickMood() : 'happy');
           startTypewriter(textBox, res);
           return;
         }
         if (typeof res === 'object' && (res.text || res.line || res.message)) {
-          drawPortrait(res.mood || (isChadwick ? getChadwickMood() : 'happy'));
+          drawPortrait(res.mood || (isChadwick || isRival ? getChadwickMood() : 'happy'));
           startTypewriter(textBox, res.text || res.line || res.message);
           return;
         }
       }
       const line = lines[chatStep % lines.length];
       chatStep += 1;
-      drawPortrait(isChadwick ? getChadwickMood() : chatStep % 2 === 0 ? 'happy' : 'excited');
+      drawPortrait(isChadwick || isRival ? getChadwickMood() : chatStep % 2 === 0 ? 'happy' : 'excited');
       startTypewriter(textBox, line);
     }
 
@@ -405,10 +438,10 @@ export function createDialogueUI(container, callbacks = {}) {
       refreshNpcMeta();
       if (res && typeof res === 'object') {
         if (res.ok) {
-          drawPortrait(isChadwick ? 'happy' : 'excited');
+          drawPortrait(isChadwick || isRival ? 'happy' : 'excited');
           startTypewriter(textBox, res.reactionLine || t('npc.default.chat'));
         } else if (res.reason) {
-          drawPortrait(isChadwick ? 'shocked' : 'surprised');
+          drawPortrait(isChadwick || isRival ? 'shocked' : 'surprised');
           startTypewriter(textBox, res.reason);
         }
       }
@@ -416,6 +449,7 @@ export function createDialogueUI(container, callbacks = {}) {
 
     tagBtn.addEventListener('click', (e) => {
       e.stopPropagation();
+      if (isRival) return;
       const targetNpc = activeNpc;
       close(true);
       callbacks.onStartTag?.(targetNpc);
@@ -427,8 +461,9 @@ export function createDialogueUI(container, callbacks = {}) {
     });
 
     const initialLine =
-      npcGreeting(npc) ||
-      t('npc.default.greeting');
+      isRival
+        ? t('npc.rival_vojtech.panel').replace('{waitlist}', formatNumber(rivalWaitlist()))
+        : (npcGreeting(npc) || t('npc.default.greeting'));
     startTypewriter(textBox, initialLine);
   }
 

@@ -6,10 +6,11 @@
 // walkers, Downtown roamers, emotes, speech bubbles, and 25s Campus Tag!
 // ============================================================================
 
-import { DEJVICE_ROSTER, npcName } from './roster.js';
+import { DEJVICE_ROSTER, RIVAL_DEF, RIVAL_ID, npcName } from './roster.js';
 import { t } from '../i18n.js';
 import { drawCharacterSprite, CAL_BLUE, CAL_GOLD } from './spriteGen.js';
 import { addFriendship, addVibe, getTimeOfDayInfo } from '../gameplay/state.js';
+import { RIVAL_TILE } from '../world/sliceData.js';
 
 const TAG_DURATION = 25; // seconds
 const TAG_CATCH_DIST = 18; // pixels
@@ -49,6 +50,18 @@ const BIG_GAME_LINES = [
   'npc.big_game.4',
   'npc.big_game.5',
 ];
+
+function createPixelCanvasSafe(w, h) {
+  try {
+    const canvas = typeof document !== 'undefined' ? document.createElement('canvas') : null;
+    if (!canvas) return { canvas: null, ctx: null };
+    canvas.width = w;
+    canvas.height = h;
+    return { canvas, ctx: canvas.getContext('2d') };
+  } catch {
+    return { canvas: null, ctx: null };
+  }
+}
 
 function dirFromVec(dx, dy, fallback = 'down') {
   if (Math.hypot(dx, dy) < 0.01) return fallback;
@@ -267,7 +280,50 @@ export function createNpcSystem(worldMap, gameState) {
     };
   });
 
+  // Rival — Vojtěch Král of Shipnul.to (bible §1). Deliberately NOT a
+  // schedule-bearing student: he stands at his own stall next to the launch
+  // booth. Lives OUTSIDE the schedule-verified npcs array (the schedule gate
+  // only gates slice NPCs) but is fully visible/interactable through the
+  // system's combined views below. Home comes from the contract rival slot.
+  let rival = null;
+  if (RIVAL_TILE) {
+    const rivalHome = resolveTile(RIVAL_TILE.x, RIVAL_TILE.y);
+    const rivalHomeX = (rivalHome.x + 0.5) * tileSize;
+    const rivalHomeY = (rivalHome.y + 0.5) * tileSize;
+    rival = {
+      ...RIVAL_DEF,
+      index: npcs.length,
+      homeX: rivalHomeX,
+      homeY: rivalHomeY,
+      x: rivalHomeX,
+      y: rivalHomeY,
+      tx: rivalHome.x,
+      ty: rivalHome.y,
+      dir: RIVAL_DEF.facing || 'left',
+      frame: 0,
+      pose: 'walk',
+      moving: false,
+      waypoints: null,
+      wpIndex: 0,
+      activeAnchor: null,
+      animTimer: 0,
+      pauseTimer: 0,
+      chatterCooldown: 9999,
+      speechText: null,
+      speechTimer: 0,
+      emote: null,
+      emoteTimer: 0,
+      emoteCooldown: 9999,
+      stuckTimer: 0,
+      returningHome: false,
+      isTaggedTarget: false,
+      boothBuzz: null,
+      isRival: true,
+    };
+  }
+
   const npcById = new Map(npcs.map((n) => [n.id, n]));
+  if (rival) npcById.set(rival.id, rival);
 
   let activeTag = null;
   let onTagCompleteCallback = null;
@@ -458,6 +514,8 @@ export function createNpcSystem(worldMap, gameState) {
   function startTagGame(npcOrId, audio) {
     const npc = typeof npcOrId === 'string' ? npcById.get(npcOrId) : npcOrId;
     if (!npc) return null;
+    // The rival is never a Campus Tag target — he stands laughing at his stall.
+    if (npc.isRival) return null;
 
     // Reset any prior tag target
     if (activeTag?.npc) activeTag.npc.isTaggedTarget = false;
@@ -654,7 +712,7 @@ export function createNpcSystem(worldMap, gameState) {
           npc.frame = npc.pose === 'table' ? (Math.floor(globalTime * 3.2 + npc.index) % 2) : 0;
         }
       } else if (npc.behavior === 'rival_pitch') {
-        // Chadwick Vance checking his glowing BlitzScale pitch tablet on Sproul!
+        // Rival pitch stance (legacy behavior)
         npc.moving = false;
         if (distToPlayer < 56 && player) {
           npc.dir = dirFromVec(player.x - npc.x, player.y - npc.y, 'left');
@@ -766,7 +824,7 @@ export function createNpcSystem(worldMap, gameState) {
   function getNearestNpc(px, py, maxDist = 32) {
     let best = null;
     let bestDist = maxDist;
-    for (const npc of npcs) {
+    for (const npc of [...npcs, ...(rival ? [rival] : [])]) {
       const d = Math.hypot(npc.x - px, npc.y - py);
       if (d < bestDist) {
         bestDist = d;
@@ -851,8 +909,48 @@ export function createNpcSystem(worldMap, gameState) {
     return candidates;
   }
 
+  // White pop-up gazebo with a violet Shipnul.to banner strip and a 2px QR
+  // poster — the loud cousin of the player's Kulaťák booth. Never changes
+  // tier (bible §1.2). Built lazily on first render so idle-boot costs are zero.
+  let rivalBoothCanvas = null;
+  function getRivalBoothCanvas() {
+    if (rivalBoothCanvas) return rivalBoothCanvas;
+    const w = 30;
+    const h = 12;
+    const { canvas, ctx } = createPixelCanvasSafe(w, h);
+    if (!ctx) return null;
+    // Ground shadow
+    ctx.fillStyle = 'rgba(32, 22, 18, 0.30)';
+    ctx.beginPath();
+    ctx.ellipse(w / 2, h - 2, w / 2 - 1, 2.2, 0, 0, Math.PI * 2);
+    ctx.fill();
+    // Canopy — white pop-up panels
+    for (let x = 0; x < w; x += 5) {
+      ctx.fillStyle = x % 10 === 0 ? '#f7f3ea' : '#efe9dd';
+      ctx.fillRect(x + 1, 1, 4, 4);
+    }
+    ctx.fillStyle = '#ffffff';
+    ctx.fillRect(0, 0, w, 1);
+    // Violet banner strip along the front edge
+    ctx.fillStyle = '#7c3aed';
+    ctx.fillRect(1, 5, w - 2, 2);
+    // Counter
+    ctx.fillStyle = '#d9c9a8';
+    ctx.fillRect(3, 7, w - 6, 3);
+    ctx.fillStyle = '#b8a582';
+    ctx.fillRect(3, 9, w - 6, 1);
+    // 2px QR poster on the counter
+    ctx.fillStyle = '#141210';
+    ctx.fillRect(w / 2 - 1, 8, 3, 3);
+    ctx.fillStyle = '#f2f0eb';
+    ctx.fillRect(w / 2 - 1, 8, 1, 1);
+    ctx.fillRect(w / 2 + 1, 9, 1, 1);
+    rivalBoothCanvas = canvas;
+    return canvas;
+  }
+
   function getRenderables() {
-    return npcs.map((npc) => ({
+    const items = npcs.map((npc) => ({
       y: npc.y,
       draw(ctx, time = 0) {
         ctx.save();
@@ -931,10 +1029,40 @@ export function createNpcSystem(worldMap, gameState) {
         ctx.restore();
       },
     }));
+
+    if (rival) {
+      items.push({
+        y: rival.y,
+        draw(ctx) {
+          ctx.save();
+          // Stall decor behind the rival — white gazebo, violet banner, QR poster
+          const booth = getRivalBoothCanvas();
+          if (booth) {
+            ctx.drawImage(booth, Math.round(rival.x - 15), Math.round(rival.y - 22));
+          }
+          drawCharacterSprite(ctx, rival.appearance, {
+            x: rival.x,
+            y: rival.y,
+            dir: rival.dir,
+            frame: 0,
+            pose: 'walk',
+            heldItem: rival.appearance?.prop !== 'none' ? rival.appearance.prop : null,
+            time: 0,
+          });
+          if (rival.speechText) {
+            drawSpeechBubble(ctx, rival.x, rival.y - 36, rival.speechText);
+          }
+          ctx.restore();
+        },
+      });
+    }
+    return items;
   }
 
   return {
     npcs,
+    rival,
+    getAllNpcs: () => (rival ? [...npcs, rival] : npcs),
     update,
     getNearestNpc,
     getNpcById: (id) => npcById.get(id) || null,

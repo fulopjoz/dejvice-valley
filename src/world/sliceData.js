@@ -38,3 +38,9 @@ export function sliceNpcSlots() {
 }
 
 export { buildings, landmarks, contract };
+
+// Rival slot (contract §1 — [79, 86]) — the contract's reserved rival tile,
+// never hand-edited. T5 rival arc (Vojtěch Král / Shipnul.to) reads this.
+export const RIVAL_TILE = contract.rival?.homeTile
+  ? { x: contract.rival.homeTile[0], y: contract.rival.homeTile[1] }
+  : null;

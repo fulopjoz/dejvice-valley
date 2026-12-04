@@ -1,11 +1,11 @@
-// Berkeley Valley — Tabbed Student Journal ([J]), Milestones Board, Sleep Ledger & Founder Diploma
-// Features Stardew Community-Center-style MILESTONES (5) tab, Valuation vs. BlitzScale Hype bar,
-// Local Shop Partner Badges, Quests, 50+ Student & Chadwick Friends Directory, Landmarks
+// Dejvická Valley — Tabbed Student Journal ([J]), Milestones Board, Sleep Ledger & Founder Diploma
+// Features Stardew Community-Center-style MILESTONES (5) tab, Valuation vs. Shipnul.to waitlist bar,
+// Local Shop Partner Badges, Quests, Student & Rival Friends Directory, Landmarks
 // Scrapbook, Starry-Night Startup Sleep Ledger, and Downloadable PNG Founder & Graduation Diploma!
 
 import { ZONES } from '../config.js';
 import { DEJVICE_ROSTER, DEJVICE_ROSTER_ZONES, npcName as localNpcName, npcMajor as localNpcMajor, npcYear as localNpcYear, npcZoneLabel as localNpcZoneLabel } from '../entities/roster.js';
-import { t, L } from '../i18n.js';
+import { t, L, formatKoruny, formatNumber } from '../i18n.js';
 import { locName, locShortName, zoneName } from '../nameAdapters.js';
 import {
   renderPortraitToCanvas,
@@ -675,13 +675,13 @@ export function createJournalAndDiplomaUI(container, worldMap, callbacks = {}) {
   function renderMilestonesTab(containerEl) {
     const startup = currentGameState?.startup || {};
     const valuation = Math.floor(Number(startup.valuation) || 500);
-    const rivalHype = Math.floor(Number(startup.blitzscaleHype ?? startup.chadwickHype) || 2200);
+    const rivalHype = Math.floor(Number(startup.rivalWaitlist) || 5000);
     const maxScale = Math.max(valuation, rivalHype, 5500);
     const playerPct = Math.max(6, Math.min(100, Math.round((valuation / maxScale) * 100)));
     const rivalPct = Math.max(6, Math.min(100, Math.round((rivalHype / maxScale) * 100)));
     const winning = valuation >= rivalHype;
 
-    // 1. Startup Valuation vs. Chadwick Vance's BlitzScale Hype Meter
+    // 1. Startup Valuation vs. Vojtěch Král's Shipnul.to waitlist (bible §1.5)
     const rivalryBox = document.createElement('div');
     rivalryBox.className = 'sv-panel sv-rivalry-box';
     rivalryBox.innerHTML = `
@@ -696,12 +696,12 @@ export function createJournalAndDiplomaUI(container, worldMap, callbacks = {}) {
       <div class="sv-rivalry-row">
         <span style="color:var(--cal-blue);">${escapeHtml(startup.startupName || 'Your Startup')}</span>
         <div class="sv-rivalry-track"><div class="sv-rivalry-fill player" style="width:${playerPct}%"></div></div>
-        <strong style="font-family:var(--font-pixel);font-size:10px;color:var(--cal-blue);text-align:right;">$${valuation.toLocaleString()}</strong>
+        <strong style="font-family:var(--font-pixel);font-size:10px;color:var(--cal-blue);text-align:right;">${escapeHtml(formatKoruny(valuation))}</strong>
       </div>
       <div class="sv-rivalry-row">
         <span style="color:#643685;">${escapeHtml(t('journal.milestones.rivalry.rival'))}</span>
         <div class="sv-rivalry-track"><div class="sv-rivalry-fill rival" style="width:${rivalPct}%"></div></div>
-        <strong style="font-family:var(--font-pixel);font-size:10px;color:#643685;text-align:right;">$${rivalHype.toLocaleString()}</strong>
+        <strong style="font-family:var(--font-pixel);font-size:10px;color:#643685;text-align:right;">${escapeHtml(formatNumber(rivalHype))}</strong>
       </div>
     `;
     containerEl.appendChild(rivalryBox);

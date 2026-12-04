@@ -44,6 +44,19 @@ export function formatDayLabel({ season, day, weekday } = {}) {
     .replace('{weekday}', formatWeekday(weekday));
 }
 
+// Locale-invariant number formatting (Czech thousands-space, thin nbsp-safe).
+// Numbers stay identical in both languages; currency symbols/labels stay localized.
+export function formatNumber(n) {
+  const v = Number(n);
+  if (!Number.isFinite(v)) return '0';
+  return String(Math.floor(v)).replace(/\B(?=(\d{3})+(?!\d))/g, '\u00a0');
+}
+
+// Koruny render (bible §4.1) — "1 250 Kč", locale-invariant digits.
+export function formatKoruny(n) {
+  return `${formatNumber(n)} Kč`;
+}
+
 export function formatTagBanner(name, secs) {
   return t('hud.tag.match').replace('{name}', name || '').replace('{secs}', String(secs));
 }

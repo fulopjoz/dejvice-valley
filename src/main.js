@@ -1405,6 +1405,10 @@ function bootBerkeleyValley() {
       showBanner('boot');
       saveGameState(gameState);
     }
+
+    // Hydrate the HUD (quest scroll, clock, credits) synchronously so the
+    // first interaction frame does not render an empty first quest title.
+    hud.update(gameState, player, wildlife, worldMap);
   }
 
   const titleScreen = createTitleScreen(titleLayer, {

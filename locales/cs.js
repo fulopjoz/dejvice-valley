@@ -538,7 +538,7 @@ export default {
   'milestone.m2_partners.subtitle': 'Místní partneři',
   'milestone.m2_partners.reward': 'Pasivní příjem od partnerů · nové plánky · +60 Kč',
   'milestone.m2_partners.req.two_partners': 'Získej dva místní partnery (menza, bistro, kavárna)',
-  'milestone.m2_partners.req.bart_bowl': 'Sněz něco v menze, nebo se svez metrem či tramvají',
+  'milestone.m2_partners.req.bart_bowl': 'Navštiv Berkeley Bowl (walk or transit hop)',
   'milestone.m3_lab_stacks.title': 'Semestrálka',
   'milestone.m3_lab_stacks.subtitle': 'Dílna v NTK',
   'milestone.m3_lab_stacks.reward': 'Sídlo v Polytechnické dílně v NTK (6 stolů) · stavěcí bot · +80 Kč',

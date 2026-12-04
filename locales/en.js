@@ -431,7 +431,7 @@ export default {
   'milestone.m2_partners.subtitle': 'Local partners',
   'milestone.m2_partners.reward': 'Passive partner income · new blueprints · +60 Kč',
   'milestone.m2_partners.req.two_partners': 'Win two local partners (menza, bistro, café)',
-  'milestone.m2_partners.req.bart_bowl': 'Visit a canteen or take the metro or tram',
+  'milestone.m2_partners.req.bart_bowl': 'Visit Berkeley Bowl (walk or transit hop)',
   'milestone.m3_lab_stacks.title': 'The Semester Project',
   'milestone.m3_lab_stacks.subtitle': 'The NTK Workshop',
   'milestone.m3_lab_stacks.reward': 'HQ at the Polytechnic Workshop at NTK (6 benches) · builder bot · +80 Kč',

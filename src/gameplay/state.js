@@ -574,7 +574,7 @@ function makeFreshTodayStats(day = 1) {
     classesAttended: 0,
     studySessions: 0,
     itemsConsumed: 0,
-    oskiHighFives: 0,
+    boarHighFives: 0,
   };
 }
 
@@ -658,7 +658,7 @@ export function createGameState(options = {}) {
     // Gameplay Milestone Counters
     classesAttended: 0,
     studySessions: 0,
-    oskiHighFives: 0,
+    boarHighFives: 0,
     tagWins: 0,
     transitTrips: 0,
     giftsGiven: 0,
@@ -766,6 +766,15 @@ export function loadGameState() {
       foodsEaten: Array.isArray(parsed.foodsEaten) ? parsed.foodsEaten : [],
       backpack: Array.isArray(parsed.backpack) ? parsed.backpack : [],
     };
+
+    // Old saves carried oskiHighFives — map them to boarHighFives (bible §4.5)
+    if (merged.boarHighFives == null && parsed.oskiHighFives != null) {
+      merged.boarHighFives = parsed.oskiHighFives;
+    }
+    if (parsed.todayStats?.oskiHighFives != null && merged.todayStats?.boarHighFives == null) {
+      merged.todayStats = { ...merged.todayStats, boarHighFives: parsed.todayStats.oskiHighFives };
+    }
+    if (merged.boarHighFives == null) merged.boarHighFives = 0;
 
     // Normalize hotbar to 9 valid slots
     const hotbar = Array(9).fill(null);
@@ -1210,7 +1219,7 @@ export function advanceToNextMorning(state) {
     landmarksFound: state.todayStats?.landmarksFound || 0,
     totalLandmarks: Array.isArray(state.discoveredLandmarks) ? state.discoveredLandmarks.length : 0,
     classesAttended: state.todayStats?.classesAttended || 0,
-    oskiHighFives: state.todayStats?.oskiHighFives || 0,
+    boarHighFives: state.todayStats?.boarHighFives ?? state.todayStats?.oskiHighFives ?? 0,
     // Startup Founder Ledger breakdown for Stardew Sleep Summary!
     startupSummary,
     sproulSales: startupSummary?.sproulSales || 0,

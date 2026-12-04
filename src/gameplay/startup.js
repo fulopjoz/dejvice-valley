@@ -6,7 +6,7 @@
 // 5 Storyline Milestones, HQ Tier 1->2->3 Upgrades & Act I-III Story Beats.
 // Aligned 1:1 with CONTRACT.md Sections 6 & 7.4.
 
-import { t } from '../i18n.js';
+import { t, formatKoruny } from '../i18n.js';
 import { majorName } from '../nameAdapters.js';
 
 function clamp(v, min, max) {
@@ -658,95 +658,93 @@ export const TROPHY_CATALOG = {
 // 7. LOCAL BERKELEY SHOP PARTNERS (EXPANDED TO 9 BELOVED BERKELEY SPOTS!)
 // ---------------------------------------------------------------------------
 export const PARTNER_SHOPS = {
-  top_dog: {
-    id: 'top_dog',
-    name: 'Top Dog',
-    neighborhood: 'Durant Ave',
+  menza_studentsky_dum: {
+    id: 'menza_studentsky_dum',
+    name: 'partner.menza_studentsky_dum.name',
+    title: 'Menza Studentský dům',
+    neighborhood: 'Technická',
     dailyRevenue: 14,
-    icon: 'hotdog',
-    badgeColor: '#c95e3a',
-    perk: 'Late-Night Counter Display',
-    dealQuote: '"Wait — students actually love this! Put a display right next to the mustard & sauerkraut!"',
+    icon: 'pasta_bowl',
+    badgeColor: '#4c7399',
+    perk: 'partner.menza_studentsky_dum.perk',
+    dealQuote: 'partner.menza_studentsky_dum.dealQuote',
   },
-  asha_tea: {
-    id: 'asha_tea',
-    name: 'Asha Tea House',
-    neighborhood: 'University Ave',
-    dailyRevenue: 18,
-    icon: 'matcha_boba',
-    badgeColor: '#5a9a6e',
-    perk: 'Matcha Bar Feature Shelf',
-    dealQuote: '"Such clean craft! Let\'s stock your creations right beside our ceremonial Uji matcha tins!"',
-  },
-  chicha_san_chen: {
-    id: 'chicha_san_chen',
-    name: 'Chicha San Chen',
-    neighborhood: 'Bancroft Way',
-    dailyRevenue: 20,
-    icon: 'teapresso_boba',
-    badgeColor: '#b37a45',
-    perk: 'Bancroft Queue Promo Card',
-    dealQuote: '"Everyone waiting for teapresso on Bancroft keeps asking about your booth — let\'s partner up!"',
-  },
-  jupiter: {
-    id: 'jupiter',
-    name: 'Jupiter',
-    neighborhood: 'Downtown Shattuck',
-    dailyRevenue: 22,
-    icon: 'woodfire_pizza',
-    badgeColor: '#b85a3a',
-    perk: 'Beer Garden Patio Showcase',
-    dealQuote: '"Looks incredible beside our flickering fire pits — Jupiter is officially your Downtown sponsor!"',
-  },
-  caffe_strada: {
-    id: 'caffe_strada',
-    name: 'Caffe Strada',
-    neighborhood: 'College & Bancroft',
+  technicka_menza: {
+    id: 'technicka_menza',
+    name: 'partner.technicka_menza.name',
+    title: 'Technická menza',
+    neighborhood: 'Technická',
     dailyRevenue: 16,
+    icon: 'ramen',
+    badgeColor: '#b37a45',
+    perk: 'partner.technicka_menza.perk',
+    dealQuote: 'partner.technicka_menza.dealQuote',
+  },
+  bistro_muvs: {
+    id: 'bistro_muvs',
+    name: 'partner.bistro_muvs.name',
+    title: 'Bistro MÚVS',
+    neighborhood: 'Thákurova',
+    dailyRevenue: 16,
+    icon: 'salad_bowl',
+    badgeColor: '#4c7399',
+    perk: 'partner.bistro_muvs.perk',
+    dealQuote: 'partner.bistro_muvs.dealQuote',
+  },
+  cafe_prostoru: {
+    id: 'cafe_prostoru',
+    name: 'partner.cafe_prostoru.name',
+    title: 'Café prostoru_',
+    neighborhood: 'Technická',
+    dailyRevenue: 18,
     icon: 'coffee_latte',
     badgeColor: '#7a4b2b',
-    perk: 'Ivy Pergola Study Table Deal',
-    dealQuote: '"Half our patio regulars already swear by your stuff while cramming — count Caffe Strada in!"',
+    perk: 'partner.cafe_prostoru.perk',
+    dealQuote: 'partner.cafe_prostoru.dealQuote',
   },
-  berkeley_bowl: {
-    id: 'berkeley_bowl',
-    name: 'Berkeley Bowl Original',
-    neighborhood: '2020 Oregon St',
-    dailyRevenue: 28,
-    icon: 'strawberries',
-    badgeColor: '#4f9c4f',
-    perk: 'East Bay Flagship Endcap',
-    dealQuote: '"Berkeley Bowl has championed local makers for decades — welcome to our legendary Oregon St aisles!"',
+  hotel_international: {
+    id: 'hotel_international',
+    name: 'partner.hotel_international.name',
+    title: 'Hotel International',
+    neighborhood: 'Štvanice',
+    dailyRevenue: 20,
+    icon: 'cheese_board',
+    badgeColor: '#b85a3a',
+    perk: 'partner.hotel_international.perk',
+    dealQuote: 'partner.hotel_international.dealQuote',
   },
-  freehouse: {
-    id: 'freehouse',
-    name: 'The Freehouse',
-    neighborhood: 'College & Bancroft',
-    dailyRevenue: 24,
+  letensky_zamecek: {
+    id: 'letensky_zamecek',
+    name: 'partner.letensky_zamecek.name',
+    title: 'Letenský zámeček',
+    neighborhood: 'Letná',
+    dailyRevenue: 22,
     icon: 'pretzel',
     badgeColor: '#6d4c3d',
-    perk: 'Tudor Patio Founder Showcase',
-    dealQuote: '"Every Cal alum & grad student on our patio is asking where to get these — welcome to The Freehouse!"',
+    perk: 'partner.letensky_zamecek.perk',
+    dealQuote: 'partner.letensky_zamecek.dealQuote',
   },
-  bampfa: {
-    id: 'bampfa',
-    name: 'BAMPFA Museum Shop',
-    neighborhood: 'Oxford & Center',
-    dailyRevenue: 26,
-    icon: 'museum',
-    badgeColor: '#4a6b82',
-    perk: 'Museum Design Gift Curated Shelf',
-    dealQuote: '"Our curators love your Berkeley industrial design — we\'d be thrilled to feature it in the BAMPFA shop!"',
-  },
-  cheese_board_bakery: {
-    id: 'cheese_board_bakery',
-    name: 'Cheese Board Collective',
-    neighborhood: 'North Shattuck',
-    dailyRevenue: 28,
-    icon: 'cheese_board',
+  slechtovka: {
+    id: 'slechtovka',
+    name: 'partner.slechtovka.name',
+    title: 'Šlechtová restaurace',
+    neighborhood: 'Letná',
+    dailyRevenue: 22,
+    icon: 'cheesesteak',
     badgeColor: '#d99126',
-    perk: 'Gourmet Ghetto Sidewalk Feature',
-    dealQuote: '"Worker-owned craft recognizes student-owned craft! Welcome to North Shattuck!"',
+    perk: 'partner.slechtovka.perk',
+    dealQuote: 'partner.slechtovka.dealQuote',
+  },
+  vozovna_stromovka: {
+    id: 'vozovna_stromovka',
+    name: 'partner.vozovna_stromovka.name',
+    title: 'Restaurace Vozovna',
+    neighborhood: 'Stromovka',
+    dailyRevenue: 24,
+    icon: 'hotdog',
+    badgeColor: '#5a9a6e',
+    perk: 'partner.vozovna_stromovka.perk',
+    dealQuote: 'partner.vozovna_stromovka.dealQuote',
   },
 };
 
@@ -794,13 +792,12 @@ export const MILESTONES = [
         check: (s) => (s.startup?.partners?.length || 0) >= 2,
       },
       {
-        key: 'bart_bowl',
-        label: 'milestone.m2_partners.req.bart_bowl',
+        key: 'mensa_or_transit',
+        label: 'milestone.m2_partners.req.mensa_or_transit',
         check: (s) =>
-          Boolean(s.hasBerkeleyBowlGroceries) ||
-          (s.transitTrips || 0) >= 1 ||
           (Array.isArray(s.discoveredLandmarks) &&
-            (s.discoveredLandmarks.includes('berkeley_bowl') || s.discoveredLandmarks.includes('berkeley_bowl_market'))),
+            (s.discoveredLandmarks.includes('menza_studentsky_dum') || s.discoveredLandmarks.includes('technicka_menza'))) ||
+          (s.transitTrips || 0) >= 1,
       },
     ],
   },
@@ -837,16 +834,16 @@ export const MILESTONES = [
     storyBeatId: 'm4_berkeley_soul',
     requirements: [
       {
-        key: 'rub_ball',
-        label: 'milestone.m4_berkeley_soul.req.rub_ball',
-        check: (s) => Boolean(s.fourOhBlessed),
+        key: 'meet_boar',
+        label: 'milestone.m4_berkeley_soul.req.meet_boar',
+        check: (s) => (s.boarHighFives || 0) >= 1,
       },
       {
         key: 'scenic_visit',
         label: 'milestone.m4_berkeley_soul.req.scenic_visit',
         check: (s) =>
           Array.isArray(s.discoveredLandmarks) &&
-          (s.discoveredLandmarks.includes('big_c_hill') || s.discoveredLandmarks.includes('faculty_glade')),
+          (s.discoveredLandmarks.includes('park_letna') || s.discoveredLandmarks.includes('park_stromovka')),
       },
       {
         key: 'forty_credits',
@@ -2020,7 +2017,7 @@ export function unlockShopPartner(state, shopId, audio = null) {
       unlocked: false,
       queuedProspect: true,
       partner,
-      hint: `${partner.name} loved chatting with you! Craft & sell your first creation to make them an official Local Partner!`,
+      hint: t('partner.prospect-hint').replace('{name}', t(partner.name)),
     };
   }
 
@@ -2039,7 +2036,7 @@ export function unlockShopPartner(state, shopId, audio = null) {
     valuationGain: valGain,
     xpResult,
     milestoneRes,
-    toast: `🤝 NEW LOCAL PARTNER: ${partner.name}! (+$${partner.dailyRevenue}/day passive income!)`,
+    toast: t('partner.unlocked-toast').replace('{name}', t(partner.name)).replace('{rev}', formatKoruny(partner.dailyRevenue)),
   };
 }
 
@@ -2238,9 +2235,9 @@ export function evaluateMilestones(state, audio = null) {
   return { newlyCompleted, hqUpgraded, newBeats };
 }
 
-// V1 visibility: only m1_proof is shown until T5 re-targets milestones.
-// Completion tracking/persistence remains untouched for all five.
-export const V1_VISIBLE_MILESTONES = ['m1_proof'];
+// T5: all five milestones are shown (predicates re-targeted to the Dejvice
+// bible §2.1 narrative). Completion tracking/persistence is unchanged.
+export const V1_VISIBLE_MILESTONES = ['m1_proof', 'm2_partners', 'm3_lab_stacks', 'm4_berkeley_soul', 'm5_demo_day'];
 
 export function getMilestoneStatuses(state) {
   const st = ensureStartup(state);

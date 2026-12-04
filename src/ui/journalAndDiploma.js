@@ -706,11 +706,8 @@ export function createJournalAndDiplomaUI(container, worldMap, callbacks = {}) {
     `;
     containerEl.appendChild(rivalryBox);
 
-    // 2. Local Shop Partners Strip — v1: hidden until T5 assigns the contract food buildings
-    //    (Berkeley-era PARTNER_SHOPS stay in startup.js as mechanics; display only is gated here,
-    //    same pattern as V1_VISIBLE_MILESTONES. T5 lands the 8 Dejvice food partners.)
-    const V1_SHOW_PARTNERS_STRIP = false;
-    if (V1_SHOW_PARTNERS_STRIP) {
+    // 2. Local Shop Partners Strip (bible §4.1 — 8 contract food buildings)
+    if (true) {
       const partnerIds = Array.isArray(startup.partners) ? startup.partners : [];
       const partnerHeader = document.createElement('div');
       partnerHeader.style.display = 'flex';
@@ -730,7 +727,9 @@ export function createJournalAndDiplomaUI(container, worldMap, callbacks = {}) {
       const won = partnerIds.includes(sid);
       const pill = document.createElement('div');
       pill.className = `sv-partner-pill${won ? ' won' : ''}`;
-      pill.title = won ? `${shop.name}: ${shop.perk}` : `Visit & shop at ${shop.name} (${shop.neighborhood}) to partner!`;
+      pill.title = won
+        ? `${t(shop.name)}: ${t(shop.perk)}`
+        : `${t(shop.dealQuote)}`;
 
       const iconWrap = document.createElement('div');
       iconWrap.style.display = 'flex';
@@ -747,8 +746,8 @@ export function createJournalAndDiplomaUI(container, worldMap, callbacks = {}) {
 
       const textEl = document.createElement('div');
       textEl.innerHTML = `
-        <div style="font-family:var(--font-pixel);font-size:8.5px;color:${won ? 'var(--cal-blue)' : 'var(--sv-ink-muted)'};">${escapeHtml(shop.name)}</div>
-        <div style="font-size:10px;font-weight:700;color:${won ? '#24662c' : 'var(--sv-ink-muted)'};">${won ? `✓ +$${shop.dailyRevenue}/day` : `+$${shop.dailyRevenue}/day`}</div>
+        <div style="font-family:var(--font-pixel);font-size:8.5px;color:${won ? 'var(--cal-blue)' : 'var(--sv-ink-muted)'};">${escapeHtml(t(shop.name))}</div>
+        <div style="font-size:10px;font-weight:700;color:${won ? '#24662c' : 'var(--sv-ink-muted)'};">${won ? `✓ +${escapeHtml(formatKoruny(shop.dailyRevenue))}/day` : `+${escapeHtml(formatKoruny(shop.dailyRevenue))}/day`}</div>
       `;
 
       pill.appendChild(iconWrap);

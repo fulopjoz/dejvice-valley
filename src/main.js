@@ -505,7 +505,15 @@ function bootBerkeleyValley() {
           : (gameState.startup?.skills || []).includes('angel_pitch')
             ? 'haas_angel_pitch'
             : 'local_shop_pitch';
-    const pitchData = getPitchChallenge(chosenId, gameState);
+    // Night-line enforcement: a pitch whose requiresSkill is missing cannot
+    // start — fall back to the no-skill pitch rather than launching a round the
+    // player cannot answer honestly.
+    let guard = chosenId;
+    const needsSkill = PITCH_CHALLENGES[guard]?.requiresSkill;
+    if (needsSkill && !(gameState.startup?.skills || []).includes(needsSkill)) {
+      guard = 'local_shop_pitch';
+    }
+    const pitchData = getPitchChallenge(guard, gameState);
     if (!pitchData) return false;
 
     dialogueUI.openPitchModal(pitchData, gameState, {
@@ -522,7 +530,7 @@ function bootBerkeleyValley() {
             const qRes = checkQuestProgress(gameState, 'graduate', { id: 'ciirc' });
             surfaceQuestFeedback(qRes);
             surfaceMilestoneFeedback(qRes?.milestoneResult);
-            runDemoDayFinale();
+            openFinaleReward(res.finale);
           }
         }
         return res;
@@ -630,13 +638,11 @@ function bootBerkeleyValley() {
     }
   }
 
-  function runDemoDayFinale() {
+  function openFinaleReward(finaleRes) {
     closeAllModals();
-    const res = triggerDemoDayFinale(gameState, audio);
-    saveGameState(gameState);
-    if (res?.beat) {
-      dialogueUI.openStoryBeatModal(res.beat, gameState, () => {
-        markStoryBeatSeen(gameState, res.beat.id);
+    if (finaleRes?.beat) {
+      dialogueUI.openStoryBeatModal(finaleRes.beat, gameState, () => {
+        markStoryBeatSeen(gameState, finaleRes.beat.id);
         saveGameState(gameState);
         audio.playDiplomaFanfare?.();
         journalUI.openDiploma(gameState);
@@ -645,7 +651,14 @@ function bootBerkeleyValley() {
       audio.playDiplomaFanfare?.();
       journalUI.openDiploma(gameState);
     }
-    return res;
+    return finaleRes;
+  }
+
+  // QA-only wrapper kept for legacy tests (triggerDemoDayFinale without a pitch).
+  function runDemoDayFinale() {
+    const res = triggerDemoDayFinale(gameState, audio);
+    saveGameState(gameState);
+    return openFinaleReward(res);
   }
 
   // Startup Craft Modal Callbacks

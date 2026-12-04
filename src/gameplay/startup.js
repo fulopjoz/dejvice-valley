@@ -1391,6 +1391,14 @@ export function evaluatePitchResult(state, pitchId, score = 0, audio = null) {
   const xpResult = addFounderXp(state, xpEarned, audio);
   const milestoneRes = evaluateMilestones(state, audio);
 
+  // The CIIRC demo pitch is the only door to the finale (bible §1.6): a passing
+  // pitch calls triggerDemoDayFinale right here, so the win path does not depend
+  // on main.js wiring (the QA hook + smoke test both rely on it).
+  let finale = null;
+  if (passed && pitch.id === 'skydeck_demo_pitch') {
+    finale = triggerDemoDayFinale(state, audio);
+  }
+
   return {
     ok: true,
     won: passed,
@@ -1404,6 +1412,7 @@ export function evaluatePitchResult(state, pitchId, score = 0, audio = null) {
     xpEarned,
     xpResult,
     milestoneRes,
+    finale,
     summary: passed
       ? `🎉 FUNDED! You crushed ${pitch.title} (${numScore}/${maxScore})! Earned +${formatKoruny(bucksEarned)}, +${formatKoruny(valuationGain)} Valuation & +${xpEarned} Founder XP!`
       : `Good practice at ${pitch.title} (${numScore}/${maxScore})! Earned +${formatKoruny(bucksEarned)} pitch feedback stipend & +${xpEarned} XP — try again anytime!`,

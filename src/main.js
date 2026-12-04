@@ -6,6 +6,7 @@
 
 import { TILE_SIZE, WORLD_W, WORLD_H, WEATHER_TYPES } from './config.js';
 import { createWorldMap } from './world/mapData.js';
+import { sliceSpawn } from './world/sliceData.js';
 import { createStudioInterior, STUDIO_W, STUDIO_H } from './world/studioInterior.js';
 import { createCamera } from './engine/camera.js';
 import { createInput } from './engine/input.js';
@@ -109,8 +110,8 @@ function bootBerkeleyValley() {
   let activeScene = 'overworld'; // 'overworld' | 'studio'
   let studioInterior = createStudioInterior(gameState.startup?.hqTier || 1);
   let overworldReturnPos = {
-    x: worldMap.spawnTile.x,
-    y: worldMap.spawnTile.y,
+    x: sliceSpawn().x,
+    y: sliceSpawn().y,
     dir: 'down',
   };
 
@@ -1379,7 +1380,7 @@ function bootBerkeleyValley() {
 
     player.setActiveMap?.(worldMap);
     player.setMobility?.('walk');
-    const spawn = worldMap.spawnTile;
+    const spawn = sliceSpawn();
     player.setPosition(spawn.x, spawn.y, spawn.dir || 'up');
     camera.snapTo(player.x, player.y);
 

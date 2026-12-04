@@ -1,4 +1,5 @@
 import { TILE_SIZE, MAP_W, MAP_H, TILE_TYPES, ZONES } from '../config.js';
+import { sliceSpawn } from './sliceData.js';
 
 const { GROUND, PATH, WATER, DECOR } = TILE_TYPES;
 
@@ -1130,7 +1131,7 @@ export function createWorldMap() {
     }
   };
 
-  const spawnTile = { x: 88, y: 93, dir: 'up' };
+  const spawnTile = sliceSpawn();
   markProtected(spawnTile.x, spawnTile.y, 2);
   markProtected(89, 97, 1); // Chadwick Vance open spot on Upper Sproul!
   for (const b of buildings) {
@@ -1416,6 +1417,9 @@ export function createWorldMap() {
       setColl(x, y, 0);
     }
   }
+  // T3: guarantee the contract spawn tile (and its door-side tile) is 100% unblocked
+  setColl(spawnTile.x, spawnTile.y, 0);
+  setColl(spawnTile.x + 1, spawnTile.y, 0);
   for (const b of buildings) setColl(b.doorTile.x, b.doorTile.y, 0);
   for (const lm of landmarks) setColl(lm.doorTile.x, lm.doorTile.y, 0);
 

@@ -414,7 +414,7 @@ export function createDialogueUI(container, callbacks = {}) {
       if (res && typeof res === 'object') {
         if (res.ok) {
           drawPortrait(isChadwick ? 'happy' : 'excited');
-          startTypewriter(textBox, res.reactionLine || 'Thank you so much for the gift! Go Bears!');
+          startTypewriter(textBox, res.reactionLine || t('npc.default.chat'));
         } else if (res.reason) {
           drawPortrait(isChadwick ? 'shocked' : 'surprised');
           startTypewriter(textBox, res.reason);
@@ -838,7 +838,7 @@ export function createDialogueUI(container, callbacks = {}) {
       const okBtn = document.createElement('button');
       okBtn.type = 'button';
       okBtn.className = 'sv-btn sv-btn-gold';
-      okBtn.textContent = opts.okLabel || 'Awesome! (Go Bears)';
+      okBtn.textContent = opts.okLabel || L('Rozumím!', 'Got it!');
       okBtn.addEventListener('click', () => close());
       actions.appendChild(okBtn);
     }

@@ -512,6 +512,7 @@ function rectKeys(tile, w, h) {
 function inBounds(x, y) { return x >= 0 && y >= 0 && x < MAP_W && y < MAP_H; }
 
 function nearestFreeRect(px, py, w, h, avoid) {
+  px = Math.round(px); py = Math.round(py);
   for (const d of [0, 1, 2, 3, 4, 6, 8, 12]) {
     const order = [];
     if (d === 0) order.push([px, py]);
@@ -531,22 +532,21 @@ function nearestFreeRect(px, py, w, h, avoid) {
 
 function buildLandmarks(bs, corridors) {
   const plazaTile = [77, 82];
-  const plaza = { id: 'kulatak_plaza', name_cs: 'Kulaťák náměstí', name_en: 'Victory Square plaza (Kulaťák)', zone: 'vitezne_namesti', tile: plazaTile.slice(), w: 6, h: 6, kind: 'plaza', notes: 'Rounded plaza — the Sproul analog: crowds, launch booth, rival home. OSM centroid tile [77,83]; ring constructed explicitly (OSM polyline is noise-level).' };
+  const plaza = { id: 'kulatak_plaza', name_cs: 'Kulaťák náměstí', name_en: 'Victory Square plaza (Kulaťák)', zone: 'vitezne_namesti', tile: plazaTile.slice(), w: 6, h: 6, kind: 'plaza', notes: 'Rounded plaza — the Sproul analog: crowds + player startup launch booth + rival slot. OSM centroid tile [77,83]; ring constructed explicitly (OSM polyline is noise-level).' };
   const landmarks = [plaza];
   // booth on plaza south edge (on the plaza footprint itself — documented)
-  landmarks.push({ id: 'kulatak_booth', name_cs: 'Kulaťák Launch Booth', name_en: 'Kulaťák Launch Booth', zone: 'vitezne_namesti', tile: [79, 87], w: 2, h: 1, kind: 'booth', notes: 'Startup launch booth — on the plaza south edge (on the plaza footprint; documented). Rival startup-bro foil mans it.' });
-  // tram stops along Evropská (tram corridor) — east of metro + at Kulaťák
+  landmarks.push({ id: 'kulatak_booth', name_cs: 'Kulaťák Launch Booth', name_en: 'Kulaťák Launch Booth', zone: 'vitezne_namesti', tile: [79, 87], w: 2, h: 1, kind: 'booth', notes: 'Player startup launch booth (upgradable Tier 1→2→3) — on the plaza south edge (on the plaza footprint; documented). Rival startup-bro slot (name TBD T5).' });
+  // tram stops along Evropská (tram corridor) — the Kulaťák stop (keeps the Dejvická name per DPP) and the Thákurova-area stop (integer tiles only)
   const avoid = buildingKeys(bs);
   for (const lm of landmarks) for (const k of rectKeys(lm.tile, lm.w, lm.h)) avoid.add(k);
   const stopSpots = corridors.find((c) => c.id === 'tram_evropska').points;
   const stops = [
-    { id: 'tram_stop_dejvicka', name_cs: 'Zastávka Dejvická', name_en: 'Dejvická tram stop', zone: 'vitezne_namesti', kind: 'tram_stop', notes: 'Tram along Evropská, east of metro/Kulaťák. Lines 8/18/20/26 (+ night 91, flavor).', frac: 0.85 },
-    { id: 'tram_stop_kulatak', name_cs: 'Zastávka Kulaťák', name_en: 'Kulaťák tram stop', zone: 'vitezne_namesti', kind: 'tram_stop', notes: 'Tram along Evropská at Kulaťák. Lines 8/18/20/26 (+ night 91, flavor).', frac: 0.7 },
+    { id: 'tram_stop_dejvicka', name_cs: 'Zastávka Dejvická', name_en: 'Dejvická tram stop', zone: 'vitezne_namesti', kind: 'tram_stop', notes: 'Tram stop at Kulaťák (DPP stop at the roundabout). Lines 8/18/20/26 (+ night 91, flavor).', preferred: [75, 78] },
+    { id: 'tram_stop_thakurova', name_cs: 'Zastávka Thákurova', name_en: 'Thákurova tram stop', zone: 'thakurova', kind: 'tram_stop', notes: 'Tram stop in the Thákurova-area block (near the FIT faculty page list). Lines 8/26 (per T1).', preferred: [55, 80] },
   ];
   for (const s of stops) {
-    const preferred = stopSpots[Math.min(stopSpots.length - 1, Math.floor(s.frac * (stopSpots.length - 1)))];
-    const t = nearestFreeRect(preferred[0], preferred[1], 1, 1, avoid);
-    if (!t) throw new Error(`landmark ${s.id}: no free 1x1 tile near (${preferred[0]},${preferred[1]})`);
+    const t = nearestFreeRect(s.preferred[0], s.preferred[1], 1, 1, avoid);
+    if (!t) throw new Error(`landmark ${s.id}: no free 1x1 tile near (${s.preferred[0]},${s.preferred[1]})`);
     landmarks.push({ id: s.id, name_cs: s.name_cs, name_en: s.name_en, zone: s.zone, tile: t, w: 1, h: 1, kind: s.kind, notes: s.notes });
     for (const k of rectKeys(t, 1, 1)) avoid.add(k);
   }
@@ -677,8 +677,8 @@ function buildContract(bs, landmarks, corridors, doors) {
       origin: { lat: ORIGIN.lat, lon: ORIGIN.lon },
       tileDeg: { lat: TILE_DEG.lat, lon: TILE_DEG.lon },
     },
-    spawn: { name: 'spawn', tile: [79, 83], dir: 'down', description: 'Kulaťák plaza center (Sproul analog). Game opens on the plaza looking south at the rival booth.' },
-    rival: { id: 'rival_startup_bro', name: "Ronit's Startup", homeTile: [79, 86], description: "Rival startup-bro — mans the launch booth on the plaza south edge." },
+    spawn: { id: 'spawn', tile: doors['dejvicka_kolej'].slice(), dir: bs.find((b) => b.id === 'dejvicka_kolej').doorSide, building: 'dejvicka_kolej', description: 'Free-explore spawn at the Dejvická kolej door facing the campus (dir = actual door side). Story mode opens the Tier-1 dorm interior (like upstream booth intro).' },
+    rival: { id: 'rival', name_cs: null, name_en: null, homeTile: [79, 86], tbd: 'T5', description: 'Rival startup-bro slot — name + personality generated in T5 (GLM-curated). Stands adjacent to the launch booth on the Kulaťák plaza.' },
     zones: ZONES.map(([id, cs, en, x0, y0, x1, y1]) => ({
       id, name_cs: cs, name_en: en, bounds: { x0, y0, x1, y1 },
       note: 'inclusive tile bounds; first-match order decides getZoneAt',
@@ -715,9 +715,9 @@ function buildInteriors() {
     id, kind, tx, ty, w, h, doorX, doorY, unlockTier, slotIndex, stationKind: stationKind || null,
   }));
   const tiers = [
-    { index: 1, title_cs: 'Studentský pokoj', title_en: 'Cozy Dorm Desk', unlockTier: 1, entry_building: 'dejvicka_kolej', notes: 'Tier 1 — private dorm studio behind Dejvická kolej.', visible_stations: ['studio_exit', 'studio_bed', 'station_milestone_board', 'bench_0', 'bench_1', 'bench_2', 'station_3d_printer', 'station_packaging', 'station_sweep_bell'] },
-    { index: 2, title_cs: 'Polytechnická dílna', title_en: 'Polytechnic Workshop Studio', unlockTier: 2, entry_building: 'ntk', notes: 'Tier 2 — in-building workshop studio behind NTK.', visible_stations: ['bench_3', 'bench_4', 'bench_5'] },
-    { index: 3, title_cs: 'Vector Space HQ', title_en: 'Vector Space HQ', unlockTier: 3, entry_building: 'ntk', notes: 'Tier 3 — Vector Space HQ on NTK ground floor.', visible_stations: ['bench_6', 'bench_7', 'bench_8'] },
+    { id: 'tier_1', name_cs: 'Studentský pokoj', name_en: 'Cozy Dorm Desk', entry: 'dejvicka_kolej', unlock: 1, notes: 'Tier 1 — private dorm studio behind Dejvická kolej.', visible_stations: ['studio_exit', 'studio_bed', 'station_milestone_board', 'bench_0', 'bench_1', 'bench_2', 'station_3d_printer', 'station_packaging', 'station_sweep_bell'] },
+    { id: 'tier_2', name_cs: 'Polytechnická dílna', name_en: 'Polytechnic Workshop Studio', entry: 'ntk', unlock: 2, notes: 'Tier 2 — in-building workshop studio behind NTK.', visible_stations: ['bench_3', 'bench_4', 'bench_5'] },
+    { id: 'tier_3', name_cs: 'Vector Space HQ', name_en: 'Vector Space HQ', entry: 'ntk', unlock: 3, notes: 'Tier 3 — Vector Space HQ on NTK ground floor.', visible_stations: ['bench_6', 'bench_7', 'bench_8'] },
   ];
   return { grid: { w: 22, h: 16 }, stations, tiers };
 }

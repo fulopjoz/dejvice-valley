@@ -23,22 +23,25 @@
     }
   },
   "spawn": {
-    "name": "spawn",
+    "id": "spawn",
     "tile": [
-      79,
-      83
+      55,
+      70
     ],
-    "dir": "down",
-    "description": "Kulaťák plaza center (Sproul analog). Game opens on the plaza looking south at the rival booth."
+    "dir": "E",
+    "building": "dejvicka_kolej",
+    "description": "Free-explore spawn at the Dejvická kolej door facing the campus (dir = actual door side). Story mode opens the Tier-1 dorm interior (like upstream booth intro)."
   },
   "rival": {
-    "id": "rival_startup_bro",
-    "name": "Ronit's Startup",
+    "id": "rival",
+    "name_cs": null,
+    "name_en": null,
     "homeTile": [
       79,
       86
     ],
-    "description": "Rival startup-bro — mans the launch booth on the plaza south edge."
+    "tbd": "T5",
+    "description": "Rival startup-bro slot — name + personality generated in T5 (GLM-curated). Stands adjacent to the launch booth on the Kulaťák plaza."
   },
   "zones": [
     {
@@ -847,7 +850,7 @@
       ],
       "w": 6,
       "h": 6,
-      "notes": "Rounded plaza — the Sproul analog: crowds, launch booth, rival home. OSM centroid tile [77,83]; ring constructed explicitly (OSM polyline is noise-level)."
+      "notes": "Rounded plaza — the Sproul analog: crowds + player startup launch booth + rival slot. OSM centroid tile [77,83]; ring constructed explicitly (OSM polyline is noise-level)."
     },
     {
       "id": "kulatak_booth",
@@ -861,7 +864,7 @@
       ],
       "w": 2,
       "h": 1,
-      "notes": "Startup launch booth — on the plaza south edge (on the plaza footprint; documented). Rival startup-bro foil mans it."
+      "notes": "Player startup launch booth (upgradable Tier 1→2→3) — on the plaza south edge (on the plaza footprint; documented). Rival startup-bro slot (name TBD T5)."
     },
     {
       "id": "tram_stop_dejvicka",
@@ -870,26 +873,26 @@
       "name_en": "Dejvická tram stop",
       "zone": "vitezne_namesti",
       "tile": [
-        55,
-        79.5
+        74,
+        77
       ],
       "w": 1,
       "h": 1,
-      "notes": "Tram along Evropská, east of metro/Kulaťák. Lines 8/18/20/26 (+ night 91, flavor)."
+      "notes": "Tram stop at Kulaťák (DPP stop at the roundabout). Lines 8/18/20/26 (+ night 91, flavor)."
     },
     {
-      "id": "tram_stop_kulatak",
+      "id": "tram_stop_thakurova",
       "kind": "tram_stop",
-      "name_cs": "Zastávka Kulaťák",
-      "name_en": "Kulaťák tram stop",
-      "zone": "vitezne_namesti",
+      "name_cs": "Zastávka Thákurova",
+      "name_en": "Thákurova tram stop",
+      "zone": "thakurova",
       "tile": [
-        46,
-        81
+        55,
+        80
       ],
       "w": 1,
       "h": 1,
-      "notes": "Tram along Evropská at Kulaťák. Lines 8/18/20/26 (+ night 91, flavor)."
+      "notes": "Tram stop in the Thákurova-area block (near the FIT faculty page list). Lines 8/26 (per T1)."
     },
     {
       "id": "sincoolka_club",
@@ -1778,11 +1781,11 @@
     ],
     "tiers": [
       {
-        "index": 1,
-        "title_cs": "Studentský pokoj",
-        "title_en": "Cozy Dorm Desk",
-        "unlockTier": 1,
-        "entry_building": "dejvicka_kolej",
+        "id": "tier_1",
+        "name_cs": "Studentský pokoj",
+        "name_en": "Cozy Dorm Desk",
+        "entry": "dejvicka_kolej",
+        "unlock": 1,
         "notes": "Tier 1 — private dorm studio behind Dejvická kolej.",
         "visible_stations": [
           "studio_exit",
@@ -1797,11 +1800,11 @@
         ]
       },
       {
-        "index": 2,
-        "title_cs": "Polytechnická dílna",
-        "title_en": "Polytechnic Workshop Studio",
-        "unlockTier": 2,
-        "entry_building": "ntk",
+        "id": "tier_2",
+        "name_cs": "Polytechnická dílna",
+        "name_en": "Polytechnic Workshop Studio",
+        "entry": "ntk",
+        "unlock": 2,
         "notes": "Tier 2 — in-building workshop studio behind NTK.",
         "visible_stations": [
           "bench_3",
@@ -1810,11 +1813,11 @@
         ]
       },
       {
-        "index": 3,
-        "title_cs": "Vector Space HQ",
-        "title_en": "Vector Space HQ",
-        "unlockTier": 3,
-        "entry_building": "ntk",
+        "id": "tier_3",
+        "name_cs": "Vector Space HQ",
+        "name_en": "Vector Space HQ",
+        "entry": "ntk",
+        "unlock": 3,
         "notes": "Tier 3 — Vector Space HQ on NTK ground floor.",
         "visible_stations": [
           "bench_6",

@@ -25,9 +25,9 @@
 - **Commit:** `T3: scaffold slice modules`.
 
 ### T3.2 Map + spawn
-- **Files:** `src/world/mapData.ts` (slice-only corridors/landmarks/interior), `src/app.ts` (spawns at `[79, 83]` dir `down`).
+- **Files:** `src/world/mapData.ts` (slice-only corridors/landmarks/interior), `src/app.ts` (spawns at `[55, 70]` dir `E` — actual door side of `dejvicka_kolej`; story mode opens the Tier-1 dorm interior, free-explore spawns at the door).
 - **Interfaces:** reuse Berkeley `TILE_SIZE`/`MAP_W`/`MAP_H` conventions.
-- **Verify:** `npm run build` green; game boots on the plaza.
+- **Verify:** `npm run build` green; game boots on the dorm door.
 - **Commit:** `T3: map + spawn at Dejvická kolej`.
 
 ### T3.3 Slice buildings + corridors
@@ -37,7 +37,8 @@
 - **Commit:** `T3: slice buildings + corridors`.
 
 ### T3.4 Tier-1 interior
-- **Files:** `src/interiors/studioTier1.ts` (uses contract's interior `stations` + `tier-1 visible_stations`).
+- **Files:** `src/interiors/studioTier1.ts` (uses contract's interior `stations` + `tier_1` `visible_stations`).
+- **Story beat 1:** wake up in the dorm room (dorm door → Tier-1 interior).
 - **Verify:** enter `dejvicka_kolej` → Studio tier 1 visible, NPCs present.
 - **Commit:** `T3: tier-1 interior`.
 

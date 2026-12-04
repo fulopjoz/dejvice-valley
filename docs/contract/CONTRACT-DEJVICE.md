@@ -13,9 +13,9 @@
 - Tile `(tx, ty)` maps to world pixel center `((tx + 0.5) * 16, (ty + 0.5) * 16)`
 - Provenance (sha256): see `docs/contract/world-contract.json` → `provenance`
 - **Origin:** lat 50.118, lon 14.368. Lat/lon↔tile mapping: `tileDeg.lat = 0.025 / 112`, `tileDeg.lon = 0.057 / 160`.
-- **Spawn:** `[79, 83]` dir `down` — Kulaťák plaza center (Sproul analog). Game boots on the plaza looking south at the rival booth.
+- **Spawn:** `[55, 70]` dir `E` (actual door side of `dejvicka_kolej`) — free-explore spawn at the Dejvická kolej door facing the campus. Story mode opens the Tier-1 dorm interior (like upstream booth intro); free-explore spawns at the door.
 - **QA hook:** `window.__DEJVICE_VALLEY__` (carried from T0; extend with `teleport(id)` in T3+).
-- **Rival home:** `Ronit's Startup` at `[79, 86]` — launch booth on the plaza south edge.
+- **Rival home:** slot pending T5 — adjacent to the launch booth on the Kulaťák plaza (`[79, 86]`), name + personality generated in T5 (GLM-curated). No invented name in the contract.
 
 ---
 
@@ -33,6 +33,8 @@
 | 6 | `evropska` | x0..70, y76..90 |
 | 7 | `letna_edge` | x120..160, y36..104 |
 | 8 | `sarka_edge` | x0..42, y44..112 |
+
+**DEFAULT_ZONE rule.** The 8 zones above do not cover the entire canvas; for any tile inside no bounds, `getZoneAt` returns the nearest zone by footprint-center Euclidean distance (T3 implements this fallback; campus core tiles stay in first-match order). Building placement and invariant-6 both use the exact first-match order.
 
 Parks (letna, stromovka, divoka_sarka) are zone flavor — ground/decor layers + wildlife, no footprints. `cafe_prostoru` sits at street level of `ntk`.
 
@@ -72,10 +74,10 @@ All buildings are placed by the generator (greedy + worst-offender local search 
 | vozovna_stromovka | Restaurace Vozovna | Vozovna Restaurant | letna_edge | restaurant | 6x5 [147,54] | S→S | 0 | tight |
 | vscht | VŠCHT Praha | University of Chemistry and Technology, Prague (UCT) | technicka | academic | 9x7 [56,70] | N→N | 0 | tight |
 
-**Displacement table (source → placed footprint center):** nearest-tile Manhattan distance; `class` column added. (Source paths cite `docs/research/osm/tile-coords.json`.)
+**Displacement table (source_tile → placed footprint; nearest-tile Manhattan distance):** `displacement` is the Manhattan distance from the source anchor to the nearest tile of the placed footprint (0 when the anchor is inside the footprint), NOT the distance to the footprint center. (Source paths cite `docs/research/osm/tile-coords.json`.)
 
-| id | source | placed center | displacement | class |
-|----|--------|----------------|-------------|-------|
+| id | source | placed center (display) | displacement (nearest-tile) | class |
+|----|--------|--------------------------|------------------------------|-------|
 | bistro_muvs | [51, 76] | [49,83] | 5 | tight |
 | bubeneska_kolej | [83, 56] | [84,52] | 2 | tight |
 | cafe_prostoru | [64, 63] | [62,67] | 2 | tight |
@@ -108,10 +110,10 @@ All buildings are placed by the generator (greedy + worst-offender local search 
 
 | id | kind | tile | w x h | note |
 |----|------|------|-------|------|
-| kulatak_plaza | plaza | [77,82] | 6x6 | Kulaťák plaza — Sproul analog: crowds, launch booth, rival home |
-| kulatak_booth | booth | [79,87] | 2x1 | Rival startup-bro booth on plaza south edge |
-| tram_stop_dejvicka | tram_stop | [55,79.5] | 1x1 | Evropská tram stop (fast-travel flavor) |
-| tram_stop_kulatak | tram_stop | [46,81] | 1x1 | Evropská tram stop |
+| kulatak_plaza | plaza | [77,82] | 6x6 | Kulaťák plaza — Sproul analog: crowds, player launch booth, rival slot |
+| kulatak_booth | booth | [79,87] | 2x1 | Player startup launch booth (upgradable T1→2→3) on the plaza south edge |
+| tram_stop_dejvicka | tram_stop | [74,77] | 1x1 | Tram stop at Kulaťák (DPP stop at the roundabout) |
+| tram_stop_thakurova | tram_stop | [55,80] | 1x1 | Tram stop in the Thákurova-area block |
 | sincoolka_club | club | [49,68] | 1x1 | Sincoolka club — inside dejvicka_kolej footprint |
 | sportoviste_sinkuleho | props | [52,80] | 3x2 | Sports court behind sinkuleho_kolej (props-level) |
 | park_letna | park | [132,97] | 1x1 | Letná park marker (flavor) |
@@ -163,9 +165,13 @@ The generator emits 8 base corridors (each `points` is a ≤8-waypoint simplific
 
 - Grid `22×16` (same as upstream).
 - Station ids (verbatim, identical coordinates/tiers to Berkeley Valley): `studio_exit`, `studio_bed`, `station_milestone_board`, `bench_0..8`, `station_3d_printer`, `station_packaging`, `station_sweep_bell` (15 stations in total).
-- **Tier 1** `Studentský pokoj` / `Cozy Dorm Desk` (entry: dejvicka_kolej, unlock 1): `studio_exit`, `studio_bed`, `station_milestone_board`, `bench_0`, `bench_1`, `bench_2`, `station_3d_printer`, `station_packaging`, `station_sweep_bell`.
-- **Tier 2** `Polytechnická dílna` / `Polytechnic Workshop Studio` (entry: ntk, unlock 2): `bench_3`, `bench_4`, `bench_5`.
-- **Tier 3** `Vector Space HQ` / `Vector Space HQ` (entry: ntk ground floor, unlock 3): `bench_6`, `bench_7`, `bench_8`.
+| id | name_cs | name_en | entry | unlock | visible_stations |
+|----|---------|---------|-------|--------|------------------|
+| tier_1 | Studentský pokoj | Cozy Dorm Desk | dejvicka_kolej | 1 | studio_exit, studio_bed, station_milestone_board, bench_0, bench_1, bench_2, station_3d_printer, station_packaging, station_sweep_bell |
+| tier_2 | Polytechnická dílna | Polytechnic Workshop Studio | ntk | 2 | bench_3, bench_4, bench_5 |
+| tier_3 | Vector Space HQ | Vector Space HQ | ntk | 3 | bench_6, bench_7, bench_8 |
+
+(JSON field names: `id`, `name_cs`/`name_en`, `entry`, `unlock` — `entry` is the building id through which the tier is entered, `unlock` is the tier number. No invented station ids.)
 
 ---
 

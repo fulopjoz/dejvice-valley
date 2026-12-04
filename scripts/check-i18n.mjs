@@ -18,6 +18,9 @@
 const SCAN_LIST = [
   'src/ui/titleScreen.js',
   'src/ui/hud.js',
+  'src/entities/roster.js',
+  'src/entities/npcSystem.js',
+  'src/gameplay/startup.js',
 ];
 
 import { readFile } from 'node:fs/promises';

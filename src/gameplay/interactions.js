@@ -17,6 +17,7 @@ import {
 } from './state.js';
 import { checkQuestProgress } from './quests.js';
 import { formatDayLabel } from '../i18n.js';
+import { HQ_TIER_NAMES } from '../world/studioInterior.js';
 import {
   PARTNER_SHOPS,
   unlockShopPartner,
@@ -629,11 +630,7 @@ export function handleStudioInteraction(target, gameState, audio) {
   if (!id) return null;
 
   const hqTier = gameState.startup?.hqTier || 1;
-  const tierNames = {
-    1: 'Cozy Dorm Desk',
-    2: 'Jacobs Makerspace Studio',
-    3: 'Downtown SkyDeck Penthouse HQ',
-  };
+  const tierNames = HQ_TIER_NAMES;
   const timeInfo = getTimeOfDayInfo(gameState);
 
   if (id === 'studio_exit') {

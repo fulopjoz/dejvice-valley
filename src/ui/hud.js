@@ -6,6 +6,7 @@
 import { ITEM_CATALOG, getTimeOfDayInfo } from '../gameplay/state.js';
 import { getActiveQuests } from '../gameplay/quests.js';
 import { t, onChange, formatDayLabel, formatTagBanner } from '../i18n.js';
+import { HQ_TIER_NAMES } from '../world/studioInterior.js';
 
 // ============================================================================
 // Crisp 16x16 Pixel-Art Item Icons (cached onto offscreen canvases)
@@ -1381,7 +1382,7 @@ export function createHud(container, callbacks = {}) {
     if (inStudio) mobHintPill.classList.add('hidden');
     else setMobility(lastMobility);
     if (inStudio) {
-      const tierNames = { 1: 'Dorm Desk', 2: 'Jacobs Studio', 3: 'SkyDeck HQ' };
+      const tierNames = HQ_TIER_NAMES;
       studioBadge.textContent = `🏠 ${t('hud.studio.hq')} (${t('hud.studio.tierPrefix')}${hqTier} · ${tierNames[hqTier] || t('hud.studio.tierFallback')}) · ${t('hud.studio.exit')}`;
       keybindHint.innerHTML = t('hud.keybind.studio');
     } else {
@@ -1438,7 +1439,7 @@ export function createHud(container, callbacks = {}) {
     if (gameState.activeScene && gameState.activeScene !== currentSceneMode) {
       setSceneMode(gameState.activeScene, startup?.hqTier || 1);
     } else if (currentSceneMode === 'studio' && startup?.hqTier) {
-      const tierNames = { 1: 'Dorm Desk', 2: 'Jacobs Studio', 3: 'SkyDeck HQ' };
+      const tierNames = HQ_TIER_NAMES;
       studioBadge.textContent = `🏠 ${t('hud.studio.hq')} (${t('hud.studio.tierPrefix')}${startup.hqTier} · ${tierNames[startup.hqTier] || t('hud.studio.tierFallback')}) · ${t('hud.studio.exit')}`;
     }
 

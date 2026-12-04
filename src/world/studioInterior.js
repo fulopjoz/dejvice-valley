@@ -1,34 +1,88 @@
-// Berkeley Valley — Walkable Cozy Stardew Interior Startup HQ (22x16 tiles)
-// Seamlessly upgrades across 3 tiers:
-//   Tier 1: Cozy Dorm Desk (3 Workbenches + Starter Mini-Printer + Packaging Corner)
-//   Tier 2: Jacobs Makerspace Studio (6 Workbenches + Animated 3D Printer + Maya's Solar Bot)
-//   Tier 3: Downtown SkyDeck Penthouse HQ (9 Workbenches + Bay Skyline + Partner Wall)
+// Dejvická Valley — Walkable Cozy Stardew Interior Tier (22x16 tiles)
+// Contract-driven (docs/contract/world-contract.json → interiors):
+//   Tier 1: Studentský pokoj (Student Bed + 3 benches + printer/packaging/sweep bell)
+//   Tier 2: Polytechnická dílna (+3 more benches)
+//   Tier 3: Vector Space HQ (+3 more benches)
+// The contract is the single source of truth for station coordinates/solidity.
 
 import { TILE_SIZE } from '../config.js';
+import contract from '../../docs/contract/world-contract.json' with { type: 'json' };
 
-export const STUDIO_W = 22;
-export const STUDIO_H = 16;
+export const STUDIO_W = contract.interiors.grid.w;
+export const STUDIO_H = contract.interiors.grid.h;
 
-export const HQ_TIER_NAMES = {
-  1: 'Cozy Dorm Desk',
-  2: 'Jacobs Makerspace Studio',
-  3: 'Downtown SkyDeck Penthouse HQ',
+export const HQ_TIER_NAMES = Object.fromEntries(
+  contract.interiors.tiers.map((t) => [t.unlock, t.name_cs]),
+);
+
+const INTERIOR_STATIONS = contract.interiors.stations;
+
+const STATION_COPY = {
+  studio_exit: { name_cs: 'Výstup ven', name_en: 'Exit', desc_cs: 'Přejděte zpět na ulici Dejvické.', desc_en: 'Walk back out into Dejvická Valley.' },
+  studio_bed: { name_cs: 'Studentská postel', name_en: 'Student Bed', desc_cs: 'Odpočiňte si a regenerujte 100 % Energie.', desc_en: 'Restore 100% Energy until morning.' },
+  station_milestone_board: { name_cs: 'Nástěnka milníků', name_en: 'Milestone Board', desc_cs: 'Sledujte své milníky a postup myšlenek.', desc_en: 'Track your milestones and ideas.' },
+  station_3d_printer: { name_cs: '3D tiskárna', name_en: '3D Printer', desc_cs: 'Přeměňte surové zeď na leštěné železo (2,4× hodnota).', desc_en: 'Refine Raw Builds into Polished Hardware (2.4× value).' },
+  station_packaging: { name_cs: 'Balicí stůl', name_en: 'Packaging Desk', desc_cs: 'Převeďte zeď na balené edice (3,4× hodnota).', desc_en: 'Transform builds into Boxed Editions (3.4× value).' },
+  station_sweep_bell: { name_cs: 'Ranní zvon', name_en: 'Sweep Bell', desc_cs: 'Ranní zvon sklíze všech stolků najednou.', desc_en: 'Ring the brass bell to harvest every Workbench in one chime.' },
 };
 
-const BENCH_COORDS = [
-  // Tier 1 (3 unlocked)
-  { slotIndex: 0, tx: 6, ty: 6, unlockTier: 1 },
-  { slotIndex: 1, tx: 9, ty: 6, unlockTier: 1 },
-  { slotIndex: 2, tx: 12, ty: 6, unlockTier: 1 },
-  // Tier 2 (6 unlocked)
-  { slotIndex: 3, tx: 6, ty: 9, unlockTier: 2 },
-  { slotIndex: 4, tx: 9, ty: 9, unlockTier: 2 },
-  { slotIndex: 5, tx: 12, ty: 9, unlockTier: 2 },
-  // Tier 3 (9 unlocked)
-  { slotIndex: 6, tx: 15, ty: 6, unlockTier: 3 },
-  { slotIndex: 7, tx: 15, ty: 9, unlockTier: 3 },
-  { slotIndex: 8, tx: 18, ty: 6, unlockTier: 3 },
-];
+function stationCopy(record) {
+  const base = STATION_COPY[record.id];
+  if (base) return base;
+  if (record.id.startsWith('bench_')) {
+    const n = Number(record.slotIndex ?? record.id.slice(6)) + 1;
+    return {
+      name_cs: `Pracovní stůl #${n}`,
+      name_en: `Workbench #${n}`,
+      desc_cs: `Vyrobte prototyp na stolu #${n}.`,
+      desc_en: `Craft a prototype at workbench #${n}.`,
+    };
+  }
+  return { name_cs: record.id, name_en: record.id, desc_cs: record.id, desc_en: record.id };
+}
+
+/**
+ * Converts ONE contract station record ({id, kind, tx, ty, w, h, doorX, doorY,
+ * unlockTier, slotIndex, stationKind, solid}) into the upstream studio shape.
+ * - doorX/doorY → doorTile: { x, y }
+ * - unlocked: tier >= unlockTier (cumulative visibility)
+ * - solid: contract solid, and only when unlocked (hidden stations are not solid)
+ * - fails loudly on a bad record (never a silent default)
+ */
+export function contractStationToStudio(record, tier = 1) {
+  if (!record || typeof record !== 'object') throw new Error('contractStationToStudio: record must be an object');
+  if (!record.id || !record.kind) throw new Error(`contractStationToStudio: record missing id/kind: ${JSON.stringify(record)}`);
+  const tx = Number(record.tx), ty = Number(record.ty), w = Number(record.w), h = Number(record.h);
+  const doorX = Number(record.doorX), doorY = Number(record.doorY), unlockTier = Number(record.unlockTier);
+  if (!Number.isFinite(tx) || !Number.isFinite(ty) || !Number.isFinite(w) || !Number.isFinite(h)) {
+    throw new Error(`contractStationToStudio: ${record.id} has non-finite coordinates/size`);
+  }
+  if (!Number.isFinite(doorX) || !Number.isFinite(doorY)) {
+    throw new Error(`contractStationToStudio: ${record.id} missing doorX/doorY`);
+  }
+  if (!Number.isFinite(unlockTier)) {
+    throw new Error(`contractStationToStudio: ${record.id} missing unlockTier`);
+  }
+  const unlocked = tier >= unlockTier;
+  const copy = stationCopy(record);
+  return {
+    id: record.id,
+    kind: record.kind,
+    slotIndex: record.slotIndex ?? null,
+    stationKind: record.stationKind ?? null,
+    tx, ty, w, h,
+    doorTile: { x: doorX, y: doorY },
+    solid: Boolean(record.solid) && unlocked,
+    unlocked,
+    unlockTier,
+    name: copy.name_cs,
+    name_cs: copy.name_cs,
+    name_en: copy.name_en,
+    shortName: copy.name_cs,
+    description: copy.desc_cs,
+    description_en: copy.desc_en,
+  };
+}
 
 export function createStudioInterior(tierInput = 1) {
   const tier = Math.max(1, Math.min(3, Math.floor(Number(tierInput) || 1)));
@@ -56,119 +110,12 @@ export function createStudioInterior(tierInput = 1) {
     setColl(x, 14, 0);
   }
 
-  const stations = [
-    {
-      id: 'studio_exit',
-      kind: 'exit',
-      name: 'Exit to Berkeley Campus',
-      shortName: 'Exit to Campus',
-      tx: 10,
-      ty: 14,
-      w: 3,
-      h: 1,
-      doorTile: { x: 11, y: 14 },
-      solid: false,
-      unlocked: true,
-      unlockTier: 1,
-      description: 'Step back outside into Berkeley Valley.',
-    },
-    {
-      id: 'studio_bed',
-      kind: 'bed',
-      name: 'Cozy Founder Bed',
-      shortName: 'Sleep (End Day)',
-      tx: 2,
-      ty: 3,
-      w: 2,
-      h: 3,
-      doorTile: { x: 4, y: 5 },
-      solid: true,
-      unlocked: true,
-      unlockTier: 1,
-      description: 'Rest until 8:30 AM to restore 100% Energy, tally Sproul & Partner revenue, and advance builds!',
-    },
-    {
-      id: 'station_milestone_board',
-      kind: 'milestone_board',
-      name: 'Founder Milestone Corkboard',
-      shortName: 'Milestone Board',
-      tx: 10,
-      ty: 2,
-      w: 3,
-      h: 1,
-      doorTile: { x: 11, y: 3 },
-      solid: false,
-      unlocked: true,
-      unlockTier: 1,
-      description: 'Track your 5 "From Sproul Table to SkyDeck" milestones, Local Shop Partners & HQ upgrades!',
-    },
-    ...BENCH_COORDS.map((b) => ({
-      id: `bench_${b.slotIndex}`,
-      kind: 'workbench',
-      slotIndex: b.slotIndex,
-      name: `Workbench #${b.slotIndex + 1}`,
-      shortName: `Workbench #${b.slotIndex + 1}`,
-      tx: b.tx,
-      ty: b.ty,
-      w: 2,
-      h: 1,
-      doorTile: { x: b.tx, y: b.ty + 1 },
-      solid: tier >= b.unlockTier,
-      unlocked: tier >= b.unlockTier,
-      unlockTier: b.unlockTier,
-      description:
-        tier >= b.unlockTier
-          ? 'Craft, tinker & harvest Berkeley startup prototypes!'
-          : `Unlocks at Studio HQ Tier ${b.unlockTier}.`,
-    })),
-    {
-      id: 'station_3d_printer',
-      kind: 'refiner',
-      stationKind: 'printer',
-      name: tier >= 2 ? 'Jacobs 3D Printer & Laser' : 'Desktop Mini 3D Printer',
-      shortName: '3D Printer (×2.4)',
-      tx: 17,
-      ty: 4,
-      w: 2,
-      h: 1,
-      doorTile: { x: 17, y: 5 },
-      solid: true,
-      unlocked: true,
-      unlockTier: 1,
-      description: 'Refine Raw Builds into Polished Hardware (2.4× sale value, preserving Star Quality!).',
-    },
-    {
-      id: 'station_packaging',
-      kind: 'refiner',
-      stationKind: 'packaging',
-      name: 'Haas Design & Packaging Desk',
-      shortName: 'Packaging Desk (×3.4)',
-      tx: 17,
-      ty: 10,
-      w: 2,
-      h: 1,
-      doorTile: { x: 17, y: 11 },
-      solid: true,
-      unlocked: true,
-      unlockTier: 1,
-      description: 'Transform builds into Boxed Launch Editions with poppy-paper sleeves (3.4× sale value!).',
-    },
-    {
-      id: 'station_sweep_bell',
-      kind: 'sweep',
-      name: 'One-Tap Morning Harvest Bell',
-      shortName: 'Harvest Sweep Bell',
-      tx: 14,
-      ty: 12,
-      w: 1,
-      h: 1,
-      doorTile: { x: 14, y: 13 },
-      solid: true,
-      unlocked: true,
-      unlockTier: 1,
-      description: 'Ring the brass bell (unlocked at Milestone 4) to harvest & tinker every Workbench in one chime!',
-    },
-  ];
+  // Contract-driven: only the tier's visible stations exist (cumulative visibility).
+  const interiorTier = contract.interiors.tiers.find((t) => t.unlock === tier) || contract.interiors.tiers[0];
+  const visibleIds = new Set(interiorTier.visible_stations);
+  const stations = INTERIOR_STATIONS
+    .filter((s) => visibleIds.has(s.id))
+    .map((s) => contractStationToStudio(s, tier));
 
   // Stamp solid unlocked stations into collision grid
   for (const st of stations) {
@@ -186,8 +133,8 @@ export function createStudioInterior(tierInput = 1) {
   setColl(1, 8, 1);
 
   // Always guarantee spawnTile, exitTile, and every unlocked station's doorTile are walkable!
-  const spawnTile = { x: 11, y: 13, dir: 'up' };
-  const exitTile = { x: 11, y: 14 };
+  const spawnTile = { ...(interiorTier.spawnTile || { x: 11, y: 13, dir: 'up' }) };
+  const exitTile = { ...(interiorTier.exitTile || { x: 11, y: 14 }) };
   setColl(spawnTile.x, spawnTile.y, 0);
   setColl(exitTile.x, exitTile.y, 0);
   for (const st of stations) {
@@ -231,7 +178,7 @@ export function createStudioInterior(tierInput = 1) {
       decor: 0,
       blocked: isTileBlocked(x, y),
       elevation: 0,
-      zone: { id: 'studio', name: HQ_TIER_NAMES[tier], subtitle: `Studio HQ · Tier ${tier}` },
+      zone: { id: 'studio', name: interiorTier.name_cs, subtitle: `Studio HQ · Tier ${tier}` },
     };
   }
 
@@ -304,7 +251,7 @@ export function createStudioInterior(tierInput = 1) {
 
   return {
     tier,
-    tierName: HQ_TIER_NAMES[tier],
+    tierName: interiorTier.name_cs,
     width,
     height,
     tileSize,

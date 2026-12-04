@@ -23,7 +23,7 @@
 ## Global Constraints
 
 - Fork, not rewrite: engine files (`src/engine/`, `src/art/renderer.js`, `src/ui/`, `src/audio/`, `src/multiplayer/`, `src/main.js` wiring) are **out of scope** except where this plan names a specific edit (spawn, QA hook). Engine interfaces unchanged (upstream §5).
-- All built-time data comes from `docs/contract/world-contract.json` (T2-generated, 14-invariant-verified). No hand-invented coordinates.
+- All built-time data comes from `docs/contract/world-contract.json` (T2-generated, 16-invariant-verified). No hand-invented coordinates.
 - ids are snake_case ASCII. `SLICE_IDS` above — never invent slice ids.
 - cs/en parity everywhere: `t('building.<id>')` / `t('zone.<id>')` with Czech-default; `npm run check:i18n` must exit 0.
 - No randomness, no timestamps in committed files; determinism contractually guaranteed (`node scripts/check-world-contract.mjs` re-derives + byte-compares).
@@ -186,7 +186,8 @@ git commit -m "T3: spawn at Dejvická kolej door"
 - Modify: `src/art/` (building sprites for the 4 buildings — reuse existing procedural sprite conventions)
 - Modify: `locales/cs.js` + `locales/en.js` (slice ids + plaza/booth names)
 
-- [ ] **Step 1: Render the slice from the contract** — import the contract, rasterize the 4 buildings + plaza + booth footprints into the world layer, and the corridors `evropska` / `technicka` / `thakurova` from `contract.corridors` (kind `road`/`tram`) tile-by-tile. Landmarks: plaza as ground/decor (`solid: false`); booth as stall (`solid: true`).
+- [ ] **Step 1: Render the slice from the contract — `raster_policy` VERBATIM.** Implement the contract's canonical `raster_policy` (`docs/contract/world-contract.json` → `raster_policy`; machine-readable), NOT a hand-rolled raster or a divergent re-draw: `road_width` **2** (centerline + one adjacent row/col), `tram_path_width` **1** (centerline only), `footprint_subtraction` of **buildings + solid landmarks** (the walkable set = the expanded raster MINUS those footprints — roads legitimately narrow to 1 tile beside buildings), `plaza` **walkable**, `booth` **solid**. The spawn tile is added to the walkable set regardless of footprint overlap (canonical §5 — documented in the contract JSON). Map `solid: false` (plaza) / `solid: true` (booth) from the same policy. A divergent hand-rolled raster is forbidden.
+- [ ] **Step 1b: Raster the slice from the contract** — import the contract, rasterize the 4 buildings + plaza + booth footprints into the world layer, and the corridors `evropska` / `technicka` / `thakurova` from `contract.corridors` (kind `road`/`tram`) tile-by-tile per the policy above. Landmarks: plaza as ground/decor (`solid: false`); booth as stall (`solid: true`).
 - [ ] **Step 2: Verify** — the slice ids resolve and the build is green (see T3.1 command); `npm run build` exit 0; `npm run check:i18n` exit 0.
 - [ ] **Step 3: Commit**
 
@@ -249,13 +250,15 @@ Expected: one line per slice id, exit 0. This is the runnable form of the sweep 
 - [ ] **Step 3: Commit**
 
 ```bash
-git add src/main.js
+git add src/main.js scripts/verify-slice-teleport.mjs
 git commit -m "T3: QA hook teleport over slice ids"
 ```
 
+`verify-slice-teleport.mjs` is a **durable gate**, not a scratch script — it is part of the repo and is wired into the T3.7 gates; do NOT delete or re-implement it in T3.7/T4.
+
 ### T3.7 — Regression gates (build + i18n)
 
-- [ ] **Step 1: Verify** — `npm run build && npm run check:i18n` both exit 0; day+night screenshots: capture via the ported `verify_*` suites (T8) — this task does NOT ship screenshots alone.
+- [ ] **Step 1: Verify** — the combined gate is EXACTLY `npm run build && npm run check:i18n && node scripts/verify-slice-teleport.mjs` (all three exit 0). day+night screenshots are a T8 concern (the ported `verify_*` suites) — this task does NOT ship screenshots alone.
 - [ ] **Step 2: Commit**
 
 ```bash
@@ -276,11 +279,11 @@ git commit --allow-empty -m "T3: regression gates green"
 - Modify: `src/entities/roster.js` (~20 NPCs: remaining roster ids)
 - Modify: `locales/cs.js` + `locales/en.js` (ids + dialogue)
 
-- [ ] **Step 1 — Select wave-A buildings.** Select **7–17 additional buildings** from `docs/research/osm/tile-coords.json`'s 208 named OSM buildings (campus zones first — `rektorat`, `technicka`, `thakurova`, `vitezne_namesti`, `podbaba`). Each addition carries **provenance** (OSM way id + name) recorded through the generator's wave manifest (APPEND-only in `scripts/gen-world-contract.mjs`; the generator IS the manifest). **IDs are selected AT T4 time against the real 208-building list — selecting them now, unseen, would violate the no-untraceable-facts rule.** Post-wave count asserted **≥30 and ≤44** (23 v1 + 7–17 = 30–40; hard bound 44).
+- [ ] **Step 1 — Select wave-A buildings.** Select **7–17 additional buildings** from `docs/research/osm/tile-coords.json`'s 208 named OSM buildings (campus zones first — `rektorat`, `technicka`, `thakurova`, `vitezne_namesti`, `podbaba`). Each addition carries a **FULL landmark record** — the explicit enrichment step: for each selected building, create `docs/contract/wave-a.json` (the ONE mechanism; the generator reads every `docs/contract/wave-*.json` manifest) with `{id, name_cs, name_en, category (kind), art_notes, sources citing the OSM way id + name, osm_way_id, osm_name, anchor/source_tile from `docs/research/osm/tile-coords.json`'s 208-building data, footprint_tiles (or w/h), zone, doorSidePref}` — the record IS the metadata creation (T4 does NOT invent names/coordinates; the enrichment is curated from the real OSM data). Re-run the generator + checker; a missing/invalid record fails loudly with the constraint named. **IDs are selected AT T4 time against the real 208-building list — selecting them now, unseen, would violate the no-untraceable-facts rule.** Post-wave count asserted **≥30 and ≤40** (23 v1 + 7–17 = 30–40).
 - [ ] **Step 1b:** Render remaining buildings/corridors from contract (ids from `expansion_registry` — wave_a; buildings not yet in the frozen 23 via the honest-remaining-buildings note).
 - [ ] **Step 2:** Extend roster (names + dialogue for the roster expansion toward ~20; the 10 slice slots are already named in T3.5).
-- [ ] **Step 3: Verify** — post-wave building count asserted **≥30 and ≤44** (`expansion_registry` v1 = 23 frozen + selected wave-A ids); `npm run build && npm run check:i18n` exit 0; wave-A teleport sweep (all wave-A ids).
-- [ ] **Step 4: Commit** — `git add src/world/mapData.js src/art/ src/entities/roster.js locales/cs.js locales/en.js` → `git commit -m "T4: expansion wave A"`
+- [ ] **Step 3: Verify** — post-wave building count asserted **≥30 and ≤40** (`expansion_registry` v1 = 23 frozen + selected wave-A ids); `npm run build && npm run check:i18n` exit 0; wave-A teleport sweep (all wave-A ids).
+- [ ] **Step 4: Commit** — `git add src/world/mapData.js src/art/ src/entities/roster.js locales/cs.js locales/en.js scripts/gen-world-contract.mjs scripts/check-world-contract.mjs docs/contract/` (contract + wave manifest — the world is reproducible from the committed tree) → `git commit -m "T4: expansion wave A"`
 
 ## T5 — Expansion wave B (edges & flavor)
 
@@ -328,7 +331,7 @@ git commit --allow-empty -m "T3: regression gates green"
 
 ## Global rollout gates (apply to every task)
 
-- `node scripts/check-world-contract.mjs` exit 0 (14 invariants) — no contract change may break it.
+- `node scripts/check-world-contract.mjs` exit 0 (16 invariants) — no contract change may break it.
 - `npm run build` exit 0.
 - `npm run check:i18n` exit 0.
 - No TypeScript: this fork is JavaScript ES modules (ADR-0001, not re-litigated here).

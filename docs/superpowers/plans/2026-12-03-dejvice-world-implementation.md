@@ -331,7 +331,7 @@ git commit --allow-empty -m "T3: regression gates green"
 
 ## Global rollout gates (apply to every task)
 
-- `node scripts/check-world-contract.mjs` exit 0 (16 invariants) — no contract change may break it.
+- `node scripts/check-world-contract.mjs` exit 0 (17 invariants — count gate invariant-17 added in 376c008 during T4) — no contract change may break it.
 - `npm run build` exit 0.
 - `npm run check:i18n` exit 0.
 - No TypeScript: this fork is JavaScript ES modules (ADR-0001, not re-litigated here).

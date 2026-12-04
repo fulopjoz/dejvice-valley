@@ -12,7 +12,7 @@
 // Coordinates are never hand-edited here — only resolved via mapData helpers.
 //
 // Usage:
-//   node scripts/verify-slice-teleport.mjs              → check the real slice
+//   node scripts/verify-slice-teleport.mjs              → check the real slice + the 37-id wave-A sweep
 //   node scripts/verify-slice-teleport.mjs --self-test  → force a blocked doorTile +
 //       a null-doorTile entry; assert the gate reports failures, falls back cleanly
 //       and exits 0 on PASS / 1 on FAIL.
@@ -20,6 +20,7 @@
 import { createWorldMap } from '../src/world/mapData.js';
 import { zoneName } from '../src/nameAdapters.js';
 import { SLICE_IDS } from '../src/world/sliceData.js';
+import { checkWaveA, WAVE_A_BUILDING_IDS } from './verify-wave-a-teleport.mjs';
 
 // Gate logic — pure, injectable. Returns { failures, lines }.
 export function checkSlice(worldMap, ids, opts = {}) {
@@ -65,16 +66,6 @@ export function checkSlice(worldMap, ids, opts = {}) {
   return { failures, lines };
 }
 
-function printAndExit(failures, lines, totalIds) {
-  for (const line of lines) console.log(line);
-  if (failures.length > 0) {
-    console.error(`\nverify-slice-teleport: ${failures.length} failure(s)`);
-    for (const f of failures) console.error(`  - ${f}`);
-    process.exit(1);
-  }
-  console.log(`\nverify-slice-teleport: all ${totalIds} slice ids resolve + land unblocked`);
-  process.exit(0);
-}
 
 const isSelfTest = process.argv.includes('--self-test');
 const worldMap = createWorldMap();
@@ -109,5 +100,19 @@ if (isSelfTest) {
   process.exit(1);
 }
 
-const { failures, lines } = checkSlice(worldMap, SLICE_IDS);
-printAndExit(failures, lines, SLICE_IDS.length);
+// Real branch: slice check + wave-A sweep (all 37 contract building ids).
+const { failures: sliceFailures, lines: sliceLines } = checkSlice(worldMap, SLICE_IDS);
+const { failures: waveAFailures, lines: waveALines } = checkWaveA(worldMap, WAVE_A_BUILDING_IDS);
+
+for (const line of sliceLines) console.log(line);
+console.log('--- wave-A sweep (all contract buildings) ---');
+for (const line of waveALines) console.log(line);
+
+const failures = [...sliceFailures, ...waveAFailures];
+if (failures.length > 0) {
+  console.error(`\nverify-slice-teleport: ${failures.length} failure(s)`);
+  for (const f of failures) console.error(`  - ${f}`);
+  process.exit(1);
+}
+console.log(`\nverify-slice-teleport: slice ${SLICE_IDS.length}/${SLICE_IDS.length} + wave-A sweep ${WAVE_A_BUILDING_IDS.length}/${WAVE_A_BUILDING_IDS.length} ids resolve + land unblocked`);
+process.exit(0);

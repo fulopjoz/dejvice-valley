@@ -5,8 +5,8 @@ import contract from '../docs/contract/world-contract.json' with { type: 'json' 
 export const TILE_SIZE = 16;
 export const MAP_W = 160;
 export const MAP_H = 112;
-export const WORLD_W = MAP_W * TILE_SIZE; // 3200
-export const WORLD_H = MAP_H * TILE_SIZE; // 2240
+export const WORLD_W = MAP_W * TILE_SIZE; // 2560
+export const WORLD_H = MAP_H * TILE_SIZE; // 1792
 export const DEFAULT_ZOOM = 3;
 export const MIN_ZOOM = 2;
 export const MAX_ZOOM = 4;

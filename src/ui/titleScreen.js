@@ -154,8 +154,8 @@ export function createTitleScreen(container, callbacks = {}) {
   nameInput.type = 'text';
   nameInput.className = 'sv-text-input';
   nameInput.maxLength = 24;
-  nameInput.value = 'Student';
-  nameInput.placeholder = 'Nový student';
+  nameInput.value = t('title.field.name.value');
+  nameInput.placeholder = t('title.field.name.placeholder');
   nameInput.autocomplete = 'off';
   nameRow.appendChild(nameLabel);
   nameRow.appendChild(nameInput);
@@ -172,8 +172,8 @@ export function createTitleScreen(container, callbacks = {}) {
   startupInput.type = 'text';
   startupInput.className = 'sv-text-input';
   startupInput.maxLength = 26;
-  startupInput.value = 'Dejvice Labs';
-  startupInput.placeholder = 'Dejvice Labs';
+  startupInput.value = t('title.field.startup.value');
+  startupInput.placeholder = t('title.field.startup.placeholder');
   startupInput.autocomplete = 'off';
   startupRow.appendChild(startupLabel);
   startupRow.appendChild(startupInput);

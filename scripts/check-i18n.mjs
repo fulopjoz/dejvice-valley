@@ -21,6 +21,9 @@ const SCAN_LIST = [
   'src/entities/roster.js',
   'src/entities/npcSystem.js',
   'src/gameplay/startup.js',
+  'src/main.js',
+  'src/gameplay/interactions.js',
+  'src/ui/dialogue.js',
 ];
 
 import { readFile } from 'node:fs/promises';
@@ -62,7 +65,7 @@ if (onlyCs.length || onlyEn.length) {
 // values are stripped from each static segment; what remains is real visible
 // text that must be covered by an i18n key. Everything that still contains
 // letters is a failure.
-const ASSIGN_RE = /\.(textContent|innerHTML|title)\s*=\s*(['"`])/g;
+const ASSIGN_RE = /\.(textContent|innerHTML|title|placeholder|value|alt|label|aria-label)\s*=\s*(['"`])/g;
 
 function lineOf(text, index) {
   return text.slice(0, index).split('\n').length;
@@ -152,11 +155,12 @@ function extractTagAttrValues(segmentText) {
 
 function classifyResidual(segmentText) {
   return segmentText
-    .replace(/<[^>]*>/g, ' ')       // complete tags
-    .replace(/<[^>]*$/, ' ')        // trailing partial tag (split by a ${...} mid-attribute)
-    .replace(/^[^<]*<[^>]*$/, ' ')   // leading partial tag (split by a ${...} at tag end) — hmm
-    .replace(/[<>"']/g, ' ')         // stray brackets / fragments
-    .replace(/"[^"]*"|'[^']*'/g, ' ') // stray quoted attribute values
+    .replace(/<[^>]*>/g, ' ')
+    .replace(/<[^>]*$/, ' ')
+    .replace(/^[^<]*<[^>]*$/, ' ')
+    .replace(/(^|[;\s])[a-z-]+(?:-[a-z-]+)*\s*:[^;]*;/g, ' ')
+    .replace(/[<>"';]/g, ' ')
+    .replace(/\"[^\"]*\"|'[^']*'/g, ' ')
     .replace(/\s+/g, ' ')
     .trim();
 }
@@ -195,7 +199,7 @@ for (const rel of filesToScan) {
     }
   }
   // setAttribute with a plain literal: separate form, different assignment site.
-  const setAttrRe = /setAttribute\(\s*['"](aria-label|title|label)['"]\s*,\s*['"]([^'"\n]+)['"]\s*\)/g;
+  const setAttrRe = /setAttribute\(\s*['"](aria-label|title|label|placeholder)['"]\s*,\s*['"]([^'"\n]+)['"]\s*\)/g;
   for (const m of text.matchAll(setAttrRe)) {
     const attr = m[1];
     const content = m[2].trim();

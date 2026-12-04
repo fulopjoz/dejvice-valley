@@ -242,7 +242,7 @@ export function createDialogueUI(container, callbacks = {}) {
 
     const textBox = document.createElement('div');
     textBox.className = 'sv-inset-box sv-dialogue-text';
-    textBox.title = 'Click or press Space to finish text';
+    textBox.title = t('dialogue.click-finish');
     textBox.addEventListener('click', () => {
       if (!finishTypewriterNow()) {
         triggerChat();
@@ -261,7 +261,7 @@ export function createDialogueUI(container, callbacks = {}) {
     const chatBtn = document.createElement('button');
     chatBtn.type = 'button';
     chatBtn.className = 'sv-btn sv-btn-gold sv-btn-sm';
-    chatBtn.textContent = '💬 Chat';
+    chatBtn.textContent = t('dialogue.chat');
 
     const giftBtn = document.createElement('button');
     giftBtn.type = 'button';
@@ -271,12 +271,12 @@ export function createDialogueUI(container, callbacks = {}) {
     const tagBtn = document.createElement('button');
     tagBtn.type = 'button';
     tagBtn.className = 'sv-btn sv-btn-blue sv-btn-sm';
-    tagBtn.textContent = '🏃 Play Campus Tag!';
+    tagBtn.textContent = t('dialogue.play-tag');
 
     const closeBtn = document.createElement('button');
     closeBtn.type = 'button';
     closeBtn.className = 'sv-btn sv-btn-wood sv-btn-sm';
-    closeBtn.textContent = 'Close';
+    closeBtn.textContent = t('dialogue.close');
 
     actions.appendChild(chatBtn);
     actions.appendChild(giftBtn);
@@ -476,7 +476,7 @@ export function createDialogueUI(container, callbacks = {}) {
     const closeBtn = document.createElement('button');
     closeBtn.type = 'button';
     closeBtn.className = 'sv-close-btn';
-    closeBtn.setAttribute('aria-label', 'Close shop');
+    closeBtn.setAttribute('aria-label', t('dialogue.close-shop'));
     closeBtn.textContent = '✕';
     closeBtn.addEventListener('click', () => close());
 
@@ -552,7 +552,7 @@ export function createDialogueUI(container, callbacks = {}) {
       const buyBtn = document.createElement('button');
       buyBtn.type = 'button';
       buyBtn.className = 'sv-btn sv-btn-gold sv-btn-sm';
-      buyBtn.textContent = 'Buy';
+      buyBtn.textContent = t('dialogue.buy');
 
       buyBtn.addEventListener('click', (e) => {
         e.stopPropagation();
@@ -615,24 +615,24 @@ export function createDialogueUI(container, callbacks = {}) {
     const modal = document.createElement('div');
     modal.className = 'sv-panel sv-transit-modal';
     modal.setAttribute('role', 'dialog');
-    modal.setAttribute('aria-label', 'Downtown Berkeley BART & AC Transit Board');
+    modal.setAttribute('aria-label', t('dialogue.bart-board'));
 
     const sign = document.createElement('div');
     sign.className = 'sv-bart-sign';
     sign.innerHTML = `
       <div>
         <div style="display:flex;align-items:center;gap:8px;margin-bottom:4px;">
-          <span class="sv-bart-badge">BART · AC TRANSIT</span>
-          <span style="font-family:var(--font-pixel);font-size:9px;color:#ffd873;">CAL CLASS PASS ACTIVE</span>
+          <span class="sv-bart-badge">${t('dialogue.bart-badge')}</span>
+          <span style="font-family:var(--font-pixel);font-size:9px;color:#ffd873;">${t('dialogue.cal-pass-active')}</span>
         </div>
-        <div style="font-family:var(--font-pixel);font-size:14px;">Downtown Berkeley Plaza</div>
+        <div style="font-family:var(--font-pixel);font-size:14px;">${t('dialogue.bart-plaza')}</div>
       </div>
     `;
 
     const closeBtn = document.createElement('button');
     closeBtn.type = 'button';
     closeBtn.className = 'sv-close-btn';
-    closeBtn.setAttribute('aria-label', 'Close transit board');
+    closeBtn.setAttribute('aria-label', t('dialogue.close-transit'));
     closeBtn.textContent = '✕';
     closeBtn.addEventListener('click', () => close());
     sign.appendChild(closeBtn);
@@ -690,7 +690,7 @@ export function createDialogueUI(container, callbacks = {}) {
       const rideBtn = document.createElement('button');
       rideBtn.type = 'button';
       rideBtn.className = 'sv-btn sv-btn-gold sv-btn-sm';
-      rideBtn.textContent = '🚌 Hop Aboard!';
+      rideBtn.textContent = t('dialogue.hop-board');
       rideBtn.addEventListener('click', (e) => {
         e.stopPropagation();
         close(true);
@@ -749,7 +749,7 @@ export function createDialogueUI(container, callbacks = {}) {
     const closeBtn = document.createElement('button');
     closeBtn.type = 'button';
     closeBtn.className = 'sv-close-btn';
-    closeBtn.setAttribute('aria-label', 'Close');
+    closeBtn.setAttribute('aria-label', t('dialogue.close-generic'));
     closeBtn.textContent = '✕';
     closeBtn.addEventListener('click', () => close());
 
@@ -787,7 +787,7 @@ export function createDialogueUI(container, callbacks = {}) {
       const sleepBtn = document.createElement('button');
       sleepBtn.type = 'button';
       sleepBtn.className = 'sv-btn sv-btn-blue';
-      sleepBtn.textContent = opts.confirmLabel || '🌙 Sleep Until Morning';
+      sleepBtn.textContent = opts.confirmLabel || t('dialogue.sleep-until-morning');
       sleepBtn.addEventListener('click', (e) => {
         e.stopPropagation();
         close(true);
@@ -798,7 +798,7 @@ export function createDialogueUI(container, callbacks = {}) {
       const cancelBtn = document.createElement('button');
       cancelBtn.type = 'button';
       cancelBtn.className = 'sv-btn sv-btn-wood';
-      cancelBtn.textContent = 'Stay Up';
+      cancelBtn.textContent = t('dialogue.stay-up');
       cancelBtn.addEventListener('click', () => close());
 
       actions.appendChild(cancelBtn);
@@ -886,7 +886,7 @@ export function createDialogueUI(container, callbacks = {}) {
     const closeBtn = document.createElement('button');
     closeBtn.type = 'button';
     closeBtn.className = 'sv-close-btn';
-    closeBtn.setAttribute('aria-label', 'Close chapter');
+    closeBtn.setAttribute('aria-label', t('dialogue.close-chapter'));
     closeBtn.textContent = '✕';
     closeBtn.addEventListener('click', finishStory);
     ribbon.appendChild(closeBtn);
@@ -994,8 +994,8 @@ export function createDialogueUI(container, callbacks = {}) {
       header.className = 'sv-modal-header';
       header.innerHTML = `
         <div>
-          <h2 class="sv-modal-title">🔧 Workbench #${slotIdx + 1} · ${escapeHtml(startup.startupName || 'Studio HQ')}</h2>
-          <div class="sv-modal-sub">Craft authentic Berkeley creations · Tinker once per day to build &amp; roll Star Quality!</div>
+          <h2 class="sv-modal-title">${t('dialogue.workbench-header')} ${slotIdx + 1} · ${escapeHtml(startup.startupName || 'Studio HQ')}</h2>
+          <div class="sv-modal-sub">${t('dialogue.workbench-sub')}</div>
         </div>
       `;
 
@@ -1011,7 +1011,7 @@ export function createDialogueUI(container, callbacks = {}) {
       const closeBtn = document.createElement('button');
       closeBtn.type = 'button';
       closeBtn.className = 'sv-close-btn';
-      closeBtn.setAttribute('aria-label', 'Close workbench');
+      closeBtn.setAttribute('aria-label', t('dialogue.close-workbench'));
       closeBtn.textContent = '✕';
       closeBtn.addEventListener('click', () => {
         close(true);
@@ -1072,7 +1072,7 @@ export function createDialogueUI(container, callbacks = {}) {
           <div class="sv-progress-bar"><div class="sv-progress-fill" style="width:${pct}%"></div></div>
           <div style="display:flex;justify-content:space-between;font-family:var(--font-pixel);font-size:9.5px;color:var(--sv-ink);">
             <span>${isReady ? '✨ READY TO HARVEST!' : `Build Progress: ${done} / ${req} Days`}</span>
-            <span>Est. $${estRaw} Raw → $${estBoxed} Boxed</span>
+            <span>${t('dialogue.price-est')} $${estRaw} ${t('dialogue.raw-arrow')} $${estBoxed} ${t('dialogue.boxed-label')}</span>
           </div>
         `;
 
@@ -1091,7 +1091,7 @@ export function createDialogueUI(container, callbacks = {}) {
           const harvestBtn = document.createElement('button');
           harvestBtn.type = 'button';
           harvestBtn.className = 'sv-btn sv-btn-gold';
-          harvestBtn.textContent = '✨ Harvest Creation';
+          harvestBtn.textContent = t('dialogue.harvest');
           harvestBtn.addEventListener('click', (e) => {
             e.stopPropagation();
             const res = cb.onHarvest?.(slotIdx);
@@ -1126,7 +1126,7 @@ export function createDialogueUI(container, callbacks = {}) {
           const sweepBtn = document.createElement('button');
           sweepBtn.type = 'button';
           sweepBtn.className = 'sv-btn sv-btn-blue sv-btn-sm';
-          sweepBtn.textContent = '🔔 One-Tap Sweep All';
+          sweepBtn.textContent = t('dialogue.sweep-all');
           sweepBtn.addEventListener('click', (e) => {
             e.stopPropagation();
             const res = cb.onSweepAll?.();
@@ -1153,14 +1153,14 @@ export function createDialogueUI(container, callbacks = {}) {
         const label = document.createElement('div');
         label.className = 'sv-field-label';
         const blueprints = getUnlockedBlueprints(activeGameState);
-        label.textContent = `Unlocked Startup Blueprints (${blueprints.length} / ${Object.keys(BLUEPRINTS).length})`;
+        label.textContent = t('dialogue.blueprints-unlocked').replace('{n}', `${blueprints.length} / ${Object.keys(BLUEPRINTS).length}`);
         topBar.appendChild(label);
 
         if (startup.sweepUnlocked && typeof cb.onSweepAll === 'function') {
           const sweepBtn = document.createElement('button');
           sweepBtn.type = 'button';
           sweepBtn.className = 'sv-btn sv-btn-blue sv-btn-sm';
-          sweepBtn.textContent = '🔔 One-Tap Sweep All';
+          sweepBtn.textContent = t('dialogue.sweep-all');
           sweepBtn.addEventListener('click', (e) => {
             e.stopPropagation();
             const res = cb.onSweepAll?.();
@@ -1209,9 +1209,9 @@ export function createDialogueUI(container, callbacks = {}) {
           const tags = document.createElement('div');
           tags.className = 'sv-buff-tags';
           tags.innerHTML = `
-            <span class="sv-buff-tag gpa">⏱ ${bp.buildDays}d Build</span>
-            <span class="sv-buff-tag vibe">Cost $${bp.cost}</span>
-            <span class="sv-buff-tag energy">Sells $${estMin}–$${estMax}</span>
+            <span class="sv-buff-tag gpa">⏱ ${bp.buildDays}${t('dialogue.build-days')}</span>
+            <span class="sv-buff-tag vibe">${t('dialogue.cost-label')} $${bp.cost}</span>
+            <span class="sv-buff-tag energy">${t('dialogue.sells-label')} $${estMin}–$${estMax}</span>
           `;
 
           const startBtn = document.createElement('button');
@@ -1305,7 +1305,7 @@ export function createDialogueUI(container, callbacks = {}) {
       const closeBtn = document.createElement('button');
       closeBtn.type = 'button';
       closeBtn.className = 'sv-close-btn';
-      closeBtn.setAttribute('aria-label', 'Close refiner');
+      closeBtn.setAttribute('aria-label', t('dialogue.close-refiner'));
       closeBtn.textContent = '✕';
       closeBtn.addEventListener('click', () => {
         close(true);
@@ -1354,14 +1354,14 @@ export function createDialogueUI(container, callbacks = {}) {
           <div class="sv-buff-tags">
             ${renderStarBadgeHTML(prodQuality)}
             ${renderRefineBadgeHTML(prodStage)}
-            <span class="sv-buff-tag energy">Sproul Value: $${val}</span>
+            <span class="sv-buff-tag energy">${t('dialogue.booth-value')} $${val}</span>
           </div>
         `;
 
         const collectBtn = document.createElement('button');
         collectBtn.type = 'button';
         collectBtn.className = 'sv-btn sv-btn-gold';
-        collectBtn.textContent = '✨ Collect Refined Creation';
+        collectBtn.textContent = t('dialogue.collect-refined');
         collectBtn.addEventListener('click', (e) => {
           e.stopPropagation();
           const res = cb.onCollect?.(kind);
@@ -1397,7 +1397,7 @@ export function createDialogueUI(container, callbacks = {}) {
         empty.style.padding = '16px';
         empty.style.textAlign = 'center';
         empty.innerHTML = `
-          <div style="font-family:var(--font-pixel);font-size:11px;color:var(--cal-blue);margin-bottom:6px;">No Eligible Prototypes in Studio Inventory</div>
+          <div style="font-family:var(--font-pixel);font-size:11px;color:var(--cal-blue);margin-bottom:6px;">${t('dialogue.no-inventory')}</div>
           <div style="font-size:13px;color:var(--sv-ink-muted);">${
             isPrinter
               ? 'Craft & harvest a Raw Prototype at your Workbenches first, then bring it here for a 2.4× Jacobs 3D-Printed finish!'
@@ -1497,7 +1497,7 @@ export function createDialogueUI(container, callbacks = {}) {
     const modal = document.createElement('div');
     modal.className = 'sv-panel sv-booth-modal';
     modal.setAttribute('role', 'dialog');
-    modal.setAttribute('aria-label', 'Sproul Plaza Pop-Up Launch Booth');
+    modal.setAttribute('aria-label', t('dialogue.booth-label'));
     backdrop.appendChild(modal);
     root.appendChild(backdrop);
 
@@ -1519,8 +1519,8 @@ export function createDialogueUI(container, callbacks = {}) {
       header.className = 'sv-modal-header';
       header.innerHTML = `
         <div>
-          <h2 class="sv-modal-title">🎪 ${escapeHtml(startup.startupName || 'Dejvice Startup')} — Sproul Booth</h2>
-          <div class="sv-modal-sub">${escapeHtml(tierLabels[boothTier] || tierLabels[1])} · Upper Sproul Plaza</div>
+          <h2 class="sv-modal-title">🎪 ${escapeHtml(startup.startupName || 'Dejvice Startup')} ${t('dialogue.booth-title')}</h2>
+          <div class="sv-modal-sub">${escapeHtml(tierLabels[boothTier] || tierLabels[1])} ${t('dialogue.booth-plaza')}</div>
         </div>
       `;
 
@@ -1532,7 +1532,7 @@ export function createDialogueUI(container, callbacks = {}) {
       const closeBtn = document.createElement('button');
       closeBtn.type = 'button';
       closeBtn.className = 'sv-close-btn';
-      closeBtn.setAttribute('aria-label', 'Close Sproul Booth');
+      closeBtn.setAttribute('aria-label', t('dialogue.close-booth'));
       closeBtn.textContent = '✕';
       closeBtn.addEventListener('click', () => {
         close(true);
@@ -1547,10 +1547,10 @@ export function createDialogueUI(container, callbacks = {}) {
       const statsBar = document.createElement('div');
       statsBar.className = 'sv-booth-stats-bar';
       statsBar.innerHTML = `
-        <span class="sv-shop-wallet">🐻 $${bucks} Bucks</span>
-        <span class="sv-buff-tag gpa">📈 Valuation: $${valuation.toLocaleString()}</span>
-        <span class="sv-buff-tag vibe">🛍️ Shipped: ${startup.unitsSold || 0}</span>
-        <span class="sv-buff-tag energy">💰 Total Rev: $${startup.totalRevenue || 0}</span>
+        <span class="sv-shop-wallet">🐻 $${bucks} ${t('dialogue.bucks-label')}</span>
+        <span class="sv-buff-tag gpa">📈 ${t('dialogue.valuation')}: $${valuation.toLocaleString()}</span>
+        <span class="sv-buff-tag vibe">🛍️ ${t('dialogue.shipped')}: ${startup.unitsSold || 0}</span>
+        <span class="sv-buff-tag energy">💰 ${t('dialogue.total-rev')}: $${startup.totalRevenue || 0}</span>
       `;
       modal.appendChild(statsBar);
 
@@ -1572,9 +1572,9 @@ export function createDialogueUI(container, callbacks = {}) {
         empty.style.padding = '18px';
         empty.style.textAlign = 'center';
         empty.innerHTML = `
-          <div style="font-family:var(--font-pixel);font-size:11.5px;color:var(--cal-blue);margin-bottom:6px;">Your Sproul Table Is Ready for Products!</div>
+          <div style="font-family:var(--font-pixel);font-size:11.5px;color:var(--cal-blue);margin-bottom:6px;">${t('dialogue.booth-empty')}</div>
           <div style="font-size:13px;color:var(--sv-ink-muted);line-height:1.4;">
-            Step inside any Dorm door (Unit 1–3, Blackwell, Foothill) or Downtown SkyDeck HQ to craft prototypes on your Workbenches — then refine them on the Jacobs 3D Printer (×2.4) &amp; Haas Packaging Desk (×3.4) before launching here!
+            ${t('dialogue.booth-empty-sub')}
           </div>
         `;
         listEl.appendChild(empty);
@@ -1615,7 +1615,7 @@ export function createDialogueUI(container, callbacks = {}) {
           const sellBtn = document.createElement('button');
           sellBtn.type = 'button';
           sellBtn.className = 'sv-btn sv-btn-gold sv-btn-sm';
-          sellBtn.textContent = '💰 Sell on Sproul';
+          sellBtn.textContent = t('dialogue.sell-spaul');
           sellBtn.addEventListener('click', (e) => {
             e.stopPropagation();
             const res = cb.onSellProduct?.(idx);
@@ -1692,7 +1692,7 @@ export function createDialogueUI(container, callbacks = {}) {
     const closeBtn = document.createElement('button');
     closeBtn.type = 'button';
     closeBtn.className = 'sv-close-btn';
-    closeBtn.setAttribute('aria-label', 'Close');
+    closeBtn.setAttribute('aria-label', t('dialogue.close-generic'));
     closeBtn.textContent = '✕';
     closeBtn.addEventListener('click', () => {
       close(true);
@@ -1704,9 +1704,9 @@ export function createDialogueUI(container, callbacks = {}) {
     preview.className = 'sv-inset-box';
     preview.style.padding = '11px 13px';
     preview.innerHTML = `
-      <div style="font-family:var(--font-pixel);font-size:10px;color:var(--cal-blue);margin-bottom:4px;">YOUR STUDIO HQ</div>
+      <div style="font-family:var(--font-pixel);font-size:10px;color:var(--cal-blue);margin-bottom:4px;">${t('dialogue.studio-hq-tag')}</div>
       <div style="font-size:13.5px;font-weight:600;color:var(--sv-ink);">${escapeHtml(tierDescriptions[tier] || tierDescriptions[1])}</div>
-      <div style="font-size:12px;color:var(--sv-ink-muted);margin-top:4px;">Step inside to craft on your Workbenches, refine hardware, check your Milestone Corkboard, or rest in bed!</div>
+      <div style="font-size:12px;color:var(--sv-ink-muted);margin-top:4px;">${t('dialogue.studio-sub')}</div>
     `;
 
     const choices = document.createElement('div');
@@ -1715,7 +1715,7 @@ export function createDialogueUI(container, callbacks = {}) {
     const enterBtn = document.createElement('button');
     enterBtn.type = 'button';
     enterBtn.className = 'sv-btn sv-btn-gold';
-    enterBtn.textContent = '🏠 Step Inside Studio HQ';
+    enterBtn.textContent = t('dialogue.step-inside-studio');
     enterBtn.addEventListener('click', (e) => {
       e.stopPropagation();
       close(true);
@@ -1725,7 +1725,7 @@ export function createDialogueUI(container, callbacks = {}) {
     const sleepBtn = document.createElement('button');
     sleepBtn.type = 'button';
     sleepBtn.className = 'sv-btn sv-btn-blue';
-    sleepBtn.textContent = '🌙 Sleep Until Morning';
+    sleepBtn.textContent = t('dialogue.sleep-until-morning');
     sleepBtn.addEventListener('click', (e) => {
       e.stopPropagation();
       close(true);
@@ -1795,7 +1795,7 @@ export function createDialogueUI(container, callbacks = {}) {
       ribbon.className = 'sv-story-ribbon';
       ribbon.innerHTML = `
         <div>
-          <div class="sv-story-chapter">🎤 FOUNDER PITCH · ${escapeHtml(startup.startupName || 'Dejvice Startup')}</div>
+          <div class="sv-story-chapter">🎤 ${t('dialogue.pitch-chapter')} · ${escapeHtml(startup.startupName || 'Dejvice Startup')}</div>
           <div class="sv-story-title">${escapeHtml(pitchData.title || 'Startup Pitch')}</div>
         </div>
       `;
@@ -1814,8 +1814,8 @@ export function createDialogueUI(container, callbacks = {}) {
       const meterWrap = document.createElement('div');
       meterWrap.innerHTML = `
         <div style="display:flex;justify-content:space-between;font-family:var(--font-pixel);font-size:9.5px;margin-bottom:4px;">
-          <span>🔥 JUDGE HYPE METER</span>
-          <span>${totalScore} / ${maxScore} pts · Prize $${pitchData.rewardBucks || 160}</span>
+          <span>🔥 ${t('dialogue.pitch-meter')}</span>
+          <span>${totalScore} / ${maxScore} ${t('dialogue.pitch-pts')} · ${t('dialogue.pitch-prize')} $${pitchData.rewardBucks || 160}</span>
         </div>
         <div class="sv-hype-meter-track"><div class="sv-hype-meter-fill" style="width:${hypePct}%"></div></div>
       `;
@@ -1867,9 +1867,9 @@ export function createDialogueUI(container, callbacks = {}) {
           </div>
           <div style="font-size:14px;line-height:1.45;">${escapeHtml(finishedResult.summary || '')}</div>
           <div class="sv-buff-tags" style="margin-top:10px;">
-            <span class="sv-buff-tag energy">+$${finishedResult.bucksEarned || 0} Bear Bucks</span>
+            <span class="sv-buff-tag energy">+$${finishedResult.bucksEarned || 0} ${t('dialogue.bear-bucks')}</span>
             ${finishedResult.valuationGain ? `<span class="sv-buff-tag vibe">+$${finishedResult.valuationGain.toLocaleString()} Valuation</span>` : ''}
-            <span class="sv-buff-tag gpa">+${finishedResult.xpEarned || 0} Founder XP</span>
+            <span class="sv-buff-tag gpa">+${finishedResult.xpEarned || 0} ${t('dialogue.founder-xp')}</span>
           </div>
         `;
         contentCol.appendChild(resBox);
@@ -1877,7 +1877,7 @@ export function createDialogueUI(container, callbacks = {}) {
         const doneBtn = document.createElement('button');
         doneBtn.type = 'button';
         doneBtn.className = 'sv-btn sv-btn-gold';
-        doneBtn.textContent = '★ Awesome! Back to Berkeley';
+        doneBtn.textContent = t('dialogue.awesome-back-home');
         doneBtn.addEventListener('click', () => {
           close(true);
           cb.onClose?.();
@@ -1989,7 +1989,7 @@ export function createDialogueUI(container, callbacks = {}) {
     const modal = document.createElement('div');
     modal.className = 'sv-panel sv-lobby-modal';
     modal.setAttribute('role', 'dialog');
-    modal.setAttribute('aria-label', 'Berkeley Online Arena & Campus Events');
+    modal.setAttribute('aria-label', t('dialogue.arena-label'));
 
     const roomCode = arena?.getRoomCode?.() || 'BEAR-1868';
     const shareUrl = arena?.getShareUrl?.() || (typeof window !== 'undefined' ? `${window.location.origin}${window.location.pathname}?room=${roomCode}` : '');
@@ -2000,8 +2000,8 @@ export function createDialogueUI(container, callbacks = {}) {
     header.className = 'sv-modal-header';
     header.innerHTML = `
       <div>
-        <h2 class="sv-modal-title">🎮 Berkeley Online Arena &amp; Campus Games</h2>
-        <div class="sv-modal-sub">Play Online Tag &amp; Capture the Flag with friends or challenge UC Berkeley arcade events!</div>
+        <h2 class="sv-modal-title">🎮 ${t('dialogue.arena-title')}</h2>
+        <div class="sv-modal-sub">${t('dialogue.arena-sub')}</div>
       </div>
     `;
     const closeBtn = document.createElement('button');
@@ -2020,7 +2020,7 @@ export function createDialogueUI(container, callbacks = {}) {
     roomStrip.className = 'sv-room-strip';
     roomStrip.innerHTML = `
       <div>
-        <div style="font-family:var(--font-pixel);font-size:9px;color:var(--cal-gold-bright);">LIVE ROOM · ${peersCount + 1} IN ARENA</div>
+        <div style="font-family:var(--font-pixel);font-size:9px;color:var(--cal-gold-bright);">${t('dialogue.arena-room-live')} · ${peersCount + 1} ${t('dialogue.arena-in-arena')}</div>
         <div style="font-family:var(--font-pixel);font-size:13px;margin-top:2px;">${escapeHtml(roomCode)}</div>
       </div>
     `;
@@ -2032,14 +2032,14 @@ export function createDialogueUI(container, callbacks = {}) {
     const copyBtn = document.createElement('button');
     copyBtn.type = 'button';
     copyBtn.className = 'sv-btn sv-btn-gold sv-btn-sm';
-    copyBtn.textContent = '📋 Copy Invite Link';
+    copyBtn.textContent = t('dialogue.copy-invite');
     copyBtn.addEventListener('click', async (e) => {
       e.stopPropagation();
       try {
         await navigator.clipboard.writeText(shareUrl);
-        copyBtn.textContent = '✓ Link Copied!';
+        copyBtn.textContent = t('dialogue.link-copied');
       } catch {
-        copyBtn.textContent = `Room: ${roomCode}`;
+        copyBtn.textContent = t('dialogue.room-colon').replace('{code}', roomCode);
       }
       cb.onCopyInvite?.(shareUrl);
     });
@@ -2049,7 +2049,7 @@ export function createDialogueUI(container, callbacks = {}) {
       const stopBtn = document.createElement('button');
       stopBtn.type = 'button';
       stopBtn.className = 'sv-btn sv-btn-wood sv-btn-sm';
-      stopBtn.textContent = '⏹ End Current Match';
+      stopBtn.textContent = t('dialogue.end-match');
       stopBtn.addEventListener('click', (e) => {
         e.stopPropagation();
         close(true);
@@ -2215,7 +2215,7 @@ export function createDialogueUI(container, callbacks = {}) {
     const closeBtn = document.createElement('button');
     closeBtn.type = 'button';
     closeBtn.className = 'sv-close-btn';
-    closeBtn.setAttribute('aria-label', 'Exit minigame');
+    closeBtn.setAttribute('aria-label', t('dialogue.exit-minigame'));
     closeBtn.textContent = '✕';
     closeBtn.addEventListener('click', closeArcade);
     header.appendChild(closeBtn);
@@ -2238,7 +2238,7 @@ export function createDialogueUI(container, callbacks = {}) {
     const exitBtn = document.createElement('button');
     exitBtn.type = 'button';
     exitBtn.className = 'sv-btn sv-btn-wood sv-btn-sm';
-    exitBtn.textContent = 'Exit Arcade';
+    exitBtn.textContent = t('dialogue.exit-arcade');
     exitBtn.addEventListener('click', closeArcade);
     controlsBar.appendChild(exitBtn);
 
@@ -2255,7 +2255,7 @@ export function createDialogueUI(container, callbacks = {}) {
         <button type="button" class="sv-arcade-pad-btn" data-key="ArrowDown">▼</button>
         <button type="button" class="sv-arcade-pad-btn" data-key="ArrowRight">▶</button>
       </div>
-      <button type="button" class="sv-arcade-pad-btn action" data-key="Space">★ ACT</button>
+      <button type="button" class="sv-arcade-pad-btn action" data-key="Space">★ ${t('dialogue.arcade-act')}</button>
     `;
 
     touchPad.querySelectorAll('.sv-arcade-pad-btn').forEach((btn) => {

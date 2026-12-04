@@ -744,6 +744,13 @@ export function loadGameState() {
       startupName: parsed.startup?.startupName || parsed.startupName || 'Dejvice Labs',
     });
 
+    // Legacy save migration FIRST — old `oskiHighFives` fields must be mapped
+    // to the renamed `boarHighFives` BEFORE the base defaults from
+    // createGameState are allowed to make the null guards dead.
+    // (Kimi falsification: seed with oskiHighFives -> load -> count must survive.)
+    const legacyBoarHighFives = Number.isFinite(Number(parsed.oskiHighFives)) ? Math.max(0, Math.floor(Number(parsed.oskiHighFives))) : null;
+    const legacyTodayBoarHighFives = Number.isFinite(Number(parsed.todayStats?.oskiHighFives)) ? Math.max(0, Math.floor(Number(parsed.todayStats.oskiHighFives))) : null;
+
     const merged = {
       ...base,
       ...parsed,
@@ -767,12 +774,14 @@ export function loadGameState() {
       backpack: Array.isArray(parsed.backpack) ? parsed.backpack : [],
     };
 
-    // Old saves carried oskiHighFives — map them to boarHighFives (bible §4.5)
-    if (merged.boarHighFives == null && parsed.oskiHighFives != null) {
-      merged.boarHighFives = parsed.oskiHighFives;
+    // Old saves carried oskiHighFives — map the legacy values onto the renamed
+    // field only when the save carries no live boarHighFives of its own
+    // (defaults from createGameState make null guards dead — map explicitly).
+    if (parsed.boarHighFives == null && legacyBoarHighFives != null) {
+      merged.boarHighFives = legacyBoarHighFives;
     }
-    if (parsed.todayStats?.oskiHighFives != null && merged.todayStats?.boarHighFives == null) {
-      merged.todayStats = { ...merged.todayStats, boarHighFives: parsed.todayStats.oskiHighFives };
+    if (parsed.todayStats?.boarHighFives == null && legacyTodayBoarHighFives != null) {
+      merged.todayStats = { ...merged.todayStats, boarHighFives: legacyTodayBoarHighFives };
     }
     if (merged.boarHighFives == null) merged.boarHighFives = 0;
 

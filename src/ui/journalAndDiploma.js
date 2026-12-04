@@ -662,10 +662,10 @@ export function createJournalAndDiplomaUI(container, worldMap, callbacks = {}) {
       const won = earnedTrophies.has(tr.id);
       const pill = document.createElement('div');
       pill.className = `sv-partner-pill${won ? ' won' : ''}`;
-      pill.title = tr.description;
+      pill.title = t(tr.description);
       pill.innerHTML = `
         <div style="font-size:18px;margin-bottom:2px;">${won ? tr.icon : '🔒'}</div>
-        <div style="font-family:var(--font-pixel);font-size:8px;color:${won ? 'var(--cal-blue)' : 'var(--sv-ink-muted)'};">${escapeHtml(tr.name)}</div>
+        <div style="font-family:var(--font-pixel);font-size:8px;color:${won ? 'var(--cal-blue)' : 'var(--sv-ink-muted)'};">${escapeHtml(t(tr.name))}</div>
       `;
       trophyStrip.appendChild(pill);
     }

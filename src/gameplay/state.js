@@ -596,7 +596,7 @@ export function createGameState(options = {}) {
     playerName,
     avatarPreset: Number.isFinite(options.avatarPreset) ? options.avatarPreset : 0,
 
-    // Pure Startup Craft & "From Sproul Table to SkyDeck" Storyline State
+    // Pure Startup Craft & "Od skládacího stolu na Kulaťáku na pódium CIIRC" Storyline State
     startup: createStartupState(major, startupName),
 
     // Active Founder Flow Buff from iconic Berkeley foods/boba/coffee

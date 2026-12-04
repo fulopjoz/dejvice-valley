@@ -1,4 +1,4 @@
-// Berkeley Valley — "From Sproul Table to SkyDeck" (Mega-Expansion Edition)
+// Dejvická Valley — "Od skládacího stolu na Kulaťáku na pódium CIIRC" (Mega-Expansion Edition)
 // Pure Startup Craft Engine, 3 Academic Majors, 12 Berkeley 3D-Print & Craft Blueprints,
 // Milk-to-Cheese Refiners (Jacobs 3D Printer ×2.4 + Multi-Printer Rack & Haas Packaging ×3.4),
 // 9-Skill 3D Printer / Haas Pitch / Office Scaling Skill Tree, Interactive Investor Pitches,
@@ -231,8 +231,8 @@ export const BLUEPRINTS = {
   },
   golden_carillon: {
     id: 'golden_carillon',
-    name: 'Mini Campanile Carillon Speaker',
-    shortName: 'Carillon Speaker',
+    name: 'Tramvajní zvonek',
+    shortName: 'Tram Bell',
     icon: 'golden_carillon',
     color: '#fdb515',
     buildDays: 3,
@@ -564,10 +564,10 @@ export const PITCH_CHALLENGES = {
   },
   skydeck_demo_pitch: {
     id: 'skydeck_demo_pitch',
-    title: 'SkyDeck Flagship Demo Pitch',
-    subtitle: 'Take the stage at CIIRC with Vojta watching!',
+    title: 'pitch.ciircDemo.title',
+    subtitle: 'pitch.ciircDemo.subtitle',
     speakerId: 'rival_vojtech',
-    speakerName: 'SkyDeck Partners & Vojta',
+    speakerName: 'pitch.ciircDemo.speakerName',
     appearance: {
       skinTone: 0xe8c19a, hairStyle: 'short', hairColor: 0x241b15,
       outfitType: 'jacket', topColor: 0x7c3aed, bottomColor: 0x2c3a5c,
@@ -579,27 +579,27 @@ export const PITCH_CHALLENGES = {
     requiresSkill: 'angel_pitch',
     questions: [
       {
-        prompt: 'SkyDeck Managing Partner smiles: "You started with one dorm 3D printer. What\'s your unfair Berkeley advantage?"',
+        prompt: 'pitch.ciircDemo.q1.prompt',
         choices: [
-          { text: 'Fusing EECS hardware craft with Haas storytelling & authentic campus community!', score: 2, reaction: '"That Haas × Engineering magic is literally why Berkeley leads the world in founders!"' },
-          { text: 'We stepped on the UC Seal to build character.', score: 0, reaction: '"Bold move... go rub the 4.0 Ball right after this pitch!"' },
-          { text: 'Our studio overlooks the Campanile and Golden Gate.', score: 1, reaction: '"Hard to beat that SkyDeck view for inspiration!"' },
+          { text: 'pitch.ciircDemo.q1.c0', score: 2, reaction: 'pitch.ciircDemo.q1.r0' },
+          { text: 'pitch.ciircDemo.q1.c1', score: 0, reaction: 'pitch.ciircDemo.q1.r1' },
+          { text: 'pitch.ciircDemo.q1.c2', score: 1, reaction: 'pitch.ciircDemo.q1.r2' },
         ],
       },
       {
-        prompt: 'Vojta jumps up from row 2: "Wait — how did you beat BlitzScale without burning $10M on ads?!"',
+        prompt: 'pitch.ciircDemo.q2.prompt',
         choices: [
-          { text: 'Every student who bought at Kulaťák Booth brought 3 friends — 100% organic love!', score: 2, reaction: 'Vojta\'s jaw drops: "Zero CAC?! Organic word-of-mouth on campus?!"' },
-          { text: 'Pure luck and Oski high-fives.', score: 1, reaction: '"Never underestimate Golden Bear Spirit, honestly!"' },
-          { text: 'We printed flyers in Comic Sans.', score: 0, reaction: '"No comment from the design committee..."' },
+          { text: 'pitch.ciircDemo.q2.c0', score: 2, reaction: 'pitch.ciircDemo.q2.r0' },
+          { text: 'pitch.ciircDemo.q2.c1', score: 0, reaction: 'pitch.ciircDemo.q2.r1' },
+          { text: 'pitch.ciircDemo.q2.c2', score: 1, reaction: 'pitch.ciircDemo.q2.r2' },
         ],
       },
       {
-        prompt: 'Final SkyDeck gavel: "Ready to scale your Berkeley flagship creations across the entire Bay Area?"',
+        prompt: 'pitch.ciircDemo.q3.prompt',
         choices: [
-          { text: 'YES! Starting with the menza, bistro & CIIRC demo day!', score: 2, reaction: '"FUNDED!! $600 SkyDeck Flagship Grant approved — standing ovation!!"' },
-          { text: 'Let me finish my Evans Hall 8:00 AM problem set first.', score: 1, reaction: '"Respect the 4.0 GPA grind! We\'ll hold your check!"' },
-          { text: 'Maybe next semester?', score: 0, reaction: '"Strike while the 3D printer bed is hot, founder!"' },
+          { text: 'pitch.ciircDemo.q3.c0', score: 2, reaction: 'pitch.ciircDemo.q3.r0' },
+          { text: 'pitch.ciircDemo.q3.c1', score: 0, reaction: 'pitch.ciircDemo.q3.r1' },
+          { text: 'pitch.ciircDemo.q3.c2', score: 1, reaction: 'pitch.ciircDemo.q3.r2' },
         ],
       },
     ],
@@ -612,45 +612,45 @@ export const PITCH_CHALLENGES = {
 export const TROPHY_CATALOG = {
   stanford_axe: {
     id: 'stanford_axe',
-    name: 'The Stanford Axe',
+    name: 'trophy.stanford_axe.name',
     icon: '🪓',
     color: '#FDB515',
-    description: 'Won the Big Game vs. Stanford at California Memorial Stadium! Displayed proudly in Studio HQ.',
+    description: 'trophy.stanford_axe.description',
   },
   tennis_cup: {
     id: 'tennis_cup',
-    name: 'Cal Tennis Trophy',
+    name: 'trophy.tennis_cup.name',
     icon: '🎾',
     color: '#6ec45a',
-    description: 'Champion of the Hellman / Channing Tennis Courts showdown!',
+    description: 'trophy.tennis_cup.description',
   },
   golden_boot: {
     id: 'golden_boot',
-    name: 'Golden Boot Soccer Trophy',
+    name: 'trophy.golden_boot.name',
     icon: '⚽',
     color: '#f5be41',
-    description: 'Top goal-scorer on Witter / Maxwell Soccer Field!',
+    description: 'trophy.golden_boot.description',
   },
   finals_survivor: {
     id: 'finals_survivor',
-    name: 'Finals Week Survivor Plaque',
+    name: 'trophy.finals_survivor.name',
     icon: '📚',
     color: '#60a5fa',
-    description: 'Conquered Finals Week: The Great Doe & Moffitt Seat Hunt!',
+    description: 'trophy.finals_survivor.description',
   },
   ctf_champ: {
     id: 'ctf_champ',
-    name: 'Campus CTF Champion Banner',
+    name: 'trophy.ctf_champ.name',
     icon: '🚩',
     color: '#a78bfa',
-    description: 'Captured the flag across Dejvice in Online Arena!',
+    description: 'trophy.ctf_champ.description',
   },
   tag_legend: {
     id: 'tag_legend',
-    name: 'Campus Tag Legend Medal',
+    name: 'trophy.tag_legend.name',
     icon: '🏃',
     color: '#fb7185',
-    description: 'Outran Berkeley\'s fastest Golden Bears in Online Multiplayer Tag!',
+    description: 'trophy.tag_legend.description',
   },
 };
 
@@ -996,6 +996,7 @@ export const SPROUL_CUSTOMER_QUOTES = [
   'startup.quote.5',
   'startup.quote.6',
   'startup.quote.7',
+  'startup.quote.8',
 ];
 
 // ---------------------------------------------------------------------------
@@ -1334,14 +1335,23 @@ export function unlockSkill(state, skillId, audio = null) {
   };
 }
 
+// t() resolves a t-key (or, for legacy raw strings, returns the string itself).
+const resolvePitchText = (str) => {
+  if (typeof str !== 'string') return str;
+  return t(str) || str;
+};
+
 export function getPitchChallenge(id = 'local_shop_pitch') {
   const key = PITCH_CHALLENGES[id] ? id : 'local_shop_pitch';
   const raw = PITCH_CHALLENGES[key];
   return {
     ...raw,
+    title: resolvePitchText(raw.title),
+    subtitle: resolvePitchText(raw.subtitle),
+    speakerName: resolvePitchText(raw.speakerName),
     questions: raw.questions.map((q) => ({
-      prompt: q.prompt,
-      choices: q.choices.map((c) => ({ ...c })),
+      prompt: resolvePitchText(q.prompt),
+      choices: q.choices.map((c) => ({ ...c, text: resolvePitchText(c.text), reaction: resolvePitchText(c.reaction) })),
     })),
   };
 }
@@ -1420,14 +1430,14 @@ export function runBoringLecture(state, choice = 'doodle', audio = null) {
   let energyDelta = -Math.round(10 * drainMult);
   let vibeDelta = 8;
   let xpGain = 25;
-  let title = 'Evans Hall 8:00 AM Lecture Survived!';
+  let title = t('boring.title');
   let body = '';
 
   if (pick === 'coffee' || pick === 'espresso' || pick === 'awake') {
     gpaGain = 0.16;
     energyDelta = -Math.round(6 * drainMult);
     vibeDelta = 10;
-    body = 'You power through an intense 8:00 AM differential equations proof in Evans Hall powered by pure Berkeley caffeine! While half the lecture hall nods off, your crisp notes earn professor praise (+15 Credits, +0.16 GPA, +25 Founder XP)!';
+    body = t('boring.body.coffee');
     audio?.playPickup?.();
   } else if (pick === 'nap' || pick === 'sleep') {
     creditsGain = 10;
@@ -1435,7 +1445,7 @@ export function runBoringLecture(state, choice = 'doodle', audio = null) {
     energyDelta = 18;
     vibeDelta = 14;
     xpGain = 15;
-    body = 'You curl up in the back row of Evans Hall for a legendary 12-minute micro-nap to the soothing drone of chalk on slate. Somehow you wake up right as the exam hint is announced! (+18 Energy, +10 Credits, +15 XP)';
+    body = t('boring.body.nap');
     audio?.playYawn?.();
   } else {
     // 'doodle' — discover the secret Daydream CAD Blueprint!
@@ -1446,8 +1456,8 @@ export function runBoringLecture(state, choice = 'doodle', audio = null) {
     vibeDelta = 18;
     xpGain = 30;
     body = discoveredSecret
-      ? 'While fighting sleep in Evans Hall at 8:00 AM, your margin doodles turn into an ingenious planetary-gear CAD sketch!\n\n✨ SECRET BLUEPRINT UNLOCKED: "Daydream Campanile Kinetic Clock" (Base $105) — build it on any Studio Workbench! (+15 Credits, +30 Founder XP)'
-      : 'You refine your 3D-printer CAD gears in the margins of your Evans Hall notebook while half-listening to linear algebra! (+15 Credits, +0.12 GPA, +30 Founder XP)';
+      ? t('boring.body.doodleUnlocked')
+      : t('boring.body.doodle');
     audio?.playBlessingChime?.();
   }
 
@@ -1494,7 +1504,7 @@ export function awardTrophy(state, trophyId, audio = null) {
     alreadyHad: false,
     trophy,
     xpResult,
-    toast: `🏆 TROPHY EARNED: ${trophy.icon} ${trophy.name}! Now displayed in your Studio HQ!`,
+    toast: `🏆 TROPHY EARNED: ${trophy.icon} ${t(trophy.name)}! Now displayed in your Studio HQ!`,
   };
 }
 

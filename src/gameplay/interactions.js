@@ -897,14 +897,14 @@ export function handleWorldInteraction(target, gameState, player, audio) {
     return {
       type: 'boring_lecture',
       id,
-      title: 'Evans Hall 8:00 AM Lecture — Fighting Sleep!',
-      subtitle: 'Monolithic Concrete · Chalk Drones On · Choose Your Move!',
+      title: t('interactions.fs.title'),
+      subtitle: t('interactions.fs.subtitle'),
       icon: 'notebook',
-      body: 'The fluorescent lights of Evans Hall hum quietly at 8:00 AM as Professor Matrix fills chalkboard #4 with eigenvalues. Your eyelids weigh 100 pounds...\n\nWhat do you do?',
+      body: t('interactions.fs.body'),
       choices: [
-        { id: 'coffee', label: '☕ Sip Espresso to Stay Awake (+0.16 GPA, +15 Cr)' },
-        { id: 'doodle', label: '🖨️ Doodle 3D-Print CAD in Margins (Secret Blueprint!)' },
-        { id: 'nap', label: '😴 Cozy Back-Row Power Nap (+18 Energy, +10 Cr)' },
+        { id: 'coffee', label: t('interactions.fs.choice.coffee') },
+        { id: 'doodle', label: t('interactions.fs.choice.doodle') },
+        { id: 'nap', label: t('interactions.fs.choice.nap') },
       ],
       discovered: firstVisit,
       questResult,
@@ -1116,8 +1116,8 @@ export function handleWorldInteraction(target, gameState, player, audio) {
     };
   }
 
-  if (id === 'greek_theatre') {
-    // Act III Greek Theatre Demo Day Finale when Milestone 5 is unlocked!
+  if (id === 'ciirc') {
+    // Act III Demo Day at CIIRC — finale when Milestone 5 is unlocked (bible §1.6)!
     if (gameState.startup?.demoDayReady && !gameState.startup?.demoDayCompleted) {
       const finale = triggerDemoDayFinale(gameState, audio);
       const questResult = checkQuestProgress(gameState, 'graduate', { id });
@@ -1126,29 +1126,29 @@ export function handleWorldInteraction(target, gameState, player, audio) {
         type: 'demo_day',
         id,
         beat: finale?.beat,
-        title: 'Hearst Greek Theatre Demo Day!',
+        title: t('interactions.ciirc.title'),
         subtitle: `Act III Grand Finale · ${gameState.startup.startupName}`,
-        body: finale?.beat?.body || 'Thousands of Golden Bears cheer your startup under the eucalyptus!',
+        body: finale?.beat?.body || t('interactions.ciirc.body'),
         discovered: firstVisit,
         questResult,
       };
     }
 
-    addVibe(gameState, 35);
-    gameState.spirit = (gameState.spirit || 0) + 12;
-    addEnergy(gameState, 10);
-    audio?.playGreekChords?.();
-    const questResult = checkQuestProgress(gameState, 'cal_event', { id });
+    addVibe(gameState, 30);
+    gameState.spirit = (gameState.spirit || 0) + 10;
+    addEnergy(gameState, 8);
+    audio?.playPickup?.();
+    const questResult = checkQuestProgress(gameState, 'visit', { id });
     finalizeQuestFeedback(questResult, audio);
     saveGameState(gameState);
     return {
       type: 'event',
       id,
-      title: 'Concert at the Hearst Greek Theatre!',
-      subtitle: 'Under the Eucalyptus · +35 Vibe · +12 Spirit',
-      icon: 'music',
-      body: 'Warm stage spotlights wash across the classical Doric colonnade while indie chords echo up into the Berkeley Hills under towering eucalyptus trees. Pure East Bay magic.',
-      statsDelta: { vibe: 35, energy: 10, spirit: 12 },
+      title: t('interactions.ciirc.title'),
+      subtitle: t('interactions.ciirc.subtitle'),
+      icon: 'theater',
+      body: t('interactions.ciirc.body'),
+      statsDelta: { vibe: 30, energy: 8, spirit: 10 },
       discovered: firstVisit,
       questResult,
     };

@@ -343,6 +343,36 @@ export const SHOP_MENUS = {
     itemIds: ['abes_breakfast'],
     items: hydrateMenuItems(['abes_breakfast']),
   },
+  // Menza Studentský dům — contract-partner canteen menu (Q2 buy_lunch)
+  menza_studentsky_dum: {
+    id: 'menza_studentsky_dum',
+    name: 'Menza Studentský dům',
+    subtitle: 'Studentský dům · Studentská menza',
+    greeting: 'Vítej v Studentské menze! Oběd, polévka i řízky — pořádné jídlo pro pořádné studenty.',
+    themeColor: '#4c7399',
+    itemIds: ['menza_studentsky_obed', 'menza_studentsky_soup', 'menza_studentsky_schnitzel'],
+    items: hydrateMenuItems(['menza_studentsky_obed', 'menza_studentsky_soup', 'menza_studentsky_schnitzel']),
+  },
+  // Technická menza — contract-partner canteen menu
+  technicka_menza: {
+    id: 'technicka_menza',
+    name: 'Technická menza',
+    subtitle: 'Rektorát · Technická menza',
+    greeting: 'Vítej v Technické menze! Oběd a polévka — klasika pro lidi, kteří stavějí.',
+    themeColor: '#b37a45',
+    itemIds: ['menza_technicka_obed', 'menza_technicka_soup'],
+    items: hydrateMenuItems(['menza_technicka_obed', 'menza_technicka_soup']),
+  },
+  // Hotel International — contract-partner lobby menu (concierge deals)
+  hotel_international: {
+    id: 'hotel_international',
+    name: 'Hotel International',
+    subtitle: 'Štvanice · Lobby restaurace',
+    greeting: 'Hotel International — lobby s kaviárnou se nalévá v původním šedesátkém stylu.',
+    themeColor: '#b85a3a',
+    itemIds: ['hotel_international_lobby_latte', 'hotel_international_croissant', 'hotel_international_tea'],
+    items: hydrateMenuItems(['hotel_international_lobby_latte', 'hotel_international_croissant', 'hotel_international_tea']),
+  },
 };
 
 export const TRANSIT_DESTINATIONS = [
@@ -733,7 +763,8 @@ export function handleWorldInteraction(target, gameState, player, audio) {
     contractCategory === 'library' ||
     contractCategory === 'canteen' ||
     contractCategory === 'cafe' ||
-    contractCategory === 'restaurant'
+    contractCategory === 'restaurant' ||
+    contractCategory === 'hotel'
   ) {
     audio?.playClick?.();
     const questResult = checkQuestProgress(gameState, 'visit', { id });
@@ -813,18 +844,29 @@ export function handleWorldInteraction(target, gameState, player, audio) {
         questResult: mergedStudy,
       };
     }
-    // Partner shop block — contract food buildings (bible §4.1): signing on visit
-    if (contractCategory === 'canteen' || contractCategory === 'cafe' || contractCategory === 'restaurant') {
+    // Partner shop block — contract food & drink buildings (bible §4.1):
+    // signing on visit; menza & hotel open their keyed menu via the shop modal.
+    if (contractCategory === 'canteen' || contractCategory === 'cafe' || contractCategory === 'restaurant' || contractCategory === 'hotel') {
       audio?.playClick?.();
       const partnerResult = unlockShopPartner(gameState, id, audio);
+      const visitQuest = checkQuestProgress(gameState, 'visit', { id });
+      finalizeQuestFeedback(visitQuest, audio);
+      saveGameState(gameState);
+      if (SHOP_MENUS[id]) {
+        return {
+          type: 'shop',
+          id,
+          shop: SHOP_MENUS[id],
+          discovered: firstVisit,
+          partnerResult,
+          questResult: visitQuest,
+        };
+      }
       const pNote = partnerResult?.unlocked
         ? `\n\n🤝 ${partnerResult.toast}`
         : partnerResult?.queuedProspect
           ? `\n\n💡 ${partnerResult.hint}`
           : '';
-      const visitQuest = checkQuestProgress(gameState, 'visit', { id });
-      finalizeQuestFeedback(visitQuest, audio);
-      saveGameState(gameState);
       return {
         type: 'event',
         id,

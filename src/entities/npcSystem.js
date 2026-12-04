@@ -9,7 +9,7 @@
 import { DEJVICE_ROSTER, npcName } from './roster.js';
 import { t } from '../i18n.js';
 import { drawCharacterSprite, CAL_BLUE, CAL_GOLD } from './spriteGen.js';
-import { addFriendship, addVibe } from '../gameplay/state.js';
+import { addFriendship, addVibe, getTimeOfDayInfo } from '../gameplay/state.js';
 
 const TAG_DURATION = 25; // seconds
 const TAG_CATCH_DIST = 18; // pixels
@@ -181,18 +181,60 @@ export function createNpcSystem(worldMap, gameState) {
     return { x: tx, y: ty };
   };
 
-  // Build live runtime instances for all 50 UC Berkeley characters
+  // Dejvice slice: every NPC has a daily schedule (anchors: 'campus' — day —
+  // and 'dorm' — night). Anchors are walkable neighborhoods near homeTile.
+  const dormBuilding =
+    typeof worldMap?.getLocationById === 'function'
+      ? worldMap.getLocationById('dejvicka_kolej')
+      : null;
+
+  const scheduleAnchorFor = (schedule, hour24) => {
+    if (!Array.isArray(schedule) || schedule.length === 0) return null;
+    let best = null;
+    for (const e of schedule) {
+      if (hour24 >= e.fromHour && (best === null || e.fromHour > best.fromHour)) best = e; // latest fromHour <= hour wins
+    }
+    if (!best) {
+      // Morning before the first entry: the nightly anchor.
+      best = [...schedule].sort((a, b) => b.fromHour - a.fromHour)[0];
+    }
+    return best?.anchor || null;
+  };
+
+  const buildAnchorWaypoints = (def, anchorName) => {
+    const anchorTile =
+      anchorName === 'dorm'
+        ? (dormBuilding?.doorTile ?? def.homeTile)
+        : def.homeTile;
+    const seen = new Set();
+    const out = [];
+    const offsets = [
+      [0, 0],
+      [2, 1],
+      [-2, 2],
+      [3, -1],
+    ];
+    for (const [dx, dy] of offsets) {
+      const safe = resolveTile(anchorTile.x + dx, anchorTile.y + dy);
+      const key = `${safe.x},${safe.y}`;
+      if (seen.has(key)) continue;
+      seen.add(key);
+      out.push({ x: (safe.x + 0.5) * tileSize, y: (safe.y + 0.5) * tileSize, tile: { x: safe.x, y: safe.y } });
+      if (out.length >= 3) break;
+    }
+    return out;
+  };
+
+  const initialHour = gameState ? getTimeOfDayInfo(gameState).hour24 : 9;
+
+  // Build live runtime instances for all 10 slice NPCs.
   const npcs = DEJVICE_ROSTER.map((def, idx) => {
     const safeHome = resolveTile(def.homeTile.x, def.homeTile.y);
     const homeX = (safeHome.x + 0.5) * tileSize;
     const homeY = (safeHome.y + 0.5) * tileSize;
 
-    const waypoints = Array.isArray(def.waypoints)
-      ? def.waypoints.map((wp) => {
-          const safe = resolveTile(wp.x, wp.y);
-          return { x: (safe.x + 0.5) * tileSize, y: (safe.y + 0.5) * tileSize };
-        })
-      : null;
+    const activeAnchor = scheduleAnchorFor(def.schedule, initialHour);
+    const waypoints = activeAnchor ? buildAnchorWaypoints(def, activeAnchor) : null;
 
     return {
       ...def,
@@ -209,6 +251,7 @@ export function createNpcSystem(worldMap, gameState) {
       moving: false,
       waypoints,
       wpIndex: 0,
+      activeAnchor,
       animTimer: (idx * 0.37) % 4,
       pauseTimer: 0.6 + (idx % 5) * 0.5,
       chatterCooldown: 5 + (idx * 2.3) % 14,
@@ -307,7 +350,7 @@ export function createNpcSystem(worldMap, gameState) {
       npc.returningHome = true;
       npc.moving = false;
       npc.dir = dirFromVec(player.x - npc.x, player.y - npc.y, 'down');
-      npc.speechText = 'You got me! +$15!';
+      npc.speechText = t('npc.tag.you-got-me').replace('{amount}', 15);
       npc.speechTimer = 3.2;
       npc.emote = 'heart';
       npc.emoteTimer = 3.0;
@@ -318,7 +361,10 @@ export function createNpcSystem(worldMap, gameState) {
           npc,
           rewardBucks: 15,
           friendshipDelta: 60,
-          message: `${npcName(npc)}: "${t('npc.tag.lose')}" (+$15 Bear Bucks, +Friendship!)`,
+          message: t('npc.tag.won-message')
+            .replace('{name}', npcName(npc) || '')
+            .replace('{reaction}', t('npc.tag.caught'))
+            .replace('{amount}', 15),
         });
       }
       return;
@@ -352,7 +398,9 @@ export function createNpcSystem(worldMap, gameState) {
           npc,
           rewardBucks: 0,
           friendshipDelta: 25,
-          message: `${npcName(npc)}: "${t('npc.tag.win')}" (+Friendship for playing!)`,
+          message: t('npc.tag.lost-message')
+            .replace('{name}', npcName(npc) || '')
+            .replace('{reaction}', t('npc.tag.escaped')),
         });
       }
       return;
@@ -417,7 +465,7 @@ export function createNpcSystem(worldMap, gameState) {
     npc.isTaggedTarget = true;
     npc.returningHome = false;
     npc.pose = 'walk';
-    npc.speechText = 'Tag! Catch me!';
+    npc.speechText = t('npc.tag.catch-me');
     npc.speechTimer = 2.6;
     npc.emote = 'exclaim';
     npc.emoteTimer = 1.6;
@@ -632,6 +680,17 @@ export function createNpcSystem(worldMap, gameState) {
           npc.dir = npc.facing || 'down';
         }
       } else if (npc.waypoints && npc.waypoints.length > 1) {
+        // I1: hour → anchor schedule — re-target waypoints near the active anchor.
+        if (liveState && Array.isArray(npc.schedule) && npc.schedule.length > 0) {
+          const hour24 = getTimeOfDayInfo(liveState).hour24;
+          const anchor = scheduleAnchorFor(npc.schedule, hour24);
+          if (anchor && anchor !== npc.activeAnchor) {
+            npc.activeAnchor = anchor;
+            npc.waypoints = buildAnchorWaypoints(npc, anchor);
+            npc.wpIndex = 0;
+            npc.stuckTimer = 0;
+          }
+        }
         // Patrol walkers: stadium_march, fast_walk, park_stroll, downtown_roam
         // Pause politely if player steps right up to talk!
         if (distToPlayer < 26 && player) {

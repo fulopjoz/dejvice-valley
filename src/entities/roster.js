@@ -15,6 +15,14 @@ export const DEJVICE_ROSTER_ZONES = {
   thakurova: 'Thákurova',
 };
 
+// Daily schedule: fromHour is local hour (0-23); when hour24 >= fromHour the
+// entry wins (latest wins). Anchors are 'campus' (day, home neighborhood) and
+// 'dorm' (night, the dejvicka_kolej dormitory door).
+const DAILY_SCHEDULE = [
+  { fromHour: 19, anchor: 'dorm' },
+  { fromHour: 6, anchor: 'campus' },
+];
+
 // Per-slot archetype + bilingual profile (fictional campus-archetype characters).
 const PROFILES = {
   npc_slice_1: { archetype_cs: 'pouliční hudebník', archetype_en: 'metro busker', major_cs: 'informatika', major_en: 'computer science', year_cs: '2. ročník', year_en: '2nd year', behavior: 'walk', appearance: { skinTone: 0xf2c79f, hairStyle: 'wavy', hairColor: 0x241b15, outfitType: 'hoodie', topColor: 0x35576f, bottomColor: 0x2c3038, shoeColor: 0xe3ded4, accessory: 'lanyard', prop: 'flyer' } },
@@ -52,6 +60,7 @@ export const DEJVICE_ROSTER = sliceNpcSlots().map((slot) => {
     ambientChatter: [`npc.${id}.chatter.0`, `npc.${id}.chatter.1`],
     archetype_cs: profile.archetype_cs,
     archetype_en: profile.archetype_en,
+    schedule: DAILY_SCHEDULE.map((e) => ({ ...e })),
   };
 });
 

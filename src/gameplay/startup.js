@@ -428,7 +428,7 @@ export const SKILL_TREE = {
     spCost: 1,
     bucksCost: 30,
     requires: 'pitch_charm',
-    summary: 'Unlocks Interactive Investor & Partner Pitch Rounds for $160–$600 seed checks!',
+    summary: 'Unlocks Interactive Investor & Partner Pitch Rounds for 160–600 Kč seed checks!',
   },
   retail_empire: {
     id: 'retail_empire',
@@ -553,7 +553,7 @@ export const PITCH_CHALLENGES = {
         ],
       },
       {
-        prompt: 'Closing ask: "What will you build first with our $340 Haas Seed Check?"',
+        prompt: 'Closing ask: "What will you build first with our 340 Kč Haas Seed Check?"',
         choices: [
           { text: 'Upgrade straight toward our Downtown SkyDeck Penthouse HQ & expand local shop shelves!', score: 2, reaction: '"Deal!! Welcome to the Dejvice Founder portfolio!"' },
           { text: 'Buy matching Patagonia vests for everyone.', score: 0, reaction: '"Leave the vests to Vojta! Focus on building!"' },

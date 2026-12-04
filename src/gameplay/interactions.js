@@ -444,7 +444,7 @@ const LECTURE_ROSTER = {
     vibeGain: 8,
     lines: [
       'UGBA 10 in the sunny Haas Courtyard — Question the Status Quo! Your team nails the startup pitch at Chou Hall.',
-      'Entrepreneurship seminar overlooking the timber balconies of Berkeley Haas — inspiring ideas and $18 case-comp prize!',
+      'Entrepreneurship seminar overlooking the timber balconies of Berkeley Haas — inspiring ideas and 18 Kč case-comp prize!',
       'Behavioral Economics lecture at Cheit Hall — you now spot clever nudges at every boba line on Bancroft!',
     ],
   },
@@ -532,8 +532,8 @@ const LECTURE_ROSTER = {
     xpBonus: 25,
     valuationBonus: 400,
     lines: [
-      'Startup IP & Patent Law Clinic inside Berkeley Law\'s curved glass atrium! Your 3D-printed designs are now legally protected against Chadwick\'s BlitzScale clones (+$400 Valuation)!',
-      'Constitutional Law moot court at Boalt Hall — sharp arguments, sunny limestone terrace, and a $20 fellowship stipend!',
+      'Startup IP & Patent Law Clinic inside Berkeley Law\'s curved glass atrium! Your 3D-printed designs are now legally protected against Chadwick\'s BlitzScale clones (+400 Kč Valuation)!',
+      'Constitutional Law moot court at Boalt Hall — sharp arguments, sunny limestone terrace, and a 20 Kč fellowship stipend!',
     ],
   },
 };
@@ -938,7 +938,7 @@ export function handleWorldInteraction(target, gameState, player, audio) {
       game: 'tennis',
       id,
       title: 'Cal Tennis Match at Hellman Courts',
-      subtitle: 'Sweet-Spot Power Smash · Win $45 & Studio Tennis Trophy!',
+      subtitle: 'Sweet-Spot Power Smash · Win 45 Kč & Studio Tennis Trophy!',
       discovered: firstVisit,
       questResult,
     };
@@ -953,7 +953,7 @@ export function handleWorldInteraction(target, gameState, player, audio) {
       game: 'soccer',
       id,
       title: 'Berkeley Soccer Showdown at Witter Pitch',
-      subtitle: 'Bend Top-Corner Shots · Win $50 & Golden Boot Trophy!',
+      subtitle: 'Bend Top-Corner Shots · Win 50 Kč & Golden Boot Trophy!',
       discovered: firstVisit,
       questResult,
     };

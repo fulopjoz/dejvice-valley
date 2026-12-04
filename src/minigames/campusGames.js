@@ -1122,7 +1122,7 @@ function createSoccerGame(audio, fx) {
             if (saved) {
               state.saves++;
               fx.spawnBurst(state.playerKeeperX, 106, 16, [PAL.calGoldBright, '#7ee8fa', '#ffffff'], 110);
-              fx.popup(W / 2, 118, '🧤 HEROIC SAVE! (+$5 BONUS)', '#7ee8fa');
+              fx.popup(W / 2, 118, '🧤 HEROIC SAVE! (+5 Kč BONUS)', '#7ee8fa');
               audio?.playPickup?.();
             } else {
               state.netRipple = 0.8;

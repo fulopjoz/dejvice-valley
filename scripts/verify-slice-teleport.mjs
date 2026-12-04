@@ -12,6 +12,7 @@
 // Coordinates are never hand-edited here — only resolved via mapData helpers.
 
 import { createWorldMap } from '../src/world/mapData.js';
+import { zoneName } from '../src/nameAdapters.js';
 import { SLICE_IDS } from '../src/world/sliceData.js';
 
 const worldMap = createWorldMap();
@@ -58,8 +59,7 @@ for (const id of SLICE_IDS) {
   }
 
   const zone = worldMap.getZoneAt(dest.x, dest.y);
-  const zoneName = zone ? zone.name : '?';
-  console.log(`${id} -> resolved [${dest.x},${dest.y}] (${tier}) — unblocked — zone ${zoneName}`);
+  console.log(`${id} -> resolved [${dest.x},${dest.y}] (${tier}) — unblocked — zone ${zoneName(zone) || '?'}`);
 }
 
 if (failures.length > 0) {

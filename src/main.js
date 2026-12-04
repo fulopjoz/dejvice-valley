@@ -79,6 +79,7 @@ import { createDialogueUI } from './ui/dialogue.js';
 import { createWorldMapUI } from './ui/worldMap.js';
 import { createJournalAndDiplomaUI } from './ui/journalAndDiploma.js';
 import { formatDayLabel, L, t } from './i18n.js';
+import { zoneName, zoneSubtitle, locName, locShortName, tierName, tierLabel } from './nameAdapters.js';
 import { npcName, npcGreeting } from './entities/roster.js';
 
 function bootBerkeleyValley() {
@@ -165,7 +166,6 @@ function bootBerkeleyValley() {
   camera.snapTo(player.x, player.y - 24);
 
   let currentZoneId = '';
-  let hasCrossedSatherGate = false;
   let photoMode = false;
   let activeSleepDorm = null;
   let elapsed = 0;
@@ -256,8 +256,8 @@ function bootBerkeleyValley() {
       hud.setSceneMode?.('studio', studioInterior.tier);
       hud.setMobility?.(player.mobility || 'walk');
       hud.showZoneBanner(
-        studioInterior.tierName,
-        `Tier ${studioInterior.tier} Studio HQ · ${gameState.startup?.startupName || 'Golden Bear Labs'}`
+        tierName(studioInterior.tier),
+        `${tierLabel(studioInterior.tier)} · ${gameState.startup?.startupName || t('session.defaultStartup')}`
       );
     }, immediate);
     return true;
@@ -282,7 +282,7 @@ function bootBerkeleyValley() {
       const zone = worldMap.getZoneAt(safe.x, safe.y);
       if (zone) {
         currentZoneId = zone.id;
-        hud.showZoneBanner(zone.name, zone.subtitle);
+        hud.showZoneBanner(zoneName(zone), zoneSubtitle(zone));
       }
     }, immediate);
     return true;
@@ -333,7 +333,7 @@ function bootBerkeleyValley() {
     if (res) {
       const m = player.mobility || 'walk';
       if (m === 'spider') {
-        const roofLabel = res?.anchor?.name ? `THWIP → ${res.anchor.name}!` : '🕷️ THWIP!';
+        const roofLabel = res?.anchor ? `THWIP → ${locName(res.anchor)}!` : '🕷️ THWIP!';
         spawnFloatingWorldText(player.x, player.y - 28, roofLabel, '#ffffff');
       } else if (m === 'pogo') {
         spawnFloatingWorldText(player.x, player.y - 24, '🦘 BOING!', '#fdb515');
@@ -774,7 +774,7 @@ function bootBerkeleyValley() {
       const loc = worldMap.getLocationById(targetIdOrTx);
       if (loc) {
         destTile = loc.doorTile || { x: loc.tx + Math.floor(loc.w / 2), y: loc.ty + loc.h };
-        locName = loc.name;
+        locName = locName(loc);
       }
     } else if (Number.isFinite(targetIdOrTx) && Number.isFinite(ty)) {
       destTile = { x: targetIdOrTx, y: ty };
@@ -788,7 +788,7 @@ function bootBerkeleyValley() {
     const zone = worldMap.getZoneAt(safe.x, safe.y);
     if (zone) {
       currentZoneId = zone.id;
-      hud.showZoneBanner(locName || zone.name, zone.subtitle);
+      hud.showZoneBanner(locName || zoneName(zone), zoneSubtitle(zone));
     }
     return true;
   }
@@ -858,6 +858,9 @@ function bootBerkeleyValley() {
     switch (res.type) {
       case 'studio_exit':
         exitStudio();
+        break;
+      case 'enter_studio':
+        enterStudio();
         break;
       case 'milestone_board':
         openMilestoneBoard();
@@ -978,7 +981,7 @@ function bootBerkeleyValley() {
         hint: {
           kind: 'studio_station',
           id: nearStation.id,
-          label: nearStation.data?.shortName || nearStation.data?.name || nearStation.id,
+          label: nearStation.data ? locShortName(nearStation.data) : nearStation.id,
           x: nearStation.x,
           y: nearStation.y - 8,
         },
@@ -1005,7 +1008,7 @@ function bootBerkeleyValley() {
         hint: {
           kind: nearWorld.kind,
           id: nearWorld.id,
-          label: nearWorld.data?.shortName || nearWorld.data?.name || nearWorld.id,
+          label: nearWorld.data ? locShortName(nearWorld.data) : nearWorld.id,
           x: nearWorld.x,
           y: nearWorld.y - 16,
         },
@@ -1016,7 +1019,7 @@ function bootBerkeleyValley() {
       return {
         type: 'npc',
         target: nearNpc,
-        hint: { kind: 'npc', id: nearNpc.id, label: nearNpc.name, x: nearNpc.x, y: nearNpc.y - 24 },
+        hint: { kind: 'npc', id: nearNpc.id, label: npcName(nearNpc), x: nearNpc.x, y: nearNpc.y - 24 },
       };
     }
 
@@ -1027,7 +1030,7 @@ function bootBerkeleyValley() {
         hint: {
           kind: nearWorld.kind,
           id: nearWorld.id,
-          label: nearWorld.data?.shortName || nearWorld.data?.name || nearWorld.id,
+          label: nearWorld.data ? locShortName(nearWorld.data) : nearWorld.id,
           x: nearWorld.x,
           y: nearWorld.y - 16,
         },
@@ -1335,10 +1338,10 @@ function bootBerkeleyValley() {
         addVibe(gameState, 20);
         if (res.npc?.id) addFriendship(gameState, res.npc.id, res.friendshipDelta || 60);
         gameState.tagWins = (gameState.tagWins || 0) + 1;
-        hud.showToast(`🏆 Tagged ${res.npc?.name || 'student'}! +$${res.rewardBucks || 15} Bear Bucks & +Friendship!`, '🏆');
+        hud.showToast(`🏆 Tagged ${npcName(res.npc) || t('hud.tag.student')}! +$${res.rewardBucks || 15} ${t('hud.currency')} & +Friendship!`, '🏆');
         spawnFloatingWorldText(player.x, player.y - 24, `+$${res.rewardBucks || 15} TAG WIN!`, '#ffd954');
       } else {
-        hud.showToast(`🏃 ${res.npc?.name || 'Student'} escaped! +Friendship for playing!`, '🏃');
+        hud.showToast(`🏃 ${npcName(res.npc) || t('hud.tag.student')} escaped! +Friendship for playing!`, '🏃');
       }
       saveGameState(gameState);
     });
@@ -1375,7 +1378,6 @@ function bootBerkeleyValley() {
       player.setAppearance?.(appearance);
     }
     initQuests(gameState);
-    discoverLandmark(gameState, 'sather_gate');
 
     player.setActiveMap?.(worldMap);
     player.setMobility?.('walk');
@@ -1385,21 +1387,34 @@ function bootBerkeleyValley() {
 
     titleScreen.hide();
     document.body.classList.remove('sv-on-title');
-    hud.setSceneMode?.('overworld', studioInterior.tier);
-    hud.setMobility?.('walk');
-    audio.playPickup();
 
-    const zone = worldMap.getZoneAt(spawn.x, spawn.y);
-    currentZoneId = zone.id;
-    const majorLabel = MAJORS[gameState.startup?.major]?.name || 'M.E.T. Hybrid';
-    hud.showZoneBanner(
-      t('session.zoneBanner.title'),
-      `${gameState.startup?.startupName || 'Dejvice'} (${majorLabel}) · ${t('session.zoneBanner.subtitle')}`
-    );
-    saveGameState(gameState);
+    const majorLabel = MAJORS[gameState.startup?.major]?.name || 'Hybrid';
+    const storyBoot =
+      opts.showIntro &&
+      gameState.mode === 'story' &&
+      !gameState.startup?.seenStoryBeats?.includes('intro_sather');
 
-    if (opts.showIntro && gameState.mode === 'story' && !gameState.startup?.seenStoryBeats?.includes('intro_sather')) {
-      showStoryBeatById('intro_sather');
+    if (storyBoot) {
+      // Story boot: player wakes inside the dorm; intro beat shows on top of the dorm.
+      enterStudio({ immediate: true });
+      showStoryBeatById('intro_sather', () => {
+        enterStudio();
+        const questRes = checkQuestProgress(gameState, 'visit', { id: 'sincoolka_club' });
+        surfaceQuestFeedback(questRes);
+        saveGameState(gameState);
+      });
+    } else {
+      hud.setSceneMode?.('overworld', studioInterior.tier);
+      hud.setMobility?.('walk');
+      audio.playPickup();
+
+      const zone = worldMap.getZoneAt(spawn.x, spawn.y);
+      currentZoneId = zone.id;
+      hud.showZoneBanner(
+        t('session.zoneBanner.title'),
+        `${gameState.startup?.startupName || t('session.defaultStartup')} (${majorLabel}) · ${t('session.zoneBanner.subtitle')}`
+      );
+      saveGameState(gameState);
     }
   }
 
@@ -1579,7 +1594,7 @@ function bootBerkeleyValley() {
 
     if (!onTitle && !modalOpen && !isTransitioning && clockRes.passedOut && gameState.mode !== 'free') {
       hud.showToast('It’s 2:00 AM! Heading back to your Studio HQ for a good night’s rest...', '🌙');
-      performSleepTransition(studioInterior.tierName);
+      performSleepTransition(tierName(studioInterior.tier));
     }
 
     // Update Player (in either Overworld or Studio Interior!)
@@ -1599,17 +1614,10 @@ function bootBerkeleyValley() {
           exitStudio();
         }
       } else {
-        // Detect walking north through Sather Gate (200x140 coordinates: x=85..91, y=91..92)!
-        if (!hasCrossedSatherGate && player.ty <= 90 && player.tx >= 84 && player.tx <= 92) {
-          hasCrossedSatherGate = true;
-          const qRes = checkQuestProgress(gameState, 'cross_sather', { id: 'sather_gate' });
-          surfaceQuestFeedback(qRes);
-        }
-
         const zone = worldMap.getZoneAt(player.tx, player.ty);
         if (zone && zone.id !== currentZoneId) {
           currentZoneId = zone.id;
-          hud.showZoneBanner(zone.name, zone.subtitle);
+          hud.showZoneBanner(zoneName(zone), zoneSubtitle(zone));
         }
 
         const nearLandmark = worldMap.getInteractableNear(player.x, player.y, player.dir, 26);

@@ -61,10 +61,10 @@ export function createWorldMap() {
   // ---------------------------------------------------------------------------
   const buildings = contract.buildings.map((b) => ({
     id: b.id,
-    name: b.name_en,
-    shortName: b.name_en,
     name_cs: b.name_cs,
     name_en: b.name_en,
+    shortName_cs: b.name_cs,
+    shortName_en: b.name_en,
     zone: b.zone,
     category: b.category,
     tx: b.tile[0],
@@ -80,10 +80,10 @@ export function createWorldMap() {
   const landmarks = contract.landmarks.map((l) => ({
     id: l.id,
     kind: l.kind,
-    name: l.name_en,
-    shortName: l.name_en,
     name_cs: l.name_cs,
     name_en: l.name_en,
+    shortName_cs: l.name_cs,
+    shortName_en: l.name_en,
     zone: l.zone,
     category: l.kind,
     tx: l.tile[0],
@@ -212,7 +212,8 @@ export function createWorldMap() {
     centerX: (b.tx + b.w * 0.5) * TILE_SIZE,
     centerY: (b.ty + b.h * 0.5) * TILE_SIZE,
     buildingId: b.id,
-    name: b.shortName || b.name,
+    name_cs: b.shortName_cs || b.name_cs,
+    name_en: b.shortName_en || b.name_en,
   }));
 
   const locationMap = new Map();

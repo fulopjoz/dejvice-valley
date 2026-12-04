@@ -54,9 +54,9 @@ export const ZONES = Object.fromEntries(contract.zones.map((z) => [
   z.id,
   {
     id: z.id,
-    // display name (upstream English-bakes-at-config convention) + Czech official name (contract data)
-    name: z.name_en,
-    subtitle: z.name_cs,
+    // raw contract display data; render through src/nameAdapters.js's zoneName()
+    name_cs: z.name_cs,
+    name_en: z.name_en,
     bounds: { x1: z.bounds.x0, y1: z.bounds.y0, x2: z.bounds.x1, y2: z.bounds.y1 },
     accentColor: '#e0a458', // cosmetic single accent for v1 (design choice, not contract data)
   },

@@ -1,6 +1,7 @@
-// Berkeley Valley — 10 Joyful Stardew-Style UC Berkeley Quests & Journal Engine
-// Guides players organically across Sather Gate, Sproul Plaza, Memorial Glade, Campanile,
-// Downtown Berkeley, Southside food icons, Northside engineering, Memorial Stadium & Big "C".
+// Dejvická Valley — Quests & Journal Engine
+// Only the active starter quest is live in the slice: wake at the dorm → step onto the
+// Kulaťák plaza → see a metro student outside the Dejvická metro. Other legacy definitions
+// remain inert (not referenced by events) and are out of scope for the slice.
 
 import { addBucks, addCredits, addGpa } from './state.js';
 import { evaluateMilestones } from './startup.js';
@@ -9,14 +10,15 @@ export const QUEST_DEFINITIONS = [
   {
     id: 'through_sather_gate',
     milestoneId: 'm1_proof',
-    title: 'Through Sather Gate',
-    shortHint: 'Walk north through Sather Gate & chat with a Sproul Plaza tabler!',
-    description: 'Every Golden Bear\'s journey begins on Sproul Plaza. Pass under Sather Gate and say hi to a student tabling near the canopies.',
-    icon: 'gate',
+    title: 'First Day in Dejvice',
+    shortHint: 'Wake at the dorm → step onto the plaza → see a metro student',
+    description: 'Your freshman week begins: open your eyes in Dejvická kolej, step out onto the Kulaťák plaza, and say hi to a student waiting outside the Dejvická metro.',
+    icon: 'landmark',
     rewards: { credits: 10, bucks: 15, gpa: 0.06 },
     steps: [
-      { key: 'cross_sather', label: 'Walk under Sather Gate', targetId: 'sather_gate' },
-      { key: 'talk_sproul', label: 'Chat with a Sproul Plaza student or tabler', targetId: 'sproul_hall' },
+      { key: 'wake_in_dorm', label: 'Wake in your dorm room', targetId: 'sincoolka_club' },
+      { key: 'step_onto_plaza', label: 'Step out onto the Kulaťák plaza', targetId: 'kulatak_plaza' },
+      { key: 'see_metro_student', label: 'Say hi to a student by the Dejvická metro', targetId: 'metro_dejvicka' },
     ],
   },
   {
@@ -340,23 +342,19 @@ export function checkQuestProgress(gameState, eventType, payload = {}) {
   const id = payload?.id || payload?.landmarkId || payload?.locationId || payload?.shopId || '';
   const itemId = payload?.itemId || payload?.item?.id || '';
 
-  // 1. Through Sather Gate
-  if (ev === 'cross_sather' || ((ev === 'visit' || ev === 'interact' || ev === 'discover') && id === 'sather_gate')) {
-    markStep(gameState, 'through_sather_gate', 'cross_sather', out);
+  // 1. First Day in Dejvice (wake in dorm → step onto plaza → see metro student)
+  if ((ev === 'visit' || ev === 'interact' || ev === 'discover') && id === 'sincoolka_club') {
+    markStep(gameState, 'through_sather_gate', 'wake_in_dorm', out);
+  }
+  if ((ev === 'visit' || ev === 'interact' || ev === 'discover') && id === 'kulatak_plaza') {
+    markStep(gameState, 'through_sather_gate', 'step_onto_plaza', out);
   }
   if (ev === 'talk_npc') {
     const npc = payload?.npc || payload || {};
+    const loc = String(npc.location || payload?.location || '').toLowerCase();
     const zone = String(npc.zone || payload?.zone || '').toLowerCase();
-    const behavior = String(npc.behavior || '').toLowerCase();
-    const isSproul = zone.includes('sproul') || behavior.includes('tabl') || behavior.includes('flyer') || payload?.nearSproul;
-    if (isSproul) {
-      markStep(gameState, 'through_sather_gate', 'talk_sproul', out);
-    }
-  }
-  // Also allow interacting with Sproul Hall or MLK Union to count if player talked to anyone on Sproul
-  if ((ev === 'interact' || ev === 'visit') && (id === 'sproul_hall' || id === 'mlk_union')) {
-    if ((gameState.talkedNpcs?.length || 0) > 0) {
-      markStep(gameState, 'through_sather_gate', 'talk_sproul', out);
+    if (loc.includes('metro_dejvicka') || zone.includes('metro')) {
+      markStep(gameState, 'through_sather_gate', 'see_metro_student', out);
     }
   }
 

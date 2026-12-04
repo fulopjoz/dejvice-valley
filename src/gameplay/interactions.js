@@ -18,7 +18,7 @@ import {
 import { checkQuestProgress } from './quests.js';
 import { formatDayLabel, L } from '../i18n.js';
 import { npcName as localNpcName } from '../entities/roster.js';
-import { HQ_TIER_NAMES } from '../world/studioInterior.js';
+import { tierName, locName } from '../nameAdapters.js';
 import {
   PARTNER_SHOPS,
   unlockShopPartner,
@@ -631,7 +631,7 @@ export function handleStudioInteraction(target, gameState, audio) {
   if (!id) return null;
 
   const hqTier = gameState.startup?.hqTier || 1;
-  const tierNames = HQ_TIER_NAMES;
+  const tierNames = { 1: tierName(1), 2: tierName(2), 3: tierName(3) };
   const timeInfo = getTimeOfDayInfo(gameState);
 
   if (id === 'studio_exit') {
@@ -837,6 +837,20 @@ export function handleWorldInteraction(target, gameState, player, audio) {
       title: 'Downtown Berkeley BART & AC Transit',
       subtitle: '2160 Shattuck Ave · Free Rides with Your Cal 1 Card!',
       destinations: TRANSIT_DESTINATIONS,
+      discovered: firstVisit,
+      questResult,
+    };
+  }
+
+  // 3A. DEJVICE DORM DOOR — enter the Studio HQ straight away (no modal, no sleep prompt)
+  if (id === 'sincoolka_club') {
+    audio?.playClick?.();
+    const questResult = checkQuestProgress(gameState, 'visit', { id });
+    finalizeQuestFeedback(questResult, audio);
+    saveGameState(gameState);
+    return {
+      type: 'enter_studio',
+      id,
       discovered: firstVisit,
       questResult,
     };
@@ -1561,7 +1575,7 @@ export function handleWorldInteraction(target, gameState, player, audio) {
   }
 
   // Graceful fallback for any other custom landmark/prop
-  const fallbackName = target?.data?.name || target?.name || id.replace(/_/g, ' ');
+  const fallbackName = locName(target?.data) || target?.name || id.replace(/_/g, ' ');
   addVibe(gameState, 10);
   audio?.playPickup?.();
   const questResult = checkQuestProgress(gameState, 'visit', { id });

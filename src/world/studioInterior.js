@@ -15,6 +15,16 @@ export const HQ_TIER_NAMES = Object.fromEntries(
   contract.interiors.tiers.map((t) => [t.unlock, t.name_cs]),
 );
 
+// Render-ready helpers — route through nameAdapters.js where possible.
+export function tierNameCs(tier) {
+  const t = contract.interiors.tiers.find((x) => x.unlock === Number(tier));
+  return t ? t.name_cs : '';
+}
+export function tierNameEn(tier) {
+  const t = contract.interiors.tiers.find((x) => x.unlock === Number(tier));
+  return t ? t.name_en : '';
+}
+
 const INTERIOR_STATIONS = contract.interiors.stations;
 
 const STATION_COPY = {
@@ -75,10 +85,10 @@ export function contractStationToStudio(record, tier = 1) {
     solid: Boolean(record.solid) && unlocked,
     unlocked,
     unlockTier,
-    name: copy.name_cs,
     name_cs: copy.name_cs,
     name_en: copy.name_en,
-    shortName: copy.name_cs,
+    shortName_cs: copy.name_cs,
+    shortName_en: copy.name_en,
     description: copy.desc_cs,
     description_en: copy.desc_en,
   };
@@ -178,7 +188,7 @@ export function createStudioInterior(tierInput = 1) {
       decor: 0,
       blocked: isTileBlocked(x, y),
       elevation: 0,
-      zone: { id: 'studio', name: interiorTier.name_cs, subtitle: `Studio HQ · Tier ${tier}` },
+      zone: { id: 'studio', name_cs: interiorTier.name_cs, name_en: interiorTier.name_en },
     };
   }
 
@@ -251,7 +261,6 @@ export function createStudioInterior(tierInput = 1) {
 
   return {
     tier,
-    tierName: interiorTier.name_cs,
     width,
     height,
     tileSize,

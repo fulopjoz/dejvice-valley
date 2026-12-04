@@ -337,17 +337,17 @@ function bootBerkeleyValley() {
   // Mobility Toys (Walk / Scooter / Bike / Pogo / Glider / Spider-Bear!)
   // ---------------------------------------------------------------------------
   const MOBILITY_LABELS = {
-    walk: ['Walking', '🚶'],
-    scooter: ['Campus Scooter ON! Coast downhill fast!', '🛴'],
-    bike: ['Berkeley Road Bike ON! Ring-ring!', '🚲'],
-    pogo: ['Cal Pogo Stick ON! Press [Space] to vault creeks & bushes!', '🦘'],
-    glider: ['Campanile Hang-Glider LAUNCHED! Soar over rooftops!', '🪂'],
-    spider: ['Spider-Bear Mode ON! Press [Space] or Click to web-swing onto roofs!', '🕷️'],
+    walk: [t('session.mobility.walk'), '🚶'],
+    scooter: [t('session.mobility.scooter'), '🛴'],
+    bike: [t('session.mobility.bike'), '🚲'],
+    pogo: [t('session.mobility.pogo'), '🦘'],
+    glider: [t('session.mobility.glider'), '🪂'],
+    spider: [t('session.mobility.spider'), '🕷️'],
   };
 
   function setPlayerMobility(mode) {
     if (activeScene === 'studio' && mode !== 'walk') {
-      hud.showToast('Step outside onto Berkeley campus to ride toys or web-swing!', '🏠');
+      hud.showToast(t('session.step-outside-toys'), '🏠');
       return 'walk';
     }
     const target = MOBILITY_MODES.includes(mode) ? mode : 'walk';
@@ -361,7 +361,7 @@ function bootBerkeleyValley() {
 
   function cyclePlayerMobility() {
     if (activeScene === 'studio') {
-      hud.showToast('Step outside onto Berkeley campus to switch transportation toys!', '🏠');
+      hud.showToast(t('session.step-outside-cycle'), '🏠');
       return 'walk';
     }
     const next = typeof player.cycleMobility === 'function' ? player.cycleMobility(audio) : 'scooter';
@@ -423,11 +423,11 @@ function bootBerkeleyValley() {
             surfaceQuestFeedback(qRes);
             surfaceMilestoneFeedback(evaluateMilestones(gameState, audio));
             hud.showToast(
-              `🏆 Won ${meta.title}! +$${res.bucksEarned || 0} Bucks${res.trophyId ? ' · New Studio Trophy!' : ''}`,
+              t('session.won-match').replace('{meta}', meta.title).replace('{bucks}', res.bucksEarned || 0) + (res.trophyId ? t('session.new-studio-trophy') : ''),
               '🏆'
             );
           } else {
-            hud.showToast(`Nice match at ${meta.title}! +$${res.bucksEarned || 0} Bucks`, '🎮');
+            hud.showToast(t('session.nice-match').replace('{meta}', meta.title).replace('{bucks}', res.bucksEarned || 0), '🎮');
           }
           saveGameState(gameState);
         });
@@ -449,7 +449,7 @@ function bootBerkeleyValley() {
     audio.unlock();
     onlineArena.startTagMatch();
     audio.playWhistle?.();
-    hud.showToast(`🏷️ Online Tag started in Room ${onlineArena.getRoomCode()}! Eat food/boba if Energy runs low!`, '🏃');
+    hud.showToast(t('session.online-tag-started').replace('{code}', onlineArena.getRoomCode()), '🏃');
     return onlineArena.getMatchState();
   }
 
@@ -459,7 +459,7 @@ function bootBerkeleyValley() {
     audio.unlock();
     onlineArena.startCtfMatch();
     audio.playWhistle?.();
-    hud.showToast(`🚩 5v5 Capture the Flag LIVE!`, '🚩');
+    hud.showToast(t('session.ctf-live'), '🚩');
     return onlineArena.getMatchState();
   }
 
@@ -472,12 +472,12 @@ function bootBerkeleyValley() {
       onStartCtf: () => startOnlineCtf(),
       onStopMatch: () => {
         onlineArena.stopMatch();
-        hud.showToast('Left Online Arena match.', '🎮');
+        hud.showToast(t('session.arena-left'), '🎮');
       },
       onLaunchMinigame: (type) => launchCampusMinigame(type),
       onOpenSkillTree: () => openSkillTree(),
       onOpenPitch: () => openPitchChallenge(),
-      onCopyInvite: () => hud.showToast(`📋 Invite copied for Room ${onlineArena.getRoomCode()}!`, '🔗'),
+      onCopyInvite: () => hud.showToast(t('session.invite-copied').replace('{code}', onlineArena.getRoomCode()), '🔗'),
       onClose: () => audio.playClick(),
     });
     return true;
@@ -514,7 +514,7 @@ function bootBerkeleyValley() {
         surfaceMilestoneFeedback(evaluateMilestones(gameState, audio));
         saveGameState(gameState);
         if (res?.won) {
-          hud.showToast(`🎤 Pitch Funded! +$${res.bucksEarned} Bear Bucks & +$${res.valuationGain} Valuation!`, '💰');
+          hud.showToast(t('session.pitch-funded').replace('{bucks}', res.bucksEarned).replace('{valuation}', res.valuationGain), '💰');
           spawnFloatingWorldText(player.x, player.y - 24, `+$${res.bucksEarned} FUNDED!`, '#ffd954');
         }
         return res;
@@ -538,8 +538,8 @@ function bootBerkeleyValley() {
     const unlockedSecret = Boolean(res.discoveredSecret || res.unlockedBlueprint);
     hud.showToast(
       unlockedSecret
-        ? '✨ Secret Blueprint Unlocked: Daydream Campanile Kinetic Clock!'
-        : (res.toast || 'Survived Evans Hall 8:00 AM Lecture!'),
+        ? t('session.secret-blueprint')
+        : (res.toast || t('session.survived-lecture')),
       '🖨️'
     );
     if (res.xpResult?.toast) hud.showToast(res.xpResult.toast, '🌟');
@@ -588,12 +588,12 @@ function bootBerkeleyValley() {
     if (Array.isArray(milestoneRes.newlyCompleted) && milestoneRes.newlyCompleted.length > 0) {
       syncStudioTier();
       for (const m of milestoneRes.newlyCompleted) {
-        hud.showToast(`🏆 Milestone Unlocked: ${m.title}! (${m.rewardSummary})`, '🏆');
+        hud.showToast(t('session.milestone-unlocked').replace('{title}', m.title).replace('{summary}', m.rewardSummary), '🏆');
         spawnFloatingWorldText(player.x, player.y - 28, `★ ${m.title}!`, '#fdb515');
       }
       if (milestoneRes.hqUpgraded) {
         const tier = gameState.startup?.hqTier || 1;
-        hud.showToast(`🏠 Studio HQ Upgraded to Tier ${tier}! Step inside to see your new HQ!`, '✨');
+        hud.showToast(t('session.studio-upgraded').replace('{tier}', tier), '✨');
       }
       saveGameState(gameState);
     }
@@ -615,7 +615,7 @@ function bootBerkeleyValley() {
       }
     }
     if (questResult.graduationJustUnlocked) {
-      hud.showToast('🎓 120 Credits Reached! Visit Memorial Glade or Greek Theatre to graduate!', '🎓');
+      hud.showToast(t('session.graduation'), '🎓');
     }
     if (questResult.milestoneResult) {
       surfaceMilestoneFeedback(questResult.milestoneResult);
@@ -730,7 +730,7 @@ function bootBerkeleyValley() {
 
         if (Array.isArray(res.newlySignedPartners)) {
           for (const p of res.newlySignedPartners) {
-            hud.showToast(`🤝 ${p.name} signed on as a Local Partner (+$${p.dailyRevenue}/day)!`, '🤝');
+            hud.showToast(t('session.partner-signed').replace('{name}', p.name).replace('{revenue}', p.dailyRevenue), '🤝');
           }
         }
         surfaceMilestoneFeedback(res.milestoneRes);
@@ -853,7 +853,7 @@ function bootBerkeleyValley() {
       if (res.effects?.vibe) parts.push(`+${res.effects.vibe}V`);
       if (res.effects?.gpa) parts.push(`+${res.effects.gpa.toFixed(2)} GPA`);
       const buffNote = res.founderBuff ? ` · ⚡ ${res.founderBuff.name}!` : '';
-      hud.showToast(`Enjoyed ${res.item.name}! ${parts.join(' ')}${buffNote}`, '🧋');
+      hud.showToast(t('session.enjoyed').replace('{item}', res.item.name).replace('{parts}', parts.join(' ')).replace('{buff}', buffNote), '🧋');
       spawnFloatingWorldText(player.x, player.y - 20, parts.join(' '), '#8cf57a');
       saveGameState(gameState);
     }
@@ -863,7 +863,7 @@ function bootBerkeleyValley() {
     photoMode = typeof forceVal === 'boolean' ? forceVal : !photoMode;
     hud.setPhotoMode(photoMode);
     if (!photoMode) {
-      hud.showToast('Photo Mode Off', '📷');
+      hud.showToast(t('session.photo-off'), '📷');
     }
   }
 
@@ -871,13 +871,9 @@ function bootBerkeleyValley() {
     const idx = WEATHER_TYPES.indexOf(gameState.weather);
     gameState.weather = WEATHER_TYPES[(idx + 1) % WEATHER_TYPES.length];
     audio.playClick();
-    const labels = {
-      sunny: 'Sunny California Sky',
-      fog: 'Karl the Fog Rolling In',
-      drizzle: 'Gentle East Bay Drizzle',
-      golden: 'Berkeley Golden Hour Glow',
-    };
-    hud.showToast(`Weather: ${labels[gameState.weather] || gameState.weather}`, '🌤️');
+    const wKey = `session.weather.${gameState.weather}`;
+    const wLabel = t(wKey);
+    hud.showToast(`Weather: ${wLabel === wKey ? gameState.weather : wLabel}`, '🌤️');
     saveGameState(gameState);
   }
 
@@ -1186,13 +1182,13 @@ function bootBerkeleyValley() {
     },
     onStopOnlineMatch() {
       onlineArena.stopMatch();
-      hud.showToast('Left Online Arena match.', '🎮');
+      hud.showToast(t('session.arena-left'), '🎮');
     },
     onToggleMute() {
       audio.unlock();
       audio.setMuted(!audio.isMuted());
       hud.setMutedState?.(audio.isMuted());
-      hud.showToast(audio.isMuted() ? 'Audio Muted' : 'Cozy Berkeley Audio On', audio.isMuted() ? '🔇' : '🎵');
+      hud.showToast(audio.isMuted() ? t('session.audio-muted') : t('session.audio-on'), audio.isMuted() ? '🔇' : '🎵');
     },
     onTogglePhoto() {
       togglePhotoMode();
@@ -1220,7 +1216,7 @@ function bootBerkeleyValley() {
       addVibe(gameState, 5);
       if (res.leveledUp) {
         audio.playPickup();
-        hud.showToast(`❤️ Friendship with ${npcName(npc)} reached ${res.hearts} Hearts!`, '❤️');
+        hud.showToast(t('session.hearts-reached').replace('{name}', npcName(npc)).replace('{hearts}', res.hearts), '❤️');
       }
       saveGameState(gameState);
       return {
@@ -1243,7 +1239,7 @@ function bootBerkeleyValley() {
       dialogueUI.close();
       if (npc && typeof npcSystem.startTagGame === 'function') {
         npcSystem.startTagGame(npc, audio);
-        hud.showToast(`🏃 Campus Tag started! Catch ${npcName(npc)} before time runs out!`, '🏃');
+        hud.showToast(t('session.tag-started').replace('{name}', npcName(npc)), '🏃');
       }
     },
     onBuyItem(itemId) {
@@ -1304,14 +1300,14 @@ function bootBerkeleyValley() {
       journalUI.close();
       if (npc?.homeTile) {
         teleportTo(npc.homeTile.x, npc.homeTile.y);
-        hud.showToast(`Headed over to find ${npcName(npc)}!`, '🧭');
+        hud.showToast(t('session.headed-over').replace('{name}', npcName(npc)), '🧭');
       }
     },
     onUnlockSkill(skillId) {
       const res = unlockSkill(gameState, skillId, audio);
       if (res.ok) {
         syncStudioTier();
-        hud.showToast(res.toast || `⚡ Unlocked skill!`, '⚡');
+        hud.showToast(res.toast || t('session.unlocked-skill'), '⚡');
         spawnFloatingWorldText(player.x, player.y - 24, `SKILL UNLOCKED!`, '#fdb515');
         saveGameState(gameState);
       }
@@ -1335,10 +1331,10 @@ function bootBerkeleyValley() {
         addVibe(gameState, 20);
         if (res.npc?.id) addFriendship(gameState, res.npc.id, res.friendshipDelta || 60);
         gameState.tagWins = (gameState.tagWins || 0) + 1;
-        hud.showToast(`🏆 Tagged ${npcName(res.npc) || t('hud.tag.student')}! +$${res.rewardBucks || 15} ${t('hud.bucks')} & +Friendship!`, '🏆');
+        hud.showToast(t('session.tag-won').replace('{name}', npcName(res.npc) || t('hud.tag.student')).replace('{bucks}', res.rewardBucks || 15).replace('{bucksLabel}', t('hud.bucks')), '🏆');
         spawnFloatingWorldText(player.x, player.y - 24, `+$${res.rewardBucks || 15} TAG WIN!`, '#ffd954');
       } else {
-        hud.showToast(`🏃 ${npcName(res.npc) || t('hud.tag.student')} escaped! +Friendship for playing!`, '🏃');
+        hud.showToast(t('session.tag-lost').replace('{name}', npcName(res.npc) || t('hud.tag.student')), '🏃');
       }
       saveGameState(gameState);
     });
@@ -1432,7 +1428,7 @@ function bootBerkeleyValley() {
           saved,
           { showIntro: false }
         );
-        hud.showToast(`Welcome back, ${saved.playerName}!`, '🐻');
+        hud.showToast(t('session.welcome-back').replace('{name}', saved.playerName), '🐻');
       } else {
         startSession('story', 'Student', null, 0, 'hybrid', 'Dejvice Labs', null, { showIntro: false });
       }
@@ -1586,7 +1582,7 @@ function bootBerkeleyValley() {
     }
 
     if (!onTitle && !modalOpen && !isTransitioning && clockRes.passedOut && gameState.mode !== 'free') {
-      hud.showToast('It’s 2:00 AM! Heading back to your Studio HQ for a good night’s rest...', '🌙');
+      hud.showToast(t('session.2am'), '🌙');
       performSleepTransition(tierName(studioInterior.tier));
     }
 
@@ -1627,7 +1623,7 @@ function bootBerkeleyValley() {
             const qRes = checkQuestProgress(gameState, 'discover', { id: nearLandmark.id });
             surfaceQuestFeedback(qRes);
             surfaceMilestoneFeedback(evaluateMilestones(gameState, audio));
-            hud.showToast(`Discovered ${locName(nearLandmark.data) || '???'}!`, '🗺️');
+            hud.showToast(t('session.discovered').replace('{loc}', locName(nearLandmark.data) || '???'), '🗺️');
             saveGameState(gameState);
           }
         }

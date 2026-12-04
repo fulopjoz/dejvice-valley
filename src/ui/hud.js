@@ -1292,6 +1292,7 @@ export function createHud(container, callbacks = {}) {
   }
 
   let currentSceneMode = 'overworld';
+  let lastHqTier = 1;
 
   function formatCompactMoney(val) {
     const n = Math.floor(Number(val) || 0);
@@ -1371,6 +1372,7 @@ export function createHud(container, callbacks = {}) {
   function setSceneMode(scene = 'overworld', hqTier = 1) {
     currentSceneMode = scene === 'studio' ? 'studio' : 'overworld';
     const inStudio = currentSceneMode === 'studio';
+    lastHqTier = hqTier;
     studioBadge.classList.toggle('hidden', !inStudio);
     mobilityBar.classList.toggle('hidden', inStudio);
     if (inStudio) mobHintPill.classList.add('hidden');
@@ -1553,6 +1555,9 @@ export function createHud(container, callbacks = {}) {
     curseBadge.textContent = t('hud.curse');
     tagBanner.textContent = t('hud.tag');
     studioBadge.title = t('hud.studio.title');
+    if (currentSceneMode === 'studio') {
+      studioBadge.textContent = `🏠 ${t('hud.studio.hq')} (${t('hud.studio.tierPrefix')}${lastHqTier} · ${tierName(lastHqTier) || t('hud.studio.tierFallback')}) · ${t('hud.studio.exit')}`;
+    }
     questScroll.title = t('hud.quest.openJournal');
     arenaRoomBtn.title = t('hud.arena.copyTitle');
     arenaLeaveBtn.textContent = t('hud.arena.exit');

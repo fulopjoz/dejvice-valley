@@ -808,6 +808,29 @@ export function handleWorldInteraction(target, gameState, player, audio) {
         questResult: mergedStudy,
       };
     }
+    // Partner shop block — contract food buildings (bible §4.1): signing on visit
+    if (contractCategory === 'canteen' || contractCategory === 'cafe' || contractCategory === 'restaurant') {
+      audio?.playClick?.();
+      const partnerResult = unlockShopPartner(gameState, id, audio);
+      const pNote = partnerResult?.unlocked
+        ? `\n\n🤝 ${partnerResult.toast}`
+        : partnerResult?.queuedProspect
+          ? `\n\n💡 ${partnerResult.hint}`
+          : '';
+      const visitQuest = checkQuestProgress(gameState, 'visit', { id });
+      finalizeQuestFeedback(visitQuest, audio);
+      saveGameState(gameState);
+      return {
+        type: 'event',
+        id,
+        title: locName(data) || id,
+        icon: 'landmark',
+        body: t('interactions.partner.body') + pNote,
+        discovered: firstVisit,
+        partnerResult,
+        questResult: visitQuest,
+      };
+    }
     finalizeQuestFeedback(questResult, audio);
     saveGameState(gameState);
     if (contractKind === 'booth') {

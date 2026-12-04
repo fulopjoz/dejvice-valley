@@ -204,6 +204,7 @@ export default {
   'wildlife.boar.highfive': 'Dal jsi Borkovi pět. Šárka tě má ráda.',
   'wildlife.boar.chatter.0': 'Borek něco zabručel. Souhlasí.',
   'wildlife.boar.chatter.1': 'V čumáku má trávu a žádný starosti.',
+  'interactions.partner.body': 'Živá kavárna, mírně rušná — s tebou se tady o tebe mluví.',
   'interactions.fs.title': 'Přednáška na FS v 8:00',
   'interactions.fs.subtitle': 'Boj s ospalostí — čtvrtá řada vzadu',
   'interactions.fs.body': 'Fluoreskující světlo v učebně FS opakovaně bzučí v 8:00 ráno, profesor dopisuje rovnice na tabuli nula. Tvoje oční víčka váží stovku…\n\nCo uděláš?',

@@ -576,7 +576,7 @@ export const PITCH_CHALLENGES = {
     rewardBucks: 600,
     valuationBonus: 8500,
     xpReward: 100,
-    requiresSkill: 'angel_pitch',
+    requiresSkill: null,
     questions: [
       {
         prompt: 'pitch.ciircDemo.q1.prompt',

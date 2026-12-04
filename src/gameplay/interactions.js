@@ -24,7 +24,6 @@ import {
   unlockShopPartner,
   sweepAllWorkbenches,
   evaluateMilestones,
-  triggerDemoDayFinale,
   addFounderXp,
   getEnergyDrainMultiplier,
 } from './startup.js';
@@ -1187,18 +1186,20 @@ export function handleWorldInteraction(target, gameState, player, audio) {
   }
 
   if (id === 'ciirc') {
-    // Act III Demo Day at CIIRC — finale when Milestone 5 is unlocked (bible §1.6)!
+    // Act III Demo Day at CIIRC — the pitch is the only path to the finale
+    // (bible §1.6): interact opens the demo pitch; a passing pitch calls
+    // triggerDemoDayFinale via main.js onComplete.
     if (gameState.startup?.demoDayReady && !gameState.startup?.demoDayCompleted) {
-      const finale = triggerDemoDayFinale(gameState, audio);
-      const questResult = checkQuestProgress(gameState, 'graduate', { id });
+      const questResult = checkQuestProgress(gameState, 'visit', { id });
+      finalizeQuestFeedback(questResult, audio);
       saveGameState(gameState);
       return {
-        type: 'demo_day',
+        type: 'pitch_demo',
         id,
-        beat: finale?.beat,
         title: t('interactions.ciirc.title'),
-        subtitle: `Act III Grand Finale · ${gameState.startup.startupName}`,
-        body: finale?.beat?.body || t('interactions.ciirc.body'),
+        subtitle: t('interactions.ciirc.subtitle'),
+        icon: 'theater',
+        body: t('interactions.ciirc.body'),
         discovered: firstVisit,
         questResult,
       };

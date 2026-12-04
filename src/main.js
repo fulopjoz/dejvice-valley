@@ -516,6 +516,14 @@ function bootBerkeleyValley() {
         if (res?.won) {
           hud.showToast(t('session.pitch-funded').replace('{bucks}', res.bucksEarned).replace('{valuation}', res.valuationGain), '💰');
           spawnFloatingWorldText(player.x, player.y - 24, `+${formatKoruny(res.bucksEarned)} FUNDED!`, '#ffd954');
+          // The CIIRC demo pitch is the only door to the finale — a passing
+          // pitch calls the finale; the CIIRC interact never does.
+          if (id === 'skydeck_demo_pitch') {
+            const qRes = checkQuestProgress(gameState, 'graduate', { id: 'ciirc' });
+            surfaceQuestFeedback(qRes);
+            surfaceMilestoneFeedback(qRes?.milestoneResult);
+            runDemoDayFinale();
+          }
         }
         return res;
       },
@@ -951,8 +959,8 @@ function bootBerkeleyValley() {
           onClose: () => audio.playClick(),
         });
         break;
-      case 'demo_day':
-        runDemoDayFinale();
+      case 'pitch_demo':
+        openPitchChallenge('skydeck_demo_pitch');
         break;
       case 'shop':
         dialogueUI.openShopModal(res.shop, gameState);
@@ -1356,7 +1364,7 @@ function bootBerkeleyValley() {
       openPitchChallenge();
     },
     onTriggerDemoDay() {
-      runDemoDayFinale();
+      openPitchChallenge('skydeck_demo_pitch');
     },
   });
 

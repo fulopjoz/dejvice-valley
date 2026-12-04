@@ -176,29 +176,25 @@ try {
     check(`${lang}: m5_demo_day milestone completes on the ciirc visit`, m5DoneAfterVisit === true, `m5Done=${m5DoneAfterVisit}`);
     check(`${lang}: demoDayReady set`, readyAfterVisit === true, String(readyAfterVisit));
 
-    // 8. trigger the finale — second ciirc interact (the bible's path)
+    // 8. interact again — the finale must NOT fire without the pitch (B3):
+    // the CIIRC interact only opens the pitch modal; a passing pitch triggers
+    // the finale via main.js onComplete → runDemoDayFinale.
     await page.evaluate(() => __DEJVICE_VALLEY__.interact());
-    await page.waitForTimeout(1200);
+    await page.waitForTimeout(700);
 
-    const finaleModal = await page.evaluate(() => {
-      const chapter = document.querySelector('.sv-story-modal .sv-story-chapter')?.textContent?.trim() ?? '';
-      const title = document.querySelector('.sv-story-modal .sv-story-title')?.textContent?.trim() ?? '';
-      const bodyGrid = document.querySelector('.sv-story-modal .sv-story-body-grid');
-      const body = bodyGrid ? bodyGrid.textContent : '';
-      return `${chapter} | ${title} | ${body}`.trim();
-    });
     const demoDayCompleted = await page.evaluate(() => __DEJVICE_VALLEY__.getStartupState()?.demoDayCompleted);
+    const pitchModalShown = await page.evaluate(() => Boolean(document.querySelector('.sv-pitch-modal')));
+    check(`${lang}: no finale on interact without the pitch`, demoDayCompleted === false, String(demoDayCompleted));
+    check(`${lang}: demo pitch modal opens on interact`, pitchModalShown === true, String(pitchModalShown));
 
-    check(`${lang}: demoDayCompleted fires on ciirc interact`, demoDayCompleted === true, String(demoDayCompleted));
-    check(`${lang}: finale beat shows`, Boolean(finaleModal), String(finaleModal).slice(0, 100));
-    if (lang === 'cs') {
-      check('cs finale body mentions CIIRC', /CIIRC/.test(finaleModal || ''), String(finaleModal).slice(0, 120));
-    } else {
-      check('en finale body mentions CIIRC', /CIIRC/.test(finaleModal || ''), String(finaleModal).slice(0, 120));
-    }
-    // Q7/road_to_demo_day completes after the finale (visit_ciirc + check_rival + pitch_finale)
+    // close the pitch modal without a passing pitch — the finale must never land
     await page.evaluate(() => __DEJVICE_VALLEY__.closeModals?.());
-    const chainAfterFinale = await page.evaluate(() => {
+    await page.waitForTimeout(400);
+    const stillFalse = await page.evaluate(() => __DEJVICE_VALLEY__.getStartupState()?.demoDayCompleted);
+    check(`${lang}: demoDayCompleted stays false after closing the pitch modal`, stillFalse === false, String(stillFalse));
+
+    // Q7 pitch_finale step must NOT complete without the pitch
+    const chainAfterPitchModal = await page.evaluate(() => {
       __DEJVICE_VALLEY__.openJournal('quests');
       return new Promise((r) => setTimeout(() => {
         const text = document.body.innerText;
@@ -206,7 +202,7 @@ try {
         r({ text, completed });
       }, 800));
     });
-    check(`${lang}: Q7 (road_to_demo_day) completes after the finale`, chainAfterFinale.completed.some((t) => /Cesta na demo day|Road to Demo Day/i.test(t)), JSON.stringify(chainAfterFinale.completed));
+    check(`${lang}: Q7 (road_to_demo_day) does NOT complete without the pitch`, !chainAfterPitchModal.completed.some((t) => /Cesta na demo day|Road to Demo Day/i.test(t)), JSON.stringify(chainAfterPitchModal.completed));
     check(`${lang}: no console errors`, errors.length === 0, errors.slice(0, 3).join(' | '));
     await ctx.close();
   }

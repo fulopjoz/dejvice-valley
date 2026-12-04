@@ -605,6 +605,39 @@
       ]
     },
     {
+      "id": "dum_armady",
+      "category": "culture",
+      "name_cs": "Dům armády",
+      "name_en": "Army House (Palác Bajkal)",
+      "zone": "vitezne_namesti",
+      "tile": [
+        73,
+        83
+      ],
+      "w": 3,
+      "h": 2,
+      "doorSide": "E",
+      "doorSidePref": "E",
+      "doorTile": [
+        76,
+        84
+      ],
+      "source_tile": [
+        75,
+        83
+      ],
+      "displacement": 0,
+      "displacement_class": "tight",
+      "art_notes": "1929 neoclassical Palác Bajkal on the outer ring of Vítězné náměstí; its ground floor historically held the Bajkal/Kyjev/Evropa cinema, a restaurant and shops, with offices and flats above. Game art: monumental five-storey neoclassical façade with pilasters, a corner dome and a cinema-style marquee; anchors the plaza’s west edge.",
+      "sources": [
+        "https://www.openstreetmap.org/way/1421547385",
+        "https://cs.wikipedia.org/wiki/Pal%C3%A1c_Bajkal"
+      ],
+      "wave": "wave-a",
+      "osm_way_id": "1421547385",
+      "osm_name": "Dům armády"
+    },
+    {
       "id": "fel",
       "category": "academic",
       "name_cs": "Fakulta elektrotechnická ČVUT",
@@ -760,6 +793,72 @@
       ]
     },
     {
+      "id": "husuv_sbor",
+      "category": "culture",
+      "name_cs": "Husův sbor",
+      "name_en": "Hussite Church and College, Dejvice",
+      "zone": "vitezne_namesti",
+      "tile": [
+        80,
+        90
+      ],
+      "w": 2,
+      "h": 2,
+      "doorSide": "N",
+      "doorSidePref": "N",
+      "doorTile": [
+        81,
+        89
+      ],
+      "source_tile": [
+        81,
+        91
+      ],
+      "displacement": 0,
+      "displacement_class": "tight",
+      "art_notes": "Czechoslovak Hussite church and theological college in neo-Gothic style, built 1925–1927, with the church hall opened in 1928; architect Jiří Stibral, heritage-listed, Wuchterlova 5. Game art: red-brick neo-Gothic front, a tall pointed window and a small bell tower; the two-manual organ inside suggests a music/interaction spot at the door.",
+      "sources": [
+        "https://www.openstreetmap.org/way/26488728",
+        "https://cs.wikipedia.org/wiki/Hus%C5%AFv_sbor_(Dejvice)"
+      ],
+      "wave": "wave-a",
+      "osm_way_id": "26488728",
+      "osm_name": "Husův sbor"
+    },
+    {
+      "id": "informacni_centrum_cvut",
+      "category": "academic",
+      "name_cs": "Informační centrum ČVUT",
+      "name_en": "CTU Information Centre",
+      "zone": "technicka",
+      "tile": [
+        57,
+        65
+      ],
+      "w": 1,
+      "h": 1,
+      "doorSide": "W",
+      "doorSidePref": "W",
+      "doorTile": [
+        56,
+        65
+      ],
+      "source_tile": [
+        57,
+        64
+      ],
+      "displacement": 1,
+      "displacement_class": "tight",
+      "art_notes": "One-storey flat-roofed CTU information pavilion near the Technická street campus core. Game art: small glass-and-concrete info pavilion with a blue ČVUT sign, a notice board and a bike rack; a natural first-stop/wayfinding interaction for new players.",
+      "sources": [
+        "https://www.openstreetmap.org/way/412634214",
+        "https://www.cvut.cz/"
+      ],
+      "wave": "wave-a",
+      "osm_way_id": "412634214",
+      "osm_name": "Informační centrum ČVUT"
+    },
+    {
       "id": "kotlarka",
       "category": "athletics",
       "name_cs": "Sportoviště Kotlářka (ÚTVS ČVUT)",
@@ -849,6 +948,40 @@
       ]
     },
     {
+      "id": "masarykuv_ustav_vyssich_studii",
+      "category": "academic",
+      "name_cs": "Masarykův ústav vyšších studií ČVUT",
+      "name_en": "Masaryk Institute of Advanced Studies, CTU",
+      "zone": "thakurova",
+      "tile": [
+        52,
+        74
+      ],
+      "w": 1,
+      "h": 3,
+      "doorSide": "E",
+      "doorSidePref": "E",
+      "doorTile": [
+        53,
+        75
+      ],
+      "source_tile": [
+        51,
+        76
+      ],
+      "displacement": 1,
+      "displacement_class": "tight",
+      "art_notes": "Five-storey CTU institute building in Kolejní street with a deep hipped roof of roof tiles; founded 1992 as the university’s advanced-studies institute. Game art: modest ochre stucco academic block, tall narrow façade for the 1×3 footprint, blue MÚVS plaque and a small roof dormer over the entrance.",
+      "sources": [
+        "https://www.openstreetmap.org/way/316427435",
+        "https://www.muvs.cvut.cz/",
+        "https://cs.wikipedia.org/wiki/Masaryk%C5%AFv_%C3%BAstav_vy%C5%A1%C5%A1%C3%ADch_studi%C3%AD_%C4%8CVUT"
+      ],
+      "wave": "wave-a",
+      "osm_way_id": "316427435",
+      "osm_name": "Masarykův ústav vyšších studií Českého vysokého učení technického"
+    },
+    {
       "id": "menza_studentsky_dum",
       "category": "canteen",
       "name_cs": "Menza Studentský dům",
@@ -909,6 +1042,39 @@
       ]
     },
     {
+      "id": "nadrazi_praha_dejvice",
+      "category": "transit",
+      "name_cs": "Nádraží Praha-Dejvice",
+      "name_en": "Praha-Dejvice Railway Station",
+      "zone": "vitezne_namesti",
+      "tile": [
+        87,
+        93
+      ],
+      "w": 3,
+      "h": 1,
+      "doorSide": "W",
+      "doorSidePref": "W",
+      "doorTile": [
+        86,
+        93
+      ],
+      "source_tile": [
+        88,
+        93
+      ],
+      "displacement": 0,
+      "displacement_class": "tight",
+      "art_notes": "Two-storey railway station building at Václavkova 169/1, at the head of Bachmačské náměstí on the Praha–Rakovník line; S5, S54, R45 and R24 services stop here. Game art: small ochre station hall with a clock, tiled roof and a short platform canopy — the heavy-rail counterpart to the metro entrance, with a departure board interaction.",
+      "sources": [
+        "https://www.openstreetmap.org/way/30031243",
+        "https://cs.wikipedia.org/wiki/N%C3%A1dra%C5%BE%C3%AD_Praha-Dejvice"
+      ],
+      "wave": "wave-a",
+      "osm_way_id": "30031243",
+      "osm_name": "Nádraží Praha-Dejvice"
+    },
+    {
       "id": "ntk",
       "category": "library",
       "name_cs": "Národní technická knihovna",
@@ -938,6 +1104,39 @@
         "https://www.fit.cvut.cz/cs/fakulta/budovy-fakulty",
         "https://www.openstreetmap.org/way/28090508"
       ]
+    },
+    {
+      "id": "ppf_gate",
+      "category": "landmark",
+      "name_cs": "PPF Gate",
+      "name_en": "PPF Gate",
+      "zone": "thakurova",
+      "tile": [
+        53,
+        80
+      ],
+      "w": 2,
+      "h": 3,
+      "doorSide": "N",
+      "doorSidePref": "N",
+      "doorTile": [
+        54,
+        79
+      ],
+      "source_tile": [
+        57,
+        82
+      ],
+      "displacement": 3,
+      "displacement_class": "tight",
+      "art_notes": "Five-storey office building completed in 2007 near the Thákurova/Evropská corner. Game art: crisp glass-and-stone office lobby over a dark granite base, with a corporate flag and a bike-share rack; reads as the “money” edge of the campus.",
+      "sources": [
+        "https://www.openstreetmap.org/way/26345928",
+        "https://www.ppf.eu/"
+      ],
+      "wave": "wave-a",
+      "osm_way_id": "26345928",
+      "osm_name": "PPF Gate"
     },
     {
       "id": "rektorat",
@@ -1000,6 +1199,39 @@
       ]
     },
     {
+      "id": "skleneny_palac",
+      "category": "landmark",
+      "name_cs": "Skleněný palác",
+      "name_en": "Glass Palace (Skleněný palác)",
+      "zone": "vitezne_namesti",
+      "tile": [
+        86,
+        74
+      ],
+      "w": 2,
+      "h": 3,
+      "doorSide": "W",
+      "doorSidePref": "W",
+      "doorTile": [
+        85,
+        75
+      ],
+      "source_tile": [
+        87,
+        75
+      ],
+      "displacement": 0,
+      "displacement_class": "tight",
+      "art_notes": "Seven-storey pre-war residential landmark with 61 flats at náměstí Svobody 1, Bubeneč, protected as a cultural monument and counted among Prague’s finest pre-war apartment buildings. Game art: white modernist façade with continuous glass balconies and a prominent corner; the “glass palace” should catch and reflect the day/night light, with warm window glow after dusk.",
+      "sources": [
+        "https://www.openstreetmap.org/way/30279937",
+        "https://cs.wikipedia.org/wiki/Sklen%C4%9Bn%C3%BD_pal%C3%A1c"
+      ],
+      "wave": "wave-a",
+      "osm_way_id": "30279937",
+      "osm_name": "Skleněný palác"
+    },
+    {
       "id": "slechtovka",
       "category": "restaurant",
       "name_cs": "Šlechtová restaurace",
@@ -1027,6 +1259,73 @@
       "sources": [
         "https://praha.eu/web/portalzp/kralovska-obora-stromovka"
       ]
+    },
+    {
+      "id": "stara_cistirna_odpadnich_vod",
+      "category": "culture",
+      "name_cs": "Stará čistírna odpadních vod",
+      "name_en": "Old Wastewater Treatment Plant, Bubeneč",
+      "zone": "podbaba",
+      "tile": [
+        94,
+        34
+      ],
+      "w": 3,
+      "h": 2,
+      "doorSide": "S",
+      "doorSidePref": "S",
+      "doorTile": [
+        95,
+        36
+      ],
+      "source_tile": [
+        96,
+        35
+      ],
+      "displacement": 0,
+      "displacement_class": "tight",
+      "art_notes": "Former industrial wastewater treatment plant in Bubeneč, a national cultural monument since 2010 and an ERIH anchor point; brick engine hall with settling tanks, now a museum. Game art: long red-brick engine hall with arched windows, a tall chimney and exposed iron pipes; the museum entrance can host a field-trip or heritage interaction.",
+      "sources": [
+        "https://www.openstreetmap.org/way/41779392",
+        "http://stara-cistirna.cz/",
+        "https://cs.wikipedia.org/wiki/Star%C3%A1_%C4%8Dist%C3%ADrna_odpadn%C3%ADch_vod_(Praha-Bubene%C4%8D)"
+      ],
+      "wave": "wave-a",
+      "osm_way_id": "41779392",
+      "osm_name": "Stará čistírna odpadních vod;Stará čistírna odpadních vod v Bubeneči"
+    },
+    {
+      "id": "svaty_vojtech",
+      "category": "culture",
+      "name_cs": "Kostel svatého Vojtěcha",
+      "name_en": "Church of St. Adalbert",
+      "zone": "thakurova",
+      "tile": [
+        53,
+        69
+      ],
+      "w": 2,
+      "h": 1,
+      "doorSide": "E",
+      "doorSidePref": "E",
+      "doorTile": [
+        55,
+        69
+      ],
+      "source_tile": [
+        52,
+        70
+      ],
+      "displacement": 2,
+      "displacement_class": "tight",
+      "art_notes": "Roman Catholic seminary basilica built 1925–1927 as part of the Archbishop’s Seminary (architect František Havlena), 18 m tall with a copper-green roof and address Thákurova 676/3. Game art: brick basilica front with a rose window and green copper roof; the 2×1 footprint makes it a tall thin landmark wedged between the KTF block and the dorm quarter.",
+      "sources": [
+        "https://www.openstreetmap.org/way/28550114",
+        "https://cs.wikipedia.org/wiki/Kostel_svat%C3%A9ho_Vojt%C4%9Bcha_(Dejvice)"
+      ],
+      "wave": "wave-a",
+      "osm_way_id": "28550114",
+      "osm_name": "svatý Vojtěch"
     },
     {
       "id": "technicka_menza",
@@ -1059,6 +1358,106 @@
       ]
     },
     {
+      "id": "urad_prumysloveho_vlastnictvi",
+      "category": "admin",
+      "name_cs": "Úřad průmyslového vlastnictví",
+      "name_en": "Industrial Property Office",
+      "zone": "podbaba",
+      "tile": [
+        91,
+        44
+      ],
+      "w": 2,
+      "h": 2,
+      "doorSide": "S",
+      "doorSidePref": "S",
+      "doorTile": [
+        92,
+        46
+      ],
+      "source_tile": [
+        92,
+        45
+      ],
+      "displacement": 0,
+      "displacement_class": "tight",
+      "art_notes": "Two-storey government office of the Czech Industrial Property Office — the patent, trademark and design authority; OSM name:en is “Industrial Property Office”. Game art: restrained grey office block with a glass entrance and a patent-seal plaque; a natural place for a “register your startup / file a patent” interaction.",
+      "sources": [
+        "https://www.openstreetmap.org/way/41779349",
+        "https://upv.gov.cz/"
+      ],
+      "wave": "wave-a",
+      "osm_way_id": "41779349",
+      "osm_name": "Úřad průmyslového vlastnictví"
+    },
+    {
+      "id": "ustav_leteckeho_zdravotnictvi_praha",
+      "category": "research",
+      "name_cs": "Ústav leteckého zdravotnictví Praha",
+      "name_en": "Institute of Aviation Medicine, Prague",
+      "zone": "vitezne_namesti",
+      "tile": [
+        72,
+        90
+      ],
+      "w": 3,
+      "h": 1,
+      "doorSide": "N",
+      "doorSidePref": "N",
+      "doorTile": [
+        73,
+        89
+      ],
+      "source_tile": [
+        73,
+        90
+      ],
+      "displacement": 0,
+      "displacement_class": "tight",
+      "art_notes": "Three-storey flat-roofed civic institute of aviation medicine — a sober slab south of the plaza. Game art: pale grey block with a rooftop antenna and a small aircraft-roundel sign; reads as a quiet research outpost, with shuttered windows and a clipped hedge.",
+      "sources": [
+        "https://www.openstreetmap.org/way/9421258",
+        "https://www.ulz.cz/"
+      ],
+      "wave": "wave-a",
+      "osm_way_id": "9421258",
+      "osm_name": "Ústav leteckého zdravotnictví Praha"
+    },
+    {
+      "id": "ustav_organicke_chemie_a_biochemie_av_cr",
+      "category": "research",
+      "name_cs": "Ústav organické chemie a biochemie AV ČR",
+      "name_en": "Institute of Organic Chemistry and Biochemistry, Czech Academy of Sciences",
+      "zone": "technicka",
+      "tile": [
+        70,
+        50
+      ],
+      "w": 5,
+      "h": 4,
+      "doorSide": "S",
+      "doorSidePref": "S",
+      "doorTile": [
+        72,
+        54
+      ],
+      "source_tile": [
+        65,
+        55
+      ],
+      "displacement": 7,
+      "displacement_class": "compressed",
+      "art_notes": "Four-storey civic laboratory block with a flat roof, pale concrete façade and horizontal ribbon windows, on Flemingovo náměstí. The institute was founded in 1953 and is known for HIV and hepatitis B drug research; its modern pavilion is nicknamed “Květák” (Cauliflower). Game art: cool grey-blue lab block with rooftop vent stacks and a small ÚOCHB plaque, deliberately cooler in tone than the warm brick of the dorm quarter.",
+      "sources": [
+        "https://www.openstreetmap.org/way/291360483",
+        "https://www.uochb.cz/",
+        "https://cs.wikipedia.org/wiki/%C3%9Astav_organick%C3%A9_chemie_a_biochemie_Akademie_v%C4%9Bd_%C4%8Cesk%C3%A9_republiky"
+      ],
+      "wave": "wave-a",
+      "osm_way_id": "291360483",
+      "osm_name": "Ústav organické chemie a biochemie AV ČR"
+    },
+    {
       "id": "utvs_pod_juliskou",
       "category": "athletics",
       "name_cs": "Sportoviště Pod Juliskou (ÚTVS ČVUT)",
@@ -1087,6 +1486,71 @@
         "https://www.utvs.cvut.cz/sportoviste/sport-pod-juliskou.html",
         "https://www.openstreetmap.org/way/25552026"
       ]
+    },
+    {
+      "id": "victoria_palace",
+      "category": "landmark",
+      "name_cs": "Victoria Palace",
+      "name_en": "Victoria Palace",
+      "zone": "technicka",
+      "tile": [
+        77,
+        73
+      ],
+      "w": 3,
+      "h": 2,
+      "doorSide": "E",
+      "doorSidePref": "E",
+      "doorTile": [
+        80,
+        74
+      ],
+      "source_tile": [
+        79,
+        73
+      ],
+      "displacement": 0,
+      "displacement_class": "tight",
+      "art_notes": "Nine-storey apartment tower with 93 flats completed in 2024, designed by Jakub Cigler Architekti on the western edge of Vítězné náměstí. Game art: slim white-and-glass tower with stacked balconies; a modern skyline accent behind the plaza.",
+      "sources": [
+        "https://www.openstreetmap.org/way/1132164880",
+        "https://www.victoria-palace.cz/"
+      ],
+      "wave": "wave-a",
+      "osm_way_id": "1132164880",
+      "osm_name": "Victoria Palace"
+    },
+    {
+      "id": "vn_laborator",
+      "category": "research",
+      "name_cs": "VN Laboratoř",
+      "name_en": "High-Voltage Laboratory (VN Laboratoř)",
+      "zone": "rektorat",
+      "tile": [
+        73,
+        71
+      ],
+      "w": 1,
+      "h": 1,
+      "doorSide": "S",
+      "doorSidePref": "S",
+      "doorTile": [
+        73,
+        72
+      ],
+      "source_tile": [
+        73,
+        68
+      ],
+      "displacement": 3,
+      "displacement_class": "tight",
+      "art_notes": "Three-storey blue CTU high-voltage laboratory with a flat roof covered in solar panels, next to the Rectorate. Game art: compact blue technical shed with insulator stacks, warning-yellow high-voltage signage and a cable gantry; a tiny 1×1 campus oddity that reads instantly as “danger, science”.",
+      "sources": [
+        "https://www.openstreetmap.org/way/280345550"
+      ],
+      "wave": "wave-a",
+      "osm_way_id": "280345550",
+      "osm_name": "VN Laboratoř"
     },
     {
       "id": "vozovna_stromovka",
@@ -1290,14 +1754,14 @@
       "zone": "thakurova",
       "tile": [
         52,
-        69
+        70
       ],
       "w": 3,
       "h": 2,
       "notes": "Multi-purpose sports court behind Sinkuleho kolej (per SUZ) — props-level ground feature.",
       "doorTile": [
         55,
-        70
+        71
       ],
       "solid": false,
       "walkable": true,
@@ -1389,8 +1853,16 @@
           80
         ],
         [
-          55,
+          52,
           80
+        ],
+        [
+          52,
+          79
+        ],
+        [
+          55,
+          79
         ],
         [
           55,
@@ -1486,14 +1958,6 @@
         ],
         [
           55,
-          77
-        ],
-        [
-          54,
-          77
-        ],
-        [
-          54,
           80
         ]
       ]
@@ -1701,8 +2165,16 @@
           80
         ],
         [
-          55,
+          52,
           80
+        ],
+        [
+          52,
+          79
+        ],
+        [
+          55,
+          79
         ],
         [
           55,
@@ -1745,7 +2217,7 @@
           80
         ],
         [
-          54,
+          52,
           80
         ]
       ],
@@ -1828,6 +2300,23 @@
       "from": "dejvicka_kolej"
     },
     {
+      "id": "dum_armady_path",
+      "kind": "path",
+      "name_cs": "Stezka k Dům armády",
+      "name_en": "Path to Army House (Palác Bajkal)",
+      "points": [
+        [
+          76,
+          84
+        ],
+        [
+          77,
+          84
+        ]
+      ],
+      "from": "dum_armady"
+    },
+    {
       "id": "fel_path",
       "kind": "path",
       "name_cs": "Stezka k Fakulta elektrotechnická ČVUT",
@@ -1855,8 +2344,8 @@
           50
         ],
         [
-          74,
-          50
+          62,
+          47
         ],
         [
           74,
@@ -1925,6 +2414,40 @@
       "from": "hotel_international"
     },
     {
+      "id": "husuv_sbor_path",
+      "kind": "path",
+      "name_cs": "Stezka k Husův sbor",
+      "name_en": "Path to Hussite Church and College, Dejvice",
+      "points": [
+        [
+          81,
+          89
+        ],
+        [
+          81,
+          87
+        ]
+      ],
+      "from": "husuv_sbor"
+    },
+    {
+      "id": "informacni_centrum_cvut_path",
+      "kind": "path",
+      "name_cs": "Stezka k Informační centrum ČVUT",
+      "name_en": "Path to CTU Information Centre",
+      "points": [
+        [
+          56,
+          65
+        ],
+        [
+          56,
+          64
+        ]
+      ],
+      "from": "informacni_centrum_cvut"
+    },
+    {
       "id": "kotlarka_path",
       "kind": "path",
       "name_cs": "Stezka k Sportoviště Kotlářka (ÚTVS ČVUT)",
@@ -1977,15 +2500,36 @@
           73
         ],
         [
-          54,
+          55,
           73
         ],
         [
-          54,
+          55,
           77
         ]
       ],
       "from": "masarykova_kolej"
+    },
+    {
+      "id": "masarykuv_ustav_vyssich_studii_path",
+      "kind": "path",
+      "name_cs": "Stezka k Masarykův ústav vyšších studií ČVUT",
+      "name_en": "Path to Masaryk Institute of Advanced Studies, CTU",
+      "points": [
+        [
+          53,
+          75
+        ],
+        [
+          55,
+          75
+        ],
+        [
+          55,
+          77
+        ]
+      ],
+      "from": "masarykuv_ustav_vyssich_studii"
     },
     {
       "id": "menza_studentsky_dum_path",
@@ -2026,6 +2570,27 @@
       "from": "metro_dejvicka"
     },
     {
+      "id": "nadrazi_praha_dejvice_path",
+      "kind": "path",
+      "name_cs": "Stezka k Nádraží Praha-Dejvice",
+      "name_en": "Path to Praha-Dejvice Railway Station",
+      "points": [
+        [
+          86,
+          93
+        ],
+        [
+          83,
+          93
+        ],
+        [
+          83,
+          88
+        ]
+      ],
+      "from": "nadrazi_praha_dejvice"
+    },
+    {
       "id": "ntk_path",
       "kind": "path",
       "name_cs": "Stezka k Národní technická knihovna",
@@ -2041,6 +2606,23 @@
         ]
       ],
       "from": "ntk"
+    },
+    {
+      "id": "ppf_gate_path",
+      "kind": "path",
+      "name_cs": "Stezka k PPF Gate",
+      "name_en": "Path to PPF Gate",
+      "points": [
+        [
+          54,
+          79
+        ],
+        [
+          55,
+          79
+        ]
+      ],
+      "from": "ppf_gate"
     },
     {
       "id": "rektorat_path",
@@ -2085,6 +2667,27 @@
       "from": "sinkuleho_kolej"
     },
     {
+      "id": "skleneny_palac_path",
+      "kind": "path",
+      "name_cs": "Stezka k Skleněný palác",
+      "name_en": "Path to Glass Palace (Skleněný palác)",
+      "points": [
+        [
+          85,
+          75
+        ],
+        [
+          83,
+          75
+        ],
+        [
+          83,
+          81
+        ]
+      ],
+      "from": "skleneny_palac"
+    },
+    {
       "id": "slechtovka_path",
       "kind": "path",
       "name_cs": "Stezka k Šlechtová restaurace",
@@ -2106,6 +2709,44 @@
       "from": "slechtovka"
     },
     {
+      "id": "stara_cistirna_odpadnich_vod_path",
+      "kind": "path",
+      "name_cs": "Stezka k Stará čistírna odpadních vod",
+      "name_en": "Path to Old Wastewater Treatment Plant, Bubeneč",
+      "points": [
+        [
+          95,
+          36
+        ],
+        [
+          74,
+          36
+        ],
+        [
+          74,
+          38
+        ]
+      ],
+      "from": "stara_cistirna_odpadnich_vod"
+    },
+    {
+      "id": "svaty_vojtech_path",
+      "kind": "path",
+      "name_cs": "Stezka k Kostel svatého Vojtěcha",
+      "name_en": "Path to Church of St. Adalbert",
+      "points": [
+        [
+          55,
+          69
+        ],
+        [
+          56,
+          69
+        ]
+      ],
+      "from": "svaty_vojtech"
+    },
+    {
       "id": "technicka_menza_path",
       "kind": "path",
       "name_cs": "Stezka k Technická menza",
@@ -2121,6 +2762,69 @@
         ]
       ],
       "from": "technicka_menza"
+    },
+    {
+      "id": "urad_prumysloveho_vlastnictvi_path",
+      "kind": "path",
+      "name_cs": "Stezka k Úřad průmyslového vlastnictví",
+      "name_en": "Path to Industrial Property Office",
+      "points": [
+        [
+          92,
+          46
+        ],
+        [
+          75,
+          46
+        ],
+        [
+          75,
+          47
+        ]
+      ],
+      "from": "urad_prumysloveho_vlastnictvi"
+    },
+    {
+      "id": "ustav_leteckeho_zdravotnictvi_praha_path",
+      "kind": "path",
+      "name_cs": "Stezka k Ústav leteckého zdravotnictví Praha",
+      "name_en": "Path to Institute of Aviation Medicine, Prague",
+      "points": [
+        [
+          73,
+          89
+        ],
+        [
+          76,
+          89
+        ],
+        [
+          76,
+          88
+        ]
+      ],
+      "from": "ustav_leteckeho_zdravotnictvi_praha"
+    },
+    {
+      "id": "ustav_organicke_chemie_a_biochemie_av_cr_path",
+      "kind": "path",
+      "name_cs": "Stezka k Ústav organické chemie a biochemie AV ČR",
+      "name_en": "Path to Institute of Organic Chemistry and Biochemistry, Czech Academy of Sciences",
+      "points": [
+        [
+          72,
+          54
+        ],
+        [
+          75,
+          54
+        ],
+        [
+          75,
+          52
+        ]
+      ],
+      "from": "ustav_organicke_chemie_a_biochemie_av_cr"
     },
     {
       "id": "utvs_pod_juliskou_path",
@@ -2142,6 +2846,40 @@
         ]
       ],
       "from": "utvs_pod_juliskou"
+    },
+    {
+      "id": "victoria_palace_path",
+      "kind": "path",
+      "name_cs": "Stezka k Victoria Palace",
+      "name_en": "Path to Victoria Palace",
+      "points": [
+        [
+          80,
+          74
+        ],
+        [
+          80,
+          82
+        ]
+      ],
+      "from": "victoria_palace"
+    },
+    {
+      "id": "vn_laborator_path",
+      "kind": "path",
+      "name_cs": "Stezka k VN Laboratoř",
+      "name_en": "Path to High-Voltage Laboratory (VN Laboratoř)",
+      "points": [
+        [
+          73,
+          72
+        ],
+        [
+          70,
+          72
+        ]
+      ],
+      "from": "vn_laborator"
     },
     {
       "id": "vozovna_stromovka_path",
@@ -2353,6 +3091,52 @@
     },
     {
       "pair": [
+        "fel",
+        "ustav_organicke_chemie_a_biochemie_av_cr"
+      ],
+      "class": "material",
+      "violatedAxes": [
+        "dx"
+      ],
+      "sourceSeparation": {
+        "dx": 5
+      },
+      "maxSeparation": 5,
+      "reason": "placement pinned (N5.2 — v1 frozen set; pool collapsed to the frozen candidate, so source-direction preservation cannot be re-chosen); source and outcome deltas are recorded on the pair",
+      "source": {
+        "dx": 5,
+        "dy": 14
+      },
+      "outcome": {
+        "dx": -1,
+        "dy": 15
+      }
+    },
+    {
+      "pair": [
+        "fel",
+        "vn_laborator"
+      ],
+      "class": "noise",
+      "violatedAxes": [
+        "dy"
+      ],
+      "sourceSeparation": {
+        "dy": 1
+      },
+      "maxSeparation": 1,
+      "reason": "anchor jitter on the flipped axis (source separation <= 3 tiles; centroid-of-different-shapes noise)",
+      "source": {
+        "dx": -3,
+        "dy": 1
+      },
+      "outcome": {
+        "dx": -2,
+        "dy": -4
+      }
+    },
+    {
+      "pair": [
         "fs",
         "ciirc"
       ],
@@ -2445,6 +3229,52 @@
     },
     {
       "pair": [
+        "fs",
+        "ustav_organicke_chemie_a_biochemie_av_cr"
+      ],
+      "class": "noise",
+      "violatedAxes": [
+        "dx"
+      ],
+      "sourceSeparation": {
+        "dx": 1
+      },
+      "maxSeparation": 1,
+      "reason": "anchor jitter on the flipped axis (source separation <= 3 tiles; centroid-of-different-shapes noise)",
+      "source": {
+        "dx": 1,
+        "dy": 11
+      },
+      "outcome": {
+        "dx": -1,
+        "dy": 8
+      }
+    },
+    {
+      "pair": [
+        "fs",
+        "informacni_centrum_cvut"
+      ],
+      "class": "noise",
+      "violatedAxes": [
+        "dy"
+      ],
+      "sourceSeparation": {
+        "dy": 2
+      },
+      "maxSeparation": 2,
+      "reason": "anchor jitter on the flipped axis (source separation <= 3 tiles; centroid-of-different-shapes noise)",
+      "source": {
+        "dx": 9,
+        "dy": 2
+      },
+      "outcome": {
+        "dx": 14,
+        "dy": -5
+      }
+    },
+    {
+      "pair": [
         "fsv",
         "menza_studentsky_dum"
       ],
@@ -2487,6 +3317,98 @@
       "outcome": {
         "dx": 0,
         "dy": -24
+      }
+    },
+    {
+      "pair": [
+        "fsv",
+        "masarykuv_ustav_vyssich_studii"
+      ],
+      "class": "material",
+      "violatedAxes": [
+        "dx"
+      ],
+      "sourceSeparation": {
+        "dx": 8
+      },
+      "maxSeparation": 8,
+      "reason": "placement pinned (N5.2 — v1 frozen set; pool collapsed to the frozen candidate, so source-direction preservation cannot be re-chosen); source and outcome deltas are recorded on the pair",
+      "source": {
+        "dx": 8,
+        "dy": -16
+      },
+      "outcome": {
+        "dx": -3,
+        "dy": -16
+      }
+    },
+    {
+      "pair": [
+        "fsv",
+        "svaty_vojtech"
+      ],
+      "class": "material",
+      "violatedAxes": [
+        "dx"
+      ],
+      "sourceSeparation": {
+        "dx": 7
+      },
+      "maxSeparation": 7,
+      "reason": "placement pinned (N5.2 — v1 frozen set; pool collapsed to the frozen candidate, so source-direction preservation cannot be re-chosen); source and outcome deltas are recorded on the pair",
+      "source": {
+        "dx": 7,
+        "dy": -10
+      },
+      "outcome": {
+        "dx": -5,
+        "dy": -10
+      }
+    },
+    {
+      "pair": [
+        "fsv",
+        "informacni_centrum_cvut"
+      ],
+      "class": "noise",
+      "violatedAxes": [
+        "dx"
+      ],
+      "sourceSeparation": {
+        "dx": 2
+      },
+      "maxSeparation": 2,
+      "reason": "anchor jitter on the flipped axis (source separation <= 3 tiles; centroid-of-different-shapes noise)",
+      "source": {
+        "dx": 2,
+        "dy": -4
+      },
+      "outcome": {
+        "dx": -8,
+        "dy": -6
+      }
+    },
+    {
+      "pair": [
+        "fsv",
+        "ppf_gate"
+      ],
+      "class": "noise",
+      "violatedAxes": [
+        "dx"
+      ],
+      "sourceSeparation": {
+        "dx": 2
+      },
+      "maxSeparation": 2,
+      "reason": "anchor jitter on the flipped axis (source separation <= 3 tiles; centroid-of-different-shapes noise)",
+      "source": {
+        "dx": 2,
+        "dy": -22
+      },
+      "outcome": {
+        "dx": -5,
+        "dy": -22
       }
     },
     {
@@ -2587,6 +3509,52 @@
     },
     {
       "pair": [
+        "vscht",
+        "skleneny_palac"
+      ],
+      "class": "noise",
+      "violatedAxes": [
+        "dy"
+      ],
+      "sourceSeparation": {
+        "dy": 1
+      },
+      "maxSeparation": 1,
+      "reason": "anchor jitter on the flipped axis (source separation <= 3 tiles; centroid-of-different-shapes noise)",
+      "source": {
+        "dx": -27,
+        "dy": 1
+      },
+      "outcome": {
+        "dx": -27,
+        "dy": -2
+      }
+    },
+    {
+      "pair": [
+        "vscht",
+        "victoria_palace"
+      ],
+      "class": "noise",
+      "violatedAxes": [
+        "dy"
+      ],
+      "sourceSeparation": {
+        "dy": 3
+      },
+      "maxSeparation": 3,
+      "reason": "anchor jitter on the flipped axis (source separation <= 3 tiles; centroid-of-different-shapes noise)",
+      "source": {
+        "dx": -19,
+        "dy": 3
+      },
+      "outcome": {
+        "dx": -18,
+        "dy": -1
+      }
+    },
+    {
+      "pair": [
         "rektorat",
         "ciirc"
       ],
@@ -2606,6 +3574,75 @@
       "outcome": {
         "dx": -5,
         "dy": 7
+      }
+    },
+    {
+      "pair": [
+        "rektorat",
+        "svaty_vojtech"
+      ],
+      "class": "material",
+      "violatedAxes": [
+        "dy"
+      ],
+      "sourceSeparation": {
+        "dy": 4
+      },
+      "maxSeparation": 4,
+      "reason": "placement pinned (N5.2 — v1 frozen set; pool collapsed to the frozen candidate, so source-direction preservation cannot be re-chosen); source and outcome deltas are recorded on the pair",
+      "source": {
+        "dx": 23,
+        "dy": -4
+      },
+      "outcome": {
+        "dx": 27,
+        "dy": 0
+      }
+    },
+    {
+      "pair": [
+        "rektorat",
+        "husuv_sbor"
+      ],
+      "class": "material",
+      "violatedAxes": [
+        "dx"
+      ],
+      "sourceSeparation": {
+        "dx": 6
+      },
+      "maxSeparation": 6,
+      "reason": "placement pinned (N5.2 — v1 frozen set; pool collapsed to the frozen candidate, so source-direction preservation cannot be re-chosen); source and outcome deltas are recorded on the pair",
+      "source": {
+        "dx": -6,
+        "dy": -25
+      },
+      "outcome": {
+        "dx": 0,
+        "dy": -22
+      }
+    },
+    {
+      "pair": [
+        "rektorat",
+        "victoria_palace"
+      ],
+      "class": "material",
+      "violatedAxes": [
+        "dx"
+      ],
+      "sourceSeparation": {
+        "dx": 4
+      },
+      "maxSeparation": 4,
+      "reason": "placement pinned (N5.2 — v1 frozen set; pool collapsed to the frozen candidate, so source-direction preservation cannot be re-chosen); source and outcome deltas are recorded on the pair",
+      "source": {
+        "dx": -4,
+        "dy": -7
+      },
+      "outcome": {
+        "dx": 3,
+        "dy": -5
       }
     },
     {
@@ -2656,6 +3693,75 @@
     },
     {
       "pair": [
+        "ciirc",
+        "husuv_sbor"
+      ],
+      "class": "material",
+      "violatedAxes": [
+        "dx"
+      ],
+      "sourceSeparation": {
+        "dx": 7
+      },
+      "maxSeparation": 7,
+      "reason": "placement pinned (N5.2 — v1 frozen set; pool collapsed to the frozen candidate, so source-direction preservation cannot be re-chosen); source and outcome deltas are recorded on the pair",
+      "source": {
+        "dx": -7,
+        "dy": -27
+      },
+      "outcome": {
+        "dx": 5,
+        "dy": -29
+      }
+    },
+    {
+      "pair": [
+        "ciirc",
+        "victoria_palace"
+      ],
+      "class": "material",
+      "violatedAxes": [
+        "dx"
+      ],
+      "sourceSeparation": {
+        "dx": 5
+      },
+      "maxSeparation": 5,
+      "reason": "placement pinned (N5.2 — v1 frozen set; pool collapsed to the frozen candidate, so source-direction preservation cannot be re-chosen); source and outcome deltas are recorded on the pair",
+      "source": {
+        "dx": -5,
+        "dy": -9
+      },
+      "outcome": {
+        "dx": 8,
+        "dy": -12
+      }
+    },
+    {
+      "pair": [
+        "ciirc",
+        "dum_armady"
+      ],
+      "class": "noise",
+      "violatedAxes": [
+        "dx"
+      ],
+      "sourceSeparation": {
+        "dx": 1
+      },
+      "maxSeparation": 1,
+      "reason": "anchor jitter on the flipped axis (source separation <= 3 tiles; centroid-of-different-shapes noise)",
+      "source": {
+        "dx": -1,
+        "dy": -19
+      },
+      "outcome": {
+        "dx": 12,
+        "dy": -22
+      }
+    },
+    {
+      "pair": [
         "dejvicka_kolej",
         "bistro_muvs"
       ],
@@ -2675,6 +3781,75 @@
       "outcome": {
         "dx": -1,
         "dy": -13
+      }
+    },
+    {
+      "pair": [
+        "dejvicka_kolej",
+        "masarykuv_ustav_vyssich_studii"
+      ],
+      "class": "material",
+      "violatedAxes": [
+        "dx"
+      ],
+      "sourceSeparation": {
+        "dx": 6
+      },
+      "maxSeparation": 6,
+      "reason": "placement pinned (N5.2 — v1 frozen set; pool collapsed to the frozen candidate, so source-direction preservation cannot be re-chosen); source and outcome deltas are recorded on the pair",
+      "source": {
+        "dx": 6,
+        "dy": -4
+      },
+      "outcome": {
+        "dx": -4,
+        "dy": -5
+      }
+    },
+    {
+      "pair": [
+        "dejvicka_kolej",
+        "svaty_vojtech"
+      ],
+      "class": "material",
+      "violatedAxes": [
+        "dx"
+      ],
+      "sourceSeparation": {
+        "dx": 5
+      },
+      "maxSeparation": 5,
+      "reason": "placement pinned (N5.2 — v1 frozen set; pool collapsed to the frozen candidate, so source-direction preservation cannot be re-chosen); source and outcome deltas are recorded on the pair",
+      "source": {
+        "dx": 5,
+        "dy": 2
+      },
+      "outcome": {
+        "dx": -6,
+        "dy": 1
+      }
+    },
+    {
+      "pair": [
+        "dejvicka_kolej",
+        "vn_laborator"
+      ],
+      "class": "material",
+      "violatedAxes": [
+        "dy"
+      ],
+      "sourceSeparation": {
+        "dy": 4
+      },
+      "maxSeparation": 4,
+      "reason": "placement pinned (N5.2 — v1 frozen set; pool collapsed to the frozen candidate, so source-direction preservation cannot be re-chosen); source and outcome deltas are recorded on the pair",
+      "source": {
+        "dx": -16,
+        "dy": 4
+      },
+      "outcome": {
+        "dx": -25,
+        "dy": -1
       }
     },
     {
@@ -2748,6 +3923,75 @@
     },
     {
       "pair": [
+        "sinkuleho_kolej",
+        "masarykuv_ustav_vyssich_studii"
+      ],
+      "class": "noise",
+      "violatedAxes": [
+        "dy"
+      ],
+      "sourceSeparation": {
+        "dy": 2
+      },
+      "maxSeparation": 2,
+      "reason": "anchor jitter on the flipped axis (source separation <= 3 tiles; centroid-of-different-shapes noise)",
+      "source": {
+        "dx": 11,
+        "dy": -2
+      },
+      "outcome": {
+        "dx": 7,
+        "dy": 6
+      }
+    },
+    {
+      "pair": [
+        "sinkuleho_kolej",
+        "skleneny_palac"
+      ],
+      "class": "noise",
+      "violatedAxes": [
+        "dy"
+      ],
+      "sourceSeparation": {
+        "dy": 1
+      },
+      "maxSeparation": 1,
+      "reason": "anchor jitter on the flipped axis (source separation <= 3 tiles; centroid-of-different-shapes noise)",
+      "source": {
+        "dx": -25,
+        "dy": -1
+      },
+      "outcome": {
+        "dx": -28,
+        "dy": 6
+      }
+    },
+    {
+      "pair": [
+        "sinkuleho_kolej",
+        "ppf_gate"
+      ],
+      "class": "material",
+      "violatedAxes": [
+        "dy"
+      ],
+      "sourceSeparation": {
+        "dy": 8
+      },
+      "maxSeparation": 8,
+      "reason": "placement pinned (N5.2 — v1 frozen set; pool collapsed to the frozen candidate, so source-direction preservation cannot be re-chosen); source and outcome deltas are recorded on the pair",
+      "source": {
+        "dx": 5,
+        "dy": -8
+      },
+      "outcome": {
+        "dx": 5,
+        "dy": 0
+      }
+    },
+    {
+      "pair": [
         "masarykova_kolej",
         "bistro_muvs"
       ],
@@ -2771,6 +4015,52 @@
     },
     {
       "pair": [
+        "masarykova_kolej",
+        "masarykuv_ustav_vyssich_studii"
+      ],
+      "class": "noise",
+      "violatedAxes": [
+        "dx"
+      ],
+      "sourceSeparation": {
+        "dx": 2
+      },
+      "maxSeparation": 2,
+      "reason": "anchor jitter on the flipped axis (source separation <= 3 tiles; centroid-of-different-shapes noise)",
+      "source": {
+        "dx": 2,
+        "dy": 0
+      },
+      "outcome": {
+        "dx": -5,
+        "dy": 2
+      }
+    },
+    {
+      "pair": [
+        "masarykova_kolej",
+        "svaty_vojtech"
+      ],
+      "class": "noise",
+      "violatedAxes": [
+        "dx"
+      ],
+      "sourceSeparation": {
+        "dx": 1
+      },
+      "maxSeparation": 1,
+      "reason": "anchor jitter on the flipped axis (source separation <= 3 tiles; centroid-of-different-shapes noise)",
+      "source": {
+        "dx": 1,
+        "dy": 6
+      },
+      "outcome": {
+        "dx": -7,
+        "dy": 8
+      }
+    },
+    {
+      "pair": [
         "bubeneska_kolej",
         "menza_studentsky_dum"
       ],
@@ -2790,6 +4080,29 @@
       "outcome": {
         "dx": 18,
         "dy": -1
+      }
+    },
+    {
+      "pair": [
+        "bubeneska_kolej",
+        "ustav_organicke_chemie_a_biochemie_av_cr"
+      ],
+      "class": "noise",
+      "violatedAxes": [
+        "dy"
+      ],
+      "sourceSeparation": {
+        "dy": 1
+      },
+      "maxSeparation": 1,
+      "reason": "anchor jitter on the flipped axis (source separation <= 3 tiles; centroid-of-different-shapes noise)",
+      "source": {
+        "dx": 18,
+        "dy": 1
+      },
+      "outcome": {
+        "dx": 12,
+        "dy": 0
       }
     },
     {
@@ -2840,6 +4153,52 @@
     },
     {
       "pair": [
+        "metro_dejvicka",
+        "ustav_organicke_chemie_a_biochemie_av_cr"
+      ],
+      "class": "material",
+      "violatedAxes": [
+        "dx"
+      ],
+      "sourceSeparation": {
+        "dx": 5
+      },
+      "maxSeparation": 5,
+      "reason": "placement pinned (N5.2 — v1 frozen set; pool collapsed to the frozen candidate, so source-direction preservation cannot be re-chosen); source and outcome deltas are recorded on the pair",
+      "source": {
+        "dx": 5,
+        "dy": 24
+      },
+      "outcome": {
+        "dx": 0,
+        "dy": 27
+      }
+    },
+    {
+      "pair": [
+        "hotel_international",
+        "ustav_organicke_chemie_a_biochemie_av_cr"
+      ],
+      "class": "material",
+      "violatedAxes": [
+        "dx"
+      ],
+      "sourceSeparation": {
+        "dx": 7
+      },
+      "maxSeparation": 7,
+      "reason": "placement pinned (N5.2 — v1 frozen set; pool collapsed to the frozen candidate, so source-direction preservation cannot be re-chosen); source and outcome deltas are recorded on the pair",
+      "source": {
+        "dx": 7,
+        "dy": -16
+      },
+      "outcome": {
+        "dx": -3,
+        "dy": -11
+      }
+    },
+    {
+      "pair": [
         "menza_studentsky_dum",
         "cafe_prostoru"
       ],
@@ -2882,6 +4241,167 @@
       "outcome": {
         "dx": 0,
         "dy": 21
+      }
+    },
+    {
+      "pair": [
+        "technicka_menza",
+        "victoria_palace"
+      ],
+      "class": "material",
+      "violatedAxes": [
+        "dx"
+      ],
+      "sourceSeparation": {
+        "dx": 5
+      },
+      "maxSeparation": 5,
+      "reason": "placement pinned (N5.2 — v1 frozen set; pool collapsed to the frozen candidate, so source-direction preservation cannot be re-chosen); source and outcome deltas are recorded on the pair",
+      "source": {
+        "dx": -5,
+        "dy": -10
+      },
+      "outcome": {
+        "dx": 0,
+        "dy": -13
+      }
+    },
+    {
+      "pair": [
+        "technicka_menza",
+        "dum_armady"
+      ],
+      "class": "noise",
+      "violatedAxes": [
+        "dx"
+      ],
+      "sourceSeparation": {
+        "dx": 1
+      },
+      "maxSeparation": 1,
+      "reason": "anchor jitter on the flipped axis (source separation <= 3 tiles; centroid-of-different-shapes noise)",
+      "source": {
+        "dx": -1,
+        "dy": -20
+      },
+      "outcome": {
+        "dx": 4,
+        "dy": -23
+      }
+    },
+    {
+      "pair": [
+        "cafe_prostoru",
+        "informacni_centrum_cvut"
+      ],
+      "class": "noise",
+      "violatedAxes": [
+        "dy"
+      ],
+      "sourceSeparation": {
+        "dy": 1
+      },
+      "maxSeparation": 1,
+      "reason": "anchor jitter on the flipped axis (source separation <= 3 tiles; centroid-of-different-shapes noise)",
+      "source": {
+        "dx": 7,
+        "dy": -1
+      },
+      "outcome": {
+        "dx": 5,
+        "dy": 2
+      }
+    },
+    {
+      "pair": [
+        "bistro_muvs",
+        "ppf_gate"
+      ],
+      "class": "material",
+      "violatedAxes": [
+        "dy"
+      ],
+      "sourceSeparation": {
+        "dy": 6
+      },
+      "maxSeparation": 6,
+      "reason": "placement pinned (N5.2 — v1 frozen set; pool collapsed to the frozen candidate, so source-direction preservation cannot be re-chosen); source and outcome deltas are recorded on the pair",
+      "source": {
+        "dx": -6,
+        "dy": -6
+      },
+      "outcome": {
+        "dx": -5,
+        "dy": 2
+      }
+    },
+    {
+      "pair": [
+        "masarykuv_ustav_vyssich_studii",
+        "skleneny_palac"
+      ],
+      "class": "noise",
+      "violatedAxes": [
+        "dy"
+      ],
+      "sourceSeparation": {
+        "dy": 1
+      },
+      "maxSeparation": 1,
+      "reason": "anchor jitter on the flipped axis (source separation <= 3 tiles; centroid-of-different-shapes noise)",
+      "source": {
+        "dx": -36,
+        "dy": 1
+      },
+      "outcome": {
+        "dx": -35,
+        "dy": 0
+      }
+    },
+    {
+      "pair": [
+        "svaty_vojtech",
+        "vn_laborator"
+      ],
+      "class": "noise",
+      "violatedAxes": [
+        "dy"
+      ],
+      "sourceSeparation": {
+        "dy": 2
+      },
+      "maxSeparation": 2,
+      "reason": "anchor jitter on the flipped axis (source separation <= 3 tiles; centroid-of-different-shapes noise)",
+      "source": {
+        "dx": -21,
+        "dy": 2
+      },
+      "outcome": {
+        "dx": -19,
+        "dy": -2
+      }
+    },
+    {
+      "pair": [
+        "svaty_vojtech",
+        "ppf_gate"
+      ],
+      "class": "material",
+      "violatedAxes": [
+        "dx"
+      ],
+      "sourceSeparation": {
+        "dx": 5
+      },
+      "maxSeparation": 5,
+      "reason": "placement retained the lowest-conflict candidate; final-assignment diagnosis: 227 of 307 gap-clean candidates preserve the source direction for svaty_vojtech, 52 of 172 for ppf_gate",
+      "source": {
+        "dx": -5,
+        "dy": -12
+      },
+      "outcome": {
+        "dx": 0,
+        "dy": -12
       }
     }
   ],
@@ -3266,8 +4786,8 @@
     },
     {
       "file": "wave-a.json",
-      "rows": "0 wave buildings (wave-a)",
-      "sha256": "a33c11cc73eb8ee67af9ab198b7ab9d9dd1f8e4e002c325383578e1643384833"
+      "rows": "14 wave buildings (wave-a)",
+      "sha256": "d27efb146faf7c9e8a0e3b65c7281cb89b8a164f4ce11053dda8091c8fea1fd0"
     }
   ],
   "npc_slice": {
@@ -3365,8 +4885,8 @@
         "id": "npc_slice_9",
         "anchor": "dejvicka_kolej",
         "tile": [
-          52,
-          73
+          55,
+          70
         ],
         "zone": "thakurova",
         "distance": 3
@@ -3375,11 +4895,11 @@
         "id": "npc_slice_10",
         "anchor": "dejvicka_kolej",
         "tile": [
-          55,
-          69
+          52,
+          73
         ],
         "zone": "thakurova",
-        "distance": 4
+        "distance": 3
       }
     ]
   },

@@ -728,7 +728,11 @@ export function handleWorldInteraction(target, gameState, player, audio) {
     contractKind === 'props' ||
     contractKind === 'park_marker' ||
     contractCategory === 'transit' ||
-    contractCategory === 'dorm'
+    contractCategory === 'dorm' ||
+    contractCategory === 'library' ||
+    contractCategory === 'canteen' ||
+    contractCategory === 'cafe' ||
+    contractCategory === 'restaurant'
   ) {
     audio?.playClick?.();
     const questResult = checkQuestProgress(gameState, 'visit', { id });

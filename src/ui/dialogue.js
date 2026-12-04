@@ -1847,7 +1847,7 @@ export function createDialogueUI(container, callbacks = {}) {
             : lastChoiceScore === 0
               ? 'shocked'
               : 'smug';
-      renderSpeakerPortrait(pCanvas, pitchData.speakerId || 'ethan-patel', judgeMood);
+      renderSpeakerPortrait(pCanvas, pitchData.speakerId || 'ethan-patel', judgeMood, pitchData.appearance || null);
       frame.appendChild(pCanvas);
       const sMeta = document.createElement('div');
       sMeta.innerHTML = `

@@ -844,10 +844,11 @@ function bootBerkeleyValley() {
     player.setPosition(safe.x, safe.y);
     camera.snapTo(player.x, player.y);
 
-    if (typeof targetIdOrTx === 'string') showBanner('loc', targetIdOrTx);
     // Fire the zone-arrival hook synchronously on arrival (the hook must fire
-    // on teleport too, regardless of whether the frame loop has run).
+    // on teleport too, regardless of whether the frame loop has run). The loc
+    // banner then overrides it so the targeted location stays the banner.
     detectZoneChange(safe.x, safe.y);
+    if (typeof targetIdOrTx === 'string') showBanner('loc', targetIdOrTx);
     return true;
   }
 

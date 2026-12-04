@@ -10,61 +10,104 @@
 //
 // Verbatim contract data comes from docs/contract/world-contract.json (frozen T2).
 // Coordinates are never hand-edited here — only resolved via mapData helpers.
+//
+// Usage:
+//   node scripts/verify-slice-teleport.mjs              → check the real slice
+//   node scripts/verify-slice-teleport.mjs --self-test  → force a blocked doorTile +
+//       a null-doorTile entry; assert the gate reports failures, falls back cleanly
+//       and exits 0 on PASS / 1 on FAIL.
 
 import { createWorldMap } from '../src/world/mapData.js';
 import { zoneName } from '../src/nameAdapters.js';
 import { SLICE_IDS } from '../src/world/sliceData.js';
 
-const worldMap = createWorldMap();
-const failures = [];
-
-for (const id of SLICE_IDS) {
-  const entry = worldMap.getLocationById(id);
-  if (!entry) {
-    failures.push(`${id}: not found — getLocationById returned null`);
-    console.log(`${id} -> FAIL (not found)`);
-    continue;
-  }
-  const kind = entry.walkable ? 'landmark (walkable)' : 'building';
-  let dest = null;
-  let tier = 'doorTile';
-
-  if (entry.doorTile) {
-    const { x, y } = entry.doorTile;
-    const blocked = worldMap.isTileBlocked(x, y);
-    if (blocked) {
-      // doorTile exists but is solid — same fallback teleportTo uses
-      tier = 'fallback';
-      dest = worldMap.findNearestWalkableTile(x, y);
-      if (worldMap.isTileBlocked(dest.x, dest.y)) {
-        failures.push(`${id}: doorTile [${x},${y}] is blocked and fallback tile [${dest.x},${dest.y}] is also blocked`);
-        console.log(`${id} -> FAIL (blocked + unresolvable fallback)`);
-        continue;
-      }
-    } else {
-      dest = { x, y };
-      tier = 'doorTile';
-    }
-  } else {
-    // Non-walkable landmark without a doorTile (e.g. future parks) — same semantics
-    // as teleportTo's computed center-bottom fallback, then resolve nearest walkable.
-    tier = 'center-bottom fallback';
-    const computed = { x: entry.tx + Math.floor(entry.w / 2), y: entry.ty + entry.h };
-    dest = worldMap.findNearestWalkableTile(computed.x, computed.y);
-    if (worldMap.isTileBlocked(dest.x, dest.y)) {
-      failures.push(`${id}: null doorTile and fallback tile [${dest.x},${dest.y}] is blocked`);
-      console.log(`${id} -> FAIL (unresolvable fallback)`);
+// Gate logic — pure, injectable. Returns { failures, lines }.
+export function checkSlice(worldMap, ids, opts = {}) {
+  const failures = [];
+  const lines = [];
+  for (const id of ids) {
+    const entry = worldMap.getLocationById(id);
+    if (!entry) {
+      failures.push(`${id}: not found — getLocationById returned null`);
+      lines.push(`${id} -> FAIL (not found)`);
       continue;
     }
-  }
+    let dest = null;
+    let tier = 'doorTile';
 
-  const zone = worldMap.getZoneAt(dest.x, dest.y);
-  console.log(`${id} -> resolved [${dest.x},${dest.y}] (${tier}) — unblocked — zone ${zoneName(zone) || '?'}`);
+    if (entry.doorTile) {
+      const { x, y } = entry.doorTile;
+      const blocked = worldMap.isTileBlocked(x, y);
+      if (blocked) {
+        // Contract violation — the gate must FAIL loudly, not silently fall back.
+        failures.push(`${id}: doorTile [${x},${y}] is blocked (contract violation)`);
+        lines.push(`${id} -> FAIL (doorTile blocked)`);
+        continue;
+      }
+      dest = { x, y };
+      tier = 'doorTile';
+    } else {
+      // Null-doorTile entry (e.g. future parks) — same semantics as teleportTo:
+      // computed center-bottom fallback, then nearest walkable tile.
+      tier = 'center-bottom fallback';
+      const computed = { x: entry.tx + Math.floor(entry.w / 2), y: entry.ty + entry.h };
+      dest = worldMap.findNearestWalkableTile(computed.x, computed.y);
+      if (worldMap.isTileBlocked(dest.x, dest.y)) {
+        failures.push(`${id}: null doorTile and fallback tile [${dest.x},${dest.y}] is blocked`);
+        lines.push(`${id} -> FAIL (unresolvable fallback)`);
+        continue;
+      }
+    }
+
+    const zone = worldMap.getZoneAt(dest.x, dest.y);
+    lines.push(`${id} -> resolved [${dest.x},${dest.y}] (${tier}) — unblocked — zone ${zoneName(zone) || '?'}`);
+  }
+  return { failures, lines };
 }
 
-if (failures.length > 0) {
-  console.error(`\nverify-slice-teleport: ${failures.length} failure(s)`);
-  for (const f of failures) console.error(`  - ${f}`);
+function printAndExit(failures, lines, totalIds) {
+  for (const line of lines) console.log(line);
+  if (failures.length > 0) {
+    console.error(`\nverify-slice-teleport: ${failures.length} failure(s)`);
+    for (const f of failures) console.error(`  - ${f}`);
+    process.exit(1);
+  }
+  console.log(`\nverify-slice-teleport: all ${totalIds} slice ids resolve + land unblocked`);
+  process.exit(0);
+}
+
+const isSelfTest = process.argv.includes('--self-test');
+const worldMap = createWorldMap();
+
+if (isSelfTest) {
+  console.log('verify-slice-teleport --self-test');
+
+  // Case 1: blocked doorTile — gate must report failures for all entries that
+  // have one (real slice has 5/5) — the gate must NOT silently fall back.
+  const blockedShim = Object.assign(Object.create(Object.getPrototypeOf(worldMap)), worldMap, {
+    isTileBlocked: () => true,
+  });
+  const case1 = checkSlice(blockedShim, SLICE_IDS);
+  const doorTileIds = SLICE_IDS.filter((id) => worldMap.getLocationById(id)?.doorTile);
+  const case1Ok = case1.failures.length === doorTileIds.length && doorTileIds.every((id) => case1.failures.some((f) => f.startsWith(id)));
+
+  // Case 2: null doorTile (synthetic future park entry) — must fall back, not crash.
+  const parkId = 'park_test_self';
+  const park = { id: parkId, doorTile: null, walkable: true, tx: 8, ty: 8, w: 4, h: 4 };
+  const parkShim = Object.assign(Object.create(Object.getPrototypeOf(worldMap)), worldMap, {
+    getLocationById: (id) => (id === parkId ? park : worldMap.getLocationById(id)),
+  });
+  const case2 = checkSlice(parkShim, [parkId]);
+  // Fallback must produce a resolved dest OR a clear failure — must not throw.
+  const case2Ok = case2.failures.length === 0 || case2.failures.some((f) => f.startsWith(parkId));
+
+  if (case1Ok && case2Ok) {
+    console.log(`--self-test: blocked doorTile reports failure (${case1.failures.length}/${doorTileIds.length}) + null-doorTile fallback preserved — PASS`);
+    process.exit(0);
+  }
+  console.error(`--self-test: FAIL (case1 ok=${case1Ok}: ${case1.failures.length} failures; case2 ok=${case2Ok}: ${case2.failures.length} failures)`);
   process.exit(1);
 }
-console.log(`\nverify-slice-teleport: all ${SLICE_IDS.length} slice ids resolve + land unblocked`);
+
+const { failures, lines } = checkSlice(worldMap, SLICE_IDS);
+printAndExit(failures, lines, SLICE_IDS.length);

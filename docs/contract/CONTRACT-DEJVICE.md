@@ -326,7 +326,7 @@ B1 — parity table against Berkeley Valley CONTRACT.md; statuses: unchanged | c
 
 ## 11. Expansion Registry (B4)
 
-B4 — v1 = the 23 T1-verified buildings frozen by this contract; waves A/B grow toward the 208-building list (design target ~30–40)
+B4 — v1 = the 23 T1-verified buildings frozen by this contract (pinned, v1_pins record); waves A/B grow toward the 208-building list (design target ~30–40; docs/contract/wave-*.json manifests)
 
 **v1 (frozen, 23 ids):** bistro_muvs, bubeneska_kolej, cafe_prostoru, ciirc, dejvicka_kolej, fel, fit, fs, fsv, hotel_international, kotlarka, letensky_zamecek, masarykova_kolej, menza_studentsky_dum, metro_dejvicka, ntk, rektorat, sinkuleho_kolej, slechtovka, technicka_menza, utvs_pod_juliskou, vozovna_stromovka, vscht
 
@@ -343,4 +343,4 @@ B4 — v1 = the 23 T1-verified buildings frozen by this contract; waves A/B grow
 
 **Provenance rule.** every addition carries source_tile + http(s) sources + art_notes; curated placement if no OSM coordinate exists (documented as curated, never invented)
 
-**Addition procedure.** append the building row to BUILDING_SPEC in scripts/gen-world-contract.mjs, re-run the generator + checker (the generator IS the manifest); --wave mode is reserved for T4, not implemented
+**Addition procedure.** create the full enrichment record in docs/contract/wave-<letter>.json (id, name_cs/name_en, kind/category, art_notes, sources citing the OSM way id + name, anchor/source_tile from tile-coords buildings data, footprint_tiles or w/h, zone, doorSidePref) — the generator reads every docs/contract/wave-*.json manifest (alphabetical) and appends its records as wave buildings; v1 buildings stay pinned; then re-run the generator + checker

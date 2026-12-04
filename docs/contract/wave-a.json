@@ -1,0 +1,5 @@
+{
+  "wave": "wave-a",
+  "semantics": "N5.1 — wave-a expansion manifest (the ONE mechanism for expansion-wave buildings, fix5.md N5.1). The generator reads every docs/contract/wave-*.json manifest (alphabetical) and appends its records as wave buildings; records bypass dejvice-landmarks.json + tile-coords.landmarks. Each record carries: id, name_cs, name_en, kind/category, art_notes, sources (citing the OSM way id + name), osm_way_id, osm_name, anchor/source_tile from tile-coords buildings data, footprint_tiles (w,h) or w/h, zone, doorSidePref. v1 (23 frozen) buildings are NOT listed here — they are pinned inputs (v1_pins record). v1 placements must stay byte-identical; wave buildings place freely. EMPTY for now — wave A (T4) selects from docs/research/osm/tile-coords.json's 208-building list (campus zones first) AT T4 time.",
+  "buildings": []
+}

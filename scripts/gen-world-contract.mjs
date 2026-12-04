@@ -21,7 +21,7 @@
  *   axis-aligned segments only, footprint-clean (all kinds), Kulaťák kept as an
  *   explicit ring; topology order (C4) preserved between source-anchor pairs or
  */
-import { readFileSync, writeFileSync } from 'node:fs';
+import { readFileSync, writeFileSync, readdirSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import path from 'node:path';
@@ -192,9 +192,69 @@ function applyPins(bs, pins) {
   }
 }
 
+// ---- N5.1: wave manifests — the expansion path reads docs/contract/wave-*.json ----
+// One mechanism for expansion-wave buildings: every docs/contract/wave-*.json manifest
+// (alphabetical: wave-a.json, wave-b.json, ...) carries a full enrichment record set
+// (id, name_cs/name_en, kind/category, art_notes, sources citing the OSM way id + name,
+// anchor/source_tile from tile-coords buildings data, footprint_tiles or w/h, zone,
+// doorSidePref). Records bypass dejvice-landmarks.json + tile-coords.landmarks — the
+// enrichment step IS the metadata creation (fix5.md N5.1), so raw 208-list-only IDs
+// are first-class. New (wave) buildings are NOT pinned — only the 23 frozen v1 buildings
+// carry placements; wave placement is free (but zone/gap/bounds-enforced by the same
+// machinery). The manifest is the single source of truth for wave records; the generator
+// does not invent names/coordinates.
+function readWaveManifests() {
+  const contractDir = path.join(ROOT, 'docs/contract');
+  const files = readdirSync(contractDir).filter((f) => f.startsWith('wave-') && f.endsWith('.json')).sort();
+  return files.map((f) => {
+    const raw = JSON.parse(readFileSync(path.join(contractDir, f), 'utf8'));
+    if (!raw || !Array.isArray(raw.buildings)) throw new Error(`wave manifest ${f}: missing buildings array`);
+    const wave = raw.wave ? (raw.wave.startsWith('wave-') ? raw.wave : `wave-${raw.wave}`) : `wave-${f.replace(/^wave-/, '').replace(/\.json$/, '')}`;
+    return { wave, file: f, buildings: raw.buildings };
+  });
+}
+const ZONE_IDS = new Set(ZONES.map((z) => z[0]));
+function waveBuildingFromRecord(rec, wave) {
+  if (!rec || typeof rec !== 'object') throw new Error(`wave ${wave}: building record must be an object`);
+  if (!rec.id) throw new Error(`wave ${wave}: building record missing id`);
+  const tile = rec.tile;
+  if (!Array.isArray(tile) || tile.length !== 2 || !Number.isInteger(tile[0]) || !Number.isInteger(tile[1]))
+    throw new Error(`wave ${wave}: record ${rec.id} missing/invalid tile (anchor from tile-coords buildings data)`);
+  const footprint = rec.footprint_tiles;
+  const w = rec.w ?? (Array.isArray(footprint) && footprint.length === 2 ? footprint[0] : null);
+  const h = rec.h ?? (Array.isArray(footprint) && footprint.length === 2 ? footprint[1] : null);
+  if (!Number.isInteger(w) || !Number.isInteger(h) || w < 1 || h < 1)
+    throw new Error(`wave ${wave}: record ${rec.id} missing w/h (footprint_tiles or w/h fields)`);
+  if (!rec.zone || !ZONE_IDS.has(rec.zone)) throw new Error(`wave ${wave}: record ${rec.id} missing/unknown zone ('${rec.zone}')`);
+  const category = rec.category || rec.kind || null;
+  if (!category) throw new Error(`wave ${wave}: record ${rec.id} missing category/kind`);
+  if (!rec.name_cs || !rec.name_en) throw new Error(`wave ${wave}: record ${rec.id} missing name_cs/name_en`);
+  if (!rec.art_notes) throw new Error(`wave ${wave}: record ${rec.id} missing art_notes`);
+  if (!Array.isArray(rec.sources) || !rec.sources.length) throw new Error(`wave ${wave}: record ${rec.id} missing sources (must cite OSM way id + name)`);
+  for (const u of rec.sources) if (!/^https?:\/\//.test(String(u))) throw new Error(`wave ${wave}: record ${rec.id} has non-http(s) source '${u}'`);
+  if (!rec.osm_way_id) throw new Error(`wave ${wave}: record ${rec.id} missing osm_way_id (sources must cite the OSM way id)`);
+  if (!rec.osm_name) throw new Error(`wave ${wave}: record ${rec.id} missing osm_name (sources must cite the OSM way name)`);
+  return {
+    id: rec.id, category, w, h, zone: rec.zone,
+    doorSide: rec.doorSidePref || rec.doorSide || 'S',
+    name_cs: rec.name_cs, name_en: rec.name_en,
+    art_notes: rec.art_notes, sources: rec.sources.slice(),
+    source_tile: [tile[0], tile[1]],
+    wave: wave,
+    osm_way_id: String(rec.osm_way_id),
+    osm_name: String(rec.osm_name),
+  };
+}
+function makeWaveBuildings() {
+  const out = [];
+  for (const { wave, buildings } of readWaveManifests()) {
+    for (const rec of buildings) out.push(placeCentered(waveBuildingFromRecord(rec, wave)));
+  }
+  return out;
+}
 // ---- buildings: initial placement centered on anchor, clamped to bounds ----
 function makeBuildings() {
-  return BUILDING_SPEC.map(([id, category, w, h, zone, doorSide]) => {
+  const v1 = BUILDING_SPEC.map(([id, category, w, h, zone, doorSide]) => {
     const lm = LM_BY_ID[id];
     if (!lm) throw new Error(`BUILDING_SPEC id ${id} missing from dejvice-landmarks.json`);
     const src = TILES.landmarks.find((l) => l.id === id);
@@ -207,6 +267,9 @@ function makeBuildings() {
     };
     return placeCentered(b);
   });
+  // Wave-a/b/... records from docs/contract/wave-*.json (N5.1 — one mechanism).
+  // Wave buildings are NOT pinned — only the 23 frozen v1 buildings are.
+  return [...v1, ...makeWaveBuildings()];
 }
 
 function placeCentered(b) {
@@ -371,6 +434,21 @@ function topologyExceptionsFor(bs, assignment) {
   return exc;
 }
 
+// ---- frozen door-run cells: wave buildings may not cover a v1 door run ----
+// A pinned building's door run (doorTile + 2 outward tiles — the 3-tile run the
+// door is verified over) is a fixed physical path; placing a wave building on it
+// would hide a frozen door (and fail invariant-10). The pinned doorSide/doorTile
+// come from the committed v1_pins record; the run cells are recomputed from them
+// with the same outward-direction rule the checker/selectDoorTile uses.
+function overlapsFrozenRunCells(rect, cells) {
+  for (let y = rect.y0; y <= rect.y1; y++) {
+    for (let x = rect.x0; x <= rect.x1; x++) {
+      if (cells.has(x + ',' + y)) return true;
+    }
+  }
+  return false;
+}
+
 function candidatesFor(b) {
   if (b.pinned) return [{ tile: [b.tile[0], b.tile[1]], d: 0 }];  // N5.2: pinned v1 buildings are not re-placed
   const cap = capForZone(b.zone);
@@ -392,7 +470,8 @@ function candidatesFor(b) {
   return out;
 }
 
-function placeBuildings(bs) {
+function placeBuildings(bs, opts = {}) {
+  const frozenRunCells = opts.frozenRunCells || null;
   const cand = bs.map(candidatesFor);
   // two deterministic starts: least-constrained-first (current default) and
   // largest-footprint-first (denser packing near anchors). Keep the winner.
@@ -433,9 +512,17 @@ function placeBuildings(bs) {
     // to footprint-clean candidates. Topology-violating candidates are kept only
     // when no topology-preserving candidate survives; those pairs are recorded
     // as documented exceptions at the end (invariant-13 consults them).
+    // Frozen door-run cells (v1 door tile + 2 outward run tiles) are a HARD
+    // constraint for wave buildings, in every fallback stage — a wave building
+    // never overlaps a frozen door run. Pinned v1 buildings are placed at the
+    // frozen tile regardless (all other constraints are documented-exception territory).
+    const wavePool = (bi) => {
+      if (!frozenRunCells || bs[bi].pinned) return cand[bi];
+      return cand[bi].filter((c) => !overlapsFrozenRunCells(rectAt(bi, c.tile), frozenRunCells));
+    };
     const gapCleanPool = (bi) => {
       const out = [];
-      for (const c of cand[bi]) {
+      for (const c of wavePool(bi)) {
         const ra = rectAt(bi, c.tile);
         let gap = true;
         for (let j = 0; j < bs.length; j++) {
@@ -449,7 +536,13 @@ function placeBuildings(bs) {
     const poolFor = (bi) => {
       const gap = gapCleanPool(bi);
       const topoFeasible = gap.filter((c) => topologyPairViolation(bi, c.tile, assignment, bs) === 0);
-      return topoFeasible.length ? topoFeasible : gap.length ? gap : cand[bi];  // documented fallback
+      if (topoFeasible.length) return topoFeasible;
+      if (gap.length) return gap;
+      const fallback = wavePool(bi);
+      if (!fallback.length) {
+        throw new Error(`placeBuildings: no candidate survived for ${bs[bi].id} — no candidate left after frozen-door-run rejection (the zone is too dense for this footprint); widen the zone, shrink the footprint, or pick a different building`);
+      }
+      return fallback;  // documented fallback: gap-violating placement, recorded as exception
     };
     for (const bi of order) {
       let best = null, bestPen = Infinity;
@@ -959,8 +1052,8 @@ function buildUpstreamParity(contract) {
 // ---- B4: expansion registry ----
 function buildExpansionRegistry(contract) {
   return {
-    semantics: 'B4 — v1 = the 23 T1-verified buildings frozen by this contract; waves A/B grow toward the 208-building list (design target ~30–40)',
-    v1_frozen: contract.buildings.map((b) => b.id),
+    semantics: 'B4 — v1 = the 23 T1-verified buildings frozen by this contract (pinned, v1_pins record); waves A/B grow toward the 208-building list (design target ~30–40; docs/contract/wave-*.json manifests)',
+    v1_frozen: contract.buildings.filter((b) => !b.wave).map((b) => b.id),
     waves: [
       { id: 'wave_a', ticket: 'T4', scope: 'remaining T1-verified campus buildings outside the 4 slice buildings (23 − 4 = 19 ids; see note)', list: 'docs/research/osm/tile-coords.json (208 named OSM buildings, campus zones first)', target: '≥30 and ≤44 total (23 v1 + 7–17 additional)', gate: 'post-wave count asserted >=30 and <=44', provenance: 'every addition records its OSM way id + name through the generator wave manifest' },
       { id: 'wave_b', ticket: 'T5', scope: 'edges, food spots, rival arc, finale venues', list: 'docs/research/osm/tile-coords.json (208 named OSM buildings)', target: '30–40 total', gate: 'post-wave total asserted toward 30–40 (its own count assertion)', provenance: 'every addition records its OSM way id + name through the generator wave manifest' },
@@ -968,7 +1061,7 @@ function buildExpansionRegistry(contract) {
     selection: 'IDs are selected AT T4/T5 time against the real 208-building OSM list (campus zones first for wave A) — selecting them now, unseen, would violate the no-untraceable-facts rule. v1 (23 frozen) is already committed; wave-A/T5 selections are a T4/T5-time act, not pre-frozen.',
     note: 'The design ticket graph counts 18 remaining buildings outside the slice, which subtracts 5 slice locations (incl. kulatak_plaza, a landmark — not a building). The honest T4 count is 19: the 4 slice buildings (ntk, fel, metro_dejvicka, dejvicka_kolej) are 4 of 23; 23 − 4 = 19 remaining.',
     provenance_rule: 'every addition carries source_tile + http(s) sources + art_notes; curated placement if no OSM coordinate exists (documented as curated, never invented)',
-    addition_procedure: 'append the building row to BUILDING_SPEC in scripts/gen-world-contract.mjs, re-run the generator + checker (the generator IS the manifest); --wave mode is reserved for T4, not implemented',
+    addition_procedure: 'create the full enrichment record in docs/contract/wave-<letter>.json (id, name_cs/name_en, kind/category, art_notes, sources citing the OSM way id + name, anchor/source_tile from tile-coords buildings data, footprint_tiles or w/h, zone, doorSidePref) — the generator reads every docs/contract/wave-*.json manifest (alphabetical) and appends its records as wave buildings; v1 buildings stay pinned; then re-run the generator + checker',
   };
 }
 
@@ -1296,7 +1389,7 @@ function buildContract(bs, landmarks, corridors, doors, topology_exceptions = []
     })),
     buildings: sortBuildings(bs).map((b) => {
       const d = displacement(b);
-      return {
+      const o = {
         id: b.id, category: b.category, name_cs: b.name_cs, name_en: b.name_en,
         zone: b.zone, tile: [...b.tile], w: b.w, h: b.h,
         doorSide: b.doorSide, doorSidePref: b.doorSidePref || b.doorSide,
@@ -1305,6 +1398,10 @@ function buildContract(bs, landmarks, corridors, doors, topology_exceptions = []
         displacement: d, displacement_class: displacementClass(d),
         art_notes: b.art_notes, sources: b.sources,
       };
+      if (b.wave) o.wave = b.wave;
+      if (b.osm_way_id !== undefined) o.osm_way_id = b.osm_way_id;
+      if (b.osm_name !== undefined) o.osm_name = b.osm_name;
+      return o;
     }),
     landmarks: landmarks.map((l) => {
       const o = { id: l.id, kind: l.kind, name_cs: l.name_cs, name_en: l.name_en, zone: l.zone, tile: [...l.tile], w: l.w, h: l.h, notes: l.notes };
@@ -1339,7 +1436,8 @@ function buildContract(bs, landmarks, corridors, doors, topology_exceptions = []
     provenance: [
       { file: 'docs/research/osm/tile-coords.json', rows: TILES.landmarks.length + ' landmarks + ' + TILES.roads.length + ' roads + ' + TILES.buildings.length + ' buildings', sha256: sha256File(path.join(ROOT, 'docs/research/osm/tile-coords.json')) },
       { file: 'docs/research/dejvice-landmarks.json', rows: LM.length + ' entries', sha256: sha256File(path.join(ROOT, 'docs/research/dejvice-landmarks.json')) },
-      { file: 'BUILDING_SPEC (in scripts/gen-world-contract.mjs)', rows: '23 buildings', sha256: null },
+      { file: 'BUILDING_SPEC (in scripts/gen-world-contract.mjs)', rows: BUILDING_SPEC.length + ' buildings (v1)', sha256: null },
+      ...readWaveManifests().map(({ wave, file, buildings }) => ({ file, rows: buildings.length + ' wave buildings (' + wave + ')', sha256: sha256File(path.join(ROOT, 'docs/contract', file)) })),
     ],
   };
 }
@@ -1739,7 +1837,7 @@ function getZoneAtFromBounds(zonesById, x, y) {
 function printTable(contract) {
   const { buildings } = contract;
   console.log('');
-  console.log('=== BUILDING REGISTRY (23 buildings) ===');
+  console.log(`=== BUILDING REGISTRY (${contract.buildings.length} buildings) ===`);
   console.log('| id | name (cs) | zone | category | footprint | doorTile | displacement | art quick notes |');
   console.log('|---|---|---|---|---|---|---|---|');
   for (const b of buildings) {
@@ -2085,8 +2183,19 @@ function main() {
   const bs = makeBuildings();
   const pins = readCommittedPins();
   if (pins) applyPins(bs, pins);
+  // Frozen door-run cells (v1 door tile + 2 outward run tiles) — the expansion
+  // path must not cover a frozen door run (invariant-10 checks the v1 run at the end).
+  const frozenRunCells = new Set();
+  if (pins) {
+    for (const p of Object.values(pins.buildings)) {
+      if (!p || !p.doorTile || !p.doorSide) continue;
+      const outward = p.doorSide === 'S' ? [0, 1] : p.doorSide === 'N' ? [0, -1] : p.doorSide === 'E' ? [1, 0] : [-1, 0];
+      const run = [[p.doorTile[0], p.doorTile[1]], [p.doorTile[0] + outward[0], p.doorTile[1] + outward[1]], [p.doorTile[0] + outward[0] * 2, p.doorTile[1] + outward[1] * 2]];
+      for (const [x, y] of run) if (x >= 0 && y >= 0 && x < MAP_W && y < MAP_H) frozenRunCells.add(x + ',' + y);
+    }
+  }
   // placement: deterministic greedy + worst-offender local search (gap-violations reported, not hidden)
-  const { exceptions: topology_exceptions } = placeBuildings(bs);
+  const { exceptions: topology_exceptions } = placeBuildings(bs, { frozenRunCells });
   // determinism: stable order
   bs.sort((a, b) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0));
   // base corridors (ring depends on placed buildings) + landmarks

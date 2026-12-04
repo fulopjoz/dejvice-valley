@@ -3261,8 +3261,13 @@
     },
     {
       "file": "BUILDING_SPEC (in scripts/gen-world-contract.mjs)",
-      "rows": "23 buildings",
+      "rows": "23 buildings (v1)",
       "sha256": null
+    },
+    {
+      "file": "wave-a.json",
+      "rows": "0 wave buildings (wave-a)",
+      "sha256": "a33c11cc73eb8ee67af9ab198b7ab9d9dd1f8e4e002c325383578e1643384833"
     }
   ],
   "npc_slice": {
@@ -3503,7 +3508,7 @@
     ]
   },
   "expansion_registry": {
-    "semantics": "B4 — v1 = the 23 T1-verified buildings frozen by this contract; waves A/B grow toward the 208-building list (design target ~30–40)",
+    "semantics": "B4 — v1 = the 23 T1-verified buildings frozen by this contract (pinned, v1_pins record); waves A/B grow toward the 208-building list (design target ~30–40; docs/contract/wave-*.json manifests)",
     "v1_frozen": [
       "bistro_muvs",
       "bubeneska_kolej",
@@ -3552,7 +3557,7 @@
     "selection": "IDs are selected AT T4/T5 time against the real 208-building OSM list (campus zones first for wave A) — selecting them now, unseen, would violate the no-untraceable-facts rule. v1 (23 frozen) is already committed; wave-A/T5 selections are a T4/T5-time act, not pre-frozen.",
     "note": "The design ticket graph counts 18 remaining buildings outside the slice, which subtracts 5 slice locations (incl. kulatak_plaza, a landmark — not a building). The honest T4 count is 19: the 4 slice buildings (ntk, fel, metro_dejvicka, dejvicka_kolej) are 4 of 23; 23 − 4 = 19 remaining.",
     "provenance_rule": "every addition carries source_tile + http(s) sources + art_notes; curated placement if no OSM coordinate exists (documented as curated, never invented)",
-    "addition_procedure": "append the building row to BUILDING_SPEC in scripts/gen-world-contract.mjs, re-run the generator + checker (the generator IS the manifest); --wave mode is reserved for T4, not implemented"
+    "addition_procedure": "create the full enrichment record in docs/contract/wave-<letter>.json (id, name_cs/name_en, kind/category, art_notes, sources citing the OSM way id + name, anchor/source_tile from tile-coords buildings data, footprint_tiles or w/h, zone, doorSidePref) — the generator reads every docs/contract/wave-*.json manifest (alphabetical) and appends its records as wave buildings; v1 buildings stay pinned; then re-run the generator + checker"
   },
   "slice_anchor_order": {
     "ids": [

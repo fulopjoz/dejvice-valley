@@ -155,6 +155,42 @@ function condense(text, max = 110) {
   if (first.length <= max) return first;
   return first.slice(0, max - 1).replace(/\s+\S*$/, '') + '…';
 }
+// ---- N5.2: v1 pins (pinned inputs for the frozen v1 set) ----
+// The committed contract carries a `v1_pins` record: for every v1 building (tile, w, h,
+// doorSide, doorTile) + the spawn (tile, dir, building), pinned from the committed file.
+// On the very first landing the record does not exist yet — pins are DERIVED from the
+// committed buildings + spawn (value-identical). Regeneration with waves must then
+// byte-identically reproduce every v1 placement (invariant-16). The record is emitted
+// into the JSON verbatim — it is the frozen input, never re-derived at generation time.
+const PINS_SEMANTICS = 'N5.2 — v1 frozen set (the 23 T1-verified buildings): tile/w/h/doorSide/doorTile + spawn.{tile,dir,building} are PINNED inputs. Regeneration with waves must reproduce byte-identical placements for every v1_frozen building + spawn — invariant-16 asserts against the committed JSON values.';
+function readCommittedPins() {
+  const committed = path.join(ROOT, 'docs/contract/world-contract.json');
+  let existing;
+  try { existing = JSON.parse(readFileSync(committed, 'utf8')); } catch { return null; }
+  if (existing && existing.v1_pins && existing.v1_pins.buildings) return existing.v1_pins;
+  if (!existing || !Array.isArray(existing.buildings) || !existing.spawn) return null;
+  // First landing: derive pinned values from the committed file.
+  const buildings = {};
+  for (const b of existing.buildings) {
+    buildings[b.id] = { tile: [b.tile[0], b.tile[1]], w: b.w, h: b.h, doorSide: b.doorSide, doorTile: [b.doorTile[0], b.doorTile[1]] };
+  }
+  return {
+    semantics: PINS_SEMANTICS,
+    buildings,
+    spawn: { tile: [existing.spawn.tile[0], existing.spawn.tile[1]], dir: existing.spawn.dir, building: existing.spawn.building },
+  };
+}
+// Force v1 buildings to their pinned placements (tile + door + doorSide). Throws on
+// size/anchor mismatch — a pinned v1 record must describe the same building.
+function applyPins(bs, pins) {
+  for (const b of bs) {
+    const p = pins.buildings[b.id];
+    if (!p) continue;
+    if (p.w !== b.w || p.h !== b.h) throw new Error(`v1_pins: ${b.id} size mismatch — pinned ${p.w}x${p.h} vs spec ${b.w}x${b.h} (tile-coords anchor: ${b.source_tile})`);
+    b.tile = [p.tile[0], p.tile[1]];
+    b.pinned = true;
+  }
+}
 
 // ---- buildings: initial placement centered on anchor, clamped to bounds ----
 function makeBuildings() {
@@ -265,6 +301,9 @@ function topologyPairViolation(bi, tile, assignment, bs) {
 // diagnosis — it documents what the pair's placement actually left behind; it never
 // claims a placement-time routing fact that is not locally verifiable.
 function materialExceptionReason(bs, i, j, assignment, sdx, sdy) {
+  if (bs[i].pinned || bs[j].pinned) {
+    return `placement pinned (N5.2 — v1 frozen set; pool collapsed to the frozen candidate, so source-direction preservation cannot be re-chosen); source and outcome deltas are recorded on the pair`;
+  }
   const rectOfAt = (tile, w, h) => ({ x0: tile[0], y0: tile[1], x1: tile[0] + w - 1, y1: tile[1] + h - 1 });
   const sides = [];
   for (const [bi, otherBi] of [[i, j], [j, i]]) {
@@ -333,6 +372,7 @@ function topologyExceptionsFor(bs, assignment) {
 }
 
 function candidatesFor(b) {
+  if (b.pinned) return [{ tile: [b.tile[0], b.tile[1]], d: 0 }];  // N5.2: pinned v1 buildings are not re-placed
   const cap = capForZone(b.zone);
   const [ax, ay] = b.source_tile;
   // iterate the zone-bounded tile box directly (not an offset box) so that
@@ -448,6 +488,7 @@ function placeBuildings(bs) {
         // the worst building has no improving candidate: try the next-worst that does
         for (let i = 0; i < bs.length; i++) {
           if (i === worst || assignment[i] === null) continue;
+          if (bs[i].pinned) continue;  // N5.2: pinned v1 buildings are never relocated
           const penI = conflictsWith(i, assignment[i]);
           if (penI === 0) continue;
           const spot = relocate(i, penI);
@@ -1232,7 +1273,7 @@ const ROAD_EN = { evropska: 'Evropská', technicka: 'Technická', thakurova: 'Th
 // ---- JSON assembly + table printing ----
 function sortBuildings(bs) { return [...bs].sort((a, b) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0)); }
 
-function buildContract(bs, landmarks, corridors, doors, topology_exceptions = []) {
+function buildContract(bs, landmarks, corridors, doors, topology_exceptions = [], pins = null) {
   const interiors = buildInteriors();
   return {
     meta: {
@@ -1246,7 +1287,8 @@ function buildContract(bs, landmarks, corridors, doors, topology_exceptions = []
       origin: { lat: ORIGIN.lat, lon: ORIGIN.lon },
       tileDeg: { lat: TILE_DEG.lat, lon: TILE_DEG.lon },
     },
-    spawn: { id: 'spawn', tile: doors['dejvicka_kolej'].slice(), dir: bs.find((b) => b.id === 'dejvicka_kolej').doorSide, building: 'dejvicka_kolej', description: 'Free-explore spawn at the Dejvická kolej door facing the campus (dir = actual door side). Story mode opens the Tier-1 dorm interior (like upstream booth intro).' },
+    spawn: pins && pins.spawn ? { id: 'spawn', tile: [pins.spawn.tile[0], pins.spawn.tile[1]], dir: pins.spawn.dir, building: pins.spawn.building, description: 'Free-explore spawn at the Dejvická kolej door facing the campus (dir = actual door side). Story mode opens the Tier-1 dorm interior (like upstream booth intro).' } : { id: 'spawn', tile: doors['dejvicka_kolej'].slice(), dir: bs.find((b) => b.id === 'dejvicka_kolej').doorSide, building: 'dejvicka_kolej', description: 'Free-explore spawn at the Dejvická kolej door facing the campus (dir = actual door side). Story mode opens the Tier-1 dorm interior (like upstream booth intro).' },
+    v1_pins: pins || null,
     rival: { id: 'rival', name_cs: null, name_en: null, homeTile: [79, 86], tbd: 'T5', description: 'Rival startup-bro slot — name + personality generated in T5 (GLM-curated). Stands adjacent to the launch booth on the Kulaťák plaza.' },
     zones: ZONES.map(([id, cs, en, x0, y0, x1, y1]) => ({
       id, name_cs: cs, name_en: en, bounds: { x0, y0, x1, y1 },
@@ -1569,6 +1611,27 @@ function runCheck(contract, report = true) {
       }
     }
   }
+  // 16) N5.2: v1 pins — every v1_frozen building + spawn must reproduce the pinned record byte-identically
+  {
+    const pins = contract.v1_pins;
+    if (pins) {
+      const byId = Object.fromEntries(contract.buildings.map((b) => [b.id, b]));
+      for (const [id, p] of Object.entries(pins.buildings)) {
+        const b = byId[id];
+        if (!b) { violations.push(`invariant-16: v1_pins building ${id} missing from contract.buildings`); continue; }
+        if (b.tile[0] !== p.tile[0] || b.tile[1] !== p.tile[1]) violations.push(`invariant-16: ${id} tile [${b.tile[0]},${b.tile[1]}] !== pinned [${p.tile[0]},${p.tile[1]}]`);
+        if (b.w !== p.w || b.h !== p.h) violations.push(`invariant-16: ${id} size ${b.w}x${b.h} !== pinned ${p.w}x${p.h}`);
+        if (b.doorSide !== p.doorSide) violations.push(`invariant-16: ${id} doorSide ${b.doorSide} !== pinned ${p.doorSide}`);
+        if (b.doorTile[0] !== p.doorTile[0] || b.doorTile[1] !== p.doorTile[1]) violations.push(`invariant-16: ${id} doorTile [${b.doorTile[0]},${b.doorTile[1]}] !== pinned [${p.doorTile[0]},${p.doorTile[1]}]`);
+      }
+      const s = pins.spawn;
+      if (s) {
+        if (contract.spawn.tile[0] !== s.tile[0] || contract.spawn.tile[1] !== s.tile[1]) violations.push(`invariant-16: spawn tile [${contract.spawn.tile[0]},${contract.spawn.tile[1]}] !== pinned [${s.tile[0]},${s.tile[1]}]`);
+        if (contract.spawn.dir !== s.dir) violations.push(`invariant-16: spawn dir ${contract.spawn.dir} !== pinned ${s.dir}`);
+        if (contract.spawn.building !== s.building) violations.push(`invariant-16: spawn building ${contract.spawn.building} !== pinned ${s.building}`);
+      }
+    }
+  }
   // 14) landmark doorTiles + NPC slots: in-bounds, out of building footprints,
   //     pairwise distinct (landmark doorTiles among landmarks), BFS-reachable
   {
@@ -1652,12 +1715,12 @@ function runCheck(contract, report = true) {
   // landmark buildings must also have both names — covered in 4
   const out = { violations, contract };
   if (report) {
-    console.log('=== invariants (15 checks) ===');
-    const names15 = ['bounds+margin', 'gap>=1', 'doorTile', 'metadata', 'displacement<=zone cap', 'zone first-match', 'corridor/plaza reach', 'names+Czech locale', 'determinism', 'door clearance', 'integer+axis-aligned', 'BFS reachability', 'topology order', 'landmark doorTiles + NPC slots', 'no solid cell in walkable set'];
-    for (let i = 1; i <= 15; i++) {
+    console.log('=== invariants (16 checks) ===');
+    const names16 = ['bounds+margin', 'gap>=1', 'doorTile', 'metadata', 'displacement<=zone cap', 'zone first-match', 'corridor/plaza reach', 'names+Czech locale', 'determinism', 'door clearance', 'integer+axis-aligned', 'BFS reachability', 'topology order', 'landmark doorTiles + NPC slots', 'no solid cell in walkable set', 'v1 pins byte-identical (N5.2)'];
+    for (let i = 1; i <= 16; i++) {
       if (i === 9) { console.log(`  [--] invariant 9 (determinism — checker-only)`); continue; }
       const fails = violations.filter((v) => v.startsWith(`invariant-${i}:`));
-      console.log(`  [${fails.length ? 'FAIL' : 'OK'}] invariant ${i} (${names15[i - 1]})${fails.length ? ' → ' + fails.length + ' violation(s)' : ''}`);
+      console.log(`  [${fails.length ? 'FAIL' : 'OK'}] invariant ${i} (${names16[i - 1]})${fails.length ? ' → ' + fails.length + ' violation(s)' : ''}`);
     }
   }
   return out;
@@ -1727,6 +1790,7 @@ function renderMarkdown(contract) {
   lines.push('- Tile `(tx, ty)` maps to world pixel center `((tx + 0.5) * 16, (ty + 0.5) * 16)`');
   lines.push(`- **Origin:** lat ${map.origin.lat}, lon ${map.origin.lon}. Lat/lon↔tile mapping: \`tileDeg.lat = ${map.tileDeg.lat.toFixed(10)}\`, \`tileDeg.lon = ${map.tileDeg.lon.toFixed(10)}\`.`);
   lines.push(`- **Spawn:** \`[${contract.spawn.tile[0]}, ${contract.spawn.tile[1]}]\` dir \`${contract.spawn.dir}\` (actual door side of \`${contract.spawn.building}\`) — free-explore spawn. Story mode opens the Tier-1 dorm interior (like upstream booth intro); free-explore spawns at the door.`);
+  if (contract.v1_pins) lines.push(`- **v1_pins (frozen):** "${contract.v1_pins.semantics}" — ${Object.keys(contract.v1_pins.buildings).length} frozen buildings + spawn pinned at the committed values; wave buildings are NOT pinned.`);
   lines.push('- **QA hook:** `window.__DEJVICE_VALLEY__` (carried from T0; extend with `teleport(id)` in T3+).');
   lines.push(`- **Rival home:** slot pending T5 — adjacent to the launch booth on the Kulaťák plaza (\`[${contract.rival.homeTile[0]}, ${contract.rival.homeTile[1]}]\`), name + personality generated in T5 (GLM-curated). No invented name in the contract.`);
   lines.push('');
@@ -1756,7 +1820,7 @@ function renderMarkdown(contract) {
   lines.push('');
   lines.push('## 3. Building Registry');
   lines.push('');
-  lines.push(`All ${contract.buildings.length} buildings are placed by the generator (greedy + worst-offender local search over the 15 invariants; deterministic; two deterministic starts — least-constrained-first and largest-footprint-first — keeping the lowest total-conflict assignment). Sizes are game-scale, not literal meters.`);
+  lines.push(`All ${contract.buildings.length} buildings are placed by the generator (greedy + worst-offender local search over the 16 invariants; deterministic; two deterministic starts — least-constrained-first and largest-footprint-first — keeping the lowest total-conflict assignment). Sizes are game-scale, not literal meters.`);
   lines.push('');
   lines.push('**Two-tier displacement policy.** Buildings are assigned a hard cap by zone class — campus zones (`technicka`, `thakurova`, `rektorat`, `vitezne_namesti`, `podbaba`) ≤ **14** tiles; edge zones (`evropska`, `letna_edge`, `sarka_edge`) ≤ **6** tiles. Soft target ≤6 stays documented as the preferred outcome. `displacement` is the Manhattan distance from the building\'s `source_tile` anchor to the **nearest tile of the placed footprint** (0 if the anchor is inside the footprint) — not to the footprint center. Each building carries `displacement_class`: `tight` (≤6) | `compressed` (7–14) | `over-cap` (>cap; never emitted — the validator fails instead).');
   lines.push('');
@@ -1860,7 +1924,7 @@ function renderMarkdown(contract) {
   lines.push('');
   lines.push('## 7. Invariants (the check script contract)');
   lines.push('');
-  lines.push('`scripts/check-world-contract.mjs` enforces **15 invariants** (exit 1 with violation list on any failure):');
+  lines.push('`scripts/check-world-contract.mjs` enforces **16 invariants** (exit 1 with violation list on any failure):');
   lines.push('');
   lines.push('1. All footprints in bounds with ≥2-tile margin.');
   lines.push('2. Zero footprint overlap AND ≥1 tile gap between buildings.');
@@ -1877,10 +1941,11 @@ function renderMarkdown(contract) {
   lines.push(`13. Topology order: placed-center signs of non-coincident source anchors must match the source deltas — except pairs documented in \`topology_exceptions\` (${contract.topology_exceptions.length} documented; 0 undocumented violations).`);
   lines.push('14. Landmark doorTiles: present for every landmark except park markers (point markers, no footprint, no door). Present doorTiles are in-bounds, outside every building footprint, BFS-reachable from spawn, pairwise distinct among landmarks (club = shared building door, documented). NPC slots (\`npc_slice\`): pairwise distinct, BFS-reachable, clear of building footprints, building doorTiles, landmark footprints, landmark doorTiles, the booth, the rival tile, and each other.');
   lines.push('15. No solid cell in the final walkable set: every cell of the subtracted raster (roads 2-wide, tram/path 1-wide, plaza walkable) is outside every building footprint and every solid landmark footprint.');
+  lines.push('16. (N5.2) v1 pins — the `v1_pins` record (tile, w, h, doorSide, doorTile, spawn tile/dir/building for every frozen v1 building): every v1_frozen building + spawn regenerate byte-identically from the committed record. New (wave) buildings are NOT required to match — only the 23 frozen v1 buildings + spawn.');
   lines.push('');
   lines.push('### Known deviations');
   lines.push('');
-  lines.push('**None at this commit.** `node scripts/gen-world-contract.mjs` and `node scripts/check-world-contract.mjs` both exit 0 (15/15 invariants pass); 0 gap violations, 0 doorSide mismatches, 0 corridor-reach violations, 0 BFS-connectivity violations.');
+  lines.push('**None at this commit.** `node scripts/gen-world-contract.mjs` and `node scripts/check-world-contract.mjs` both exit 0 (16/16 invariants pass); 0 gap violations, 0 doorSide mismatches, 0 corridor-reach violations, 0 BFS-connectivity violations.');
   lines.push('');
   lines.push("**i18n rule** (T3+): every display name consumed via the `t()` keys in T3 with cs/en parity.");
   lines.push('');
@@ -2018,6 +2083,8 @@ function sliceAnchorOrder(bs, landmarks) {
 
 function main() {
   const bs = makeBuildings();
+  const pins = readCommittedPins();
+  if (pins) applyPins(bs, pins);
   // placement: deterministic greedy + worst-offender local search (gap-violations reported, not hidden)
   const { exceptions: topology_exceptions } = placeBuildings(bs);
   // determinism: stable order
@@ -2031,6 +2098,15 @@ function main() {
   const doors = {};
   const usedDoors = new Set();
   for (const b of bs) {
+    if (b.pinned) {
+      // N5.2: pinned v1 building — keep its recorded door side + doorTile (never re-select)
+      const p = pins.buildings[b.id];
+      b.doorSidePref = b.doorSide;
+      b.doorSide = p.doorSide;
+      doors[b.id] = [p.doorTile[0], p.doorTile[1]];
+      usedDoors.add(doors[b.id][0] + ',' + doors[b.id][1]);
+      continue;
+    }
     const occupied = occupiedSet(bs, b.id);
     b.doorSidePref = b.doorSide;
     const res = selectDoorTile(b, occupied, usedDoors, corridorPts, plazaRect);
@@ -2046,7 +2122,7 @@ function main() {
   // emit honest footpath stubs for every door beyond reach of any corridor/plaza
   const stubs = buildPathStubs(bs, baseCorridors, plazaRect, doors);
   const corridors = [...baseCorridors, ...stubs];
-  const contract = buildContract(bs, landmarks, corridors, doors, topology_exceptions);
+  const contract = buildContract(bs, landmarks, corridors, doors, topology_exceptions, pins);
   attachDerivedSections(contract);
   printTable(contract);
   const { violations } = runCheck(contract, false);

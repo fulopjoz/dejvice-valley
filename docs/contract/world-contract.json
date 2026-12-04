@@ -32,6 +32,318 @@
     "building": "dejvicka_kolej",
     "description": "Free-explore spawn at the Dejvická kolej door facing the campus (dir = actual door side). Story mode opens the Tier-1 dorm interior (like upstream booth intro)."
   },
+  "v1_pins": {
+    "semantics": "N5.2 — v1 frozen set (the 23 T1-verified buildings): tile/w/h/doorSide/doorTile + spawn.{tile,dir,building} are PINNED inputs. Regeneration with waves must reproduce byte-identical placements for every v1_frozen building + spawn — invariant-16 asserts against the committed JSON values.",
+    "buildings": {
+      "bistro_muvs": {
+        "tile": [
+          47,
+          81
+        ],
+        "w": 5,
+        "h": 4,
+        "doorSide": "N",
+        "doorTile": [
+          51,
+          80
+        ]
+      },
+      "bubeneska_kolej": {
+        "tile": [
+          81,
+          50
+        ],
+        "w": 6,
+        "h": 5,
+        "doorSide": "W",
+        "doorTile": [
+          80,
+          52
+        ]
+      },
+      "cafe_prostoru": {
+        "tile": [
+          60,
+          65
+        ],
+        "w": 5,
+        "h": 4,
+        "doorSide": "W",
+        "doorTile": [
+          59,
+          67
+        ]
+      },
+      "ciirc": {
+        "tile": [
+          82,
+          59
+        ],
+        "w": 8,
+        "h": 6,
+        "doorSide": "W",
+        "doorTile": [
+          81,
+          63
+        ]
+      },
+      "dejvicka_kolej": {
+        "tile": [
+          45,
+          67
+        ],
+        "w": 7,
+        "h": 6,
+        "doorSide": "E",
+        "doorTile": [
+          52,
+          70
+        ]
+      },
+      "fel": {
+        "tile": [
+          67,
+          64
+        ],
+        "w": 9,
+        "h": 6,
+        "doorSide": "W",
+        "doorTile": [
+          66,
+          69
+        ]
+      },
+      "fit": {
+        "tile": [
+          54,
+          50
+        ],
+        "w": 8,
+        "h": 6,
+        "doorSide": "E",
+        "doorTile": [
+          62,
+          50
+        ]
+      },
+      "fs": {
+        "tile": [
+          67,
+          57
+        ],
+        "w": 8,
+        "h": 6,
+        "doorSide": "N",
+        "doorTile": [
+          71,
+          56
+        ]
+      },
+      "fsv": {
+        "tile": [
+          45,
+          56
+        ],
+        "w": 8,
+        "h": 6,
+        "doorSide": "E",
+        "doorTile": [
+          53,
+          59
+        ]
+      },
+      "hotel_international": {
+        "tile": [
+          66,
+          37
+        ],
+        "w": 7,
+        "h": 8,
+        "doorSide": "S",
+        "doorTile": [
+          69,
+          45
+        ]
+      },
+      "kotlarka": {
+        "tile": [
+          35,
+          48
+        ],
+        "w": 10,
+        "h": 7,
+        "doorSide": "S",
+        "doorTile": [
+          40,
+          55
+        ]
+      },
+      "letensky_zamecek": {
+        "tile": [
+          152,
+          93
+        ],
+        "w": 6,
+        "h": 5,
+        "doorSide": "W",
+        "doorTile": [
+          151,
+          95
+        ]
+      },
+      "masarykova_kolej": {
+        "tile": [
+          44,
+          74
+        ],
+        "w": 7,
+        "h": 6,
+        "doorSide": "N",
+        "doorTile": [
+          44,
+          73
+        ]
+      },
+      "menza_studentsky_dum": {
+        "tile": [
+          63,
+          51
+        ],
+        "w": 6,
+        "h": 5,
+        "doorSide": "S",
+        "doorTile": [
+          66,
+          56
+        ]
+      },
+      "metro_dejvicka": {
+        "tile": [
+          68,
+          77
+        ],
+        "w": 8,
+        "h": 5,
+        "doorSide": "N",
+        "doorTile": [
+          72,
+          76
+        ]
+      },
+      "ntk": {
+        "tile": [
+          56,
+          57
+        ],
+        "w": 10,
+        "h": 7,
+        "doorSide": "S",
+        "doorTile": [
+          59,
+          64
+        ]
+      },
+      "rektorat": {
+        "tile": [
+          77,
+          66
+        ],
+        "w": 8,
+        "h": 6,
+        "doorSide": "W",
+        "doorTile": [
+          76,
+          70
+        ]
+      },
+      "sinkuleho_kolej": {
+        "tile": [
+          56,
+          78
+        ],
+        "w": 7,
+        "h": 6,
+        "doorSide": "E",
+        "doorTile": [
+          63,
+          81
+        ]
+      },
+      "slechtovka": {
+        "tile": [
+          134,
+          56
+        ],
+        "w": 6,
+        "h": 5,
+        "doorSide": "S",
+        "doorTile": [
+          137,
+          61
+        ]
+      },
+      "technicka_menza": {
+        "tile": [
+          76,
+          59
+        ],
+        "w": 5,
+        "h": 4,
+        "doorSide": "S",
+        "doorTile": [
+          78,
+          63
+        ]
+      },
+      "utvs_pod_juliskou": {
+        "tile": [
+          60,
+          28
+        ],
+        "w": 12,
+        "h": 8,
+        "doorSide": "S",
+        "doorTile": [
+          65,
+          36
+        ]
+      },
+      "vozovna_stromovka": {
+        "tile": [
+          147,
+          54
+        ],
+        "w": 6,
+        "h": 5,
+        "doorSide": "S",
+        "doorTile": [
+          150,
+          59
+        ]
+      },
+      "vscht": {
+        "tile": [
+          56,
+          70
+        ],
+        "w": 9,
+        "h": 7,
+        "doorSide": "N",
+        "doorTile": [
+          58,
+          69
+        ]
+      }
+    },
+    "spawn": {
+      "tile": [
+        52,
+        70
+      ],
+      "dir": "E",
+      "building": "dejvicka_kolej"
+    }
+  },
   "rival": {
     "id": "rival",
     "name_cs": null,
@@ -1937,7 +2249,7 @@
         "dx": 6
       },
       "maxSeparation": 6,
-      "reason": "placement retained the lowest-conflict candidate; final-assignment diagnosis: 206 of 329 gap-clean candidates preserve the source direction for ntk, 8 of 126 for menza_studentsky_dum",
+      "reason": "placement pinned (N5.2 — v1 frozen set; pool collapsed to the frozen candidate, so source-direction preservation cannot be re-chosen); source and outcome deltas are recorded on the pair",
       "source": {
         "dx": 6,
         "dy": 8
@@ -1960,7 +2272,7 @@
         "dx": 4
       },
       "maxSeparation": 4,
-      "reason": "placement retained the lowest-conflict candidate; final-assignment diagnosis: 82 of 264 gap-clean candidates preserve the source direction for fel, 125 of 290 for fs",
+      "reason": "placement pinned (N5.2 — v1 frozen set; pool collapsed to the frozen candidate, so source-direction preservation cannot be re-chosen); source and outcome deltas are recorded on the pair",
       "source": {
         "dx": 4,
         "dy": 3
@@ -2029,7 +2341,7 @@
         "dy": 6
       },
       "maxSeparation": 6,
-      "reason": "placement retained the lowest-conflict candidate; final-assignment diagnosis: 151 of 340 gap-clean candidates preserve the source direction for fel, 180 of 312 for cafe_prostoru",
+      "reason": "placement pinned (N5.2 — v1 frozen set; pool collapsed to the frozen candidate, so source-direction preservation cannot be re-chosen); source and outcome deltas are recorded on the pair",
       "source": {
         "dx": 6,
         "dy": 6
@@ -2075,7 +2387,7 @@
         "dx": 6
       },
       "maxSeparation": 6,
-      "reason": "placement retained the lowest-conflict candidate; final-assignment diagnosis: 258 of 459 gap-clean candidates preserve the source direction for fs, 314 of 494 for hotel_international",
+      "reason": "placement pinned (N5.2 — v1 frozen set; pool collapsed to the frozen candidate, so source-direction preservation cannot be re-chosen); source and outcome deltas are recorded on the pair",
       "source": {
         "dx": -6,
         "dy": 27
@@ -2167,7 +2479,7 @@
         "dx": 8
       },
       "maxSeparation": 8,
-      "reason": "placement retained the lowest-conflict candidate; final-assignment diagnosis: 249 of 339 gap-clean candidates preserve the source direction for fsv, 147 of 369 for bistro_muvs",
+      "reason": "placement pinned (N5.2 — v1 frozen set; pool collapsed to the frozen candidate, so source-direction preservation cannot be re-chosen); source and outcome deltas are recorded on the pair",
       "source": {
         "dx": 8,
         "dy": -16
@@ -2309,7 +2621,7 @@
         "dx": 9
       },
       "maxSeparation": 9,
-      "reason": "placement retained the lowest-conflict candidate; final-assignment diagnosis: 136 of 211 gap-clean candidates preserve the source direction for ciirc, 78 of 192 for bubeneska_kolej",
+      "reason": "placement pinned (N5.2 — v1 frozen set; pool collapsed to the frozen candidate, so source-direction preservation cannot be re-chosen); source and outcome deltas are recorded on the pair",
       "source": {
         "dx": -9,
         "dy": 8
@@ -2355,7 +2667,7 @@
         "dx": 6
       },
       "maxSeparation": 6,
-      "reason": "placement retained the lowest-conflict candidate; final-assignment diagnosis: 212 of 340 gap-clean candidates preserve the source direction for dejvicka_kolej, 65 of 263 for bistro_muvs",
+      "reason": "placement pinned (N5.2 — v1 frozen set; pool collapsed to the frozen candidate, so source-direction preservation cannot be re-chosen); source and outcome deltas are recorded on the pair",
       "source": {
         "dx": 6,
         "dy": -4
@@ -2401,7 +2713,7 @@
         "dy": 5
       },
       "maxSeparation": 5,
-      "reason": "placement retained the lowest-conflict candidate; final-assignment diagnosis: 188 of 284 gap-clean candidates preserve the source direction for sinkuleho_kolej, 133 of 195 for metro_dejvicka",
+      "reason": "placement pinned (N5.2 — v1 frozen set; pool collapsed to the frozen candidate, so source-direction preservation cannot be re-chosen); source and outcome deltas are recorded on the pair",
       "source": {
         "dx": -8,
         "dy": -5
@@ -2424,7 +2736,7 @@
         "dx": 4
       },
       "maxSeparation": 4,
-      "reason": "no gap-clean topology-preserving candidate for sinkuleho_kolej survives zone containment ('thakurova' x40..58, y48..84) + 1-tile gap (invariant-2) + displacement cap <= 14; no gap-clean topology-preserving candidate for menza_studentsky_dum survives zone containment ('technicka' x56..80, y48..76) + 1-tile gap (invariant-2) + displacement cap <= 14; placement retained the lowest-conflict gap-clean candidate",
+      "reason": "placement pinned (N5.2 — v1 frozen set; pool collapsed to the frozen candidate, so source-direction preservation cannot be re-chosen); source and outcome deltas are recorded on the pair",
       "source": {
         "dx": 4,
         "dy": 19
@@ -2539,7 +2851,7 @@
         "dx": 6
       },
       "maxSeparation": 6,
-      "reason": "placement retained the lowest-conflict candidate; final-assignment diagnosis: 36 of 191 gap-clean candidates preserve the source direction for menza_studentsky_dum, 131 of 320 for cafe_prostoru",
+      "reason": "placement pinned (N5.2 — v1 frozen set; pool collapsed to the frozen candidate, so source-direction preservation cannot be re-chosen); source and outcome deltas are recorded on the pair",
       "source": {
         "dx": -6,
         "dy": -8
@@ -2562,7 +2874,7 @@
         "dx": 7
       },
       "maxSeparation": 7,
-      "reason": "placement retained the lowest-conflict candidate; final-assignment diagnosis: 144 of 263 gap-clean candidates preserve the source direction for menza_studentsky_dum, 240 of 255 for utvs_pod_juliskou",
+      "reason": "placement pinned (N5.2 — v1 frozen set; pool collapsed to the frozen candidate, so source-direction preservation cannot be re-chosen); source and outcome deltas are recorded on the pair",
       "source": {
         "dx": -7,
         "dy": 22

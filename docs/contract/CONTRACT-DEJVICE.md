@@ -13,6 +13,7 @@
 - Tile `(tx, ty)` maps to world pixel center `((tx + 0.5) * 16, (ty + 0.5) * 16)`
 - **Origin:** lat 50.118, lon 14.368. Lat/lon↔tile mapping: `tileDeg.lat = 0.0002232143`, `tileDeg.lon = 0.0003562500`.
 - **Spawn:** `[52, 70]` dir `E` (actual door side of `dejvicka_kolej`) — free-explore spawn. Story mode opens the Tier-1 dorm interior (like upstream booth intro); free-explore spawns at the door.
+- **v1_pins (frozen):** "N5.2 — v1 frozen set (the 23 T1-verified buildings): tile/w/h/doorSide/doorTile + spawn.{tile,dir,building} are PINNED inputs. Regeneration with waves must reproduce byte-identical placements for every v1_frozen building + spawn — invariant-16 asserts against the committed JSON values." — 23 frozen buildings + spawn pinned at the committed values; wave buildings are NOT pinned.
 - **QA hook:** `window.__DEJVICE_VALLEY__` (carried from T0; extend with `teleport(id)` in T3+).
 - **Rival home:** slot pending T5 — adjacent to the launch booth on the Kulaťák plaza (`[79, 86]`), name + personality generated in T5 (GLM-curated). No invented name in the contract.
 
@@ -43,7 +44,7 @@ Parks (letna, stromovka) are zone flavor — ground/decor layers + wildlife, no 
 
 ## 3. Building Registry
 
-All 23 buildings are placed by the generator (greedy + worst-offender local search over the 15 invariants; deterministic; two deterministic starts — least-constrained-first and largest-footprint-first — keeping the lowest total-conflict assignment). Sizes are game-scale, not literal meters.
+All 23 buildings are placed by the generator (greedy + worst-offender local search over the 16 invariants; deterministic; two deterministic starts — least-constrained-first and largest-footprint-first — keeping the lowest total-conflict assignment). Sizes are game-scale, not literal meters.
 
 **Two-tier displacement policy.** Buildings are assigned a hard cap by zone class — campus zones (`technicka`, `thakurova`, `rektorat`, `vitezne_namesti`, `podbaba`) ≤ **14** tiles; edge zones (`evropska`, `letna_edge`, `sarka_edge`) ≤ **6** tiles. Soft target ≤6 stays documented as the preferred outcome. `displacement` is the Manhattan distance from the building's `source_tile` anchor to the **nearest tile of the placed footprint** (0 if the anchor is inside the footprint) — not to the footprint center. Each building carries `displacement_class`: `tight` (≤6) | `compressed` (7–14) | `over-cap` (>cap; never emitted — the validator fails instead).
 
@@ -219,7 +220,7 @@ The generator emits 8 base corridors — six roads (median-per-cell coverage, si
 
 ## 7. Invariants (the check script contract)
 
-`scripts/check-world-contract.mjs` enforces **15 invariants** (exit 1 with violation list on any failure):
+`scripts/check-world-contract.mjs` enforces **16 invariants** (exit 1 with violation list on any failure):
 
 1. All footprints in bounds with ≥2-tile margin.
 2. Zero footprint overlap AND ≥1 tile gap between buildings.
@@ -236,10 +237,11 @@ The generator emits 8 base corridors — six roads (median-per-cell coverage, si
 13. Topology order: placed-center signs of non-coincident source anchors must match the source deltas — except pairs documented in `topology_exceptions` (29 documented; 0 undocumented violations).
 14. Landmark doorTiles: present for every landmark except park markers (point markers, no footprint, no door). Present doorTiles are in-bounds, outside every building footprint, BFS-reachable from spawn, pairwise distinct among landmarks (club = shared building door, documented). NPC slots (`npc_slice`): pairwise distinct, BFS-reachable, clear of building footprints, building doorTiles, landmark footprints, landmark doorTiles, the booth, the rival tile, and each other.
 15. No solid cell in the final walkable set: every cell of the subtracted raster (roads 2-wide, tram/path 1-wide, plaza walkable) is outside every building footprint and every solid landmark footprint.
+16. (N5.2) v1 pins — the `v1_pins` record (tile, w, h, doorSide, doorTile, spawn tile/dir/building for every frozen v1 building): every v1_frozen building + spawn regenerate byte-identically from the committed record. New (wave) buildings are NOT required to match — only the 23 frozen v1 buildings + spawn.
 
 ### Known deviations
 
-**None at this commit.** `node scripts/gen-world-contract.mjs` and `node scripts/check-world-contract.mjs` both exit 0 (15/15 invariants pass); 0 gap violations, 0 doorSide mismatches, 0 corridor-reach violations, 0 BFS-connectivity violations.
+**None at this commit.** `node scripts/gen-world-contract.mjs` and `node scripts/check-world-contract.mjs` both exit 0 (16/16 invariants pass); 0 gap violations, 0 doorSide mismatches, 0 corridor-reach violations, 0 BFS-connectivity violations.
 
 **i18n rule** (T3+): every display name consumed via the `t()` keys in T3 with cs/en parity.
 
@@ -266,34 +268,34 @@ Divoká Šárka (the wild-boar ridge west beyond the `sarka_edge` zone — T1: ~
 | pair | class | violated axes | source sep | outcome dx,dy | reason |
 |------|-------|----------------|------------|--------------|--------|
 | ntk ↔ fs | noise | dy | 3 | -10,0 | anchor jitter on the flipped axis (source separation <= 3 tiles; centroid-of-different-shapes noise) |
-| ntk ↔ menza_studentsky_dum | material | dx | 6 | -5,7 | placement retained the lowest-conflict candidate; final-assignment diagnosis: 206 of 329 gap-clean candidates preserve the source direction for ntk, 8 of 126 for menza_studentsky_dum |
-| fel ↔ fs | material | dx | 4 | 0,7 | placement retained the lowest-conflict candidate; final-assignment diagnosis: 82 of 264 gap-clean candidates preserve the source direction for fel, 125 of 290 for fs |
+| ntk ↔ menza_studentsky_dum | material | dx | 6 | -5,7 | placement pinned (N5.2 — v1 frozen set; pool collapsed to the frozen candidate, so source-direction preservation cannot be re-chosen); source and outcome deltas are recorded on the pair |
+| fel ↔ fs | material | dx | 4 | 0,7 | placement pinned (N5.2 — v1 frozen set; pool collapsed to the frozen candidate, so source-direction preservation cannot be re-chosen); source and outcome deltas are recorded on the pair |
 | fel ↔ rektorat | noise | dy | 3 | -10,-2 | anchor jitter on the flipped axis (source separation <= 3 tiles; centroid-of-different-shapes noise) |
 | fel ↔ hotel_international | noise | dx | 2 | 2,26 | anchor jitter on the flipped axis (source separation <= 3 tiles; centroid-of-different-shapes noise) |
-| fel ↔ cafe_prostoru | material | dy | 6 | 9,0 | placement retained the lowest-conflict candidate; final-assignment diagnosis: 151 of 340 gap-clean candidates preserve the source direction for fel, 180 of 312 for cafe_prostoru |
+| fel ↔ cafe_prostoru | material | dy | 6 | 9,0 | placement pinned (N5.2 — v1 frozen set; pool collapsed to the frozen candidate, so source-direction preservation cannot be re-chosen); source and outcome deltas are recorded on the pair |
 | fs ↔ ciirc | noise | dy | 2 | -15,-2 | anchor jitter on the flipped axis (source separation <= 3 tiles; centroid-of-different-shapes noise) |
-| fs ↔ hotel_international | material | dx | 6 | 2,19 | placement retained the lowest-conflict candidate; final-assignment diagnosis: 258 of 459 gap-clean candidates preserve the source direction for fs, 314 of 494 for hotel_international |
+| fs ↔ hotel_international | material | dx | 6 | 2,19 | placement pinned (N5.2 — v1 frozen set; pool collapsed to the frozen candidate, so source-direction preservation cannot be re-chosen); source and outcome deltas are recorded on the pair |
 | fs ↔ technicka_menza | noise | dy | 3 | -7,-1 | anchor jitter on the flipped axis (source separation <= 3 tiles; centroid-of-different-shapes noise) |
 | fs ↔ cafe_prostoru | noise | dy | 3 | 9,-7 | anchor jitter on the flipped axis (source separation <= 3 tiles; centroid-of-different-shapes noise) |
 | fsv ↔ menza_studentsky_dum | noise | dx | 1 | -17,6 | anchor jitter on the flipped axis (source separation <= 3 tiles; centroid-of-different-shapes noise) |
-| fsv ↔ bistro_muvs | material | dx | 8 | 0,-24 | placement retained the lowest-conflict candidate; final-assignment diagnosis: 249 of 339 gap-clean candidates preserve the source direction for fsv, 147 of 369 for bistro_muvs |
+| fsv ↔ bistro_muvs | material | dx | 8 | 0,-24 | placement pinned (N5.2 — v1 frozen set; pool collapsed to the frozen candidate, so source-direction preservation cannot be re-chosen); source and outcome deltas are recorded on the pair |
 | fit ↔ vscht | noise | dx | 1 | -2,-20 | anchor jitter on the flipped axis (source separation <= 3 tiles; centroid-of-different-shapes noise) |
 | fit ↔ menza_studentsky_dum | noise | dx,dy | 3 | -8,0 | anchor jitter on the flipped axis (source separation <= 3 tiles; centroid-of-different-shapes noise) |
 | vscht ↔ sinkuleho_kolej | noise | dx,dy | 2 | 1,-8 | anchor jitter on the flipped axis (source separation <= 3 tiles; centroid-of-different-shapes noise) |
 | vscht ↔ menza_studentsky_dum | noise | dx | 2 | -6,20 | anchor jitter on the flipped axis (source separation <= 3 tiles; centroid-of-different-shapes noise) |
 | rektorat ↔ ciirc | noise | dx | 1 | -5,7 | anchor jitter on the flipped axis (source separation <= 3 tiles; centroid-of-different-shapes noise) |
-| ciirc ↔ bubeneska_kolej | material | dx | 9 | 2,10 | placement retained the lowest-conflict candidate; final-assignment diagnosis: 136 of 211 gap-clean candidates preserve the source direction for ciirc, 78 of 192 for bubeneska_kolej |
+| ciirc ↔ bubeneska_kolej | material | dx | 9 | 2,10 | placement pinned (N5.2 — v1 frozen set; pool collapsed to the frozen candidate, so source-direction preservation cannot be re-chosen); source and outcome deltas are recorded on the pair |
 | ciirc ↔ cafe_prostoru | noise | dy | 1 | 24,-5 | anchor jitter on the flipped axis (source separation <= 3 tiles; centroid-of-different-shapes noise) |
-| dejvicka_kolej ↔ bistro_muvs | material | dx | 6 | -1,-13 | placement retained the lowest-conflict candidate; final-assignment diagnosis: 212 of 340 gap-clean candidates preserve the source direction for dejvicka_kolej, 65 of 263 for bistro_muvs |
+| dejvicka_kolej ↔ bistro_muvs | material | dx | 6 | -1,-13 | placement pinned (N5.2 — v1 frozen set; pool collapsed to the frozen candidate, so source-direction preservation cannot be re-chosen); source and outcome deltas are recorded on the pair |
 | sinkuleho_kolej ↔ masarykova_kolej | noise | dy | 2 | 12,4 | anchor jitter on the flipped axis (source separation <= 3 tiles; centroid-of-different-shapes noise) |
-| sinkuleho_kolej ↔ metro_dejvicka | material | dy | 5 | -13,2 | placement retained the lowest-conflict candidate; final-assignment diagnosis: 188 of 284 gap-clean candidates preserve the source direction for sinkuleho_kolej, 133 of 195 for metro_dejvicka |
-| sinkuleho_kolej ↔ menza_studentsky_dum | material | dx | 4 | -7,28 | no gap-clean topology-preserving candidate for sinkuleho_kolej survives zone containment ('thakurova' x40..58, y48..84) + 1-tile gap (invariant-2) + displacement cap <= 14; no gap-clean topology-preserving candidate for menza_studentsky_dum survives zone containment ('technicka' x56..80, y48..76) + 1-tile gap (invariant-2) + displacement cap <= 14; placement retained the lowest-conflict gap-clean candidate |
+| sinkuleho_kolej ↔ metro_dejvicka | material | dy | 5 | -13,2 | placement pinned (N5.2 — v1 frozen set; pool collapsed to the frozen candidate, so source-direction preservation cannot be re-chosen); source and outcome deltas are recorded on the pair |
+| sinkuleho_kolej ↔ menza_studentsky_dum | material | dx | 4 | -7,28 | placement pinned (N5.2 — v1 frozen set; pool collapsed to the frozen candidate, so source-direction preservation cannot be re-chosen); source and outcome deltas are recorded on the pair |
 | masarykova_kolej ↔ bistro_muvs | noise | dx | 2 | -2,-6 | anchor jitter on the flipped axis (source separation <= 3 tiles; centroid-of-different-shapes noise) |
 | bubeneska_kolej ↔ menza_studentsky_dum | noise | dy | 1 | 18,-1 | anchor jitter on the flipped axis (source separation <= 3 tiles; centroid-of-different-shapes noise) |
 | metro_dejvicka ↔ hotel_international | noise | dx | 2 | 3,38 | anchor jitter on the flipped axis (source separation <= 3 tiles; centroid-of-different-shapes noise) |
 | metro_dejvicka ↔ bistro_muvs | noise | dy | 3 | 23,-4 | anchor jitter on the flipped axis (source separation <= 3 tiles; centroid-of-different-shapes noise) |
-| menza_studentsky_dum ↔ cafe_prostoru | material | dx | 6 | 4,-14 | placement retained the lowest-conflict candidate; final-assignment diagnosis: 36 of 191 gap-clean candidates preserve the source direction for menza_studentsky_dum, 131 of 320 for cafe_prostoru |
-| menza_studentsky_dum ↔ utvs_pod_juliskou | material | dx | 7 | 0,21 | placement retained the lowest-conflict candidate; final-assignment diagnosis: 144 of 263 gap-clean candidates preserve the source direction for menza_studentsky_dum, 240 of 255 for utvs_pod_juliskou |
+| menza_studentsky_dum ↔ cafe_prostoru | material | dx | 6 | 4,-14 | placement pinned (N5.2 — v1 frozen set; pool collapsed to the frozen candidate, so source-direction preservation cannot be re-chosen); source and outcome deltas are recorded on the pair |
+| menza_studentsky_dum ↔ utvs_pod_juliskou | material | dx | 7 | 0,21 | placement pinned (N5.2 — v1 frozen set; pool collapsed to the frozen candidate, so source-direction preservation cannot be re-chosen); source and outcome deltas are recorded on the pair |
 
 **Summary (B6).** 29 exception(s): 18 `noise` (source separation ≤ 3 tiles on the flipped axis; anchor jitter / centroid-of-different-shapes noise — no named binding constraint) and 11 `material` (source separation > 3 tiles on the flipped axis — the documented zone-containment + 1-tile-gap + displacement-cap constraint is the binding one).
 

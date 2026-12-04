@@ -4,13 +4,15 @@
  *
  * Loads docs/contract/world-contract.json (default) and re-derives every
  * invariant from it (no re-placement, no re-derivation of placements — the
- * contract is treated as data). Prints a table of the 15 invariants and
+ * contract is treated as data). Prints a table of the 16 invariants and
  * exits 1 with a violation list if any fail.
  *
  * Invariant 9 (determinism) is checked separately: this script shells out to
  * the generator and requires a byte-identical file for a fixed input.
  *
  * Usage: node scripts/check-world-contract.mjs [--in <path>]
+ * (invariant 16 is checked via runCheck on the loaded contract; the generator
+ * emits the `v1_pins` record and re-verifies against it at generation time)
  */
 import { readFileSync, mkdtempSync, cpSync, rmSync } from 'node:fs';
 import { createHash } from 'node:crypto';
@@ -70,6 +72,7 @@ const names = [
   'integer + axis-aligned corridors', 'BFS spawn→every door/booth doorTile',
   'topology order', 'landmarks + NPC slots (doorTiles, footprints, BFS)',
   'no solid cell in walkable set',
+  'v1 pins byte-identical (N5.2)',
 ];
 
 console.log(`=== CHECK (${names.length} invariants) — ${path.relative(ROOT, inArg)} ===`);

@@ -227,7 +227,7 @@ export function createNpcSystem(worldMap, gameState) {
 
   const initialHour = gameState ? getTimeOfDayInfo(gameState).hour24 : 9;
 
-  // Build live runtime instances for all 10 slice NPCs.
+  // Build live runtime instances for all 20 slice NPCs.
   const npcs = DEJVICE_ROSTER.map((def, idx) => {
     const safeHome = resolveTile(def.homeTile.x, def.homeTile.y);
     const homeX = (safeHome.x + 0.5) * tileSize;

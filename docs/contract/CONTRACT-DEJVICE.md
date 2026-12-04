@@ -161,7 +161,7 @@ Tram stops are generator-synthesized (the T1 extract records the 10 tram line re
 
 ### 4.2 NPC slice-1..N homeTile slots (B3)
 
-10 slots (2 per slice anchor), pairwise distinct, BFS-reachable from spawn, clear of building footprints/doorTiles, landmark footprints/doorTiles, the booth, the rival tile, and each other — see `npc_slice` in the JSON. Slice NPCs (the 10 slots) get names + dialogue in T3 (T3.5); the roster expansion toward ~20 gets names in T4. Ids here are placeholder-only.
+20 slots (2 per slice anchor), pairwise distinct, BFS-reachable from spawn, clear of building footprints/doorTiles, landmark footprints/doorTiles, the booth, the rival tile, and each other — see `npc_slice` in the JSON. Slice NPCs get names + dialogue in T3 (T3.5) for the first 10 slots; the roster expansion toward 20 gets names + dialogue in T4. Ids here are placeholder-only.
 
 | id | anchor | tile | zone | distance |
 |----|--------|------|------|----------|
@@ -175,6 +175,16 @@ Tram stops are generator-synthesized (the T1 extract records the 10 tram line re
 | npc_slice_8 | fel | [65,69] | technicka | 1 |
 | npc_slice_9 | dejvicka_kolej | [55,70] | thakurova | 3 |
 | npc_slice_10 | dejvicka_kolej | [52,73] | thakurova | 3 |
+| npc_slice_11 | ustav_organicke_chemie_a_biochemie_av_cr | [73,54] | technicka | 1 |
+| npc_slice_12 | ustav_organicke_chemie_a_biochemie_av_cr | [74,54] | technicka | 2 |
+| npc_slice_13 | menza_studentsky_dum | [66,57] | technicka | 1 |
+| npc_slice_14 | menza_studentsky_dum | [66,58] | technicka | 2 |
+| npc_slice_15 | vscht | [57,69] | technicka | 1 |
+| npc_slice_16 | vscht | [59,69] | technicka | 1 |
+| npc_slice_17 | hotel_international | [70,45] | podbaba | 1 |
+| npc_slice_18 | hotel_international | [71,45] | podbaba | 2 |
+| npc_slice_19 | rektorat | [76,69] | rektorat | 1 |
+| npc_slice_20 | rektorat | [75,70] | rektorat | 1 |
 
 ---
 

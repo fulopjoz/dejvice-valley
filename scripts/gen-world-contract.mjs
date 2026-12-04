@@ -969,8 +969,8 @@ function buildTransitDestinations(contract) {
   ];
 }
 
-// ---- B3: npc_slice homeTile slots (8–10) ----
-const SLICE_NPC_ANCHOR_IDS = ['metro_dejvicka', 'kulatak_plaza', 'ntk', 'fel', 'dejvicka_kolej'];
+// ---- B3: npc_slice homeTile slots (10 anchors × 2 = 20) ----
+const SLICE_NPC_ANCHOR_IDS = ['metro_dejvicka', 'kulatak_plaza', 'ntk', 'fel', 'dejvicka_kolej', 'ustav_organicke_chemie_a_biochemie_av_cr', 'menza_studentsky_dum', 'vscht', 'hotel_international', 'rektorat'];
 function buildNpcSlice(contract, seen) {
   const bKeys = new Set();
   for (const b of contract.buildings) for (let y = b.tile[1]; y <= b.tile[1] + b.h - 1; y++) for (let x = b.tile[0]; x <= b.tile[0] + b.w - 1; x++) bKeys.add(x + ',' + y);
@@ -1017,7 +1017,7 @@ function buildNpcSlice(contract, seen) {
   }
   return {
     count: slots.length,
-    semantics: '2 nearest free BFS-reachable tiles per slice anchor (8–10 slots); homeTile anchors: metro_dejvicka / kulatak_plaza / ntk / fel / dejvicka_kolej. Slots are pairwise distinct and do NOT overlap building footprints, building doorTiles, landmark footprints, landmark doorTiles, the booth, the rival slot, or each other.',
+    semantics: '2 nearest free BFS-reachable tiles per slice anchor (20 slots); homeTile anchors: metro_dejvicka / kulatak_plaza / ntk / fel / dejvicka_kolej / ustav_organicke_chemie_a_biochemie_av_cr / menza_studentsky_dum / vscht / hotel_international / rektorat. Slots are pairwise distinct and do NOT overlap building footprints, building doorTiles, landmark footprints, landmark doorTiles, the booth, the rival slot, or each other.',
     anchors: SLICE_NPC_ANCHOR_IDS,
     slots,
   };
@@ -1965,7 +1965,7 @@ function renderMarkdown(contract) {
   if (contract.npc_slice && contract.npc_slice.slots && contract.npc_slice.slots.length) {
     lines.push('### 4.2 NPC slice-1..N homeTile slots (B3)');
     lines.push('');
-    lines.push(`${contract.npc_slice.count} slots (2 per slice anchor), pairwise distinct, BFS-reachable from spawn, clear of building footprints/doorTiles, landmark footprints/doorTiles, the booth, the rival tile, and each other — see \`npc_slice\` in the JSON. Slice NPCs (the 10 slots) get names + dialogue in T3 (T3.5); the roster expansion toward ~20 gets names in T4. Ids here are placeholder-only.`);
+    lines.push(`${contract.npc_slice.count} slots (2 per slice anchor), pairwise distinct, BFS-reachable from spawn, clear of building footprints/doorTiles, landmark footprints/doorTiles, the booth, the rival tile, and each other — see \`npc_slice\` in the JSON. Slice NPCs get names + dialogue in T3 (T3.5) for the first 10 slots; the roster expansion toward 20 gets names + dialogue in T4. Ids here are placeholder-only.`);
     lines.push('');
     lines.push('| id | anchor | tile | zone | distance |');
     lines.push('|----|--------|------|------|----------|');

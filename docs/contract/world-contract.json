@@ -4791,14 +4791,19 @@
     }
   ],
   "npc_slice": {
-    "count": 10,
-    "semantics": "2 nearest free BFS-reachable tiles per slice anchor (8–10 slots); homeTile anchors: metro_dejvicka / kulatak_plaza / ntk / fel / dejvicka_kolej. Slots are pairwise distinct and do NOT overlap building footprints, building doorTiles, landmark footprints, landmark doorTiles, the booth, the rival slot, or each other.",
+    "count": 20,
+    "semantics": "2 nearest free BFS-reachable tiles per slice anchor (20 slots); homeTile anchors: metro_dejvicka / kulatak_plaza / ntk / fel / dejvicka_kolej / ustav_organicke_chemie_a_biochemie_av_cr / menza_studentsky_dum / vscht / hotel_international / rektorat. Slots are pairwise distinct and do NOT overlap building footprints, building doorTiles, landmark footprints, landmark doorTiles, the booth, the rival slot, or each other.",
     "anchors": [
       "metro_dejvicka",
       "kulatak_plaza",
       "ntk",
       "fel",
-      "dejvicka_kolej"
+      "dejvicka_kolej",
+      "ustav_organicke_chemie_a_biochemie_av_cr",
+      "menza_studentsky_dum",
+      "vscht",
+      "hotel_international",
+      "rektorat"
     ],
     "slots": [
       {
@@ -4900,6 +4905,106 @@
         ],
         "zone": "thakurova",
         "distance": 3
+      },
+      {
+        "id": "npc_slice_11",
+        "anchor": "ustav_organicke_chemie_a_biochemie_av_cr",
+        "tile": [
+          73,
+          54
+        ],
+        "zone": "technicka",
+        "distance": 1
+      },
+      {
+        "id": "npc_slice_12",
+        "anchor": "ustav_organicke_chemie_a_biochemie_av_cr",
+        "tile": [
+          74,
+          54
+        ],
+        "zone": "technicka",
+        "distance": 2
+      },
+      {
+        "id": "npc_slice_13",
+        "anchor": "menza_studentsky_dum",
+        "tile": [
+          66,
+          57
+        ],
+        "zone": "technicka",
+        "distance": 1
+      },
+      {
+        "id": "npc_slice_14",
+        "anchor": "menza_studentsky_dum",
+        "tile": [
+          66,
+          58
+        ],
+        "zone": "technicka",
+        "distance": 2
+      },
+      {
+        "id": "npc_slice_15",
+        "anchor": "vscht",
+        "tile": [
+          57,
+          69
+        ],
+        "zone": "technicka",
+        "distance": 1
+      },
+      {
+        "id": "npc_slice_16",
+        "anchor": "vscht",
+        "tile": [
+          59,
+          69
+        ],
+        "zone": "technicka",
+        "distance": 1
+      },
+      {
+        "id": "npc_slice_17",
+        "anchor": "hotel_international",
+        "tile": [
+          70,
+          45
+        ],
+        "zone": "podbaba",
+        "distance": 1
+      },
+      {
+        "id": "npc_slice_18",
+        "anchor": "hotel_international",
+        "tile": [
+          71,
+          45
+        ],
+        "zone": "podbaba",
+        "distance": 2
+      },
+      {
+        "id": "npc_slice_19",
+        "anchor": "rektorat",
+        "tile": [
+          76,
+          69
+        ],
+        "zone": "rektorat",
+        "distance": 1
+      },
+      {
+        "id": "npc_slice_20",
+        "anchor": "rektorat",
+        "tile": [
+          75,
+          70
+        ],
+        "zone": "rektorat",
+        "distance": 1
       }
     ]
   },

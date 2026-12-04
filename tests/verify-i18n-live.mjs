@@ -1,0 +1,313 @@
+#!/usr/bin/env node
+// verify-i18n-live — durable browser falsification for the Dejvice slice.
+//
+// Boots the BUILT dist (vite preview, port 4173) in headless Chromium and runs:
+//   Pass A (EN preset):   story boot → intro CTA → studio; HUD/banner language;
+//                         dorm-door re-entry via the real E path; booth E → sales.
+//   Pass B (CS preset):   same HUD/banner surfaces in Czech (free boot, no intro).
+//   Pass C (LIVE toggle): CS boot → title-screen EN toggle → HUD/banner rebind
+//                         mid-session via setLang — banner created before the
+//                         toggle must refresh (zone-banner live rebind).
+//
+// Every pass asserts zero console/page errors. Exit 0 only if all checks pass.
+//
+// Usage: node tests/verify-i18n-live.mjs [--skip-build]
+// Chromium discovery: env DV_CHROMIUM, then ~/.cache/ms-playwright
+// chromium_headless_shell-*, then /usr/bin/google-chrome.
+
+import { spawn, spawnSync } from 'node:child_process';
+import { existsSync, readdirSync } from 'node:fs';
+import { homedir } from 'node:os';
+import { dirname, join, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { chromium } from 'playwright-core';
+
+const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
+const PORT = 4173;
+const URL = `http://127.0.0.1:${PORT}/`;
+const SKIP_BUILD = process.argv.includes('--skip-build');
+
+// ---- Expected strings (from locales/*.js + docs/contract/world-contract.json) ----
+const EXPECT = {
+  questTitle: { en: 'First Day in Dejvice', cs: 'První den v Dejvicích' },
+  questStep: { en: 'Exit the dorm', cs: 'Vyjdi z koleje' },
+  bucks: { en: 'CREDITS', cs: 'KREDITY' },
+  phase: { en: 'Morning', cs: 'Ráno' },
+  mobility: { en: 'Walk', cs: 'Chůze' },
+  bannerPlaza: { en: 'Victory Square plaza (Kulaťák)', cs: 'Kulaťák náměstí' },
+  bannerDorm: { en: 'Dejvice Dormitory', cs: 'Dejvická kolej' },
+  bannerBooth: { en: 'Kulaťák Launch Booth', cs: 'Kulaťák Launch Booth' },
+  tier1: { en: 'Cozy Dorm Desk', cs: 'Studentský pokoj' },
+  storyChapter: { en: 'Chapter 1 · Morning in the dorm', cs: 'Kapitola 1 · Ráno v koleji' },
+};
+
+const failures = [];
+function check(name, ok, detail = '') {
+  const line = `${ok ? 'PASS' : 'FAIL'}: ${name}${detail ? ` — ${detail}` : ''}`;
+  console.log(line);
+  if (!ok) failures.push(name);
+}
+
+function findChromium() {
+  if (process.env.DV_CHROMIUM) return process.env.DV_CHROMIUM;
+  const cacheDir = join(homedir(), '.cache', 'ms-playwright');
+  try {
+    const shells = readdirSync(cacheDir)
+      .filter((d) => d.startsWith('chromium_headless_shell-'))
+      .sort()
+      .reverse();
+    for (const d of shells) {
+      const p = join(cacheDir, d, 'chrome-headless-shell-linux64', 'chrome-headless-shell');
+      if (existsSync(p)) return p;
+    }
+  } catch { /* no cache dir */ }
+  return '/usr/bin/google-chrome';
+}
+
+async function waitForHttp(url, ms) {
+  const deadline = Date.now() + ms;
+  while (Date.now() < deadline) {
+    try {
+      const res = await fetch(url);
+      if (res.ok) return;
+    } catch { /* not up yet */ }
+    await new Promise((r) => setTimeout(r, 300));
+  }
+  throw new Error(`preview server did not come up at ${url}`);
+}
+
+const readText = (sel) =>
+  `(() => { const el = document.querySelector(${JSON.stringify(sel)}); return el ? el.textContent.trim() : null; })()`;
+const state = `(window.__DEJVICE_VALLEY__ && __DEJVICE_VALLEY__.getState()) || null`;
+
+async function waitActiveScene(page, scene, ms = 15000) {
+  await page.waitForFunction(
+    (s) => {
+      const st = (window.__DEJVICE_VALLEY__ && __DEJVICE_VALLEY__.getState()) || null;
+      return st && st.activeScene === s;
+    },
+    scene,
+    { timeout: ms },
+  );
+}
+
+async function bootStory(page) {
+  await page.evaluate(() => __DEJVICE_VALLEY__.startGame('story', 'Student', 'hybrid', 'Dejvice Labs', { showIntro: true }));
+  await page.waitForSelector('.sv-story-modal', { timeout: 15000 });
+  const chapter = await page.evaluate(readText('.sv-story-chapter'));
+  await page.click('.sv-story-modal .sv-btn-gold');
+  await waitActiveScene(page, 'studio');
+  return chapter;
+}
+
+async function hudLanguageChecks(page, lang, prefix) {
+  const questTitle = await page.evaluate(readText('.sv-quest-title'));
+  check(`${prefix} quest title`, questTitle === EXPECT.questTitle[lang], questTitle);
+  const questStep = await page.evaluate(readText('.sv-quest-desc'));
+  check(`${prefix} quest step`, questStep === EXPECT.questStep[lang], questStep);
+  const bucks = await page.evaluate(readText('.sv-bucks-label'));
+  check(`${prefix} currency label`, bucks === EXPECT.bucks[lang], bucks);
+  const phase = await page.evaluate(readText('.sv-phase-tag'));
+  check(`${prefix} time-of-day`, phase === EXPECT.phase[lang], phase);
+  const mob = await page.evaluate(readText('.sv-mob-label'));
+  check(`${prefix} mobility label`, mob === EXPECT.mobility[lang], mob);
+}
+
+async function bannerName(page) {
+  return page.evaluate(readText('.sv-zone-name'));
+}
+
+async function collectErrors(page, bucket) {
+  page.on('pageerror', (err) => bucket.push(`pageerror: ${err.message}`));
+  page.on('console', (msg) => {
+    if (msg.type() === 'error') bucket.push(`console.error: ${msg.text()}`);
+  });
+}
+
+// ---------------------------------------------------------------------------
+async function main() {
+  const exe = findChromium();
+  console.log(`verify-i18n-live: chromium = ${exe}`);
+
+  if (!SKIP_BUILD && !existsSync(join(ROOT, 'dist', 'index.html'))) {
+    console.log('verify-i18n-live: dist missing — building first…');
+    const build = spawnSync(process.execPath, [join(ROOT, 'node_modules', 'vite', 'bin', 'vite.js'), 'build'], {
+      cwd: ROOT,
+      stdio: 'inherit',
+    });
+    if (build.status !== 0) throw new Error('vite build failed');
+  }
+
+  const preview = spawn(
+    process.execPath,
+    [join(ROOT, 'node_modules', 'vite', 'bin', 'vite.js'), 'preview', '--port', String(PORT), '--strictPort'],
+    { cwd: ROOT, stdio: 'ignore' },
+  );
+  let browser;
+  try {
+    await waitForHttp(URL, 30000);
+    browser = await chromium.launch({
+      executablePath: exe,
+      headless: true,
+      args: ['--no-sandbox', '--disable-dev-shm-usage'],
+    });
+
+    // ---- Pass A: EN preset — story boot, CTA, E-path falsification ----
+    {
+      const ctx = await browser.newContext();
+      await ctx.addInitScript(() => {
+        window.localStorage.setItem('dejvice_valley_lang_v1', 'en');
+      });
+      const page = await ctx.newPage();
+      page.setDefaultTimeout(20000);
+      const errors = [];
+      collectErrors(page, errors);
+      await page.goto(URL, { waitUntil: 'load' });
+      await page.waitForFunction(`Boolean(window.__DEJVICE_VALLEY__)`);
+
+      const chapter = await bootStory(page);
+      check('A story chapter EN', chapter === EXPECT.storyChapter.en, chapter);
+
+      const studioBanner = await bannerName(page);
+      check('A studio tier banner EN', studioBanner === EXPECT.tier1.en, studioBanner);
+
+      // HUD language assertions while still in the studio
+      await hudLanguageChecks(page, 'en', 'A(boot)');
+
+      // Exit the dorm → back to the spawn door (overworld)
+      await page.evaluate(() => __DEJVICE_VALLEY__.exitStudio(true));
+      await waitActiveScene(page, 'overworld');
+
+      // E at the dorm door re-enters the studio (real interact path)
+      await page.evaluate(() => {
+        __DEJVICE_VALLEY__.closeModals();
+        __DEJVICE_VALLEY__.teleport('dejvicka_kolej');
+      });
+      await page.waitForTimeout(300);
+      await page.evaluate(() => __DEJVICE_VALLEY__.interact());
+      await waitActiveScene(page, 'studio');
+      check('A dorm-door E re-enters studio', true);
+
+      // E at the booth opens the sales modal (real interact path)
+      await page.evaluate(() => {
+        __DEJVICE_VALLEY__.exitStudio(true);
+        __DEJVICE_VALLEY__.teleport('kulatak_booth');
+      });
+      await waitActiveScene(page, 'overworld');
+      await page.waitForTimeout(300);
+      const boothBanner = await bannerName(page);
+      check('A booth banner', boothBanner === EXPECT.bannerBooth.en, boothBanner);
+      await page.evaluate(() => __DEJVICE_VALLEY__.interact());
+      await page.waitForSelector('.sv-modal-backdrop', { timeout: 10000 });
+      const boothTitle = await page.evaluate(readText('.sv-modal-title'));
+      check('A booth E opens sales', /booth/i.test(boothTitle || ''), boothTitle);
+
+      // Plaza banner in EN (contract name_en verbatim)
+      await page.evaluate(() => {
+        __DEJVICE_VALLEY__.closeModals();
+        __DEJVICE_VALLEY__.teleport('kulatak_plaza');
+      });
+      await page.waitForTimeout(200);
+      const plaza = await bannerName(page);
+      check('A plaza banner EN', plaza === EXPECT.bannerPlaza.en, plaza);
+
+      check('A zero console errors', errors.length === 0, errors.slice(0, 3).join(' | '));
+      await ctx.close();
+    }
+
+    // ---- Pass B: CS preset — same surfaces in Czech ----
+    {
+      const ctx = await browser.newContext();
+      await ctx.addInitScript(() => {
+        window.localStorage.setItem('dejvice_valley_lang_v1', 'cs');
+      });
+      const page = await ctx.newPage();
+      page.setDefaultTimeout(20000);
+      const errors = [];
+      collectErrors(page, errors);
+      await page.goto(URL, { waitUntil: 'load' });
+      await page.waitForFunction(`Boolean(window.__DEJVICE_VALLEY__)`);
+
+      await page.evaluate(() => __DEJVICE_VALLEY__.startGame('story'));
+      await waitActiveScene(page, 'overworld');
+      await hudLanguageChecks(page, 'cs', 'B');
+
+      await page.evaluate(() => __DEJVICE_VALLEY__.teleport('dejvicka_kolej'));
+      await page.waitForTimeout(200);
+      check('B dorm banner CS', (await bannerName(page)) === EXPECT.bannerDorm.cs, await bannerName(page));
+
+      await page.evaluate(() => __DEJVICE_VALLEY__.teleport('kulatak_plaza'));
+      await page.waitForTimeout(200);
+      check('B plaza banner CS', (await bannerName(page)) === EXPECT.bannerPlaza.cs, await bannerName(page));
+
+      // E at the booth opens sales in CS too (mechanism is language-agnostic)
+      await page.evaluate(() => __DEJVICE_VALLEY__.teleport('kulatak_booth'));
+      await page.waitForTimeout(300);
+      await page.evaluate(() => __DEJVICE_VALLEY__.interact());
+      await page.waitForSelector('.sv-modal-backdrop', { timeout: 10000 });
+      const boothTitle = await page.evaluate(readText('.sv-modal-title'));
+      check('B booth E opens sales', /booth|kulaťák/i.test(boothTitle || ''), boothTitle);
+
+      check('B zero console errors', errors.length === 0, errors.slice(0, 3).join(' | '));
+      await ctx.close();
+    }
+
+    // ---- Pass C: LIVE toggle — banner/labels rebind mid-session ----
+    {
+      const ctx = await browser.newContext(); // default CS
+      const page = await ctx.newPage();
+      page.setDefaultTimeout(20000);
+      const errors = [];
+      collectErrors(page, errors);
+      await page.goto(URL, { waitUntil: 'load' });
+      await page.waitForFunction(`Boolean(window.__DEJVICE_VALLEY__)`);
+
+      // Real user path: title-screen CS/EN toggle (calls the app's own setLang)
+      await page.click('.sv-lang-btn[data-lang="en"]');
+      const pressed = await page.evaluate(
+        `document.querySelector('.sv-lang-btn[data-lang="en"]')?.getAttribute('aria-pressed')`,
+      );
+      check('C title toggle EN', pressed === 'true', `aria-pressed=${pressed}`);
+
+      await page.evaluate(() => __DEJVICE_VALLEY__.startGame('story'));
+      await waitActiveScene(page, 'overworld');
+      await hudLanguageChecks(page, 'en', 'C(toggle)');
+
+      await page.evaluate(() => __DEJVICE_VALLEY__.teleport('kulatak_plaza'));
+      await page.waitForTimeout(200);
+      check('C plaza banner EN', (await bannerName(page)) === EXPECT.bannerPlaza.en, await bannerName(page));
+
+      // Mid-session toggle back to CS: the banner created BEFORE the toggle must rebind
+      await page.evaluate(() => __DEJVICE_VALLEY__.setLang('cs'));
+      await page.waitForTimeout(250);
+      check(
+        'C banner live rebind CS',
+        (await bannerName(page)) === EXPECT.bannerPlaza.cs,
+        await bannerName(page),
+      );
+      check(
+        'C quest rebind CS',
+        (await page.evaluate(readText('.sv-quest-title'))) === EXPECT.questTitle.cs,
+        await page.evaluate(readText('.sv-quest-title')),
+      );
+
+      check('C zero console errors', errors.length === 0, errors.slice(0, 3).join(' | '));
+      await ctx.close();
+    }
+  } finally {
+    if (browser) await browser.close();
+    preview.kill('SIGTERM');
+  }
+
+  console.log(
+    failures.length
+      ? `verify-i18n-live: ${failures.length} check(s) FAILED`
+      : 'verify-i18n-live: all checks passed',
+  );
+  process.exit(failures.length ? 1 : 0);
+}
+
+main().catch((err) => {
+  console.error('verify-i18n-live: FATAL', err);
+  process.exit(1);
+});

@@ -38,7 +38,12 @@ const LM_BY_ID = Object.fromEntries(LM.map((e) => [e.id, e]));
 const MAP_W = 160, MAP_H = 112, TILE_SIZE = 16, DEFAULT_ZOOM = 3;
 const MARGIN = 2;          // min free tiles around any footprint (invariant 1)
 const GAP = 1;             // min free tiles between footprints (invariant 2)
-const DISP_CAP = 6;        // max Manhattan displacement of footprint center from source_tile
+// Two-tier displacement caps (controller policy, fix round 1):
+//   campus zones (technicka, thakurova, rektorat, vitezne_namesti, podbaba): hard cap 14
+//   edge zones (evropska, letna_edge, sarka_edge): hard cap 6
+// Soft target 6 stays as a documented preference.
+const CAMPUS_ZONES = new Set(['technicka', 'thakurova', 'rektorat', 'vitezne_namesti', 'podbaba']);
+const capForZone = (zone) => (CAMPUS_ZONES.has(zone) ? 14 : 6);
 const ORIGIN = { lat: 50.118, lon: 14.368 };
 const TILE_DEG = { lat: 0.025 / 112, lon: 0.057 / 160 };
 
@@ -158,31 +163,42 @@ function clampToBounds(b) {
 }
 
 function displacement(b) {
-  const [cx, cy] = centerOf(b);
-  return manh(cx, cy, b.source_tile[0], b.source_tile[1]);
+  // Manhattan from source_tile to the nearest tile of the placed footprint
+  // (invariant-5 measurement; unambiguous regardless of anchor-vs-corner semantics).
+  const r = rectOf(b);
+  const [ax, ay] = b.source_tile;
+  const dx = ax < r.x0 ? r.x0 - ax : ax > r.x1 ? ax - r.x1 : 0;
+  const dy = ay < r.y0 ? r.y0 - ay : ay > r.y1 ? ay - r.y1 : 0;
+  return dx + dy;
+}
+
+function displacementClass(d) {
+  if (d <= 6) return 'tight';
+  if (d <= 14) return 'compressed';
+  return 'over-cap';
 }
 
 // ---- compression: deterministic greedy + worst-offender local search ----
-// Candidates: |Δcenter| <= DISP_CAP, margin, zone match, within bounds.
+// Candidates: displacement (nearest-tile Manhattan) <= capForZone(zone), margin, zone match, within bounds.
 // Greedy start (fewest-candidates-first order), then relocate the worst-offender;
-// track best-so-far; stop when no relocation strictly improves. Topology is preserved
-// by staying inside DISP_CAP. Gap-violations in the dense technicka/rektorat/thakurova
-// cluster are real and reported honestly by the validator (do NOT hide them by
-// enlarging displacement beyond the cap).
+// track best-so-far; stop when no relocation strictly improves. Topology is
+// preserved by staying inside the zone cap. Gap-violations in the dense
+// technicka/rektorat/thakurova cluster are real and reported honestly by the
+// validator (never silently hidden by enlarging displacement beyond the cap).
 function candidatesFor(b) {
+  const cap = capForZone(b.zone);
   const [ax, ay] = b.source_tile;
-  const half = [b.w >> 1, b.h >> 1];
+  // iterate the zone-bounded tile box directly (not an offset box) so that
+  // candidates whose nearest-tile displacement <= cap are not missed even when
+  // |dx|+|dy| (footprint-center offset) exceeds cap
   const out = [];
-  for (let dy = -DISP_CAP; dy <= DISP_CAP; dy++) {
-    for (let dx = -DISP_CAP; dx <= DISP_CAP; dx++) {
-      const d = Math.abs(dx) + Math.abs(dy);
-      if (d > DISP_CAP) continue;
-      const tx = ax + dx - half[0], ty = ay + dy - half[1];
-      if (tx < MARGIN || ty < MARGIN) continue;
-      if (tx + b.w > MAP_W - MARGIN) continue;
-      if (ty + b.h > MAP_H - MARGIN) continue;
+  for (let ty = MARGIN; ty <= MAP_H - MARGIN - b.h; ty++) {
+    for (let tx = MARGIN; tx <= MAP_W - MARGIN - b.w; tx++) {
       if (getZoneAt(tx, ty) !== b.zone) continue;
-      out.push({ tile: [tx, ty], d });
+      const disp = (ax < tx ? tx - ax : ax > tx + b.w - 1 ? ax - (tx + b.w - 1) : 0)
+                 + (ay < ty ? ty - ay : ay > ty + b.h - 1 ? ay - (ty + b.h - 1) : 0);
+      if (disp > cap) continue;
+      out.push({ tile: [tx, ty], d: disp });
     }
   }
   out.sort((p, q) => p.d - q.d || p.tile[1] - q.tile[1] || p.tile[0] - q.tile[0]);
@@ -191,92 +207,142 @@ function candidatesFor(b) {
 
 function placeBuildings(bs) {
   const cand = bs.map(candidatesFor);
-  const order = [...bs.keys()].sort((i, j) =>
+  // two deterministic starts: least-constrained-first (current default) and
+  // largest-footprint-first (denser packing near anchors). Keep the winner.
+  const orderA = [...bs.keys()].sort((i, j) =>
     (cand[i].length - cand[j].length) || (bs[i].id < bs[j].id ? -1 : bs[i].id > bs[j].id ? 1 : 0));
-  const assignment = new Array(bs.length).fill(null);
-  const rectAt = (bi, t) => ({
-    x0: t[0], y0: t[1], x1: t[0] + bs[bi].w - 1, y1: t[1] + bs[bi].h - 1,
-  });
-  const conflictsWith = (bi, t) => {
-    const ra = rectAt(bi, t);
-    let n = 0;
-    for (let j = 0; j < bs.length; j++) {
-      if (j === bi || assignment[j] === null) continue;
-      if (!gapOk(ra, rectAt(j, assignment[j]))) n += 1;
+  const orderB = [...bs.keys()].sort((i, j) =>
+    (bs[j].w * bs[j].h - bs[i].w * bs[i].h) || (bs[i].id < bs[j].id ? -1 : bs[i].id > bs[j].id ? 1 : 0));
+
+  const runGreedy = (order) => {
+    const assignment = new Array(bs.length).fill(null);
+    const rectAt = (bi, t) => ({
+      x0: t[0], y0: t[1], x1: t[0] + bs[bi].w - 1, y1: t[1] + bs[bi].h - 1,
+    });
+    const conflictsWith = (bi, t) => {
+      const ra = rectAt(bi, t);
+      let n = 0;
+      for (let j = 0; j < bs.length; j++) {
+        if (j === bi || assignment[j] === null) continue;
+        if (!gapOk(ra, rectAt(j, assignment[j]))) n += 1;
+      }
+      return n;
+    };
+    const totalConflicts = () => {
+      let n = 0;
+      for (let i = 0; i < bs.length; i++) n += conflictsWith(i, assignment[i]);
+      return n / 2;
+    };
+    for (const bi of order) {
+      let best = null, bestPen = Infinity;
+      for (const c of cand[bi]) {
+        const pen = conflictsWith(bi, c.tile);
+        if (pen < bestPen) { bestPen = pen; best = c.tile; }
+      }
+      assignment[bi] = best;
     }
-    return n;
+    let bestAssign = assignment.map((x) => x.slice());
+    let bestPen = totalConflicts();
+    for (let it = 0; it < 4000; it++) {
+      const cur = totalConflicts();
+      if (cur <= bestPen) { bestPen = cur; bestAssign = assignment.map((x) => x.slice()); }
+      let worst = -1, worstPen = 0;
+      for (let i = 0; i < bs.length; i++) {
+        const pen = conflictsWith(i, assignment[i]);
+        if (pen > worstPen) { worstPen = pen; worst = i; }
+      }
+      if (worstPen === 0) break;
+      const relocate = (bi, fromWorst) => {
+        let spot = null, spotPen = fromWorst;
+        for (const c of cand[bi]) {
+          if (c.tile[0] === assignment[bi][0] && c.tile[1] === assignment[bi][1]) continue;
+          const pen = conflictsWith(bi, c.tile);
+          if (pen < spotPen) { spotPen = pen; spot = c.tile; }
+        }
+        return spot;
+      };
+      let bestSpot = relocate(worst, worstPen);
+      let moved = -1;
+      if (bestSpot === null) {
+        // the worst building has no improving candidate: try the next-worst that does
+        for (let i = 0; i < bs.length; i++) {
+          if (i === worst || assignment[i] === null) continue;
+          const penI = conflictsWith(i, assignment[i]);
+          if (penI === 0) continue;
+          const spot = relocate(i, penI);
+          if (spot) { bestSpot = spot; moved = i; break; }
+        }
+      }
+      if (bestSpot === null) break;  // no improving move available anywhere: stop
+      assignment[moved === -1 ? worst : moved] = bestSpot;
+    }
+    return { assignment: bestAssign, bestPen };
   };
-  const totalConflicts = () => {
-    let n = 0;
-    for (let i = 0; i < bs.length; i++) n += conflictsWith(i, assignment[i]);
-    return n / 2;
-  };
-  for (const bi of order) {
-    let best = null, bestPen = Infinity;
-    for (const c of cand[bi]) {
-      const pen = conflictsWith(bi, c.tile);
-      if (pen < bestPen) { bestPen = pen; best = c.tile; }
-    }
-    assignment[bi] = best;
-  }
-  let bestAssign = assignment.map((x) => x.slice());
-  let bestPen = totalConflicts();
-  for (let it = 0; it < 4000; it++) {
-    const cur = totalConflicts();
-    if (cur <= bestPen) { bestPen = cur; bestAssign = assignment.map((x) => x.slice()); }
-    let worst = -1, worstPen = 0;
-    for (let i = 0; i < bs.length; i++) {
-      const pen = conflictsWith(i, assignment[i]);
-      if (pen > worstPen) { worstPen = pen; worst = i; }
-    }
-    if (worstPen === 0) break;
-    let bestSpot = null, bestSpotPen = worstPen;
-    for (const c of cand[worst]) {
-      if (c.tile[0] === assignment[worst][0] && c.tile[1] === assignment[worst][1]) continue;
-      const pen = conflictsWith(worst, c.tile);
-      if (pen < bestSpotPen) { bestSpotPen = pen; bestSpot = c.tile; }
-    }
-    if (bestSpot === null) break;
-    assignment[worst] = bestSpot;
-  }
-  for (let i = 0; i < bs.length; i++) bs[i].tile = bestAssign[i].slice();
+
+  const results = [orderA, orderB].map(runGreedy);
+  results.sort((a, b) => a.bestPen - b.bestPen);
+  const winner = results[0];  // stable sort: ties keep the least-constrained-first (orderA) winner
+  for (let i = 0; i < bs.length; i++) bs[i].tile = winner.assignment[i].slice();
   return bs;
 }
-
 // ---- doors ----
-function selectDoorTile(b, occupied, usedDoors = null) {
-  const [tx, ty] = b.tile, [ax, ay] = b.source_tile;
-  const spot = (doorSide) => {
-    // returns candidate tile positions (scan order) for doorSide, center-out
-    const pos = [];
-    if (doorSide === 'S' || doorSide === 'N') {
-      const y = doorSide === 'S' ? ty + b.h : ty - 1;
-      const xs = []; for (let x = 0; x < b.w; x++) xs.push(x);
-      xs.sort((p, q) => (Math.abs(p - (b.w >> 1)) - Math.abs(q - (b.w >> 1))));
-      for (const i of xs) pos.push([tx + i, y]);
-    } else {
-      const x = doorSide === 'E' ? tx + b.w : tx - 1;
-      const ys = []; for (let y = 0; y < b.h; y++) ys.push(y);
-      ys.sort((p, q) => (Math.abs(p - (b.h >> 1)) - Math.abs(q - (b.h >> 1))));
-      for (const i of ys) pos.push([x, ty + i]);
-    }
-    return pos;
-  };
-  for (const p of spot(b.doorSide)) {
-    if (p[0] < 0 || p[1] < 0 || p[0] >= MAP_W || p[1] >= MAP_H) continue;
-    if (occupied.has(p[0] + ',' + p[1])) continue;
-    if (usedDoors && usedDoors.has(p[0] + ',' + p[1])) continue;
-    return p;
+// BUILDING_SPEC doorSide is a PREFERENCE. The generator places the door on the
+// preferred side when a free tile exists; otherwise it rotates to a side adjacent
+// to a corridor/plaza (or any side with a free tile as final fallback) and records
+// the ACTUAL side in b.doorSide + b.doorSidePref (curated preference) — never a
+// mismatch-with-recorded-side.
+function sideMidpoint(b, side) {
+  const [tx, ty] = b.tile;
+  if (side === 'S') return [tx + (b.w >> 1), ty + b.h];
+  if (side === 'N') return [tx + (b.w >> 1), ty - 1];
+  if (side === 'E') return [tx + b.w, ty + (b.h >> 1)];
+  return [tx - 1, ty + (b.h >> 1)];
+}
+
+function distToRect(rect, x, y) {
+  if (!rect) return Infinity;
+  const dx = x < rect.x0 ? rect.x0 - x : x > rect.x1 ? x - rect.x1 : 0;
+  const dy = y < rect.y0 ? rect.y0 - y : y > rect.y1 ? y - rect.y1 : 0;
+  return dx + dy;
+}
+
+function spot(b, doorSide) {
+  // returns candidate tile positions (scan order) for doorSide, center-out
+  const [tx, ty] = b.tile;
+  const pos = [];
+  if (doorSide === 'S' || doorSide === 'N') {
+    const y = doorSide === 'S' ? ty + b.h : ty - 1;
+    const xs = []; for (let x = 0; x < b.w; x++) xs.push(x);
+    xs.sort((p, q) => (Math.abs(p - (b.w >> 1)) - Math.abs(q - (b.w >> 1))));
+    for (const i of xs) pos.push([tx + i, y]);
+  } else {
+    const x = doorSide === 'E' ? tx + b.w : tx - 1;
+    const ys = []; for (let y = 0; y < b.h; y++) ys.push(y);
+    ys.sort((p, q) => (Math.abs(p - (b.h >> 1)) - Math.abs(q - (b.h >> 1))));
+    for (const i of ys) pos.push([x, ty + i]);
   }
-  // fallback: nearest free tile adjacent to ANY side (doorSide first), center-out
-  const sides = [b.doorSide];
-  for (const s of ['N', 'E', 'S', 'W']) if (s !== b.doorSide) sides.push(s);
-  for (const side of sides) {
-    for (const p of spot(side)) {
-      if (p[0] < 0 || p[1] < 0 || p[0] >= MAP_W || p[1] >= MAP_H) continue;
-      if (occupied.has(p[0] + ',' + p[1])) continue;
-      if (usedDoors && usedDoors.has(p[0] + ',' + p[1])) continue;
-      return p;
+  return pos;
+}
+
+function selectDoorTile(b, occupied, usedDoors, corridorPts, plazaRect) {
+  const freeTile = (p) =>
+    p[0] >= 0 && p[1] >= 0 && p[0] < MAP_W && p[1] < MAP_H &&
+    !occupied.has(p[0] + ',' + p[1]) &&
+    !(usedDoors && usedDoors.has(p[0] + ',' + p[1]));
+  const preferred = b.doorSide;
+  const distToCorridor = (side) => {
+    const mid = sideMidpoint(b, side);
+    let best = distToRect(plazaRect, mid[0], mid[1]);
+    for (const p of corridorPts) best = Math.min(best, manh(mid[0], mid[1], p[0], p[1]));
+    return best;
+  };
+  const sides = ['N', 'E', 'S', 'W'].filter((s) => s !== preferred);
+  sides.sort((a, cc) => distToCorridor(a) - distToCorridor(cc) || (a < cc ? -1 : a > cc ? 1 : 0));
+  const ordered = [preferred, ...sides];
+  for (const side of ordered) {
+    for (const p of spot(b, side)) {
+      if (!freeTile(p)) continue;
+      return { tile: p, side };
     }
   }
   return null;
@@ -292,7 +358,142 @@ function occupiedSet(bs, exceptId = null) {
   return occ;
 }
 
-// ---- landmark geometry (derived; per brief §4 + spec §5.2) ----
+// ---- footpath stubs (controller policy fix round 1, item [2]) ----
+// A building whose doorTile is >3 tiles from any road/tram corridor or the plaza
+// gets an honest footpath: id `<building_id>_path`, kind 'path', a straight
+// axis-dominant segment (≤2 segments, L-route) from the doorTile to the nearest
+// corridor point reachable without crossing any footprint (else BFS routing around
+// footprints, ≤3 axis-dominant segments after collinear collapse). The validator
+// asserts footprint-non-crossing for every 'path' segment.
+function plazaRectOf(landmarks) {
+  const p = landmarks.find((l) => l.id === 'kulatak_plaza');
+  return p ? { x0: p.tile[0], y0: p.tile[1], x1: p.tile[0] + p.w - 1, y1: p.tile[1] + p.h - 1 } : null;
+}
+
+function plazaNearest(rect, x, y) {
+  if (!rect) return null;
+  const cx = Math.max(rect.x0, Math.min(rect.x1, x));
+  const cy = Math.max(rect.y0, Math.min(rect.y1, y));
+  return [cx, cy];
+}
+
+function lRoute(door, target, orient) {
+  const [dx, dy] = door, [tx, ty] = target;
+  const mid = orient === 'xy' ? [tx, dy] : [dx, ty];
+  const pts = [[dx, dy], mid, [tx, ty]].filter(
+    (p, i, arr) => i === 0 || (p[0] !== arr[i - 1][0] || p[1] !== arr[i - 1][1])
+  );
+  if (pts.length < 2) return null;
+  return pts;
+}
+
+function segmentClean(pts, occupied) {
+  for (let i = 0; i < pts.length - 1; i++) {
+    const [px, py] = pts[i], [qx, qy] = pts[i + 1];
+    const dxStep = Math.sign(qx - px), dyStep = Math.sign(qy - py);
+    const steps = Math.max(Math.abs(qx - px), Math.abs(qy - py));
+    let cx = px, cy = py;
+    for (let s = 0; s < steps; s++) {
+      cx += dxStep; cy += dyStep;
+      if (occupied.has(cx + ',' + cy)) return false;
+    }
+  }
+  return true;
+}
+
+function simplifyPath(pts) {
+  if (!pts || pts.length < 2) return null;
+  const out = [pts[0]];
+  for (let i = 1; i < pts.length - 1; i++) {
+    const [px, py] = out[out.length - 1], [bx, by] = pts[i], [nx, ny] = pts[i + 1];
+    if ((bx - px) * (ny - by) !== (by - py) * (nx - bx)) out.push([bx, by]);
+  }
+  out.push(pts[pts.length - 1]);
+  return out;
+}
+
+function bfsPath(door, target, occupied) {
+  const key = (x, y) => x + ',' + y;
+  const dq = [[door[0], door[1]]];
+  const seen = new Set([key(door[0], door[1])]);
+  const prev = new Map([[key(door[0], door[1]), null]]);
+  while (dq.length) {
+    const [x, y] = dq.shift();
+    if (x === target[0] && y === target[1]) {
+      const pts = [];
+      let cur = [x, y];
+      while (cur) { pts.push(cur); cur = prev.get(key(cur[0], cur[1])); }
+      pts.reverse();
+      return simplifyPath(pts);
+    }
+    for (const [nx, ny] of [[x + 1, y], [x - 1, y], [x, y + 1], [x, y - 1]]) {
+      if (nx < 0 || ny < 0 || nx >= MAP_W || ny >= MAP_H) continue;
+      if (occupied.has(key(nx, ny))) continue;
+      if (seen.has(key(nx, ny))) continue;
+      seen.add(key(nx, ny));
+      prev.set(key(nx, ny), [x, y]);
+      dq.push([nx, ny]);
+    }
+  }
+  return null;
+}
+
+function routeToCorridor(door, occupied, corridors, plazaRect) {
+  const targets = [];
+  for (let ci = 0; ci < corridors.length; ci++) {
+    const c = corridors[ci];
+    for (let pi = 0; pi < c.points.length; pi++) {
+      const p = c.points[pi];
+      if (p[0] < 0 || p[1] < 0 || p[0] >= MAP_W || p[1] >= MAP_H) continue;
+      targets.push({ p, d: manh(door[0], door[1], p[0], p[1]), src: 'c', ci, pi });
+    }
+  }
+  const plazaNear = plazaNearest(plazaRect, door[0], door[1]);
+  if (plazaNear) targets.push({ p: plazaNear, d: manh(door[0], door[1], plazaNear[0], plazaNear[1]), src: 'p', ci: -1, pi: -1 });
+  targets.sort((a, b2) => a.d - b2.d || a.src.localeCompare(b2.src) || a.ci - b2.ci || a.pi - b2.pi);
+  for (const t of targets) {
+    for (const orient of ['xy', 'yx']) {
+      const pts = lRoute(door, t.p, orient);
+      if (pts && segmentClean(pts, occupied)) return pts;
+    }
+  }
+  // honest fallback: BFS routing around footprints to the nearest corridor point
+  if (targets.length) {
+    const pts = bfsPath(door, targets[0].p, occupied);
+    if (pts) return pts;
+  }
+  return null;
+}
+
+function buildPathStubs(bs, corridors, plazaRect, doors) {
+  const stubs = [];
+  const occupied = new Set();
+  for (const b of bs) {
+    const r = rectOf(b);
+    for (let y = r.y0; y <= r.y1; y++) for (let x = r.x0; x <= r.x1; x++) occupied.add(x + ',' + y);
+  }
+  const base = corridors.filter((c) => c.kind !== 'path');
+  for (const b of bs) {
+    const d = doors[b.id];
+    if (!d) continue;
+    let best = Infinity;
+    for (const c of base) for (const p of c.points) best = Math.min(best, manh(d[0], d[1], p[0], p[1]));
+    const plazaNear = plazaNearest(plazaRect, d[0], d[1]);
+    if (plazaNear) best = Math.min(best, manh(d[0], d[1], plazaNear[0], plazaNear[1]));
+    if (best <= 3) continue; // already within reach (invariant-7 ok)
+    const pts = routeToCorridor(d, occupied, base, plazaRect);
+    if (!pts) throw new Error(`buildPathStubs: ${b.id} has no footpath route to any corridor/plaza (doorTile [${d[0]},${d[1]}])`);
+    stubs.push({
+      id: `${b.id}_path`, kind: 'path',
+      name_cs: `Ścieżka ${b.name_cs}`, name_en: `Walkway ${b.name_en}`,
+      points: pts.map((p) => [p[0], p[1]]),
+      from: `${b.id}`,
+    });
+  }
+  return stubs;
+}
+
+// ---- landmark geometry (derived; per brief §4 + spec §5.2) ----// ---- landmark geometry (derived; per brief §4 + spec §5.2) ----
 function buildingKeys(bs) {
   const occ = new Set();
   for (const b of bs) {
@@ -482,16 +683,24 @@ function buildContract(bs, landmarks, corridors, doors) {
       id, name_cs: cs, name_en: en, bounds: { x0, y0, x1, y1 },
       note: 'inclusive tile bounds; first-match order decides getZoneAt',
     })),
-    buildings: sortBuildings(bs).map((b) => ({
-      id: b.id, category: b.category, name_cs: b.name_cs, name_en: b.name_en,
-      zone: b.zone, tile: [...b.tile], w: b.w, h: b.h, doorSide: b.doorSide,
-      doorTile: doors[b.id].slice(),
-      source_tile: [b.source_tile[0], b.source_tile[1]],
-      displacement: displacement(b),
-      art_notes: b.art_notes, sources: b.sources,
-    })),
+    buildings: sortBuildings(bs).map((b) => {
+      const d = displacement(b);
+      return {
+        id: b.id, category: b.category, name_cs: b.name_cs, name_en: b.name_en,
+        zone: b.zone, tile: [...b.tile], w: b.w, h: b.h,
+        doorSide: b.doorSide, doorSidePref: b.doorSidePref || b.doorSide,
+        doorTile: doors[b.id].slice(),
+        source_tile: [b.source_tile[0], b.source_tile[1]],
+        displacement: d, displacement_class: displacementClass(d),
+        art_notes: b.art_notes, sources: b.sources,
+      };
+    }),
     landmarks: landmarks.map((l) => ({ id: l.id, kind: l.kind, name_cs: l.name_cs, name_en: l.name_en, zone: l.zone, tile: [...l.tile], w: l.w, h: l.h, notes: l.notes })),
-    corridors: corridors.map((c) => ({ id: c.id, kind: c.kind, name_cs: c.name_cs, name_en: c.name_en, points: c.points.map((p) => [p[0], p[1]]) })),
+    corridors: corridors.map((c) => {
+      const o = { id: c.id, kind: c.kind, name_cs: c.name_cs, name_en: c.name_en, points: c.points.map((p) => [p[0], p[1]]) };
+      if (c.from) o.from = c.from;
+      return o;
+    }),
     interiors,
     provenance: [
       { file: 'docs/research/osm/tile-coords.json', rows: TILES.landmarks.length + ' landmarks + ' + TILES.roads.length + ' roads + ' + TILES.buildings.length + ' buildings', sha256: sha256File(path.join(ROOT, 'docs/research/osm/tile-coords.json')) },
@@ -579,9 +788,12 @@ function runCheck(contract, report = true) {
     const srcs = b.sources || [];
     if (!srcs.some((s) => /^https?:\/\//.test(s))) violations.push(`invariant-4: ${b.id} has no http(s) source`);
   }
-  // 5) displacement <= 6
+  // 5) displacement <= zone cap (two-tier: campus <=14, edge <=6) + class consistency
   for (const b of contract.buildings) {
-    if (b.displacement > 6) violations.push(`invariant-5: ${b.id} displacement ${b.displacement} exceeds 6 (from ${b.source_tile})`);
+    const cap = capForZone(b.zone);
+    if (b.displacement > cap) violations.push(`invariant-5: ${b.id} displacement ${b.displacement} exceeds ${cap} (${CAMPUS_ZONES.has(b.zone) ? 'campus' : 'edge'} zone ${b.zone})`);
+    const cls = displacementClass(b.displacement);
+    if (b.displacement_class && b.displacement_class !== cls) violations.push(`invariant-5: ${b.id} displacement_class '${b.displacement_class}' mismatch (expected '${cls}')`);
   }
   // 6) zone (first-match)
   for (const b of contract.buildings) {
@@ -609,6 +821,28 @@ function runCheck(contract, report = true) {
     }
     if (best > 3) violations.push(`invariant-7: ${b.id} doorTile ${b.doorTile} is ${best} tiles from any corridor/plaza (> 3)`);
   }
+  // 7b) footpath stubs must never cross any footprint (every 'path' segment)
+  const occupiedTiles = new Set();
+  for (const b of contract.buildings) {
+    const x0 = b.tile[0], y0 = b.tile[1], x1 = x0 + b.w - 1, y1 = y0 + b.h - 1;
+    for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) occupiedTiles.add(x + ',' + y);
+  }
+  for (const c of contract.corridors) {
+    if (c.kind !== 'path') continue;
+    const pts = c.points;
+    let bad = null;
+    for (let i = 0; i < pts.length - 1 && !bad; i++) {
+      const [px, py] = pts[i], [qx, qy] = pts[i + 1];
+      const dxStep = Math.sign(qx - px), dyStep = Math.sign(qy - py);
+      const steps = Math.max(Math.abs(qx - px), Math.abs(qy - py));
+      let cx = px, cy = py;
+      for (let s = 0; s < steps; s++) {
+        cx += dxStep; cy += dyStep;
+        if (occupiedTiles.has(cx + ',' + cy)) { bad = `segment ${i} crosses a footprint at [${cx},${cy}]`; break; }
+      }
+    }
+    if (bad) violations.push(`invariant-7: ${c.id} ${bad}`);
+  }
   // 8) landmark names + buildings have both names
   for (const l of contract.landmarks) {
     if (!l.name_cs || !l.name_en) violations.push(`invariant-8: ${l.id} missing name_cs/name_en`);
@@ -619,7 +853,7 @@ function runCheck(contract, report = true) {
   const out = { violations, contract };
   if (report) {
     console.log('=== invariants (9 checks) ===');
-    const names9 = ['bounds+margin', 'gap>=1', 'doorTile', 'metadata', 'displacement<=6', 'zone first-match', 'corridor/plaza reach', 'names', 'determinism'];
+    const names9 = ['bounds+margin', 'gap>=1', 'doorTile', 'metadata', 'displacement<=zone cap', 'zone first-match', 'corridor/plaza reach', 'names', 'determinism'];
     for (let i = 1; i <= 8; i++) {
       const fails = violations.filter((v) => v.startsWith(`invariant-${i}:`));
       console.log(`  [${fails.length ? 'FAIL' : 'OK'}] invariant ${i} (${names9[i - 1]})${fails.length ? ' → ' + fails.length + ' violation(s)' : ''}`);
@@ -649,12 +883,12 @@ function printTable(contract) {
     console.log(`| ${b.id} | ${b.name_cs} | ${b.zone} | ${b.category} | ${b.w}x${b.h} tile [${b.tile[0]},${b.tile[1]}] | [${b.doorTile[0]},${b.doorTile[1]}] | ${b.displacement} | ${art} |`);
   }
   console.log('');
-  console.log('=== DISPLACEMENT TABLE (source -> placed) ===');
-  console.log('| id | source | placed center | displacement |');
-  console.log('|---|---|---|---|');
+  console.log('=== DISPLACEMENT TABLE (source -> placed, nearest-tile Manhattan) ===');
+  console.log('| id | source | placed center | displacement | class |');
+  console.log('|---|---|---|---|---|');
   for (const b of buildings) {
     const [cx, cy] = [b.tile[0] + Math.floor(b.w / 2), b.tile[1] + Math.floor(b.h / 2)];
-    console.log(`| ${b.id} | [${b.source_tile[0]},${b.source_tile[1]}] | [${cx},${cy}] | ${b.displacement} |`);
+    console.log(`| ${b.id} | [${b.source_tile[0]},${b.source_tile[1]}] | [${cx},${cy}] | ${b.displacement} | ${b.displacement_class} |`);
   }
   console.log('');
   console.log('=== CORRIDOR TABLE ===');
@@ -678,22 +912,30 @@ function main() {
   placeBuildings(bs);
   // determinism: stable order
   bs.sort((a, b) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0));
-  // doors (center-out, usedDoors avoids duplicate door tiles)
+  // base corridors (independent of buildings) + landmarks
+  const baseCorridors = buildCorridors();
+  const landmarks = buildLandmarks(bs, baseCorridors);
+  const plazaRect = plazaRectOf(landmarks);
+  const corridorPts = baseCorridors.flatMap((c) => c.points.map((p) => [p[0], p[1]]));
+  // doors: BUILDING_SPEC side is a PREFERENCE; record the ACTUAL recorded side
   const doors = {};
   const usedDoors = new Set();
   for (const b of bs) {
     const occupied = occupiedSet(bs, b.id);
-    const d = selectDoorTile(b, occupied, usedDoors);
-    if (!d) {
+    b.doorSidePref = b.doorSide;
+    const res = selectDoorTile(b, occupied, usedDoors, corridorPts, plazaRect);
+    if (!res) {
       const [tx, ty] = b.tile;
-      console.error(`ERROR: ${b.id} has no feasible door tile (footprint [${tx},${ty}] w${b.w}x${b.h} side=${b.doorSide})`);
+      console.error(`ERROR: ${b.id} has no feasible door tile (footprint [${tx},${ty}] w${b.w}x${b.h} preferred side=${b.doorSidePref})`);
       process.exit(1);
     }
-    doors[b.id] = d;
-    usedDoors.add(d[0] + ',' + d[1]);
+    b.doorSide = res.side;  // actual recorded side
+    doors[b.id] = res.tile;
+    usedDoors.add(res.tile[0] + ',' + res.tile[1]);
   }
-  const corridors = buildCorridors();
-  const landmarks = buildLandmarks(bs, corridors);
+  // emit honest footpath stubs for every door beyond reach of any corridor/plaza
+  const stubs = buildPathStubs(bs, baseCorridors, plazaRect, doors);
+  const corridors = [...baseCorridors, ...stubs];
   const contract = buildContract(bs, landmarks, corridors, doors);
   printTable(contract);
   const { violations } = runCheck(contract, false);
@@ -711,7 +953,7 @@ function main() {
   console.log('PASS: all invariants hold');
 }
 
-if (import.meta.url === pathToFileURL(process.argv[1]).href) main();
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) main();
 
-export { runCheck, ZONES, STATIONS, buildContract, buildInteriors, makeBuildings, placeBuildings, buildCorridors, buildLandmarks };
+export { runCheck, ZONES, STATIONS, buildContract, buildInteriors, makeBuildings, placeBuildings, buildCorridors, buildLandmarks, buildPathStubs, capForZone, displacementClass, displacement };
 

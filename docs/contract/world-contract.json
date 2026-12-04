@@ -146,21 +146,23 @@
       "name_en": "MÚVS Bistro",
       "zone": "thakurova",
       "tile": [
-        49,
-        80
+        47,
+        81
       ],
       "w": 5,
       "h": 4,
       "doorSide": "N",
+      "doorSidePref": "N",
       "doorTile": [
-        51,
-        79
+        49,
+        80
       ],
       "source_tile": [
         51,
         76
       ],
-      "displacement": 6,
+      "displacement": 5,
+      "displacement_class": "tight",
       "art_notes": "Small SUZ-run bistro at Kolejní 2637/2a in the Masarykův ústav / Masarykova kolej block (agata pin 50.10104N, 14.38601E). Modest campus eatery between the dorm cluster and Masarykova kolej.",
       "sources": [
         "https://agata.suz.cvut.cz/jidelnicky/kontakty.php?lang=cs"
@@ -179,6 +181,7 @@
       "w": 6,
       "h": 5,
       "doorSide": "W",
+      "doorSidePref": "W",
       "doorTile": [
         80,
         52
@@ -187,7 +190,8 @@
         83,
         56
       ],
-      "displacement": 5,
+      "displacement": 2,
+      "displacement_class": "tight",
       "art_notes": "Dormitory north-east of Vítězné náměstí (OSM way/27624095 at 50.10539N, 14.39771E), on the way from Kulaťák toward Podbaba. Existence confirmed by the SUZ dorm list ('Bubenečská'); the exact house number was not re-verified before the research cut-off - settle it via the SUZ dorm detail page.",
       "sources": [
         "https://suz.cvut.cz/cz/ubytovani-na-kolejich",
@@ -201,21 +205,23 @@
       "name_en": "Café prostoru_",
       "zone": "technicka",
       "tile": [
-        64,
-        57
+        60,
+        65
       ],
       "w": 5,
       "h": 4,
       "doorSide": "S",
+      "doorSidePref": "S",
       "doorTile": [
-        66,
-        61
+        62,
+        69
       ],
       "source_tile": [
         64,
         63
       ],
-      "displacement": 6,
+      "displacement": 2,
+      "displacement_class": "tight",
       "art_notes": "Café in the NTK ground-floor parter - the publicly accessible zone that is open before and after library hours; the café's upper floor has the entrance to the Akademická klubovna NTK. Use the NTK building footprint (way/28090508); the café sits inside the parter.",
       "sources": [
         "https://www.techlib.cz/cs/2801-budova-ntk",
@@ -230,20 +236,22 @@
       "zone": "rektorat",
       "tile": [
         72,
-        61
+        57
       ],
       "w": 8,
       "h": 6,
       "doorSide": "W",
+      "doorSidePref": "W",
       "doorTile": [
         71,
-        64
+        60
       ],
       "source_tile": [
         74,
         64
       ],
       "displacement": 2,
+      "displacement_class": "tight",
       "art_notes": "Two linked buildings (official GPS 50.1037711N, 14.3945119E): budova A is a ten-floor tower with three underground levels holding a 188-space parking stack (OSM way/405845545: 7 above-ground levels, blue glass facade), budova B is the rebuilt former Technická menza (seven floors of offices, labs, lecture and presentation spaces, computer rooms and a working menza). A ground-level walkway and a double-height bridge (floors 6/7 of B to 7/8 of A) connect them. Conference venues: the tiered Červená posluchárna (120), the Respirium (~100, stage and piano) and the 10th-floor Penthouse (60, terrace with Prague Castle view).",
       "sources": [
         "https://www.ciirc.cvut.cz/cs/about/ciirc-contact/",
@@ -258,21 +266,23 @@
       "name_en": "Dejvice Dormitory",
       "zone": "thakurova",
       "tile": [
-        54,
-        64
+        48,
+        67
       ],
       "w": 7,
       "h": 6,
       "doorSide": "E",
+      "doorSidePref": "E",
       "doorTile": [
-        61,
-        69
+        55,
+        70
       ],
       "source_tile": [
         57,
         72
       ],
-      "displacement": 5,
+      "displacement": 3,
+      "displacement_class": "tight",
       "art_notes": "Dormitory in the university campus proper at Zikova 538/19 (SUZ pin 50.1019166N, 14.3883286E; OSM way/26476987), next to Kolej V. Sinkuleho. Per SUZ: metro Dejvická is ~3 minutes away, meals in the Menza Studentský dům (plus the more distant Technická menza), a multi-purpose sports court sits behind Sinkuleho kolej, and the students' club Sincoolka is in the building. Recommended player-spawn substitute for the nonexistent 'Kolej Podbaba'.",
       "sources": [
         "https://suz.cvut.cz/cz/ubytovani-na-kolejich",
@@ -286,21 +296,23 @@
       "name_en": "Faculty of Electrical Engineering, CTU (FEL)",
       "zone": "technicka",
       "tile": [
-        66,
-        70
+        67,
+        64
       ],
       "w": 9,
       "h": 6,
       "doorSide": "W",
+      "doorSidePref": "W",
       "doorTile": [
-        65,
-        73
+        66,
+        67
       ],
       "source_tile": [
         70,
         69
       ],
-      "displacement": 4,
+      "displacement": 0,
+      "displacement_class": "tight",
       "art_notes": "Large nine-storey university block known as budova T2 (OSM way/12220199, building:levels=9), set along the diagonal Technická street; OSM POI node 308726262 carries the faculty name. Main FEL entrance from Technická 2; the registry (podatelna) sits in room A4:13. Immediately south-east of the FS block (Technická 4) and across Technická from the VŠCHT campus.",
       "sources": [
         "https://www.fel.cvut.cz/cs/fakulta/kontakty",
@@ -315,21 +327,23 @@
       "name_en": "Faculty of Information Technology, CTU (FIT)",
       "zone": "thakurova",
       "tile": [
-        55,
-        55
+        54,
+        50
       ],
       "w": 8,
       "h": 6,
       "doorSide": "E",
+      "doorSidePref": "E",
       "doorTile": [
-        63,
-        58
+        62,
+        53
       ],
       "source_tile": [
         61,
         58
       ],
-      "displacement": 2,
+      "displacement": 3,
+      "displacement_class": "tight",
       "art_notes": "Home is the Nová budova ČVUT (T9, completed 2011), a modern building shared half-and-half with Fakulta architektury ČVUT; FIT also occupies floors 9-14 of the TH:A tower at Thákurova 7 blok A. OSM way/100959765 is the T9 building (with ref:cvut=T9). Faculty page also lists nearby tram stops Dejvická, Lotyšská and Thákurova (tram lines 8 and 26).",
       "sources": [
         "https://www.fit.cvut.cz/cs/fakulta/kontakty",
@@ -344,21 +358,23 @@
       "name_en": "Faculty of Mechanical Engineering, CTU (FS)",
       "zone": "technicka",
       "tile": [
-        62,
-        63
+        66,
+        71
       ],
       "w": 8,
       "h": 6,
       "doorSide": "N",
+      "doorSidePref": "N",
       "doorTile": [
-        69,
-        62
+        70,
+        70
       ],
       "source_tile": [
         66,
         66
       ],
-      "displacement": 0,
+      "displacement": 5,
+      "displacement_class": "tight",
       "art_notes": "Faculty of Mechanical Engineering on Technická 4, entrance from Technická street (OSM POI node 308726263). The rear hall laboratories (halové laboratoře) house the ÚST welding workshop run jointly with NTK's Polytechnická dílna: entered through the main corridor, down the stairs and left along the courtyard. Adjacent to FEL's T2 block; shares the Technická diagonal with FEL and NTK.",
       "sources": [
         "https://www.fs.cvut.cz/fakulta/kontakt",
@@ -373,21 +389,23 @@
       "name_en": "Faculty of Civil Engineering, CTU (FSv)",
       "zone": "thakurova",
       "tile": [
-        55,
-        62
+        47,
+        57
       ],
       "w": 8,
       "h": 6,
       "doorSide": "E",
+      "doorSidePref": "E",
       "doorTile": [
-        59,
-        61
+        55,
+        60
       ],
       "source_tile": [
         59,
         60
       ],
       "displacement": 5,
+      "displacement_class": "tight",
       "art_notes": "Occupies a cluster of three linked buildings on Thákurova 7/2077: budova A (TH:A, a 15-storey tower whose floors 9-14 are shared with FIT), budova B (TH:B, 8 levels) and budova C (TH:C, 2 levels). The TH:A tower is the vertical dominant of the Thákurova campus row. OSM POI node 9566872590 carries the faculty name.",
       "sources": [
         "https://www.fsv.cvut.cz/",
@@ -402,21 +420,23 @@
       "name_en": "Hotel International Prague",
       "zone": "podbaba",
       "tile": [
-        69,
-        38
+        66,
+        37
       ],
       "w": 7,
       "h": 8,
       "doorSide": "S",
+      "doorSidePref": "S",
       "doorTile": [
-        72,
-        46
+        69,
+        45
       ],
       "source_tile": [
         72,
         39
       ],
-      "displacement": 3,
+      "displacement": 0,
+      "displacement_class": "tight",
       "art_notes": "Four-star hotel (278 rooms) in a distinctive 1950s socialist-realist Sorela stepped tower (per design doc section 5.2); the hotel's own site calls it 'a unique building with its own characteristic mark and a significant orientation point of Prague 6'. Official GPS 14.393571E, 50.109332N. Note: it stands at Koulova, roughly 1 km NORTH of Vítězné náměstí - not adjacent to Kulaťák as the design doc implies. The Dukla Praha football stadium (Juliska) is its neighbour and partner.",
       "sources": [
         "https://internationalprague.cz/cs/kontakt",
@@ -431,21 +451,23 @@
       "name_en": "Kotlářka Sports Centre (CTU ÚTVS)",
       "zone": "sarka_edge",
       "tile": [
-        39,
-        51
+        35,
+        48
       ],
       "w": 10,
       "h": 7,
       "doorSide": "S",
+      "doorSidePref": "S",
       "doorTile": [
-        44,
-        58
+        40,
+        55
       ],
       "source_tile": [
         44,
         54
       ],
       "displacement": 0,
+      "displacement_class": "tight",
       "art_notes": "CTU sports ground: a 60x40 m fenced area with a new artificial surface - three tennis courts, also used for volleyball and nohejbal - unlit, with racket rental and an outdoor-seating refreshment stand. About a five-minute walk from metro Dejvická toward Hanspaulka (per ÚTVS). OSM way/1418126271 'Víceúčelové sportoviště Kotlářka', with softball and clay ('antuka') pitches adjacent.",
       "sources": [
         "https://www.utvs.cvut.cz/sportoviste/tenis-praha-6.html",
@@ -460,20 +482,22 @@
       "zone": "letna_edge",
       "tile": [
         152,
-        95
+        93
       ],
       "w": 6,
       "h": 5,
       "doorSide": "W",
+      "doorSidePref": "W",
       "doorTile": [
         151,
-        97
+        95
       ],
       "source_tile": [
         159,
         97
       ],
-      "displacement": 4,
+      "displacement": 2,
+      "displacement_class": "tight",
       "art_notes": "Neo-renaissance restaurant building of 1863 by architect Ignác Vojtěch Ullmann in the style of an Italian villa - the dominant of Letenské sady for over 140 years, fully reconstructed in 1992, with a terrace view over the city. MAP NOTE: GPS 50°5'46.750\"N, 14°25'32.142\"E lies just past the map's east edge - the raw tile gives tx=162, clamped below to 159. Render at the east edge of the Letná park area.",
       "sources": [
         "https://praha.eu/web/portalzp/w/letenske_sady_1_1742651"
@@ -487,20 +511,22 @@
       "zone": "thakurova",
       "tile": [
         47,
-        73
+        74
       ],
       "w": 7,
       "h": 6,
       "doorSide": "N",
+      "doorSidePref": "N",
       "doorTile": [
         50,
-        72
+        73
       ],
       "source_tile": [
         53,
         76
       ],
-      "displacement": 3,
+      "displacement": 0,
+      "displacement_class": "tight",
       "art_notes": "Long five-storey dormitory block (OSM way/8062297: ~91x151 m, 5 levels) at the foot of Thákurova. The design doc's 'Thákurova 50' is corrected to Thákurova 550/1 per the official SUZ page (map pin 50.1010659N, 14.3870564E). The building also houses a congress centre (kongresové centrum), a hotel and the Akademická restaurace (currently out of operation).",
       "sources": [
         "https://suz.cvut.cz/cz/ubytovani-na-kolejich",
@@ -514,21 +540,23 @@
       "name_en": "Studentský dům Canteen",
       "zone": "technicka",
       "tile": [
-        56,
-        49
+        63,
+        51
       ],
       "w": 6,
       "h": 5,
       "doorSide": "S",
+      "doorSidePref": "S",
       "doorTile": [
-        59,
-        54
+        66,
+        56
       ],
       "source_tile": [
         58,
         55
       ],
       "displacement": 5,
+      "displacement_class": "tight",
       "art_notes": "The main campus canteen, inside the Studentský dům building (Bílá 2571/6), operated under SUZ CTU; agata map pin 50.105612N, 14.388666E; OSM way/25550769 (operator: ČVUT). Nearest canteen to the Dejvická/Sinkuleho dorm cluster and to the FIT/FSv Thákurova row.",
       "sources": [
         "https://agata.suz.cvut.cz/jidelnicky/kontakty.php?lang=cs",
@@ -543,20 +571,22 @@
       "zone": "vitezne_namesti",
       "tile": [
         68,
-        77
+        78
       ],
       "w": 8,
       "h": 5,
       "doorSide": "N",
+      "doorSidePref": "N",
       "doorTile": [
         72,
-        76
+        77
       ],
       "source_tile": [
         70,
         79
       ],
-      "displacement": 2,
+      "displacement": 0,
+      "displacement_class": "tight",
       "art_notes": "Line A metro station with two street-level vestibules (per DPP): vestibul Šolínova (entrances near the Evropská x Banskobystrická crossing and at the city-bound bus stop on Evropská) and vestibul Vítězné náměstí (with an elevator from vestibule to platform). OSM station node 5460545208 at 50.10046, 14.39306. The station sits under the Kulaťák roundabout's west side.",
       "sources": [
         "https://www.dpp.cz/cestovani/bezbarierove-cestovani/metro/trasa-a/dejvicka",
@@ -570,21 +600,23 @@
       "name_en": "National Library of Technology (NTK)",
       "zone": "technicka",
       "tile": [
-        59,
-        62
+        56,
+        57
       ],
       "w": 10,
       "h": 7,
       "doorSide": "S",
+      "doorSidePref": "S",
       "doorTile": [
-        64,
-        69
+        61,
+        64
       ],
       "source_tile": [
         64,
         63
       ],
-      "displacement": 2,
+      "displacement": 0,
+      "displacement_class": "tight",
       "art_notes": "Compact six-storey rectangular block by Projektil architekti (built 2006-2008, opened September 2009) with a full-height rectangular atrium; the concrete balconies around the atrium carry over 200 comic-style marker drawings by Romanian artist Dan Perjovschi. Four street entrances: NTK1 from Technická, NTK2 from Thákurova, NTK3 from Flemingovo náměstí, NTK4 from Studentská. The publicly accessible ground-floor parter hosts the Ballingův sál lecture hall, the Polytechnická dílna makerspace, Café prostoru_ and a branch of the Municipal Library of Prague; the Vector Space incubator sits on the ground floor. Two glazed outdoor atria on the top floor; OSM: building=civic, 6 levels, ~87x87 m footprint.",
       "sources": [
         "https://www.techlib.cz/cs/2801-budova-ntk",
@@ -599,21 +631,23 @@
       "name_en": "CTU Rectorate",
       "zone": "rektorat",
       "tile": [
-        72,
-        68
+        77,
+        64
       ],
       "w": 8,
       "h": 6,
       "doorSide": "W",
+      "doorSidePref": "W",
       "doorTile": [
-        71,
-        69
+        76,
+        67
       ],
       "source_tile": [
         75,
         66
       ],
-      "displacement": 6,
+      "displacement": 2,
+      "displacement_class": "tight",
       "art_notes": "CTU's central administration in the building row along Jugoslávských partyzánů 1580/3; cvut.cz maps it at 50.1032952N, 14.3946033E with the registry office (podatelna) at entrance B (50.1040108, 14.3945980). The same address block also houses CIIRC and the Technická menza. OSM way/663956526 carries the 1580/3 address.",
       "sources": [
         "https://www.cvut.cz/kontakty",
@@ -627,21 +661,23 @@
       "name_en": "V. Sinkule Dormitory",
       "zone": "thakurova",
       "tile": [
-        55,
-        71
+        56,
+        78
       ],
       "w": 7,
       "h": 6,
       "doorSide": "E",
+      "doorSidePref": "E",
       "doorTile": [
-        62,
-        72
+        63,
+        81
       ],
       "source_tile": [
         62,
         74
       ],
       "displacement": 4,
+      "displacement_class": "tight",
       "art_notes": "Six-storey dormitory (OSM way/26476995, ~60x34 m) next to Dejvická kolej in the campus block between Zikova and Studentská. Existence confirmed by the SUZ dorm list ('Sinkuleho'); the exact house number was not re-verified before the research cut-off - settle it via the SUZ dorm detail page. A multi-purpose sports court sits behind the building (per SUZ).",
       "sources": [
         "https://suz.cvut.cz/cz/ubytovani-na-kolejich",
@@ -655,21 +691,23 @@
       "name_en": "Šlechtovka Restaurant",
       "zone": "letna_edge",
       "tile": [
-        136,
-        58
+        134,
+        56
       ],
       "w": 6,
       "h": 5,
       "doorSide": "S",
+      "doorSidePref": "S",
       "doorTile": [
-        139,
-        63
+        137,
+        61
       ],
       "source_tile": [
         139,
         60
       ],
       "displacement": 0,
+      "displacement_class": "tight",
       "art_notes": "Restaurant in the former royal hunting lodge 'Královská dvorana' (baroque, late 17th century), serving as a restaurant since the 1820s; reconstruction started 2017, with a restored parter of flower beds and chestnut rows ('Kaštanky') in front. GPS per praha.eu: 50°6'16.880\"N, 14°25'3.414\"E.",
       "sources": [
         "https://praha.eu/web/portalzp/kralovska-obora-stromovka"
@@ -682,21 +720,23 @@
       "name_en": "Technická Canteen",
       "zone": "rektorat",
       "tile": [
-        72,
-        56
+        81,
+        59
       ],
       "w": 5,
       "h": 4,
       "doorSide": "W",
+      "doorSidePref": "W",
       "doorTile": [
-        71,
-        58
+        80,
+        61
       ],
       "source_tile": [
         74,
         63
       ],
-      "displacement": 5,
+      "displacement": 8,
+      "displacement_class": "compressed",
       "art_notes": "Second CTU canteen at Jugoslávských partyzánů 3 (agata pin 50.103927N, 14.394534E). It operates inside CIIRC budova B - the building originally built as the Technická menza and later rebuilt into a seven-floor research building that still includes a canteen (per the CIIRC building page).",
       "sources": [
         "https://agata.suz.cvut.cz/jidelnicky/kontakty.php?lang=cs",
@@ -711,20 +751,22 @@
       "zone": "podbaba",
       "tile": [
         60,
-        29
+        28
       ],
       "w": 12,
       "h": 8,
       "doorSide": "S",
+      "doorSidePref": "S",
       "doorTile": [
         66,
-        37
+        36
       ],
       "source_tile": [
         65,
         33
       ],
-      "displacement": 1,
+      "displacement": 0,
+      "displacement_class": "tight",
       "art_notes": "CTU Department of Physical Education and Sport centre: sports halls, gymnasiums, an archery hall, a climbing wall, a fitness room and a table-tennis room, with outdoor pitches on its west side (OSM pitch cluster at lat 50.111-50.113, lon 14.387-14.389). Reached from metro Dejvická by bus 107/147 to Podbaba or tram 8 to Podbaba (per ÚTVS). The ÚTVS building is OSM way/25552026.",
       "sources": [
         "https://www.utvs.cvut.cz/sportoviste/sport-pod-juliskou.html",
@@ -738,21 +780,23 @@
       "name_en": "Vozovna Restaurant",
       "zone": "letna_edge",
       "tile": [
-        149,
-        56
+        147,
+        54
       ],
       "w": 6,
       "h": 5,
       "doorSide": "S",
+      "doorSidePref": "S",
       "doorTile": [
-        152,
-        61
+        150,
+        59
       ],
       "source_tile": [
         152,
         58
       ],
       "displacement": 0,
+      "displacement_class": "tight",
       "art_notes": "Restaurant in a historic tram-depot building on Stromovka's west side: the 1910 administrative building of the former electric tram depot (vozovna, built 1898-99 for 12 trams, decommissioned 1930, demolished 1937) was rebuilt in 2007-08 and extended with a hall evoking the old depot. Public WC and the 'Tramvaj' children's playground next to it. GPS per praha.eu: 50°6'18.280\"N, 14°25'19.815\"E.",
       "sources": [
         "https://praha.eu/web/portalzp/kralovska-obora-stromovka"
@@ -766,20 +810,22 @@
       "zone": "technicka",
       "tile": [
         56,
-        73
+        70
       ],
       "w": 9,
       "h": 7,
       "doorSide": "N",
+      "doorSidePref": "N",
       "doorTile": [
-        63,
-        72
+        60,
+        69
       ],
       "source_tile": [
         60,
         76
       ],
       "displacement": 0,
+      "displacement_class": "tight",
       "art_notes": "Campus of three buildings: budova A (Technická 5, main entrance opposite NTK, furthest from the metro), budova B (Technická 3, closer to the metro; plus Zikova 4 and the Kloknerův ústav at Zikova 2) and budova C (Studentská 6). OSM way/26477014 is budova C with its Studentská 2031/6 address tag at 50.10096, 14.38934.",
       "sources": [
         "https://www.vscht.cz/kontakt/mapa-kampusu",
@@ -852,8 +898,8 @@
       "name_en": "Sincoolka students club",
       "zone": "thakurova",
       "tile": [
-        55,
-        65
+        49,
+        68
       ],
       "w": 1,
       "h": 1,
@@ -866,8 +912,8 @@
       "name_en": "Sinkuleho sports court",
       "zone": "thakurova",
       "tile": [
-        61,
-        69
+        52,
+        80
       ],
       "w": 3,
       "h": 2,
@@ -1236,6 +1282,296 @@
           78
         ]
       ]
+    },
+    {
+      "id": "bistro_muvs_path",
+      "kind": "path",
+      "name_cs": "Ścieżka Bistro MÚVS",
+      "name_en": "Walkway MÚVS Bistro",
+      "points": [
+        [
+          49,
+          80
+        ],
+        [
+          46,
+          80
+        ],
+        [
+          46,
+          81
+        ]
+      ],
+      "from": "bistro_muvs"
+    },
+    {
+      "id": "bubeneska_kolej_path",
+      "kind": "path",
+      "name_cs": "Ścieżka Bubenečská kolej",
+      "name_en": "Walkway Bubeneč Dormitory",
+      "points": [
+        [
+          80,
+          52
+        ],
+        [
+          75,
+          52
+        ]
+      ],
+      "from": "bubeneska_kolej"
+    },
+    {
+      "id": "ciirc_path",
+      "kind": "path",
+      "name_cs": "Ścieżka Český institut informatiky, robotiky a kybernetiky",
+      "name_en": "Walkway Czech Institute of Informatics, Robotics and Cybernetics (CIIRC CTU)",
+      "points": [
+        [
+          71,
+          60
+        ],
+        [
+          68,
+          60
+        ],
+        [
+          68,
+          61
+        ]
+      ],
+      "from": "ciirc"
+    },
+    {
+      "id": "fit_path",
+      "kind": "path",
+      "name_cs": "Ścieżka Fakulta informačních technologií ČVUT",
+      "name_en": "Walkway Faculty of Information Technology, CTU (FIT)",
+      "points": [
+        [
+          62,
+          53
+        ],
+        [
+          62,
+          56
+        ],
+        [
+          75.5,
+          56
+        ]
+      ],
+      "from": "fit"
+    },
+    {
+      "id": "fsv_path",
+      "kind": "path",
+      "name_cs": "Ścieżka Fakulta stavební ČVUT",
+      "name_en": "Walkway Faculty of Civil Engineering, CTU (FSv)",
+      "points": [
+        [
+          55,
+          60
+        ],
+        [
+          55,
+          64
+        ],
+        [
+          61,
+          64
+        ]
+      ],
+      "from": "fsv"
+    },
+    {
+      "id": "hotel_international_path",
+      "kind": "path",
+      "name_cs": "Ścieżka Hotel International",
+      "name_en": "Walkway Hotel International Prague",
+      "points": [
+        [
+          69,
+          45
+        ],
+        [
+          74,
+          45
+        ],
+        [
+          74,
+          47
+        ]
+      ],
+      "from": "hotel_international"
+    },
+    {
+      "id": "kotlarka_path",
+      "kind": "path",
+      "name_cs": "Ścieżka Sportoviště Kotlářka (ÚTVS ČVUT)",
+      "name_en": "Walkway Kotlářka Sports Centre (CTU ÚTVS)",
+      "points": [
+        [
+          40,
+          55
+        ],
+        [
+          40,
+          64
+        ],
+        [
+          61,
+          64
+        ]
+      ],
+      "from": "kotlarka"
+    },
+    {
+      "id": "letensky_zamecek_path",
+      "kind": "path",
+      "name_cs": "Ścieżka Letenský zámeček",
+      "name_en": "Walkway Letná Chateau Restaurant",
+      "points": [
+        [
+          151,
+          95
+        ],
+        [
+          82,
+          95
+        ],
+        [
+          82,
+          87
+        ]
+      ],
+      "from": "letensky_zamecek"
+    },
+    {
+      "id": "masarykova_kolej_path",
+      "kind": "path",
+      "name_cs": "Ścieżka Masarykova kolej",
+      "name_en": "Walkway Masaryk Dormitory",
+      "points": [
+        [
+          50,
+          73
+        ],
+        [
+          54.5,
+          73
+        ],
+        [
+          54.5,
+          74
+        ]
+      ],
+      "from": "masarykova_kolej"
+    },
+    {
+      "id": "sinkuleho_kolej_path",
+      "kind": "path",
+      "name_cs": "Ścieżka Kolej V. Sinkuleho",
+      "name_en": "Walkway V. Sinkule Dormitory",
+      "points": [
+        [
+          63,
+          81
+        ],
+        [
+          65,
+          81
+        ],
+        [
+          65,
+          79
+        ]
+      ],
+      "from": "sinkuleho_kolej"
+    },
+    {
+      "id": "slechtovka_path",
+      "kind": "path",
+      "name_cs": "Ścieżka Šlechtová restaurace",
+      "name_en": "Walkway Šlechtovka Restaurant",
+      "points": [
+        [
+          137,
+          61
+        ],
+        [
+          137,
+          72
+        ],
+        [
+          76.5,
+          72
+        ]
+      ],
+      "from": "slechtovka"
+    },
+    {
+      "id": "technicka_menza_path",
+      "kind": "path",
+      "name_cs": "Ścieżka Technická menza",
+      "name_en": "Walkway Technická Canteen",
+      "points": [
+        [
+          80,
+          61
+        ],
+        [
+          80,
+          56
+        ],
+        [
+          75.5,
+          56
+        ]
+      ],
+      "from": "technicka_menza"
+    },
+    {
+      "id": "utvs_pod_juliskou_path",
+      "kind": "path",
+      "name_cs": "Ścieżka Sportoviště Pod Juliskou (ÚTVS ČVUT)",
+      "name_en": "Walkway Pod Juliskou Sports Centre (CTU ÚTVS)",
+      "points": [
+        [
+          66,
+          36
+        ],
+        [
+          73.5,
+          36
+        ],
+        [
+          73.5,
+          34
+        ]
+      ],
+      "from": "utvs_pod_juliskou"
+    },
+    {
+      "id": "vozovna_stromovka_path",
+      "kind": "path",
+      "name_cs": "Ścieżka Restaurace Vozovna",
+      "name_en": "Walkway Vozovna Restaurant",
+      "points": [
+        [
+          150,
+          59
+        ],
+        [
+          150,
+          72
+        ],
+        [
+          76.5,
+          72
+        ]
+      ],
+      "from": "vozovna_stromovka"
     }
   ],
   "interiors": {

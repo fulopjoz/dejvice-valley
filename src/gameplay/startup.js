@@ -838,19 +838,19 @@ export const MILESTONES = [
     requirements: [
       {
         key: 'rub_ball',
-        label: 'Rub the 4.0 Ball on the Campanile Esplanade',
+        label: 'milestone.m4_berkeley_soul.req.rub_ball',
         check: (s) => Boolean(s.fourOhBlessed),
       },
       {
         key: 'scenic_visit',
-        label: 'Visit Charter Hill (The Big "C") or Faculty Glade',
+        label: 'milestone.m4_berkeley_soul.req.scenic_visit',
         check: (s) =>
           Array.isArray(s.discoveredLandmarks) &&
           (s.discoveredLandmarks.includes('big_c_hill') || s.discoveredLandmarks.includes('faculty_glade')),
       },
       {
         key: 'forty_credits',
-        label: 'Earn 40 Academic Credits',
+        label: 'milestone.m4_berkeley_soul.req.forty_credits',
         check: (s) => (s.credits || 0) >= 40,
       },
     ],
@@ -867,7 +867,7 @@ export const MILESTONES = [
     requirements: [
       {
         key: 'highfive_oski',
-        label: 'Spot & High-Five Oski the Bear',
+        label: 'milestone.m5_demo_day.req.highfive_oski',
         check: (s) => (s.oskiHighFives || 0) >= 1,
       },
       {
@@ -879,7 +879,7 @@ export const MILESTONES = [
       },
       {
         key: 'revenue_or_credits',
-        label: 'Reach $250 Total Startup Revenue OR 60 Credits',
+        label: 'milestone.m5_demo_day.req.revenue_or_credits',
         check: (s) => (s.startup?.totalRevenue || 0) >= 250 || (s.credits || 0) >= 60,
       },
     ],

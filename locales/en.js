@@ -552,4 +552,9 @@ export default {
   'journal.credits.val': '+{earned} Cr ({total}/{goal})',
   'dialogue.insufficient-funds': 'Not enough crowns!',
   'dialogue.story-fallback-title': 'From a folding table on Kulaťák to the CIIRC stage',
+  'milestone.m4_berkeley_soul.req.rub_ball': 'Find the 4.0 Ball on the Campanile Esplanade',
+  'milestone.m4_berkeley_soul.req.scenic_visit': 'Visit Charter Hill (The Big "C") or Faculty Glade',
+  'milestone.m4_berkeley_soul.req.forty_credits': 'Earn 40 Academic Credits',
+  'milestone.m5_demo_day.req.highfive_oski': 'Find Oski the Bear',
+  'milestone.m5_demo_day.req.revenue_or_credits': 'Reach $250 Total Startup Revenue or 60 Credits',
 };

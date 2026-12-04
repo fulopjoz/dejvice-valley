@@ -553,4 +553,9 @@ export default {
   'journal.credits.val': '+{earned} Cr ({total}/{goal})',
   'dialogue.insufficient-funds': 'Nedostatek korun!',
   'dialogue.story-fallback-title': 'Od skládacího stolu na Kulaťáku na pódium CIIRC',
+  'milestone.m4_berkeley_soul.req.rub_ball': 'Zjiš 4.0 Kouli na Esplanade Campanile',
+  'milestone.m4_berkeley_soul.req.scenic_visit': 'Navštív Charter Hill (The Big "C") nebo Faculty Glade',
+  'milestone.m4_berkeley_soul.req.forty_credits': 'Nasbírej 40 kreditů',
+  'milestone.m5_demo_day.req.highfive_oski': 'Najdi Oskiho medvěda',
+  'milestone.m5_demo_day.req.revenue_or_credits': 'Vydělej celkem 250 Kč, nebo nasbírej 60 kreditů',
 };

@@ -1171,7 +1171,7 @@ export function handleWorldInteraction(target, gameState, player, audio) {
     addVibe(gameState, 40);
     gameState.spirit = (gameState.spirit || 0) + 20;
     addEnergy(gameState, 12);
-    audio?.playOskiFanfare?.();
+    audio?.playDiplomaFanfare?.();
     const questResult = checkQuestProgress(gameState, 'visit', { id });
     finalizeQuestFeedback(questResult, audio);
     saveGameState(gameState);

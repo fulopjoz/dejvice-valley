@@ -148,12 +148,12 @@ try {
       __DEJVICE_VALLEY__.openJournal('quests');
       return new Promise((r) => setTimeout(() => {
         const text = document.body.innerText;
-        const completed = (document.querySelectorAll('.sv-quest-card.completed') || []).length;
-        const active = (document.querySelectorAll('.sv-quest-card:not(.completed)') || []).length;
-        r({ text, completed, active });
+        const completed = Array.from(document.querySelectorAll('.sv-quest-card.completed')).map((c) => c.innerText.split('\n')[0].trim());
+        const active = Array.from(document.querySelectorAll('.sv-quest-card:not(.completed)')).map((c) => c.innerText.split('\n')[0].trim());
+        r({ text, completed: completed.length, completedTitles: completed, active: active.length, activeTitles: active });
       }, 700));
     });
-    console.log(`quest chain — active=${chain.active} completed=${chain.completed}`);
+    console.log(`quest chain — active=${chain.active} completed=${chain.completed} titles=${JSON.stringify(chain.completedTitles)}`);
     check(`${lang}: Q3 (transit_hops) completes in-chain`, chain.completed >= 1, `active=${chain.active} completed=${chain.completed}`);
     const boarStepDone = /visit_sarka|Dojdi|přestupy|Přestupy/i.test(chain.text);
     check(`${lang}: Q3 (transit_hops) card visible with step progress`, /Přestupy|Transfers/i.test(chain.text), chain.text.match(/(Přestupy|Transfers)[^\n]*/)?.[0]);
@@ -195,6 +195,17 @@ try {
     } else {
       check('en finale body mentions CIIRC', /CIIRC/.test(finaleModal || ''), String(finaleModal).slice(0, 120));
     }
+    // Q7/road_to_demo_day completes after the finale (visit_ciirc + check_rival + pitch_finale)
+    await page.evaluate(() => __DEJVICE_VALLEY__.closeModals?.());
+    const chainAfterFinale = await page.evaluate(() => {
+      __DEJVICE_VALLEY__.openJournal('quests');
+      return new Promise((r) => setTimeout(() => {
+        const text = document.body.innerText;
+        const completed = Array.from(document.querySelectorAll('.sv-quest-card.completed')).map((c) => c.innerText.split('\n')[0].trim());
+        r({ text, completed });
+      }, 800));
+    });
+    check(`${lang}: Q7 (road_to_demo_day) completes after the finale`, chainAfterFinale.completed.some((t) => /Cesta na demo day|Road to Demo Day/i.test(t)), JSON.stringify(chainAfterFinale.completed));
     check(`${lang}: no console errors`, errors.length === 0, errors.slice(0, 3).join(' | '));
     await ctx.close();
   }

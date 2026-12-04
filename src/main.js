@@ -826,12 +826,10 @@ function bootBerkeleyValley() {
     player.setPosition(safe.x, safe.y);
     camera.snapTo(player.x, player.y);
 
-    const zone = worldMap.getZoneAt(safe.x, safe.y);
-    if (zone) {
-      currentZoneId = zone.id;
-      if (typeof targetIdOrTx === 'string') showBanner('loc', targetIdOrTx);
-      else showBanner('zone');
-    }
+    // NB: do NOT set currentZoneId here — the update loop's zone detection
+    // drives the banner + the sarka_edge zone-arrival hook (the hook must fire
+    // on a teleport too). The loc/zone banner still shows via the update loop.
+    if (typeof targetIdOrTx === 'string') showBanner('loc', targetIdOrTx);
     return true;
   }
 

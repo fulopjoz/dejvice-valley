@@ -16,7 +16,7 @@ import {
   getTimeOfDayInfo,
 } from './state.js';
 import { checkQuestProgress } from './quests.js';
-import { formatDayLabel, L, t } from '../i18n.js';
+import { formatDayLabel, L, t, formatKoruny } from '../i18n.js';
 import { npcName as localNpcName } from '../entities/roster.js';
 import { tierName, locName, locShortName, zoneName } from '../nameAdapters.js';
 import {
@@ -1021,7 +1021,7 @@ export function handleWorldInteraction(target, gameState, player, audio) {
       type: 'event',
       id,
       title: `Class Attended · ${hall.name}`,
-      subtitle: `+${hall.credits} Credits · +${totalGpa.toFixed(2)} GPA · +$${hall.bucks} · +${xpEarned} XP`,
+      subtitle: `+${hall.credits} Credits · +${totalGpa.toFixed(2)} GPA · +${formatKoruny(hall.bucks)} · +${xpEarned} XP`,
       icon: 'notebook',
       body: `${line}${buffNote}${gradNote}`,
       statsDelta: { credits: hall.credits, gpa: totalGpa, bucks: hall.bucks, energy: -effectiveCost, vibe: hall.vibeGain, xp: xpEarned },
@@ -1078,7 +1078,7 @@ export function handleWorldInteraction(target, gameState, player, audio) {
       type: 'event',
       id,
       title: `Study Session · ${lib.name}`,
-      subtitle: `+${lib.credits} Credits · +${totalGpa.toFixed(2)} GPA · +$${lib.bucks} · +18 XP`,
+      subtitle: `+${lib.credits} Credits · +${totalGpa.toFixed(2)} GPA · +${formatKoruny(lib.bucks)} · +18 XP`,
       icon: 'notebook',
       body: `${line}${gradNote}`,
       statsDelta: { credits: lib.credits, gpa: totalGpa, bucks: lib.bucks, energy: -effectiveCost, vibe: lib.vibeGain, xp: 18 },
@@ -1614,7 +1614,7 @@ export function handleWorldInteraction(target, gameState, player, audio) {
       type: 'event',
       id,
       title: 'Piedmont Ave · Historic Greek Row',
-      subtitle: `Big Game Spirit & Porch Banners · +24 Vibe · +$${bonus}`,
+      subtitle: `Big Game Spirit & Porch Banners · +24 Vibe · +${formatKoruny(bonus)}`,
       icon: 'stadium',
       body: 'Historic Craftsman & Colonial mansions along Piedmont Ave fly bright blue-and-gold "BEAT STANFURD!" banners while students cheer before heading up to Memorial Stadium!',
       statsDelta: { vibe: 24, spirit: 12, bucks: bonus, xp: 15 },
@@ -1659,7 +1659,7 @@ export function executeShopPurchase(gameState, itemId, audio) {
     audio?.playClick?.();
     return {
       ok: false,
-      reason: `Not enough Bear Bucks! Need $${price} (you have $${gameState.bucks || 0}). Attend a class or play Campus Tag to earn more!`,
+      reason: `Not enough funds! Need ${formatKoruny(price)} (you have ${formatKoruny(gameState.bucks || 0)}). Attend a class or play Campus Tag to earn more!`,
       item,
     };
   }

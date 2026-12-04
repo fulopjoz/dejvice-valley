@@ -1,3 +1,5 @@
+import { formatKoruny } from '../i18n.js';
+
 // ============================================================================
 // Berkeley Valley — 4 Playable Cozy Stardew Arcade Minigames
 // 1. tennis      — Cal Tennis Match at Hellman Courts (First to 5, Sweet-Spot Smash)
@@ -244,7 +246,7 @@ function drawResultOverlay(ctx, result, elapsed) {
   // Rewards strip
   const r = result.rewards || {};
   const parts = [];
-  if (r.bucks) parts.push(`+$${r.bucks} Bucks`);
+  if (r.bucks) parts.push(`+${formatKoruny(r.bucks)}`);
   if (r.vibe) parts.push(`+${r.vibe} Vibe`);
   if (r.gpa) parts.push(`+${r.gpa.toFixed(2)} GPA`);
   if (r.skillXp) parts.push(`+${r.skillXp} Skill XP`);

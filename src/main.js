@@ -78,7 +78,7 @@ import { createHud } from './ui/hud.js';
 import { createDialogueUI } from './ui/dialogue.js';
 import { createWorldMapUI } from './ui/worldMap.js';
 import { createJournalAndDiplomaUI } from './ui/journalAndDiploma.js';
-import { formatDayLabel, L, t, setLang as i18nSetLang, onChange as i18nOnChange } from './i18n.js';
+import { formatDayLabel, L, t, setLang as i18nSetLang, onChange as i18nOnChange, formatKoruny } from './i18n.js';
 import { zoneName, zoneSubtitle, locName, locShortName, tierName, tierLabel, majorName } from './nameAdapters.js';
 import { npcName, npcGreeting } from './entities/roster.js';
 
@@ -515,7 +515,7 @@ function bootBerkeleyValley() {
         saveGameState(gameState);
         if (res?.won) {
           hud.showToast(t('session.pitch-funded').replace('{bucks}', res.bucksEarned).replace('{valuation}', res.valuationGain), '💰');
-          spawnFloatingWorldText(player.x, player.y - 24, `+$${res.bucksEarned} FUNDED!`, '#ffd954');
+          spawnFloatingWorldText(player.x, player.y - 24, `+${formatKoruny(res.bucksEarned)} FUNDED!`, '#ffd954');
         }
         return res;
       },
@@ -605,7 +605,7 @@ function bootBerkeleyValley() {
       for (const cq of questResult.completedQuests) {
         const rewardBits = [];
         if (cq.rewards?.credits) rewardBits.push(`+${cq.rewards.credits} Cr`);
-        if (cq.rewards?.bucks) rewardBits.push(`+$${cq.rewards.bucks}`);
+        if (cq.rewards?.bucks) rewardBits.push(`+${formatKoruny(cq.rewards.bucks)}`);
         if (cq.rewards?.gpa) rewardBits.push(`+${cq.rewards.gpa.toFixed(2)} GPA`);
         hud.showToast(
           `Quest Complete: ${cq.title}! ${rewardBits.length ? `(${rewardBits.join(', ')})` : ''}`,
@@ -689,7 +689,7 @@ function bootBerkeleyValley() {
       const res = startRefining(gameState, stationKind, productIdx, audio);
       if (res.ok) {
         hud.showToast(res.toast, stationKind === 'packaging' ? '🎁' : '🖨️');
-        spawnFloatingWorldText(player.x, player.y - 22, `$${res.beforePrice} → $${res.afterPrice}!`, '#8cf57a');
+        spawnFloatingWorldText(player.x, player.y - 22, `${formatKoruny(res.beforePrice)} → ${formatKoruny(res.afterPrice)}!`, '#8cf57a');
         saveGameState(gameState);
       }
       return res;
@@ -698,7 +698,7 @@ function bootBerkeleyValley() {
       const res = collectRefined(gameState, stationKind, audio);
       if (res.ok) {
         hud.showToast(res.toast, '✨');
-        spawnFloatingWorldText(player.x, player.y - 22, `COLLECTED ($${res.estimatedPrice})!`, '#fdb515');
+        spawnFloatingWorldText(player.x, player.y - 22, `COLLECTED (${formatKoruny(res.estimatedPrice)})!`, '#fdb515');
         surfaceMilestoneFeedback(res.milestoneRes);
         saveGameState(gameState);
       }
@@ -726,7 +726,7 @@ function bootBerkeleyValley() {
         npcSystem.triggerSproulBoothBuzz?.(bx, by, res.product?.shortName || 'prototype');
         camera.shake(2.0, 0.22);
         hud.showToast(res.toast, '💰');
-        spawnFloatingWorldText(bx, by - 18, `+$${res.price} SOLD!`, '#ffd954');
+        spawnFloatingWorldText(bx, by - 18, `+${formatKoruny(res.price)} SOLD!`, '#ffd954');
 
         if (Array.isArray(res.newlySignedPartners)) {
           for (const p of res.newlySignedPartners) {
@@ -972,7 +972,7 @@ function bootBerkeleyValley() {
           const chunks = [];
           if (d.credits) chunks.push(`+${d.credits} Cr`);
           if (d.gpa) chunks.push(`${d.gpa > 0 ? '+' : ''}${d.gpa.toFixed(2)} GPA`);
-          if (d.bucks) chunks.push(`+$${d.bucks}`);
+          if (d.bucks) chunks.push(`+${formatKoruny(d.bucks)}`);
           if (d.vibe) chunks.push(`+${d.vibe}V`);
           if (chunks.length) {
             spawnFloatingWorldText(
@@ -1030,8 +1030,18 @@ function bootBerkeleyValley() {
     }
 
     const nearNpc = npcSystem.getNearestNpc?.(player.x, player.y, 34) || null;
+    const nearBoar = wildlife?.getBoarNear?.(player.x, player.y, 36) || null;
     const nearWorld = worldMap.getInteractableNear(player.x, player.y, player.dir, 36) || null;
+    const boarDist = nearBoar ? nearBoar.dist : Infinity;
     const npcDist = nearNpc ? Math.hypot(nearNpc.x - player.x, nearNpc.y - player.y) : Infinity;
+
+    if (nearBoar && (!nearNpc || boarDist < npcDist) && (!nearWorld || boarDist < nearWorld.dist - 4)) {
+      return {
+        type: 'wildlife',
+        target: nearBoar.boar,
+        hint: { kind: 'wildlife', id: 'borek', label: t('wildlife.boar.name'), x: nearBoar.boar.x, y: nearBoar.boar.y - 24 },
+      };
+    }
 
     if (nearWorld && (nearWorld.dist <= 16 || !nearNpc || nearWorld.dist < npcDist)) {
       return {
@@ -1087,6 +1097,18 @@ function bootBerkeleyValley() {
     if (resolved?.type === 'world') {
       const res = handleWorldInteraction(resolved.target, gameState, player, audio);
       processInteractionResult(res);
+      return true;
+    }
+
+    if (resolved?.type === 'wildlife') {
+      const res = wildlife?.interactBoar?.(gameState, audio);
+      if (res?.ok) {
+        surfaceQuestFeedback(res.questResult);
+        surfaceMilestoneFeedback(evaluateMilestones(gameState, audio));
+        hud.showToast(res.toast, '🐗');
+        spawnFloatingWorldText(player.x, player.y - 24, t('wildlife.boar.highfive').split('.')[0], '#e8c19a');
+        saveGameState(gameState);
+      }
       return true;
     }
 
@@ -1332,7 +1354,7 @@ function bootBerkeleyValley() {
         if (res.npc?.id) addFriendship(gameState, res.npc.id, res.friendshipDelta || 60);
         gameState.tagWins = (gameState.tagWins || 0) + 1;
         hud.showToast(t('session.tag-won').replace('{name}', npcName(res.npc) || t('hud.tag.student')).replace('{bucks}', res.rewardBucks || 15).replace('{bucksLabel}', t('hud.bucks')), '🏆');
-        spawnFloatingWorldText(player.x, player.y - 24, `+$${res.rewardBucks || 15} TAG WIN!`, '#ffd954');
+        spawnFloatingWorldText(player.x, player.y - 24, `+${formatKoruny(res.rewardBucks || 15)} TAG WIN!`, '#ffd954');
       } else {
         hud.showToast(t('session.tag-lost').replace('{name}', npcName(res.npc) || t('hud.tag.student')), '🏃');
       }
@@ -1611,6 +1633,17 @@ function bootBerkeleyValley() {
         if (zone && zone.id !== currentZoneId) {
           currentZoneId = zone.id;
           showBanner('zone');
+          // Zone-arrival hook: first arrival at sarka_edge discovers divoka_sarka (bible §4.5)
+          if (zone.id === 'sarka_edge') {
+            const isNewSarka = discoverLandmark(gameState, 'divoka_sarka');
+            if (isNewSarka) {
+              const sRes = checkQuestProgress(gameState, 'visit', { id: 'divoka_sarka' });
+              surfaceQuestFeedback(sRes);
+              surfaceMilestoneFeedback(evaluateMilestones(gameState, audio));
+              hud.showToast(t('wildlife.boar.spotted'), '🐗');
+              saveGameState(gameState);
+            }
+          }
         }
 
         const nearLandmark = worldMap.getInteractableNear(player.x, player.y, player.dir, 26);

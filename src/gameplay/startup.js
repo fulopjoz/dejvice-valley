@@ -1283,7 +1283,7 @@ export function unlockSkill(state, skillId, audio = null) {
   const bucksCost = skill.bucksCost || 0;
   if (state.mode !== 'free' && bucksCost > 0 && (state.bucks || 0) < bucksCost) {
     audio?.playClick?.();
-    return { ok: false, reason: `Need $${bucksCost} Kč to fund ${skill.name} (you have $${state.bucks || 0})!` };
+    return { ok: false, reason: `Need ${formatKoruny(bucksCost)} to fund ${skill.name} (you have ${formatKoruny(state.bucks || 0)})!` };
   }
 
   if ((st.skillPoints || 0) >= spCost) st.skillPoints -= spCost;
@@ -1405,8 +1405,8 @@ export function evaluatePitchResult(state, pitchId, score = 0, audio = null) {
     xpResult,
     milestoneRes,
     summary: passed
-      ? `🎉 FUNDED! You crushed ${pitch.title} (${numScore}/${maxScore})! Earned +$${bucksEarned} Kč, +$${valuationGain} Valuation & +${xpEarned} Founder XP!`
-      : `Good practice at ${pitch.title} (${numScore}/${maxScore})! Earned +$${bucksEarned} pitch feedback stipend & +${xpEarned} XP — try again anytime!`,
+      ? `🎉 FUNDED! You crushed ${pitch.title} (${numScore}/${maxScore})! Earned +${formatKoruny(bucksEarned)}, +${formatKoruny(valuationGain)} Valuation & +${xpEarned} Founder XP!`
+      : `Good practice at ${pitch.title} (${numScore}/${maxScore})! Earned +${formatKoruny(bucksEarned)} pitch feedback stipend & +${xpEarned} XP — try again anytime!`,
   };
 }
 
@@ -1594,7 +1594,7 @@ export function startWorkbenchProject(state, slotIdx, blueprintId, audio = null)
     audio?.playClick?.();
     return {
       ok: false,
-      reason: `Need $${bp.cost} Kč for parts/filament (you have $${state.bucks || 0}). Attend a class or sell on Kulaťák!`,
+      reason: `Need ${formatKoruny(bp.cost)} for parts/filament (you have ${formatKoruny(state.bucks || 0)}). Attend a class or sell on Kulaťák!`,
     };
   }
 
@@ -1720,7 +1720,7 @@ export function harvestWorkbenchSlot(state, slotIdx, audio = null) {
     product,
     estimatedPrice: estPrice,
     xpResult,
-    toast: `📦 Harvested ${qInfo.label} ${bp.shortName} (~$${estPrice} raw · 3D-print refine up to 3.4×!)`,
+    toast: `📦 Harvested ${qInfo.label} ${bp.shortName} (~${formatKoruny(estPrice)} raw · 3D-print refine up to 3.4×!)`,
   };
 }
 
@@ -1853,8 +1853,8 @@ export function startRefining(state, stationKind, productIdx, audio = null) {
     beforePrice,
     afterPrice,
     toast: kind === 'printer'
-      ? `🖨️ 3D Printer polished ${refinedSlot.shortName} → ${stationDef.outputLabel}${batchTag} ($${beforePrice} → $${afterPrice})! Click [Collect]!`
-      : `🎁 Haas Desk boxed ${refinedSlot.shortName} → ${stationDef.outputLabel} ($${beforePrice} → $${afterPrice})! Click [Collect]!`,
+      ? `🖨️ 3D Printer polished ${refinedSlot.shortName} → ${stationDef.outputLabel}${batchTag} (${formatKoruny(beforePrice)} → ${formatKoruny(afterPrice)})! Click [Collect]!`
+      : `🎁 Haas Desk boxed ${refinedSlot.shortName} → ${stationDef.outputLabel} (${formatKoruny(beforePrice)} → ${formatKoruny(afterPrice)})! Click [Collect]!`,
   };
 }
 
@@ -1906,8 +1906,8 @@ export function collectRefined(state, stationKind, audio = null) {
     xpResult,
     milestoneRes,
     toast: batchQty > 1
-      ? `🖨️ Multi-Printer Rack! Collected ${batchQty}× ${REFINEMENT_TIERS[primary.refinedStage].badge} ${primary.shortName} ($${estPrice} each)!`
-      : `✨ Collected ${REFINEMENT_TIERS[primary.refinedStage].badge} ${primary.shortName} (worth $${estPrice} ${t('startup.collect.suffix')})!`,
+      ? `🖨️ Multi-Printer Rack! Collected ${batchQty}× ${REFINEMENT_TIERS[primary.refinedStage].badge} ${primary.shortName} (${formatKoruny(estPrice)} each)!`
+      : `✨ Collected ${REFINEMENT_TIERS[primary.refinedStage].badge} ${primary.shortName} (worth ${formatKoruny(estPrice)} ${t('startup.collect.suffix')})!`,
   };
 }
 

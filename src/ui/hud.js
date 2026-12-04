@@ -5,7 +5,7 @@
 
 import { ITEM_CATALOG, getTimeOfDayInfo } from '../gameplay/state.js';
 import { getActiveQuests } from '../gameplay/quests.js';
-import { t, onChange, formatDayLabel, formatTagBanner } from '../i18n.js';
+import { t, onChange, formatDayLabel, formatTagBanner, formatKoruny } from '../i18n.js';
 import { majorShortName, tierName } from '../nameAdapters.js';
 import { npcName } from '../entities/roster.js';
 
@@ -784,7 +784,7 @@ export function createHud(container, callbacks = {}) {
     <div class="sv-credits-track"><div class="sv-credits-fill" style="width:0%"></div></div>
     <div class="sv-bucks-row">
       <span class="sv-bucks-label" data-i18n="hud.bucks"></span>
-      <span class="sv-bucks-val">$45</span>
+      <span class="sv-bucks-val"></span>
     </div>
     <div class="sv-startup-row" title="${t('hud.startup.title')}">
       <span class="sv-startup-major-tag"></span>
@@ -1296,10 +1296,10 @@ export function createHud(container, callbacks = {}) {
 
   function formatCompactMoney(val) {
     const n = Math.floor(Number(val) || 0);
-    if (n >= 1000000) return `$${(n / 1000000).toFixed(1)}M`;
-    if (n >= 10000) return `$${Math.round(n / 1000)}k`;
-    if (n >= 1000) return `$${(n / 1000).toFixed(1)}k`;
-    return `$${n}`;
+    if (n >= 1000000) return `${(n / 1000000).toFixed(1)}M Kč`;
+    if (n >= 10000) return `${Math.round(n / 1000)}k Kč`;
+    if (n >= 1000) return `${(n / 1000).toFixed(1)}k Kč`;
+    return `${n} Kč`;
   }
 
   function setMobility(mode = 'walk') {
@@ -1417,7 +1417,7 @@ export function createHud(container, callbacks = {}) {
     gpaValEl.textContent = gpa.toFixed(2);
     crValEl.textContent = `${credits}/${gradGoal}`;
     crFillEl.style.width = `${Math.min(100, Math.round((credits / gradGoal) * 100))}%`;
-    bucksValEl.textContent = `$${Math.floor(Number(gameState.bucks) || 0)}`;
+    bucksValEl.textContent = formatKoruny(Math.floor(Number(gameState.bucks) || 0));
 
     // Major & Startup Valuation compact strip
     const startup = gameState.startup || null;

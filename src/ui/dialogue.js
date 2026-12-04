@@ -8,7 +8,7 @@ import {
   renderChadwickPortrait,
 } from '../entities/spriteGen.js';
 import { DEJVICE_ROSTER, npcName, npcMajor, npcYear, npcGreeting, npcDialogue, npcAmbientChatter, npcZoneLabel } from '../entities/roster.js';
-import { t, L, formatNumber } from '../i18n.js';
+import { t, L, formatNumber, formatKoruny } from '../i18n.js';
 import { ITEM_CATALOG } from '../gameplay/state.js';
 import {
   BLUEPRINTS,
@@ -547,7 +547,7 @@ export function createDialogueUI(container, callbacks = {}) {
     function refreshWalletAndButtons() {
       const bucks = Math.floor(Number(activeGameState?.bucks) || 0);
       const isFree = activeGameState?.mode === 'free';
-      walletEl.textContent = isFree ? `🐻 $${bucks} (Free Mode)` : `🐻 $${bucks}`;
+      walletEl.textContent = isFree ? `🐻 ${formatKoruny(bucks)} (Free Mode)` : `🐻 ${formatKoruny(bucks)}`;
       for (const { btn, price } of buyButtons) {
         btn.disabled = !isFree && bucks < price;
       }
@@ -586,7 +586,7 @@ export function createDialogueUI(container, callbacks = {}) {
       buyCol.className = 'sv-shop-buy-col';
       const priceEl = document.createElement('div');
       priceEl.className = 'sv-price-tag';
-      priceEl.textContent = `$${item.price ?? 0}`;
+      priceEl.textContent = formatKoruny(item.price ?? 0);
 
       const buyBtn = document.createElement('button');
       buyBtn.type = 'button';
@@ -1045,7 +1045,7 @@ export function createDialogueUI(container, callbacks = {}) {
 
       const wallet = document.createElement('div');
       wallet.className = 'sv-shop-wallet';
-      wallet.textContent = `🐻 $${bucks}`;
+      wallet.textContent = `🐻 ${formatKoruny(bucks)}`;
 
       const closeBtn = document.createElement('button');
       closeBtn.type = 'button';
@@ -1111,7 +1111,7 @@ export function createDialogueUI(container, callbacks = {}) {
           <div class="sv-progress-bar"><div class="sv-progress-fill" style="width:${pct}%"></div></div>
           <div style="display:flex;justify-content:space-between;font-family:var(--font-pixel);font-size:9.5px;color:var(--sv-ink);">
             <span>${isReady ? '✨ READY TO HARVEST!' : `Build Progress: ${done} / ${req} Days`}</span>
-            <span>${t('dialogue.price-est')} $${estRaw} ${t('dialogue.raw-arrow')} $${estBoxed} ${t('dialogue.boxed-label')}</span>
+            <span>${t('dialogue.price-est')}${escapeHtml(formatKoruny(estRaw))} ${t('dialogue.raw-arrow')} ${escapeHtml(formatKoruny(estBoxed))} ${t('dialogue.boxed-label')}</span>
           </div>
         `;
 
@@ -1249,15 +1249,15 @@ export function createDialogueUI(container, callbacks = {}) {
           tags.className = 'sv-buff-tags';
           tags.innerHTML = `
             <span class="sv-buff-tag gpa">⏱ ${bp.buildDays}${t('dialogue.build-days')}</span>
-            <span class="sv-buff-tag vibe">${t('dialogue.cost-label')} $${bp.cost}</span>
-            <span class="sv-buff-tag energy">${t('dialogue.sells-label')} $${estMin}–$${estMax}</span>
+            <span class="sv-buff-tag vibe">${t('dialogue.cost-label')} ${escapeHtml(formatKoruny(bp.cost))}</span>
+            <span class="sv-buff-tag energy">${t('dialogue.sells-label')} ${escapeHtml(formatKoruny(estMin))}–${escapeHtml(formatKoruny(estMax))}</span>
           `;
 
           const startBtn = document.createElement('button');
           startBtn.type = 'button';
           startBtn.className = 'sv-btn sv-btn-gold sv-btn-sm';
           startBtn.disabled = !canAfford;
-          startBtn.textContent = canAfford ? `🔧 Start Build ($${bp.cost})` : `Need $${bp.cost}`;
+          startBtn.textContent = canAfford ? `🔧 Start Build (${formatKoruny(bp.cost)})` : `Need ${formatKoruny(bp.cost)}`;
           startBtn.addEventListener('click', (e) => {
             e.stopPropagation();
             const res = cb.onStartProject?.(slotIdx, bp.id);
@@ -1393,7 +1393,7 @@ export function createDialogueUI(container, callbacks = {}) {
           <div class="sv-buff-tags">
             ${renderStarBadgeHTML(prodQuality)}
             ${renderRefineBadgeHTML(prodStage)}
-            <span class="sv-buff-tag energy">${t('dialogue.booth-value')} $${val}</span>
+            <span class="sv-buff-tag energy">${t('dialogue.booth-value')} ${escapeHtml(formatKoruny(val))}</span>
           </div>
         `;
 
@@ -1470,7 +1470,7 @@ export function createDialogueUI(container, callbacks = {}) {
             <div class="sv-buff-tags">
               ${renderStarBadgeHTML(prodQuality)}
               ${renderRefineBadgeHTML(prodStage)}
-              <span class="sv-buff-tag energy">$${beforeVal} → $${afterVal} (+$${Math.max(0, afterVal - beforeVal)})</span>
+              <span class="sv-buff-tag energy">${escapeHtml(formatKoruny(beforeVal))} → ${escapeHtml(formatKoruny(afterVal))} (+${escapeHtml(formatKoruny(Math.max(0, afterVal - beforeVal)))})</span>
             </div>
           `;
 
@@ -1586,10 +1586,10 @@ export function createDialogueUI(container, callbacks = {}) {
       const statsBar = document.createElement('div');
       statsBar.className = 'sv-booth-stats-bar';
       statsBar.innerHTML = `
-        <span class="sv-shop-wallet">🐻 $${bucks} ${t('dialogue.bucks-label')}</span>
-        <span class="sv-buff-tag gpa">📈 ${t('dialogue.valuation')}: $${valuation.toLocaleString()}</span>
+        <span class="sv-shop-wallet">🐻 ${escapeHtml(formatKoruny(bucks))} ${t('dialogue.bucks-label')}</span>
+        <span class="sv-buff-tag gpa">📈 ${t('dialogue.valuation')}: ${escapeHtml(formatKoruny(valuation))}</span>
         <span class="sv-buff-tag vibe">🛍️ ${t('dialogue.shipped')}: ${startup.unitsSold || 0}</span>
-        <span class="sv-buff-tag energy">💰 ${t('dialogue.total-rev')}: $${startup.totalRevenue || 0}</span>
+        <span class="sv-buff-tag energy">💰 ${t('dialogue.total-rev')}: ${escapeHtml(formatKoruny(startup.totalRevenue || 0))}</span>
       `;
       modal.appendChild(statsBar);
 
@@ -1649,7 +1649,7 @@ export function createDialogueUI(container, callbacks = {}) {
           sellCol.className = 'sv-shop-buy-col';
           const priceEl = document.createElement('div');
           priceEl.className = 'sv-price-tag';
-          priceEl.textContent = `+$${price}`;
+          priceEl.textContent = `+${formatKoruny(price)}`;
 
           const sellBtn = document.createElement('button');
           sellBtn.type = 'button';
@@ -1854,7 +1854,7 @@ export function createDialogueUI(container, callbacks = {}) {
       meterWrap.innerHTML = `
         <div style="display:flex;justify-content:space-between;font-family:var(--font-pixel);font-size:9.5px;margin-bottom:4px;">
           <span>🔥 ${t('dialogue.pitch-meter')}</span>
-          <span>${totalScore} / ${maxScore} ${t('dialogue.pitch-pts')} · ${t('dialogue.pitch-prize')} $${pitchData.rewardBucks || 160}</span>
+          <span>${totalScore} / ${maxScore} ${t('dialogue.pitch-pts')} · ${t('dialogue.pitch-prize')} ${escapeHtml(formatKoruny(pitchData.rewardBucks || 160))}</span>
         </div>
         <div class="sv-hype-meter-track"><div class="sv-hype-meter-fill" style="width:${hypePct}%"></div></div>
       `;
@@ -1906,8 +1906,8 @@ export function createDialogueUI(container, callbacks = {}) {
           </div>
           <div style="font-size:14px;line-height:1.45;">${escapeHtml(finishedResult.summary || '')}</div>
           <div class="sv-buff-tags" style="margin-top:10px;">
-            <span class="sv-buff-tag energy">+$${finishedResult.bucksEarned || 0} ${t('dialogue.bear-bucks')}</span>
-            ${finishedResult.valuationGain ? `<span class="sv-buff-tag vibe">+$${finishedResult.valuationGain.toLocaleString()} Valuation</span>` : ''}
+            <span class="sv-buff-tag energy">+${escapeHtml(formatKoruny(finishedResult.bucksEarned || 0))} ${t('dialogue.bear-bucks')}</span>
+            ${finishedResult.valuationGain ? `<span class="sv-buff-tag vibe">+${escapeHtml(formatKoruny(finishedResult.valuationGain))} Valuation</span>` : ''}
             <span class="sv-buff-tag gpa">+${finishedResult.xpEarned || 0} ${t('dialogue.founder-xp')}</span>
           </div>
         `;

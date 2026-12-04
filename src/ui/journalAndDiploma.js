@@ -250,7 +250,7 @@ export function renderBerkeleyValleyDiplomaCanvas(gameState = {}, worldMap = nul
   // 6. Six Rich Founder & Academic Stats Cards (2 rows of 3 — spacious & legible!)
   const cards = [
     { label: t('journal.diploma.card.major'), value: majorNameCs },
-    { label: t('journal.diploma.card.valuation'), value: `$${valuation.toLocaleString()}` },
+    { label: t('journal.diploma.card.valuation'), value: escapeHtml(formatKoruny(valuation)) },
     { label: t('journal.diploma.card.partners'), value: t('journal.diploma.card.partners.val').replace('{n}', partnersWon).replace('{total}', totalPartners) },
     { label: t('journal.diploma.card.gpa'), value: `${gpa} / 4.00` },
     { label: t('journal.diploma.card.friends'), value: t('journal.diploma.card.friends.val').replace('{n}', friendsMade) },
@@ -613,7 +613,7 @@ export function createJournalAndDiplomaUI(container, worldMap, callbacks = {}) {
 
         if (!isUnlocked) {
           const costBits = [`${sk.spCost || 1} SP`];
-          if (sk.bucksCost > 0) costBits.push(`$${sk.bucksCost}`);
+          if (sk.bucksCost > 0) costBits.push(formatKoruny(sk.bucksCost));
           const btn = document.createElement('button');
           btn.type = 'button';
           btn.className = 'sv-btn sv-btn-gold sv-btn-sm';
@@ -880,7 +880,7 @@ export function createJournalAndDiplomaUI(container, worldMap, callbacks = {}) {
 
       const rewards = [];
       if (q.rewards?.credits) rewards.push(`<span class="sv-buff-tag gpa">+${q.rewards.credits} Credits</span>`);
-      if (q.rewards?.bucks) rewards.push(`<span class="sv-buff-tag vibe">+$${q.rewards.bucks} Bucks</span>`);
+      if (q.rewards?.bucks) rewards.push(`<span class="sv-buff-tag vibe">+${escapeHtml(formatKoruny(q.rewards.bucks))}</span>`);
       if (q.rewards?.gpa) rewards.push(`<span class="sv-buff-tag energy">+${q.rewards.gpa.toFixed(2)} GPA</span>`);
 
       const left = document.createElement('div');
@@ -1105,11 +1105,11 @@ export function createJournalAndDiplomaUI(container, worldMap, callbacks = {}) {
       ? `
         <div class="sv-inset-box sv-sleep-row">
           <span>${escapeHtml(t('journal.sleep.rows.sales'))}</span>
-          <strong>+$${stSum.sproulSales || 0} (${stSum.unitsSoldToday || 0} sold)</strong>
+          <strong>+${escapeHtml(formatKoruny(stSum.sproulSales || 0))} (${stSum.unitsSoldToday || 0} sold)</strong>
         </div>
         <div class="sv-inset-box sv-sleep-row">
           <span>${escapeHtml(t('journal.sleep.rows.partner'))}</span>
-          <strong>+$${stSum.partnerIncome || 0} (${stSum.partnersCount || 0} partners)</strong>
+          <strong>+${escapeHtml(formatKoruny(stSum.partnerIncome || 0))} (${stSum.partnersCount || 0} partners)</strong>
         </div>
         ${
           stSum.autoBotUnlocked
@@ -1121,8 +1121,8 @@ export function createJournalAndDiplomaUI(container, worldMap, callbacks = {}) {
         }
         <div class="sv-inset-box sv-sleep-row">
           <span>${escapeHtml(t('journal.sleep.rows.valuation').replace('{name}', stSum.startupName || 'Startup'))}</span>
-          <strong>$${Number(stSum.valuation || 500).toLocaleString()}${
-            stSum.valuationGain ? ` (+$${Number(stSum.valuationGain).toLocaleString()})` : ''
+          <strong>${escapeHtml(formatKoruny(Number(stSum.valuation || 500)))}${
+            stSum.valuationGain ? ` (+${escapeHtml(formatKoruny(Number(stSum.valuationGain)))})` : ''
           }</strong>
         </div>
       `
@@ -1141,7 +1141,7 @@ export function createJournalAndDiplomaUI(container, worldMap, callbacks = {}) {
         </div>
         <div class="sv-inset-box sv-sleep-row">
           <span>${escapeHtml(t('journal.sleep.rows.balance'))}</span>
-          <strong>$${summaryData.currentBucks ?? 0} (+$${summaryData.bucksEarned || 0} / -$${summaryData.bucksSpent || 0})</strong>
+          <strong>${escapeHtml(formatKoruny(summaryData.currentBucks ?? 0))} (+${escapeHtml(formatKoruny(summaryData.bucksEarned || 0))} / -${escapeHtml(formatKoruny(summaryData.bucksSpent || 0))})</strong>
         </div>
         <div class="sv-inset-box sv-sleep-row">
           <span>${escapeHtml(t('journal.sleep.rows.friends'))}</span>

@@ -78,8 +78,8 @@ import { createHud } from './ui/hud.js';
 import { createDialogueUI } from './ui/dialogue.js';
 import { createWorldMapUI } from './ui/worldMap.js';
 import { createJournalAndDiplomaUI } from './ui/journalAndDiploma.js';
-import { formatDayLabel, L, t } from './i18n.js';
-import { zoneName, zoneSubtitle, locName, locShortName, tierName, tierLabel } from './nameAdapters.js';
+import { formatDayLabel, L, t, setLang as i18nSetLang, onChange as i18nOnChange } from './i18n.js';
+import { zoneName, zoneSubtitle, locName, locShortName, tierName, tierLabel, majorName } from './nameAdapters.js';
 import { npcName, npcGreeting } from './entities/roster.js';
 
 function bootBerkeleyValley() {
@@ -166,6 +166,7 @@ function bootBerkeleyValley() {
   camera.snapTo(player.x, player.y - 24);
 
   let currentZoneId = '';
+  let lastBanner = null; // { kind: 'tier'|'boot'|'sleep'|'loc'|'zone', id?: string }
   let photoMode = false;
   let activeSleepDorm = null;
   let elapsed = 0;
@@ -223,6 +224,48 @@ function bootBerkeleyValley() {
     return Math.max(2.0, Math.min(3.2, Number(fit.toFixed(2))));
   }
 
+  // Re-resolve and re-show the most recent banner in the current language.
+  // Every showZoneBanner call site in this file goes through here so a live
+  // language change re-binds the banner text; prompts never go stale.
+  function showBanner(kind, id) {
+    lastBanner = { kind, id };
+    let name = '';
+    let subtitle = '';
+
+    if (kind === 'tier') {
+      name = tierName(studioInterior.tier);
+      subtitle = `${tierLabel(studioInterior.tier)} · ${gameState.startup?.startupName || t('session.defaultStartup')}`;
+    } else if (kind === 'boot') {
+      name = t('session.zoneBanner.title');
+      subtitle = `${gameState.startup?.startupName || t('session.defaultStartup')} (${majorName(gameState.startup?.major)}) · ${t('session.zoneBanner.subtitle')}`;
+    } else if (kind === 'sleep') {
+      const tInfo = getTimeOfDayInfo(gameState);
+      const w = gameState.weather || 'sunny';
+      const wKey = `session.weather.${w}`;
+      const wLabel = t(wKey);
+      const weather = wLabel === wKey ? w.toUpperCase() : wLabel;
+      name = `${t('session.goodMorning')} ${formatDayLabel(tInfo)}`;
+      subtitle = t('session.sleepBanner.subtitle').replace('{weather}', weather);
+    } else if (kind === 'loc') {
+      const loc = id ? worldMap.getLocationById(id) : null;
+      if (!loc) { lastBanner = null; return; }
+      const zone = worldMap.getZoneAt(player.tx, player.ty);
+      name = locName(loc);
+      subtitle = zone ? zoneSubtitle(zone) : '';
+    } else {
+      const zone = worldMap.getZoneAt(player.tx, player.ty);
+      name = zone ? zoneName(zone) : '';
+      subtitle = zone ? zoneSubtitle(zone) : '';
+    }
+
+    if (name) hud.showZoneBanner(name, subtitle);
+  }
+
+  i18nOnChange(() => {
+    if (!lastBanner) return;
+    showBanner(lastBanner.kind, lastBanner.id);
+  });
+
   function enterStudio(opts = {}) {
     const immediate = Boolean(opts.immediate);
     if (activeScene === 'studio' && !opts.force) {
@@ -255,10 +298,7 @@ function bootBerkeleyValley() {
 
       hud.setSceneMode?.('studio', studioInterior.tier);
       hud.setMobility?.(player.mobility || 'walk');
-      hud.showZoneBanner(
-        tierName(studioInterior.tier),
-        `${tierLabel(studioInterior.tier)} · ${gameState.startup?.startupName || t('session.defaultStartup')}`
-      );
+      showBanner('tier');
     }, immediate);
     return true;
   }
@@ -282,7 +322,7 @@ function bootBerkeleyValley() {
       const zone = worldMap.getZoneAt(safe.x, safe.y);
       if (zone) {
         currentZoneId = zone.id;
-        hud.showZoneBanner(zoneName(zone), zoneSubtitle(zone));
+        showBanner('zone');
       }
 
       // C2 — mark the starter quest's exit_dorm step on studio exit
@@ -760,11 +800,7 @@ function bootBerkeleyValley() {
       summary.dormName = dormName;
       journalUI.openSleepSummary(summary, () => {
         audio.playPickup();
-        const tInfo = getTimeOfDayInfo(gameState);
-        hud.showZoneBanner(
-          `Good Morning! ${formatDayLabel(tInfo)}`,
-          `Energy 100% · Weather: ${gameState.weather.toUpperCase()}`
-        );
+        showBanner('sleep');
         showNextPendingStoryBeatIfIdle();
       });
     }
@@ -775,13 +811,11 @@ function bootBerkeleyValley() {
       exitStudio({ immediate: true });
     }
     let destTile = null;
-    let bannerName = null;
 
     if (typeof targetIdOrTx === 'string') {
       const loc = worldMap.getLocationById(targetIdOrTx);
       if (loc) {
         destTile = loc.doorTile || { x: loc.tx + Math.floor(loc.w / 2), y: loc.ty + loc.h };
-        bannerName = locName(loc);
       }
     } else if (Number.isFinite(targetIdOrTx) && Number.isFinite(ty)) {
       destTile = { x: targetIdOrTx, y: ty };
@@ -795,7 +829,8 @@ function bootBerkeleyValley() {
     const zone = worldMap.getZoneAt(safe.x, safe.y);
     if (zone) {
       currentZoneId = zone.id;
-      hud.showZoneBanner(bannerName || zoneName(zone), zoneSubtitle(zone));
+      if (typeof targetIdOrTx === 'string') showBanner('loc', targetIdOrTx);
+      else showBanner('zone');
     }
     return true;
   }
@@ -1350,7 +1385,6 @@ function bootBerkeleyValley() {
     titleScreen.hide();
     document.body.classList.remove('sv-on-title');
 
-    const majorLabel = MAJORS[gameState.startup?.major]?.name || 'Hybrid';
     const storyBoot =
       opts.showIntro &&
       gameState.mode === 'story' &&
@@ -1372,10 +1406,7 @@ function bootBerkeleyValley() {
 
       const zone = worldMap.getZoneAt(spawn.x, spawn.y);
       currentZoneId = zone.id;
-      hud.showZoneBanner(
-        t('session.zoneBanner.title'),
-        `${gameState.startup?.startupName || t('session.defaultStartup')} (${majorLabel}) · ${t('session.zoneBanner.subtitle')}`
-      );
+      showBanner('boot');
       saveGameState(gameState);
     }
   }
@@ -1579,7 +1610,7 @@ function bootBerkeleyValley() {
         const zone = worldMap.getZoneAt(player.tx, player.ty);
         if (zone && zone.id !== currentZoneId) {
           currentZoneId = zone.id;
-          hud.showZoneBanner(zoneName(zone), zoneSubtitle(zone));
+          showBanner('zone');
         }
 
         const nearLandmark = worldMap.getInteractableNear(player.x, player.y, player.dir, 26);
@@ -1844,6 +1875,9 @@ function bootBerkeleyValley() {
     },
     interact() {
       return triggerPrimaryInteract();
+    },
+    setLang(lang) {
+      return i18nSetLang(lang);
     },
     toggleScooter() {
       return cyclePlayerMobility();

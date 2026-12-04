@@ -889,6 +889,39 @@
       ]
     },
     {
+      "id": "letenska_vodarenska_vez",
+      "category": "landmark",
+      "name_cs": "Letenská vodárenská věž",
+      "name_en": "Letná Water Tower",
+      "zone": "letna_edge",
+      "tile": [
+        146,
+        84
+      ],
+      "w": 1,
+      "h": 1,
+      "doorSide": "S",
+      "doorSidePref": "S",
+      "doorTile": [
+        146,
+        85
+      ],
+      "source_tile": [
+        146,
+        80
+      ],
+      "displacement": 4,
+      "displacement_class": "tight",
+      "art_notes": "Historic water-tower structure in the Letná orchards above the Vltava (OSM: building=industrial, historic=yes), one of the silhouettes that gives the Letná plateau its skyline. Game art: slender terracotta-brick cylindrical tower with a dark conical cap, three tiny arched window slits and a ladder line, standing in a grass patch off the park_letna trail — a walk-to flavor stop for the m4 scenic visits.",
+      "sources": [
+        "https://www.openstreetmap.org/way/48605769",
+        "https://cs.wikipedia.org/wiki/Letn%C3%A1"
+      ],
+      "wave": "wave-b",
+      "osm_way_id": "48605769",
+      "osm_name": "Letenská vodárenská věž"
+    },
+    {
       "id": "letensky_zamecek",
       "category": "restaurant",
       "name_cs": "Letenský zámeček",
@@ -1040,6 +1073,39 @@
         "https://www.dpp.cz/cestovani/bezbarierove-cestovani/metro/trasa-a/dejvicka",
         "https://www.openstreetmap.org/node/5460545208"
       ]
+    },
+    {
+      "id": "mistodrzitelsky_letohradek",
+      "category": "landmark",
+      "name_cs": "Místodržitelský letohrádek",
+      "name_en": "Governor's Summer Pavilion",
+      "zone": "letna_edge",
+      "tile": [
+        130,
+        59
+      ],
+      "w": 1,
+      "h": 1,
+      "doorSide": "S",
+      "doorSidePref": "S",
+      "doorTile": [
+        130,
+        60
+      ],
+      "source_tile": [
+        130,
+        60
+      ],
+      "displacement": 1,
+      "displacement_class": "tight",
+      "art_notes": "Small neo-Gothic summer pavilion (letohrádek) standing in the royal game preserve of Stromovka, a favorite quiet-corner walk destination east of the campus. Game art: cream-colored miniature chateaulet with stepped gables, two slender pointed turrets with finials and dark wrought-iron trim, ringed by trimmed hedges on the park_stromovka trail — the Stromovka half of the m4 scenic-visit flavor.",
+      "sources": [
+        "https://www.openstreetmap.org/way/28549931",
+        "https://cs.wikipedia.org/wiki/Stromovka_(Praha)"
+      ],
+      "wave": "wave-b",
+      "osm_way_id": "28549931",
+      "osm_name": "Místodržitelský letohrádek"
     },
     {
       "id": "nadrazi_praha_dejvice",
@@ -1197,6 +1263,39 @@
         "https://suz.cvut.cz/cz/ubytovani-na-kolejich",
         "https://www.openstreetmap.org/way/26476995"
       ]
+    },
+    {
+      "id": "skautska_klubovna",
+      "category": "civic",
+      "name_cs": "Skautská klubovna",
+      "name_en": "Scout Clubhouse",
+      "zone": "sarka_edge",
+      "tile": [
+        14,
+        45
+      ],
+      "w": 1,
+      "h": 1,
+      "doorSide": "E",
+      "doorSidePref": "E",
+      "doorTile": [
+        15,
+        45
+      ],
+      "source_tile": [
+        14,
+        45
+      ],
+      "displacement": 0,
+      "displacement_class": "tight",
+      "art_notes": "Small scout clubhouse (OSM: building=yes, name 'skautská klubovna') on the quiet north-western approach where Dejvice fade into the Divoká Šárka valley — the last built thing before the wilderness edge. Game art: modest one-storey cabin with wood-plank gable, forest-green shutters, a pennant line of triangular scout flags and a pine backdrop; sits on the route a student walks toward the Q6 boar-watching quest in Šárka.",
+      "sources": [
+        "https://www.openstreetmap.org/way/25715445",
+        "https://www.openstreetmap.org/way/25715445/history"
+      ],
+      "wave": "wave-b",
+      "osm_way_id": "25715445",
+      "osm_name": "skautská klubovna"
     },
     {
       "id": "skleneny_palac",
@@ -2469,6 +2568,23 @@
       "from": "kotlarka"
     },
     {
+      "id": "letenska_vodarenska_vez_path",
+      "kind": "path",
+      "name_cs": "Stezka k Letenská vodárenská věž",
+      "name_en": "Path to Letná Water Tower",
+      "points": [
+        [
+          146,
+          85
+        ],
+        [
+          82,
+          85
+        ]
+      ],
+      "from": "letenska_vodarenska_vez"
+    },
+    {
       "id": "letensky_zamecek_path",
       "kind": "path",
       "name_cs": "Stezka k Letenský zámeček",
@@ -2570,6 +2686,27 @@
       "from": "metro_dejvicka"
     },
     {
+      "id": "mistodrzitelsky_letohradek_path",
+      "kind": "path",
+      "name_cs": "Stezka k Místodržitelský letohrádek",
+      "name_en": "Path to Governor's Summer Pavilion",
+      "points": [
+        [
+          130,
+          60
+        ],
+        [
+          130,
+          81
+        ],
+        [
+          83,
+          81
+        ]
+      ],
+      "from": "mistodrzitelsky_letohradek"
+    },
+    {
       "id": "nadrazi_praha_dejvice_path",
       "kind": "path",
       "name_cs": "Stezka k Nádraží Praha-Dejvice",
@@ -2665,6 +2802,27 @@
         ]
       ],
       "from": "sinkuleho_kolej"
+    },
+    {
+      "id": "skautska_klubovna_path",
+      "kind": "path",
+      "name_cs": "Stezka k Skautská klubovna",
+      "name_en": "Path to Scout Clubhouse",
+      "points": [
+        [
+          15,
+          45
+        ],
+        [
+          20,
+          45
+        ],
+        [
+          20,
+          83
+        ]
+      ],
+      "from": "skautska_klubovna"
     },
     {
       "id": "skleneny_palac_path",
@@ -4403,6 +4561,52 @@
         "dx": 0,
         "dy": -12
       }
+    },
+    {
+      "pair": [
+        "ppf_gate",
+        "letenska_vodarenska_vez"
+      ],
+      "class": "noise",
+      "violatedAxes": [
+        "dy"
+      ],
+      "sourceSeparation": {
+        "dy": 2
+      },
+      "maxSeparation": 2,
+      "reason": "anchor jitter on the flipped axis (source separation <= 3 tiles; centroid-of-different-shapes noise)",
+      "source": {
+        "dx": -89,
+        "dy": 2
+      },
+      "outcome": {
+        "dx": -92,
+        "dy": -3
+      }
+    },
+    {
+      "pair": [
+        "dum_armady",
+        "letenska_vodarenska_vez"
+      ],
+      "class": "noise",
+      "violatedAxes": [
+        "dy"
+      ],
+      "sourceSeparation": {
+        "dy": 3
+      },
+      "maxSeparation": 3,
+      "reason": "anchor jitter on the flipped axis (source separation <= 3 tiles; centroid-of-different-shapes noise)",
+      "source": {
+        "dx": -71,
+        "dy": 3
+      },
+      "outcome": {
+        "dx": -72,
+        "dy": 0
+      }
     }
   ],
   "interiors": {
@@ -4788,6 +4992,11 @@
       "file": "wave-a.json",
       "rows": "14 wave buildings (wave-a)",
       "sha256": "d27efb146faf7c9e8a0e3b65c7281cb89b8a164f4ce11053dda8091c8fea1fd0"
+    },
+    {
+      "file": "wave-b.json",
+      "rows": "3 wave buildings (wave-b)",
+      "sha256": "275be52d6d437b829b76c3b33ca6038681a92da199e245cd39e92a8dcb0af20d"
     }
   ],
   "npc_slice": {

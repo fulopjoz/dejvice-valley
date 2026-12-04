@@ -44,7 +44,7 @@ Parks (letna, stromovka) are zone flavor — ground/decor layers + wildlife, no 
 
 ## 3. Building Registry
 
-All 37 buildings are placed by the generator (greedy + worst-offender local search over the 16 invariants; deterministic; two deterministic starts — least-constrained-first and largest-footprint-first — keeping the lowest total-conflict assignment). Sizes are game-scale, not literal meters.
+All 40 buildings are placed by the generator (greedy + worst-offender local search over the 16 invariants; deterministic; two deterministic starts — least-constrained-first and largest-footprint-first — keeping the lowest total-conflict assignment). Sizes are game-scale, not literal meters.
 
 **Two-tier displacement policy.** Buildings are assigned a hard cap by zone class — campus zones (`technicka`, `thakurova`, `rektorat`, `vitezne_namesti`, `podbaba`) ≤ **14** tiles; edge zones (`evropska`, `letna_edge`, `sarka_edge`) ≤ **6** tiles. Soft target ≤6 stays documented as the preferred outcome. `displacement` is the Manhattan distance from the building's `source_tile` anchor to the **nearest tile of the placed footprint** (0 if the anchor is inside the footprint) — not to the footprint center. Each building carries `displacement_class`: `tight` (≤6) | `compressed` (7–14) | `over-cap` (>cap; never emitted — the validator fails instead).
 
@@ -64,16 +64,19 @@ All 37 buildings are placed by the generator (greedy + worst-offender local sear
 | husuv_sbor | Husův sbor | Hussite Church and College, Dejvice | vitezne_namesti | culture | 2x2 [80,90] | N→N | 0 | tight |
 | informacni_centrum_cvut | Informační centrum ČVUT | CTU Information Centre | technicka | academic | 1x1 [57,65] | W→W | 1 | tight |
 | kotlarka | Sportoviště Kotlářka (ÚTVS ČVUT) | Kotlářka Sports Centre (CTU ÚTVS) | sarka_edge | athletics | 10x7 [35,48] | S→S | 0 | tight |
+| letenska_vodarenska_vez | Letenská vodárenská věž | Letná Water Tower | letna_edge | landmark | 1x1 [146,84] | S→S | 4 | tight |
 | letensky_zamecek | Letenský zámeček | Letná Chateau Restaurant | letna_edge | restaurant | 6x5 [152,93] | W→W | 2 | tight |
 | masarykova_kolej | Masarykova kolej | Masaryk Dormitory | thakurova | dorm | 7x6 [44,74] | N→N | 3 | tight |
 | masarykuv_ustav_vyssich_studii | Masarykův ústav vyšších studií ČVUT | Masaryk Institute of Advanced Studies, CTU | thakurova | academic | 1x3 [52,74] | E→E | 1 | tight |
 | menza_studentsky_dum | Menza Studentský dům | Studentský dům Canteen | technicka | canteen | 6x5 [63,51] | S→S | 5 | tight |
 | metro_dejvicka | Stanice metra Dejvická | Dejvická Metro Station (Line A) | vitezne_namesti | transit | 8x5 [68,77] | N→N | 0 | tight |
+| mistodrzitelsky_letohradek | Místodržitelský letohrádek | Governor's Summer Pavilion | letna_edge | landmark | 1x1 [130,59] | S→S | 1 | tight |
 | nadrazi_praha_dejvice | Nádraží Praha-Dejvice | Praha-Dejvice Railway Station | vitezne_namesti | transit | 3x1 [87,93] | W→W | 0 | tight |
 | ntk | Národní technická knihovna | National Library of Technology (NTK) | technicka | library | 10x7 [56,57] | S→S | 0 | tight |
 | ppf_gate | PPF Gate | PPF Gate | thakurova | landmark | 2x3 [53,80] | N→N | 3 | tight |
 | rektorat | Rektorát ČVUT | CTU Rectorate | rektorat | admin | 8x6 [77,66] | W→W | 2 | tight |
 | sinkuleho_kolej | Kolej V. Sinkuleho | V. Sinkule Dormitory | thakurova | dorm | 7x6 [56,78] | E→E | 4 | tight |
+| skautska_klubovna | Skautská klubovna | Scout Clubhouse | sarka_edge | civic | 1x1 [14,45] | E→E | 0 | tight |
 | skleneny_palac | Skleněný palác | Glass Palace (Skleněný palác) | vitezne_namesti | landmark | 2x3 [86,74] | W→W | 0 | tight |
 | slechtovka | Šlechtová restaurace | Šlechtovka Restaurant | letna_edge | restaurant | 6x5 [134,56] | S→S | 0 | tight |
 | stara_cistirna_odpadnich_vod | Stará čistírna odpadních vod | Old Wastewater Treatment Plant, Bubeneč | podbaba | culture | 3x2 [94,34] | S→S | 0 | tight |
@@ -106,16 +109,19 @@ All 37 buildings are placed by the generator (greedy + worst-offender local sear
 | husuv_sbor | [81, 91] | [81,91] | 0 | tight |
 | informacni_centrum_cvut | [57, 64] | [57,65] | 1 | tight |
 | kotlarka | [44, 54] | [40,51] | 0 | tight |
+| letenska_vodarenska_vez | [146, 80] | [146,84] | 4 | tight |
 | letensky_zamecek | [159, 97] | [155,95] | 2 | tight |
 | masarykova_kolej | [53, 76] | [47,77] | 3 | tight |
 | masarykuv_ustav_vyssich_studii | [51, 76] | [52,75] | 1 | tight |
 | menza_studentsky_dum | [58, 55] | [66,53] | 5 | tight |
 | metro_dejvicka | [70, 79] | [72,79] | 0 | tight |
+| mistodrzitelsky_letohradek | [130, 60] | [130,59] | 1 | tight |
 | nadrazi_praha_dejvice | [88, 93] | [88,93] | 0 | tight |
 | ntk | [64, 63] | [61,60] | 0 | tight |
 | ppf_gate | [57, 82] | [54,81] | 3 | tight |
 | rektorat | [75, 66] | [81,69] | 2 | tight |
 | sinkuleho_kolej | [62, 74] | [59,81] | 4 | tight |
+| skautska_klubovna | [14, 45] | [14,45] | 0 | tight |
 | skleneny_palac | [87, 75] | [87,75] | 0 | tight |
 | slechtovka | [139, 60] | [137,58] | 0 | tight |
 | stara_cistirna_odpadnich_vod | [96, 35] | [95,35] | 0 | tight |
@@ -223,16 +229,19 @@ The generator emits 8 base corridors — six roads (median-per-cell coverage, si
 | husuv_sbor_path | path | 1 segs (2 points) |
 | informacni_centrum_cvut_path | path | 1 segs (2 points) |
 | kotlarka_path | path | 2 segs (3 points) |
+| letenska_vodarenska_vez_path | path | 1 segs (2 points) |
 | letensky_zamecek_path | path | 2 segs (3 points) |
 | masarykova_kolej_path | path | 2 segs (3 points) |
 | masarykuv_ustav_vyssich_studii_path | path | 2 segs (3 points) |
 | menza_studentsky_dum_path | path | 1 segs (2 points) |
 | metro_dejvicka_path | path | 2 segs (3 points) |
+| mistodrzitelsky_letohradek_path | path | 2 segs (3 points) |
 | nadrazi_praha_dejvice_path | path | 2 segs (3 points) |
 | ntk_path | path | 1 segs (2 points) |
 | ppf_gate_path | path | 1 segs (2 points) |
 | rektorat_path | path | 2 segs (3 points) |
 | sinkuleho_kolej_path | path | 2 segs (3 points) |
+| skautska_klubovna_path | path | 2 segs (3 points) |
 | skleneny_palac_path | path | 2 segs (3 points) |
 | slechtovka_path | path | 2 segs (3 points) |
 | stara_cistirna_odpadnich_vod_path | path | 2 segs (3 points) |
@@ -286,7 +295,7 @@ The generator emits 8 base corridors — six roads (median-per-cell coverage, si
 10. Every doorTile AND its 2-tile outward run are in-bounds, inside no footprint, and no usedDoor (the run must never collide with another building’s doorTile).
 11. Every corridor point is an integer and every segment is axis-aligned (all corridor kinds).
 12. BFS from the spawn tile reaches every building doorTile AND the booth doorTile (roads are rasterized 2-wide, tram/paths 1-wide; plaza is walkable; booth tiles are solid and NOT in the walkable set — the booth doorTile is the BFS target).
-13. Topology order: placed-center signs of non-coincident source anchors must match the source deltas — except pairs documented in `topology_exceptions` (63 documented; 0 undocumented violations).
+13. Topology order: placed-center signs of non-coincident source anchors must match the source deltas — except pairs documented in `topology_exceptions` (65 documented; 0 undocumented violations).
 14. Landmark doorTiles: present for every landmark except park markers (point markers, no footprint, no door). Present doorTiles are in-bounds, outside every building footprint, BFS-reachable from spawn, pairwise distinct among landmarks (club = shared building door, documented). NPC slots (`npc_slice`): pairwise distinct, BFS-reachable, clear of building footprints, building doorTiles, landmark footprints, landmark doorTiles, the booth, the rival tile, and each other.
 15. No solid cell in the final walkable set: every cell of the subtracted raster (roads 2-wide, tram/path 1-wide, plaza walkable) is outside every building footprint and every solid landmark footprint.
 16. (N5.2) v1 pins — the `v1_pins` record (tile, w, h, doorSide, doorTile, spawn tile/dir/building for every frozen v1 building): every v1_frozen building + spawn regenerate byte-identically from the committed record. New (wave) buildings are NOT required to match — only the 23 frozen v1 buildings + spawn.
@@ -315,7 +324,7 @@ Divoká Šárka (the wild-boar ridge west beyond the `sarka_edge` zone — T1: ~
 
 ## 9. Topology Exceptions (documented)
 
-63 pair(s) could not be placed while preserving the source direction; each is documented here with a class and an honest reason.
+65 pair(s) could not be placed while preserving the source direction; each is documented here with a class and an honest reason.
 
 | pair | class | violated axes | source sep | outcome dx,dy | reason |
 |------|-------|----------------|------------|--------------|--------|
@@ -382,8 +391,10 @@ Divoká Šárka (the wild-boar ridge west beyond the `sarka_edge` zone — T1: ~
 | masarykuv_ustav_vyssich_studii ↔ skleneny_palac | noise | dy | 1 | -35,0 | anchor jitter on the flipped axis (source separation <= 3 tiles; centroid-of-different-shapes noise) |
 | svaty_vojtech ↔ vn_laborator | noise | dy | 2 | -19,-2 | anchor jitter on the flipped axis (source separation <= 3 tiles; centroid-of-different-shapes noise) |
 | svaty_vojtech ↔ ppf_gate | material | dx | 5 | 0,-12 | placement retained the lowest-conflict candidate; final-assignment diagnosis: 227 of 307 gap-clean candidates preserve the source direction for svaty_vojtech, 52 of 172 for ppf_gate |
+| ppf_gate ↔ letenska_vodarenska_vez | noise | dy | 2 | -92,-3 | anchor jitter on the flipped axis (source separation <= 3 tiles; centroid-of-different-shapes noise) |
+| dum_armady ↔ letenska_vodarenska_vez | noise | dy | 3 | -72,0 | anchor jitter on the flipped axis (source separation <= 3 tiles; centroid-of-different-shapes noise) |
 
-**Summary (B6).** 63 exception(s): 35 `noise` (source separation ≤ 3 tiles on the flipped axis; anchor jitter / centroid-of-different-shapes noise — no named binding constraint) and 28 `material` (source separation > 3 tiles on the flipped axis — the documented zone-containment + 1-tile-gap + displacement-cap constraint is the binding one).
+**Summary (B6).** 65 exception(s): 37 `noise` (source separation ≤ 3 tiles on the flipped axis; anchor jitter / centroid-of-different-shapes noise — no named binding constraint) and 28 `material` (source separation > 3 tiles on the flipped axis — the documented zone-containment + 1-tile-gap + displacement-cap constraint is the binding one).
 
 **Slice-order preservation (B6).** Slice-anchor order is preserved: every pair of slice anchors (metro_dejvicka, kulatak_plaza, ntk, fel, dejvicka_kolej) preserved the source direction — 10/10 pairs — verified against the placed contract (same comparison as invariant-13); nothing was hardcoded.
 

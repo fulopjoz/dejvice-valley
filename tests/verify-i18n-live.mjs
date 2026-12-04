@@ -294,6 +294,87 @@ async function main() {
       check('C zero console errors', errors.length === 0, errors.slice(0, 3).join(' | '));
       await ctx.close();
     }
+
+    // ---- Pass D: CS booth-loop falsification (T3 fix round 2) ----
+    // 3 NPC talks + 1 booth sale in Czech → all Czech/Dejvice toasts;
+    // after closing the booth, the m1_proof beat must surface in Czech
+    // (no raw Berkeley/Sproul content anywhere in the loop).
+    {
+      const ctx = await browser.newContext();
+      await ctx.addInitScript(() => {
+        window.localStorage.setItem('dejvice_valley_lang_v1', 'cs');
+      });
+      const page = await ctx.newPage();
+      page.setDefaultTimeout(20000);
+      const errors = [];
+      collectErrors(page, errors);
+      await page.goto(URL, { waitUntil: 'load' });
+      await page.waitForFunction(`Boolean(window.__DEJVICE_VALLEY__)`);
+
+      await page.evaluate(() => __DEJVICE_VALLEY__.startGame('story'));
+      await waitActiveScene(page, 'overworld');
+
+      // 3 NPC talks — real overworld interact path (records talkedNpcs + opens the dialogue)
+      for (const npcId of ['npc_slice_1', 'npc_slice_2', 'npc_slice_3']) {
+        const opened = await page.evaluate((id) => __DEJVICE_VALLEY__.talkNpc(id), npcId);
+        await page.waitForSelector('.sv-dialogue-backdrop', { timeout: 10000 });
+        const name = await page.evaluate(readText('.sv-npc-name'));
+        await page.mouse.click(10, 10);
+        await page.waitForTimeout(250);
+        const closed = await page.evaluate(
+          () => !document.querySelector('.sv-dialogue-backdrop'),
+        );
+        check(`D talk ${npcId}`, opened === npcId && closed, `name=${name}`);
+      }
+
+      // 1 sale — real engine sale path via the QA hook (craft → refine → sell)
+      const sale = await page.evaluate(() => {
+        const res = __DEJVICE_VALLEY__.craftAndSellDemo();
+        const st = __DEJVICE_VALLEY__.getStartupState();
+        return {
+          ok: Boolean(res?.sellRes?.ok),
+          toast: res?.sellRes?.toast,
+          quote: res?.sellRes?.quote,
+          completed: st?.milestonesCompleted || [],
+          pending: st?.pendingStoryBeats || [],
+        };
+      });
+      check('D sale ok', sale.ok === true, String(sale.toast));
+      check(
+        'D sale toast Czech',
+        /Prodáno/.test(sale.toast || '') && /Kulaťáku/.test(sale.toast || ''),
+        sale.toast,
+      );
+      check(
+        'D sale quote Czech/Dejvice',
+        Boolean(sale.quote) && !/Bear Bucks|Sproul|Sather|Go Bears|Chadwick|Berkeley/.test(sale.quote),
+        sale.quote,
+      );
+      check('D m1 milestone completed', sale.completed.includes('m1_proof'), sale.completed.join(','));
+      check('D m1 beat queued', sale.pending.includes('m1_proof'), sale.pending.join(','));
+
+      // Close the booth path → m1_proof beat surfaces in Czech (no raw Berkeley content)
+      await page.evaluate(() => __DEJVICE_VALLEY__.openSproulBooth());
+      await page.waitForSelector('.sv-modal-backdrop', { timeout: 10000 });
+      // click the corner of the backdrop (hits the backdrop itself, not the modal)
+      await page.mouse.click(10, 10);
+      await page.waitForSelector('.sv-story-modal', { timeout: 15000 });
+      const beatText = await page.evaluate(
+        () => (document.querySelector('.sv-story-modal')?.textContent || '').trim(),
+      );
+      check(
+        'D story beat Czech',
+        /Akt I/.test(beatText) && /Vojta/.test(beatText) && /Shipnul\.to/.test(beatText),
+        beatText.slice(0, 140),
+      );
+      check(
+        'D no raw m1_proof',
+        !/Chadwick Vance|Enter Chadwick|Sproul|Greek Theatre|Memorial Glade|Golden Bear|Bear Bucks|Go Bears/.test(beatText),
+        '',
+      );
+      check('D zero console errors', errors.length === 0, errors.slice(0, 3).join(' | '));
+      await ctx.close();
+    }
   } finally {
     if (browser) await browser.close();
     preview.kill('SIGTERM');

@@ -266,7 +266,9 @@ export function createDialogueUI(container, callbacks = {}) {
     const giftBtn = document.createElement('button');
     giftBtn.type = 'button';
     giftBtn.className = 'sv-btn sv-btn-green sv-btn-sm';
-    giftBtn.textContent = heldGift ? `🎁 Gift ${heldGift.shortName}` : '🎁 Gift Held Item';
+    giftBtn.textContent = heldGift
+      ? `🎁 ${t('dialogue.gift')} ${heldGift.shortName}`
+      : `🎁 ${t('dialogue.giftHeldItem')}`;
 
     const tagBtn = document.createElement('button');
     tagBtn.type = 'button';
@@ -352,7 +354,9 @@ export function createDialogueUI(container, callbacks = {}) {
       const pts = Number(activeGameState?.friendship?.[npc.id]) || 0;
       heartsEl.innerHTML = renderHeartsHTML(pts);
       const nextGift = getHeldGiftItem(activeGameState);
-      giftBtn.textContent = nextGift ? `🎁 Gift ${nextGift.shortName}` : '🎁 Gift Held Item';
+      giftBtn.textContent = nextGift
+        ? `🎁 ${t('dialogue.gift')} ${nextGift.shortName}`
+        : `🎁 ${t('dialogue.giftHeldItem')}`;
     }
 
     function buildLocalChatLines() {
@@ -565,7 +569,7 @@ export function createDialogueUI(container, callbacks = {}) {
             feedbackEl.textContent = res.toast || `Bought ${item.name}! Added to your hotbar.`;
           } else {
             feedbackEl.style.color = '#a82828';
-            feedbackEl.textContent = res.reason || 'Not enough Bear Bucks!';
+            feedbackEl.textContent = res.reason || t('dialogue.insufficient-funds');
           }
         }
       });
@@ -880,7 +884,7 @@ export function createDialogueUI(container, callbacks = {}) {
     ribbon.innerHTML = `
       <div>
         <div class="sv-story-chapter">${escapeHtml(beat.chapter || 'Berkeley Valley Story')}</div>
-        <div class="sv-story-title">${escapeHtml(beat.title || 'From Sproul Table to SkyDeck')}</div>
+        <div class="sv-story-title">${escapeHtml(beat.title || t('dialogue.story-fallback-title'))}</div>
       </div>
     `;
     const closeBtn = document.createElement('button');
@@ -1296,7 +1300,7 @@ export function createDialogueUI(container, callbacks = {}) {
           <h2 class="sv-modal-title">${isPrinter ? '🖨️ Jacobs 3D Printer / Laser (×2.4)' : '🎁 Haas Design & Packaging Desk (×3.4)'}</h2>
           <div class="sv-modal-sub">${
             isPrinter
-              ? 'Upgrade Raw Prototypes into Polished Hardware (2.4× Sproul value, keeps Star Quality!)'
+              ? 'Upgrade Raw Prototypes into Polished Hardware (2.4× Kulaťák value, keeps Star Quality!)'
               : 'Wrap Prototypes or Polished Hardware into Boxed Launch Editions (3.4× max value!)'
           }</div>
         </div>
@@ -1502,9 +1506,9 @@ export function createDialogueUI(container, callbacks = {}) {
     root.appendChild(backdrop);
 
     const tierLabels = {
-      1: 'Tier 1 · Wooden Folding Table',
-      2: 'Tier 2 · Cal Blue & Gold Canopy',
-      3: 'Tier 3 · Solar Berkeley Founder Cart',
+      1: `Tier 1 · ${t('dialogue.tier.table')}`,
+      2: `Tier 2 · ${t('dialogue.tier.awning')}`,
+      3: `Tier 3 · ${t('dialogue.tier.branding')}`,
     };
 
     function render() {
@@ -1620,8 +1624,8 @@ export function createDialogueUI(container, callbacks = {}) {
             e.stopPropagation();
             const res = cb.onSellProduct?.(idx);
             if (res && typeof res === 'object') {
-              lastQuote = res.quote || 'Shut up & take my Bear Bucks!';
-              lastStatus = res.toast || `Sold for +$${price} Bear Bucks!`;
+              lastQuote = res.quote || t('dialogue.booth.quote-fallback');
+              lastStatus = res.toast || t('dialogue.booth.status-fallback').replace('{price}', price);
             }
             render();
           });

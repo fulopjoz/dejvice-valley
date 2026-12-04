@@ -7,6 +7,7 @@
 // Aligned 1:1 with CONTRACT.md Sections 6 & 7.4.
 
 import { t } from '../i18n.js';
+import { majorName } from '../nameAdapters.js';
 
 function clamp(v, min, max) {
   return Math.max(min, Math.min(max, v));
@@ -74,7 +75,7 @@ export const MAJORS = {
     shortName_en: 'FIT',
     icon: '💼',
     color: '#FDB515',
-    perkSummary: '+20% Sproul Sales & Faster Shop Partners',
+    perkSummary: '+20% Kulaťák Sales & Faster Shop Partners',
     saleMult: 1.20,
     qualityBonus: 0.0,
     tinkerEnergyCost: 6,
@@ -142,7 +143,7 @@ export const BLUEPRINTS = {
     tier: 1,
     unlockMilestone: null,
     tagline: 'Hand-printed campus art, food maps & Telegraph poetry',
-    description: 'Risograph-printed on sunny yellow & Cal blue paper — finishes in 1 day and flies off Sproul tables!',
+    description: 'Risograph-printed on sunny yellow & Cal blue paper — finishes in 1 day and flies off Kulaťák tables!',
   },
   boba_coaster: {
     id: 'boba_coaster',
@@ -211,7 +212,7 @@ export const BLUEPRINTS = {
     basePrice: 92,
     tier: 2,
     unlockMilestone: 'm2_partners',
-    tagline: 'Biometric clasp tested against bold Memorial Glade squirrels',
+    tagline: 'Biometric clasp tested against feisty Dejvice campus critters',
     description: 'Field-tested beside Eucalyptus Grove! Keeps your Top Dog and Berkeley Bowl berries 100% safe.',
   },
   lofi_synth: {
@@ -240,7 +241,7 @@ export const BLUEPRINTS = {
     tier: 3,
     unlockMilestone: 'm4_berkeley_soul',
     tagline: 'Brass-accented flagship speaker with gentle hourly chimes',
-    description: 'Your signature SkyDeck flagship creation — chimes softly on the hour with authentic Sather Tower harmonics!',
+    description: 'Your signature SkyDeck flagship creation — chimes softly on the hour with authentic CTU Dejvice campus harmonics!',
   },
   // --- Skill Tree & Secret Lecture 3D-Printed Blueprints ---
   oski_figurine: {
@@ -269,7 +270,7 @@ export const BLUEPRINTS = {
     tier: 2,
     unlockSkill: 'cad_speed',
     tagline: 'Resin-printed Campanile ESC key & Berkeley Blue artisan set',
-    description: 'Every EECS & Haas mechanical keyboard enthusiast on Sproul Plaza immediately wants a set!',
+    description: 'Every EECS & Haas mechanical keyboard enthusiast on Kulaťák náměstí immediately wants a set!',
   },
   carbon_drone: {
     id: 'carbon_drone',
@@ -416,7 +417,7 @@ export const SKILL_TREE = {
     spCost: 1,
     bucksCost: 0,
     requires: null,
-    summary: '+25% Sproul Launch Booth & craft payout across every product you sell!',
+    summary: '+25% Kulaťák Launch Booth & craft payout across every product you sell!',
   },
   angel_pitch: {
     id: 'angel_pitch',
@@ -438,7 +439,7 @@ export const SKILL_TREE = {
     spCost: 1,
     bucksCost: 60,
     requires: 'angel_pitch',
-    summary: '+50% passive daily Bear Bucks across all Local Shop Partners (incl. The Freehouse & BAMPFA)!',
+    summary: '+50% passive daily Kč across all Local Shop Partners (incl. menza & bistro)!',
   },
 
   // Branch 3: Scaling & Office
@@ -501,8 +502,8 @@ export const PITCH_CHALLENGES = {
       {
         prompt: 'The Freehouse & Top Dog owners lean over your prototype: "Why will Berkeley students actually buy this between lectures?"',
         choices: [
-          { text: 'Show real 3D-printed prototypes tested right on Memorial Glade & Sproul!', score: 2, reaction: '"Now THAT is Berkeley craft! We love student makers who actually test with peers!"' },
-          { text: 'Read 45 slides of generic Silicon Valley TAM projections.', score: 0, reaction: '"Whoa, slow down Chadwick Jr.! Show us the actual product!"' },
+          { text: 'Show real 3D-printed prototypes tested right on Kulaťák náměstí!', score: 2, reaction: '"Now THAT is Berkeley craft! We love student makers who actually test with peers!"' },
+          { text: 'Read 45 slides of generic Silicon Valley TAM projections.', score: 0, reaction: '"Whoa, slow down! Show us the actual product!"' },
           { text: 'Offer a free custom-engraved display stand beside their register.', score: 1, reaction: '"Smart merchandising touch! Pretty tempting..."' },
         ],
       },
@@ -515,11 +516,11 @@ export const PITCH_CHALLENGES = {
         ],
       },
       {
-        prompt: 'Final question: "What makes your startup better for Berkeley than Chadwick\'s BlitzScale?"',
+        prompt: 'Final question: "What makes your startup better for Dejvice than Shipnul.to?"',
         choices: [
           { text: 'We split revenue with local shops & donate proceeds to student clubs!', score: 2, reaction: '"SOLD!! Let\'s put your creations on our front counters tomorrow morning!"' },
-          { text: 'We have a slightly louder megaphone on Sproul.', score: 0, reaction: '"Hmm, Sproul is already plenty loud..."' },
-          { text: 'Our products actually survive Memorial Glade squirrels.', score: 1, reaction: '"Honestly, squirrel-proofing is a huge selling point in Berkeley!"' },
+          { text: 'We have a slightly louder megaphone on Kulaťák.', score: 0, reaction: '"Hmm, Kulaťák is already plenty loud..."' },
+          { text: 'Our products actually survive campus squirrels.', score: 1, reaction: '"Honestly, squirrel-proofing is a huge selling point in Berkeley!"' },
         ],
       },
     ],
@@ -548,15 +549,15 @@ export const PITCH_CHALLENGES = {
         choices: [
           { text: 'Multi-Printer Rack batching, Maya\'s Solar Auto-Builder Bot & One-Tap Harvest Sweeps!', score: 2, reaction: '"Real automation without losing handmade soul — brilliant engineering!"' },
           { text: 'Never sleep and live exclusively on Caffe Strada espresso.', score: 0, reaction: '"Please get sleep! Burnout isn\'t a moat!"' },
-          { text: 'Hire friends from EECS & Haas with fair Bear Bucks profit-sharing.', score: 1, reaction: '"Great team culture — very Go Bears!"' },
+          { text: 'Hire friends from EECS & Haas with fair Kč profit-sharing.', score: 1, reaction: '"Great team culture — very Dejvice!"' },
         ],
       },
       {
         prompt: 'Closing ask: "What will you build first with our $340 Haas Seed Check?"',
         choices: [
-          { text: 'Upgrade straight toward our Downtown SkyDeck Penthouse HQ & expand local shop shelves!', score: 2, reaction: '"Deal!! Welcome to the Berkeley Founder portfolio — Go Bears!"' },
-          { text: 'Buy matching Patagonia vests for everyone.', score: 0, reaction: '"Leave the vests to Chadwick Vance! Focus on building!"' },
-          { text: 'Throw a celebratory Top Dog & boba night on Memorial Glade.', score: 1, reaction: '"Community morale matters, though save half for filament!"' },
+          { text: 'Upgrade straight toward our Downtown SkyDeck Penthouse HQ & expand local shop shelves!', score: 2, reaction: '"Deal!! Welcome to the Dejvice Founder portfolio!"' },
+          { text: 'Buy matching Patagonia vests for everyone.', score: 0, reaction: '"Leave the vests to Vojta! Focus on building!"' },
+          { text: 'Throw a celebratory boba night on Kulaťák plaza.', score: 1, reaction: '"Community morale matters, though save half for filament!"' },
         ],
       },
     ],
@@ -564,9 +565,9 @@ export const PITCH_CHALLENGES = {
   skydeck_demo_pitch: {
     id: 'skydeck_demo_pitch',
     title: 'SkyDeck Flagship Demo Pitch',
-    subtitle: 'Take the penthouse mic at Berkeley SkyDeck Tower with Chadwick watching!',
+    subtitle: 'Take the stage at CIIRC with Vojta watching!',
     speakerId: 'chadwick-vance',
-    speakerName: 'SkyDeck Partners & Chadwick Vance',
+    speakerName: 'SkyDeck Partners & Vojta',
     rewardBucks: 600,
     valuationBonus: 8500,
     xpReward: 100,
@@ -581,9 +582,9 @@ export const PITCH_CHALLENGES = {
         ],
       },
       {
-        prompt: 'Chadwick Vance jumps up from row 2: "Wait — how did you beat BlitzScale without burning $10M on ads?!"',
+        prompt: 'Vojta jumps up from row 2: "Wait — how did you beat BlitzScale without burning $10M on ads?!"',
         choices: [
-          { text: 'Every student who bought at Sproul Booth brought 3 friends — 100% organic love!', score: 2, reaction: 'Chadwick\'s jaw drops: "Zero CAC?! Organic word-of-mouth on Memorial Glade?!"' },
+          { text: 'Every student who bought at Kulaťák Booth brought 3 friends — 100% organic love!', score: 2, reaction: 'Vojta\'s jaw drops: "Zero CAC?! Organic word-of-mouth on campus?!"' },
           { text: 'Pure luck and Oski high-fives.', score: 1, reaction: '"Never underestimate Golden Bear Spirit, honestly!"' },
           { text: 'We printed flyers in Comic Sans.', score: 0, reaction: '"No comment from the design committee..."' },
         ],
@@ -591,7 +592,7 @@ export const PITCH_CHALLENGES = {
       {
         prompt: 'Final SkyDeck gavel: "Ready to scale your Berkeley flagship creations across the entire Bay Area?"',
         choices: [
-          { text: 'YES! Starting with Berkeley Bowl, BAMPFA, The Freehouse & Greek Theatre Demo Day!', score: 2, reaction: '"FUNDED!! $600 SkyDeck Flagship Grant approved — standing ovation!!"' },
+          { text: 'YES! Starting with the menza, bistro & CIIRC demo day!', score: 2, reaction: '"FUNDED!! $600 SkyDeck Flagship Grant approved — standing ovation!!"' },
           { text: 'Let me finish my Evans Hall 8:00 AM problem set first.', score: 1, reaction: '"Respect the 4.0 GPA grind! We\'ll hold your check!"' },
           { text: 'Maybe next semester?', score: 0, reaction: '"Strike while the 3D printer bed is hot, founder!"' },
         ],
@@ -637,7 +638,7 @@ export const TROPHY_CATALOG = {
     name: 'Campus CTF Champion Banner',
     icon: '🚩',
     color: '#a78bfa',
-    description: 'Captured the flag across Sather Gate & Memorial Glade in Online Arena!',
+    description: 'Captured the flag across Dejvice in Online Arena!',
   },
   tag_legend: {
     id: 'tag_legend',
@@ -754,20 +755,20 @@ export const MILESTONES = [
     id: 'm1_proof',
     index: 1,
     act: 'Act I',
-    title: 'Proof of Concept',
-    subtitle: 'First Sproul Pop-Up Launch',
-    rewardSummary: 'Upgrades Sproul Booth → Cal Blue & Gold Canopy · Unlocks all Tier-1 Blueprints · +$40',
+    title: 'milestone.m1_proof.title',
+    subtitle: 'milestone.m1_proof.subtitle',
+    rewardSummary: 'milestone.m1_proof.reward',
     rewards: { bucks: 40, credits: 15, valuation: 800, boothTier: 2 },
     storyBeatId: 'm1_proof',
     requirements: [
       {
         key: 'sell_one',
-        label: 'Craft & sell 1 product at Your Sproul Launch Booth',
+        label: 'milestone.m1_proof.req.sell_one',
         check: (s) => (s.startup?.unitsSold || 0) >= 1,
       },
       {
         key: 'talk_three',
-        label: 'Talk to 3 Berkeley students around campus',
+        label: 'milestone.m1_proof.req.talk_three',
         check: (s) => (s.talkedNpcs?.length || 0) >= 3,
       },
     ],
@@ -776,20 +777,20 @@ export const MILESTONES = [
     id: 'm2_partners',
     index: 2,
     act: 'Act II',
-    title: 'Local Love & Pilot Partners',
-    subtitle: 'Win Berkeley\'s Beloved Shops',
-    rewardSummary: 'Unlocks Passive Shop Partner Daily Revenue · Unlocks Matcha Kit & Anti-Squirrel Box · +$60',
+    title: 'milestone.m2_partners.title',
+    subtitle: 'milestone.m2_partners.subtitle',
+    rewardSummary: 'milestone.m2_partners.reward',
     rewards: { bucks: 60, credits: 15, valuation: 1800 },
     storyBeatId: 'm2_partners',
     requirements: [
       {
         key: 'two_partners',
-        label: 'Partner with 2 Berkeley shops (buy/visit after crafting)',
+        label: 'milestone.m2_partners.req.two_partners',
         check: (s) => (s.startup?.partners?.length || 0) >= 2,
       },
       {
         key: 'bart_bowl',
-        label: 'Visit Berkeley Bowl Original (walk or BART/Bus hop)',
+        label: 'milestone.m2_partners.req.bart_bowl',
         check: (s) =>
           Boolean(s.hasBerkeleyBowlGroceries) ||
           (s.transitTrips || 0) >= 1 ||
@@ -802,20 +803,20 @@ export const MILESTONES = [
     id: 'm3_lab_stacks',
     index: 3,
     act: 'Act II',
-    title: 'The Lab & The Stacks',
-    subtitle: 'Refine Craft & Upgrade to Jacobs Studio',
-    rewardSummary: 'Upgrades HQ → Tier 2 Jacobs Makerspace (6 Benches) · Maya\'s Solar Auto-Builder Bot · Lo-Fi Synth!',
+    title: 'milestone.m3_lab_stacks.title',
+    subtitle: 'milestone.m3_lab_stacks.subtitle',
+    rewardSummary: 'milestone.m3_lab_stacks.reward',
     rewards: { bucks: 80, credits: 20, valuation: 3200, hqTier: 2 },
     storyBeatId: 'm3_lab_stacks',
     requirements: [
       {
         key: 'refine_one',
-        label: 'Refine 1 product at Jacobs 3D Printer (×2.4) or Haas Desk (×3.4)',
+        label: 'milestone.m3_lab_stacks.req.refine_one',
         check: (s) => (s.startup?.productsRefined || 0) >= 1,
       },
       {
         key: 'class_or_study',
-        label: 'Attend a lecture OR study at Doe / Moffitt / C.V. Starr',
+        label: 'milestone.m3_lab_stacks.req.class_or_study',
         check: (s) => (s.classesAttended || 0) >= 1 || (s.studySessions || 0) >= 1,
       },
     ],
@@ -824,9 +825,9 @@ export const MILESTONES = [
     id: 'm4_berkeley_soul',
     index: 4,
     act: 'Act II',
-    title: 'Soul of Berkeley',
-    subtitle: 'Campus Spirit & SkyDeck Penthouse HQ',
-    rewardSummary: 'Upgrades HQ → Tier 3 SkyDeck Penthouse (9 Benches) · One-Tap Harvest Sweep · Carillon Speaker!',
+    title: 'milestone.m4_berkeley_soul.title',
+    subtitle: 'milestone.m4_berkeley_soul.subtitle',
+    rewardSummary: 'milestone.m4_berkeley_soul.reward',
     rewards: { bucks: 120, credits: 20, valuation: 6000, hqTier: 3, boothTier: 3 },
     storyBeatId: 'm4_berkeley_soul',
     requirements: [
@@ -853,9 +854,9 @@ export const MILESTONES = [
     id: 'm5_demo_day',
     index: 5,
     act: 'Act III',
-    title: 'Greek Theatre Demo Day & Commencement',
-    subtitle: 'Outshine BlitzScale Under the Eucalyptus',
-    rewardSummary: 'Unlocks Act III Greek Theatre Demo Day Finale & Founder\'s Graduation Diploma!',
+    title: 'milestone.m5_demo_day.title',
+    subtitle: 'milestone.m5_demo_day.subtitle',
+    rewardSummary: 'milestone.m5_demo_day.reward',
     rewards: { bucks: 200, credits: 30, valuation: 12500 },
     storyBeatId: 'm5_demo_day',
     requirements: [
@@ -866,7 +867,7 @@ export const MILESTONES = [
       },
       {
         key: 'stadium_or_greek',
-        label: 'Visit Memorial Stadium OR Hearst Greek Theatre',
+        label: 'milestone.m5_demo_day.req.stadium_or_greek',
         check: (s) =>
           Array.isArray(s.discoveredLandmarks) &&
           (s.discoveredLandmarks.includes('memorial_stadium') || s.discoveredLandmarks.includes('greek_theatre')),
@@ -902,82 +903,96 @@ export const STORY_BEATS = {
   },
   m1_proof: {
     id: 'm1_proof',
-    chapter: 'Act I · Rival Appears!',
-    title: 'Enter Chadwick Vance (BlitzScale)',
-    speakerId: 'chadwick-vance',
-    speakerName: 'Chadwick Vance',
-    speakerRole: 'Founder & CEO, BlitzScale (Patagonia Vest)',
+    chapter: 'story.beat.m1.chapter',
+    title: 'story.beat.m1.title',
+    speakerId: 'rival_vojtech',
+    speakerName: 'story.beat.m1.speakerName',
+    speakerRole: 'story.beat.m1.speakerRole',
     mood: 'smug',
-    ctaLabel: 'Challenge Accepted!',
-    body: '"Oh, how *quaint*! A 3D-printed folding table on Sproul Plaza? Let me guess — {startupName} is handcrafted with \'community love\'? Ha! My VC-backed BlitzScale app just raised $10M on Sand Hill Road to disrupt campus!"\n\n"Bet you can\'t even land TWO real Berkeley spots like Top Dog, Asha Tea, or The Freehouse as partners. See you at Greek Theatre Demo Day, freshman!"\n\n✨ Milestone 1 Complete! Sproul Booth upgraded to a Cal Blue & Gold Canopy + all Tier-1 Blueprints unlocked!',
+    ctaLabel: 'story.beat.m1.cta',
+    body: 'story.beat.m1.body',
+    appearance: {
+      skinTone: 0xe8c19a, hairStyle: 'short', hairColor: 0x241b15,
+      outfitType: 'jacket', topColor: 0x7c3aed, bottomColor: 0x2c3a5c,
+      shoeColor: 0xf2f0eb, accessory: 'headphones', prop: 'flyer',
+    },
   },
   m2_partners: {
     id: 'm2_partners',
-    chapter: 'Act II · Community Traction',
-    title: 'Berkeley\'s Local Heartbeat',
-    speakerId: 'ethan-patel',
-    speakerName: 'Ethan Patel',
-    speakerRole: 'Haas Business Mentor',
+    chapter: 'story.beat.m2.chapter',
+    title: 'story.beat.m2.title',
+    speakerId: 'npc_slice_3',
+    speakerName: 'story.beat.m2.speakerName',
+    speakerRole: 'story.beat.m2.speakerRole',
     mood: 'happy',
-    ctaLabel: 'Keep Scaling!',
-    body: '"WHOA, {playerName}!! Beloved Berkeley icons are stocking {startupName} right on their counters — while Chadwick\'s BlitzScale QR flyers are blowing straight into Strawberry Creek!"\n\n"Your Local Shop Partners will now send you passive Bear Bucks every morning! Next up: polish a build on the Jacobs 3D Printer (×2.4) or Haas Packaging Desk (×3.4) and hit class or Doe Library!"\n\n✨ Milestone 2 Complete! Passive Partner Revenue & Tier-2 Blueprints unlocked!',
+    ctaLabel: 'story.beat.m2.cta',
+    body: 'story.beat.m2.body',
   },
   m3_lab_stacks: {
     id: 'm3_lab_stacks',
-    chapter: 'Act II · Jacobs Upgrade!',
-    title: 'Welcome to Jacobs Makerspace Studio!',
-    speakerId: 'maya-chen',
-    speakerName: 'Maya Chen',
-    speakerRole: 'EECS & CalSol Engineering Lead',
+    chapter: 'story.beat.m3.chapter',
+    title: 'story.beat.m3.title',
+    speakerId: 'npc_slice_6',
+    speakerName: 'story.beat.m3.speakerName',
+    speakerRole: 'story.beat.m3.speakerRole',
     mood: 'happy',
-    ctaLabel: 'Explore Tier 2 Studio!',
-    body: '"Surprise, {playerName}!! Jacobs Hall just granted {startupName} a Tier 2 Makerspace Studio with SIX Workbenches — and I built you a floating Solar Auto-Builder Bot that tinkers your benches automatically every morning while you sleep!"\n\n"I also uploaded the Doe Stacks Lo-Fi Pocket Synth blueprint! Next, soak in the Soul of Berkeley: rub the 4.0 Ball, visit the Big C or Faculty Glade, and reach 40 Credits for SkyDeck!"',
+    ctaLabel: 'story.beat.m3.cta',
+    body: 'story.beat.m3.body',
   },
   m4_berkeley_soul: {
     id: 'm4_berkeley_soul',
-    chapter: 'Act II · SkyDeck Penthouse!',
-    title: 'Downtown SkyDeck HQ & Rattled Rival',
-    speakerId: 'chadwick-vance',
-    speakerName: 'Chadwick Vance',
-    speakerRole: 'Visibly Sweating BlitzScale CEO',
+    chapter: 'story.beat.m4.chapter',
+    title: 'story.beat.m4.title',
+    speakerId: 'rival_vojtech',
+    speakerName: 'story.beat.m4.speakerName',
+    speakerRole: 'story.beat.m4.speakerRole',
     mood: 'shocked',
-    ctaLabel: 'Onward to Demo Day!',
-    body: '"W-WAIT A SECOND! {startupName} just got accepted into Downtown Berkeley SKYDECK PENTHOUSE HQ?! With NINE Workbenches, a One-Tap Harvest Sweep Bell, AND a Mini Campanile Carillon Speaker?!"\n\n"My Sand Hill Road investors keep asking why every student on Memorial Glade has YOUR sticker on their laptop instead of BlitzScale! Fine — we settle this on stage at the Hearst Greek Theatre Demo Day!"',
+    ctaLabel: 'story.beat.m4.cta',
+    body: 'story.beat.m4.body',
+    appearance: {
+      skinTone: 0xe8c19a, hairStyle: 'short', hairColor: 0x241b15,
+      outfitType: 'jacket', topColor: 0x7c3aed, bottomColor: 0x2c3a5c,
+      shoeColor: 0xf2f0eb, accessory: 'headphones', prop: 'flyer',
+    },
   },
   m5_demo_day: {
     id: 'm5_demo_day',
-    chapter: 'Act III · Demo Day Unlocked!',
-    title: 'All Eyes on the Greek Theatre!',
-    speakerId: 'ethan-patel',
-    speakerName: 'Ethan Patel',
-    speakerRole: 'Haas Demo Day Host',
+    chapter: 'story.beat.m5.chapter',
+    title: 'story.beat.m5.title',
+    speakerId: 'npc_slice_7',
+    speakerName: 'story.beat.m5.speakerName',
+    speakerRole: 'story.beat.m5.speakerRole',
     mood: 'happy',
-    ctaLabel: 'Head to Demo Day!',
-    body: '"IT\'S OFFICIAL, {playerName}!! {startupName} has qualified for the Hearst Greek Theatre Demo Day & Commencement Showcase! Oski, Maya, Devon, and all your Local Shop Partners are saving you a spot on stage!"\n\nHead to the Hearst Greek Theatre (or Memorial Glade) whenever you\'re ready to step into the spotlight and claim your Unofficial Founder & Graduation Diploma!',
+    ctaLabel: 'story.beat.m5.cta',
+    body: 'story.beat.m5.body',
   },
   demo_day_finale: {
     id: 'demo_day_finale',
-    chapter: 'Act III · Greek Theatre Demo Day',
-    title: 'Standing Ovation Under the Eucalyptus!',
-    speakerId: 'chadwick-vance',
-    speakerName: 'Chadwick Vance',
-    speakerRole: 'Converted Top Dog Fan & Former Rival',
+    chapter: 'story.beat.finale.chapter',
+    title: 'story.beat.finale.title',
+    speakerId: 'rival_vojtech',
+    speakerName: 'story.beat.finale.speakerName',
+    speakerRole: 'story.beat.finale.speakerRole',
     mood: 'happy',
-    ctaLabel: 'Claim Founder\'s Diploma!',
-    body: 'Twilight golden spotlights bathe the classical Doric columns of the Hearst Greek Theatre as thousands of Golden Bears erupt in cheers for {startupName}!\n\nEven Chadwick Vance strolls onstage grinning with a Top Dog garlic frank in hand: "Okay, {playerName}... I was totally wrong. Real craft, real Berkeley community, and real friendships beat empty hype every time. Can I buy a 4.0 Quality Carillon Speaker?"\n\n🎓 CONGRATULATIONS! You\'ve gone From Sproul Table to SkyDeck — claim your Official Founder & Graduation Diploma!',
+    ctaLabel: 'story.beat.finale.cta',
+    body: 'story.beat.finale.body',
+    appearance: {
+      skinTone: 0xe8c19a, hairStyle: 'short', hairColor: 0x241b15,
+      outfitType: 'jacket', topColor: 0x7c3aed, bottomColor: 0x2c3a5c,
+      shoeColor: 0xf2f0eb, accessory: 'headphones', prop: 'flyer',
+    },
   },
 };
 
 export const SPROUL_CUSTOMER_QUOTES = [
-  'Shut up & take my Bear Bucks!!',
-  'Way cooler than BlitzScale!',
-  'Wait — this is 4.0 Quality?! Instant buy!',
-  'OMG my whole dorm floor needs one!',
-  'Worth skipping my BlitzScale waitlist for this!',
-  'Sather Gate approved! Go Bears!!',
-  'How did you 3D-print this in a dorm?! Pure Berkeley magic!',
-  'Taking this straight to Memorial Glade!',
-  'Even the squirrels are impressed!',
+  'startup.quote.0',
+  'startup.quote.1',
+  'startup.quote.2',
+  'startup.quote.3',
+  'startup.quote.4',
+  'startup.quote.5',
+  'startup.quote.6',
+  'startup.quote.7',
 ];
 
 // ---------------------------------------------------------------------------
@@ -1262,12 +1277,12 @@ export function unlockSkill(state, skillId, audio = null) {
   const spCost = skill.spCost || 1;
   if (state.mode !== 'free' && (st.skillPoints || 0) < spCost) {
     audio?.playClick?.();
-    return { ok: false, reason: `Need ${spCost} Skill Point (earn Founder XP from classes, 3D printing, Sproul sales & minigames)!` };
+    return { ok: false, reason: `Need ${spCost} Skill Point (earn Founder XP from classes, 3D printing, Kulaťák Booth sales & minigames)!` };
   }
   const bucksCost = skill.bucksCost || 0;
   if (state.mode !== 'free' && bucksCost > 0 && (state.bucks || 0) < bucksCost) {
     audio?.playClick?.();
-    return { ok: false, reason: `Need $${bucksCost} Bear Bucks to fund ${skill.name} (you have $${state.bucks || 0})!` };
+    return { ok: false, reason: `Need $${bucksCost} Kč to fund ${skill.name} (you have $${state.bucks || 0})!` };
   }
 
   if ((st.skillPoints || 0) >= spCost) st.skillPoints -= spCost;
@@ -1380,7 +1395,7 @@ export function evaluatePitchResult(state, pitchId, score = 0, audio = null) {
     xpResult,
     milestoneRes,
     summary: passed
-      ? `🎉 FUNDED! You crushed ${pitch.title} (${numScore}/${maxScore})! Earned +$${bucksEarned} Bear Bucks, +$${valuationGain} Valuation & +${xpEarned} Founder XP!`
+      ? `🎉 FUNDED! You crushed ${pitch.title} (${numScore}/${maxScore})! Earned +$${bucksEarned} Kč, +$${valuationGain} Valuation & +${xpEarned} Founder XP!`
       : `Good practice at ${pitch.title} (${numScore}/${maxScore})! Earned +$${bucksEarned} pitch feedback stipend & +${xpEarned} XP — try again anytime!`,
   };
 }
@@ -1569,7 +1584,7 @@ export function startWorkbenchProject(state, slotIdx, blueprintId, audio = null)
     audio?.playClick?.();
     return {
       ok: false,
-      reason: `Need $${bp.cost} Bear Bucks for parts/filament (you have $${state.bucks || 0}). Attend a class or sell on Sproul!`,
+      reason: `Need $${bp.cost} Kč for parts/filament (you have $${state.bucks || 0}). Attend a class or sell on Kulaťák!`,
     };
   }
 
@@ -1783,8 +1798,8 @@ export function startRefining(state, stationKind, productIdx, audio = null) {
     return {
       ok: false,
       reason: kind === 'printer'
-        ? 'Already 3D-polished or boxed! Send it to the Haas Packaging Desk or Sproul Booth!'
-        : 'Already a Boxed Launch Edition (3.4× max value)! Ready to sell on Sproul!',
+        ? 'Already 3D-polished or boxed! Send it to the Haas Packaging Desk or Kulaťák Booth!'
+        : 'Already a Boxed Launch Edition (3.4× max value)! Ready to sell on Kulaťák!',
     };
   }
 
@@ -1882,7 +1897,7 @@ export function collectRefined(state, stationKind, audio = null) {
     milestoneRes,
     toast: batchQty > 1
       ? `🖨️ Multi-Printer Rack! Collected ${batchQty}× ${REFINEMENT_TIERS[primary.refinedStage].badge} ${primary.shortName} ($${estPrice} each)!`
-      : `✨ Collected ${REFINEMENT_TIERS[primary.refinedStage].badge} ${primary.shortName} (worth $${estPrice} on Sproul)!`,
+      : `✨ Collected ${REFINEMENT_TIERS[primary.refinedStage].badge} ${primary.shortName} (worth $${estPrice} ${t('startup.collect.suffix')})!`,
   };
 }
 
@@ -1941,9 +1956,7 @@ export function sellAtSproulBooth(state, productIdx, nearbyNpcs = [], audio = nu
   const xpResult = addFounderXp(state, 30, audio);
   const milestoneRes = evaluateMilestones(state, audio);
 
-  const quote = SPROUL_CUSTOMER_QUOTES[(st.unitsSold - 1) % SPROUL_CUSTOMER_QUOTES.length];
-  const qBadge = QUALITY_TIERS[product.quality || 1]?.shortLabel || '★';
-  const refBadge = REFINEMENT_TIERS[product.refinedStage || 'raw']?.badge || 'Proto';
+  const quote = t(SPROUL_CUSTOMER_QUOTES[(st.unitsSold - 1) % SPROUL_CUSTOMER_QUOTES.length]);
 
   return {
     ok: true,
@@ -1955,7 +1968,7 @@ export function sellAtSproulBooth(state, productIdx, nearbyNpcs = [], audio = nu
     newlySignedPartners,
     xpResult,
     milestoneRes,
-    toast: `💰 Sold ${qBadge} ${refBadge} ${product.shortName} on Sproul for +$${price}! "${quote}"`,
+    toast: t('startup.sale.toast').replace('{product}', product.shortName),
   };
 }
 
@@ -2150,7 +2163,13 @@ export function evaluateMilestones(state, audio = null) {
     if (!allMet) continue;
 
     st.milestonesCompleted.push(m.id);
-    newlyCompleted.push(m);
+    newlyCompleted.push({
+      ...m,
+      title: t(m.title),
+      subtitle: t(m.subtitle),
+      rewardSummary: t(m.rewardSummary),
+      requirements: m.requirements.map((req) => ({ key: req.key, label: t(req.label), done: true })),
+    });
 
     const r = m.rewards || {};
     if (r.bucks) adjustBucks(state, r.bucks);
@@ -2212,16 +2231,16 @@ export function getMilestoneStatuses(state) {
     const completed = Boolean(st?.milestonesCompleted?.includes(m.id));
     const requirements = m.requirements.map((req) => ({
       key: req.key,
-      label: req.label,
+      label: t(req.label),
       done: completed || Boolean(req.check(state)),
     }));
     return {
       id: m.id,
       index: m.index,
       act: m.act,
-      title: m.title,
-      subtitle: m.subtitle,
-      rewardSummary: m.rewardSummary,
+      title: t(m.title),
+      subtitle: t(m.subtitle),
+      rewardSummary: t(m.rewardSummary),
       rewards: { ...m.rewards },
       completed,
       progress: requirements.filter((r) => r.done).length,
@@ -2236,13 +2255,13 @@ export function getStoryBeat(id, state = null) {
   if (!raw) return null;
   const playerName = state?.playerName || 'Nový student';
   const startupName = state?.startup?.startupName || 'Dejvice Startup';
-  const majorName = MAJORS[state?.startup?.major]?.name_cs || MAJORS.hybrid.name_cs;
+  const majorLabel = majorName(state?.startup?.major);
 
   const interpolate = (str) =>
     String(str || '')
       .replace(/\{playerName\}/g, playerName)
       .replace(/\{startupName\}/g, startupName)
-      .replace(/\{majorName\}/g, majorName);
+      .replace(/\{majorName\}/g, majorLabel);
   const resolve = (str) => interpolate(t(String(str || '')));
 
   return {

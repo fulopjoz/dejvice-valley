@@ -205,11 +205,11 @@ export function renderBerkeleyValleyDiplomaCanvas(gameState = {}, worldMap = nul
   ctx.textAlign = 'center';
   ctx.fillStyle = '#7c431d';
   ctx.font = '700 14px "Silkscreen", "Courier New", monospace';
-  ctx.fillText('UNOFFICIAL FOUNDER & GRADUATION EDITION · BERKELEY, CALIFORNIA', W / 2, 106);
+  ctx.fillText(t('journal.diploma.header.edition'), W / 2, 106);
 
   ctx.fillStyle = '#003262';
   ctx.font = '800 44px Georgia, "Times New Roman", serif';
-  ctx.fillText('BERKELEY VALLEY', W / 2, 156);
+  ctx.fillText(t('journal.diploma.header.title'), W / 2, 156);
 
   ctx.strokeStyle = '#FDB515';
   ctx.lineWidth = 3.5;
@@ -220,12 +220,12 @@ export function renderBerkeleyValleyDiplomaCanvas(gameState = {}, worldMap = nul
 
   ctx.fillStyle = '#3b1e0e';
   ctx.font = 'italic 20px Georgia, "Times New Roman", serif';
-  ctx.fillText('Founder & Commencement Diploma', W / 2, 206);
+  ctx.fillText(t('journal.diploma.header.sub'), W / 2, 206);
 
   // 5. Recipient & Startup Line
   ctx.fillStyle = '#6e4528';
   ctx.font = '600 14px "Trebuchet MS", system-ui, sans-serif';
-  ctx.fillText('THIS CERTIFIES THAT', W / 2, 244);
+  ctx.fillText(t('journal.diploma.recipient'), W / 2, 244);
 
   ctx.fillStyle = '#003262';
   ctx.font = '700 48px Georgia, "Times New Roman", serif';
@@ -240,23 +240,19 @@ export function renderBerkeleyValleyDiplomaCanvas(gameState = {}, worldMap = nul
 
   ctx.fillStyle = '#7c431d';
   ctx.font = '700 19px Georgia, "Times New Roman", serif';
-  ctx.fillText(`Founder of "${startupName}"  ·  ${majorNameCs}`, W / 2, 344);
+  ctx.fillText(t('journal.diploma.founder').replace('{startupName}', startupName).replace('{major}', majorNameCs), W / 2, 344);
 
   ctx.fillStyle = '#3b1e0e';
   ctx.font = '400 17px Georgia, "Times New Roman", serif';
-  ctx.fillText(
-    'grew a dorm-desk dream from Sproul Plaza to Downtown SkyDeck & Greek Theatre Demo Day.',
-    W / 2,
-    372
-  );
+  ctx.fillText(t('journal.diploma.legacy'), W / 2, 372);
 
   // 6. Six Rich Founder & Academic Stats Cards (2 rows of 3 — spacious & legible!)
   const cards = [
-    { label: 'MAJOR TRACK', value: majorNameCs },
-    { label: 'FINAL VALUATION', value: `$${valuation.toLocaleString()}` },
-    { label: 'SHOP PARTNERS WON', value: `${partnersWon} / ${totalPartners} Shops` },
-    { label: 'FINAL GPA', value: `${gpa} / 4.00` },
-    { label: 'FRIENDS MADE', value: `${friendsMade} Bear${friendsMade === 1 ? '' : 's'}` },
+    { label: t('journal.diploma.card.major'), value: majorNameCs },
+    { label: t('journal.diploma.card.valuation'), value: `$${valuation.toLocaleString()}` },
+    { label: t('journal.diploma.card.partners'), value: t('journal.diploma.card.partners.val').replace('{n}', partnersWon).replace('{total}', totalPartners) },
+    { label: t('journal.diploma.card.gpa'), value: `${gpa} / 4.00` },
+    { label: t('journal.diploma.card.friends'), value: t('journal.diploma.card.friends.val').replace('{n}', friendsMade) },
   ];
 
   const cardW = 304;
@@ -332,7 +328,7 @@ export function renderBerkeleyValleyDiplomaCanvas(gameState = {}, worldMap = nul
   ctx.font = 'italic 22px Georgia, serif';
   ctx.fillStyle = '#6e4528';
   ctx.font = '700 11px "Trebuchet MS", system-ui, sans-serif';
-  ctx.fillText('CAMPUS SPIRIT & DEMO DAY HOST', 265, 641);
+  ctx.fillText(t('journal.diploma.host'), 265, 641);
 
   // Right date & location
   ctx.beginPath();
@@ -344,13 +340,13 @@ export function renderBerkeleyValleyDiplomaCanvas(gameState = {}, worldMap = nul
   ctx.fillText(dateStr, W - 265, 610);
   ctx.fillStyle = '#6e4528';
   ctx.font = '700 11px "Trebuchet MS", system-ui, sans-serif';
-  ctx.fillText('GREEK THEATRE & SKYDECK · BERKELEY', W - 265, 641);
+  ctx.fillText(t('journal.diploma.date'), W - 265, 641);
 
   // 8. Footer
   ctx.fillStyle = '#7c431d';
   ctx.font = '600 12.5px "Trebuchet MS", system-ui, sans-serif';
   ctx.fillText(
-    `Favorite Hangout: ${computeFavoriteHangout(gameState, worldMap)}  ·  Berkeley Valley Unofficial Community Edition · Go Bears!`,
+    t('journal.diploma.footer').replace('{hangout}', computeFavoriteHangout(gameState, worldMap)),
     W / 2,
     684
   );
@@ -421,7 +417,7 @@ export function createJournalAndDiplomaUI(container, worldMap, callbacks = {}) {
     const modal = document.createElement('div');
     modal.className = 'sv-panel sv-journal-modal';
     modal.setAttribute('role', 'dialog');
-    modal.setAttribute('aria-label', 'Berkeley Valley Founder Journal');
+    modal.setAttribute('aria-label', t('journal.aria.label'));
 
     const header = document.createElement('div');
     header.className = 'sv-modal-header';
@@ -433,8 +429,14 @@ export function createJournalAndDiplomaUI(container, worldMap, callbacks = {}) {
 
     const titleWrap = document.createElement('div');
     titleWrap.innerHTML = `
-      <h2 class="sv-modal-title">📖 ${escapeHtml(startup.startupName || 'Dejvice Labs')} · Founder Journal</h2>
-      <div class="sv-modal-sub">${escapeHtml(currentGameState.playerName || 'Student')} · ${escapeHtml(majorShortName(startup.major))} · GPA ${gpa} · ${credits}/${goal} Cr · Day ${currentGameState.day || 1}</div>
+      <h2 class="sv-modal-title">${escapeHtml(t('journal.header.title').replace('{name}', startup.startupName || 'Dejvice Labs'))}</h2>
+      <div class="sv-modal-sub">${escapeHtml(t('journal.header.subtitle')
+        .replace('{playerName}', currentGameState.playerName || 'Student')
+        .replace('{major}', majorShortName(startup.major))
+        .replace('{gpa}', gpa)
+        .replace('{credits}', credits)
+        .replace('{goal}', goal)
+        .replace('{day}', currentGameState.day || 1))}</div>
     `;
 
     const rightControls = document.createElement('div');
@@ -446,7 +448,7 @@ export function createJournalAndDiplomaUI(container, worldMap, callbacks = {}) {
       const dipBtn = document.createElement('button');
       dipBtn.type = 'button';
       dipBtn.className = 'sv-btn sv-btn-gold sv-btn-sm';
-      dipBtn.textContent = '🎓 Diploma';
+      dipBtn.textContent = t('journal.diploma.btn');
       dipBtn.addEventListener('click', () => openDiploma(currentGameState));
       rightControls.appendChild(dipBtn);
     }
@@ -454,7 +456,7 @@ export function createJournalAndDiplomaUI(container, worldMap, callbacks = {}) {
     const closeBtn = document.createElement('button');
     closeBtn.type = 'button';
     closeBtn.className = 'sv-close-btn';
-    closeBtn.setAttribute('aria-label', 'Close journal');
+    closeBtn.setAttribute('aria-label', t('journal.close'));
     closeBtn.textContent = '✕';
     closeBtn.addEventListener('click', () => close());
     rightControls.appendChild(closeBtn);
@@ -469,11 +471,11 @@ export function createJournalAndDiplomaUI(container, worldMap, callbacks = {}) {
     const doneMilestones = Array.isArray(startup.milestonesCompleted) ? startup.milestonesCompleted.length : 0;
     const spAvail = Number(startup.skillPoints) || 0;
     const tabDefs = [
-      { id: 'milestones', label: `🏆 MILESTONES (${doneMilestones}/5)` },
-      { id: 'skills', label: `⚡ SKILLS${spAvail > 0 ? ` (${spAvail} SP)` : ''}` },
-      { id: 'quests', label: '★ Quests' },
-      { id: 'friends', label: `♥ Friends (${DEJVICE_ROSTER.length})` },
-      { id: 'landmarks', label: '🗺 Landmarks' },
+      { id: 'milestones', label: t('journal.tab.milestones').replace('{done}', doneMilestones) },
+      { id: 'skills', label: t('journal.tab.skills').replace('{sp}', spAvail > 0 ? ` (${spAvail} SP)` : '') },
+      { id: 'quests', label: t('journal.tab.quests') },
+      { id: 'friends', label: t('journal.tab.friends').replace('{n}', DEJVICE_ROSTER.length) },
+      { id: 'landmarks', label: t('journal.tab.landmarks') },
     ];
 
     const tabButtons = {};
@@ -542,15 +544,15 @@ export function createJournalAndDiplomaUI(container, worldMap, callbacks = {}) {
     topRow.style.gap = '8px';
     topRow.innerHTML = `
       <div>
-        <div style="font-family:var(--font-pixel);font-size:12px;color:var(--cal-blue);">⚡ Founder Level ${level} · ${sp} Skill Point${sp === 1 ? '' : 's'} Ready</div>
-        <div style="font-size:12px;color:var(--sv-ink-muted);">Earn Founder XP from 3D printing, Evans/Wheeler lectures, Sproul launches &amp; Campus Minigames!</div>
+        <div style="font-family:var(--font-pixel);font-size:12px;color:var(--cal-blue);">${escapeHtml(t('journal.xp.banner.top').replace('{level}', level).replace('{sp}', sp))}</div>
+        <div style="font-size:12px;color:var(--sv-ink-muted);">${escapeHtml(t('journal.xp.banner.sub'))}</div>
       </div>
     `;
 
     const pitchBtn = document.createElement('button');
     pitchBtn.type = 'button';
     pitchBtn.className = 'sv-btn sv-btn-gold sv-btn-sm';
-    pitchBtn.textContent = '🎤 Launch Investor Pitch!';
+    pitchBtn.textContent = t('journal.xp.banner.pitch');
     pitchBtn.addEventListener('click', (e) => {
       e.stopPropagation();
       close(true);
@@ -562,8 +564,8 @@ export function createJournalAndDiplomaUI(container, worldMap, callbacks = {}) {
     barWrap.innerHTML = `
       <div class="sv-progress-bar"><div class="sv-progress-fill" style="width:${xpPct}%"></div></div>
       <div style="display:flex;justify-content:space-between;font-family:var(--font-pixel);font-size:8.5px;color:var(--sv-ink-muted);margin-top:3px;">
-        <span>XP: ${xp} / ${xpToNext}</span>
-        <span>🐻 $${bucks} Bear Bucks · Unlocked ${unlocked.size}/${SKILL_ORDER.length}</span>
+        <span>${escapeHtml(t('journal.xp.line').replace('{xp}', xp).replace('{xpToNext}', xpToNext))}</span>
+        <span>${escapeHtml(t('journal.xp.funds').replace('{bucks}', bucks).replace('{unlocked}', unlocked.size).replace('{total}', SKILL_ORDER.length))}</span>
       </div>
     `;
     xpBanner.appendChild(topRow);
@@ -616,8 +618,8 @@ export function createJournalAndDiplomaUI(container, worldMap, callbacks = {}) {
           btn.style.width = '100%';
           btn.disabled = !canBuy;
           btn.textContent = !prereqMet
-            ? `Requires ${SKILL_TREE[sk.requires]?.name || sk.requires}`
-            : `Unlock (${costBits.join(' + ')})`;
+            ? t('journal.skills.requires').replace('{name}', SKILL_TREE[sk.requires]?.name || sk.requires)
+            : t('journal.skills.unlock').replace('{bits}', costBits.join(' + '));
           btn.addEventListener('click', (e) => {
             e.stopPropagation();
             const res =
@@ -627,7 +629,7 @@ export function createJournalAndDiplomaUI(container, worldMap, callbacks = {}) {
             if (res && !res.ok) {
               feedback.classList.remove('hidden');
               feedback.style.color = '#9e2424';
-              feedback.textContent = res.reason || 'Cannot unlock skill yet!';
+              feedback.textContent = res.reason || t('journal.skills.feedback');
             } else {
               containerEl.innerHTML = '';
               renderSkillsTab(containerEl);
@@ -649,7 +651,7 @@ export function createJournalAndDiplomaUI(container, worldMap, callbacks = {}) {
     const trophyHeader = document.createElement('div');
     trophyHeader.className = 'sv-field-label';
     trophyHeader.style.marginTop = '6px';
-    trophyHeader.textContent = `🏆 Studio HQ Trophy Shelf (${earnedTrophies.size} / ${Object.keys(TROPHY_CATALOG).length})`;
+    trophyHeader.textContent = t('journal.trophy.header').replace('{n}', earnedTrophies.size).replace('{total}', Object.keys(TROPHY_CATALOG).length);
     containerEl.appendChild(trophyHeader);
 
     const trophyStrip = document.createElement('div');
@@ -682,9 +684,11 @@ export function createJournalAndDiplomaUI(container, worldMap, callbacks = {}) {
     rivalryBox.className = 'sv-panel sv-rivalry-box';
     rivalryBox.innerHTML = `
       <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;">
-        <span class="sv-field-label">📈 Valuation vs. BlitzScale Hype</span>
+        <span class="sv-field-label">${escapeHtml(t('journal.milestones.rivalry.header'))}</span>
         <span class="sv-buff-tag ${winning ? 'energy' : 'vibe'}">${
-          winning ? '🏆 OUTSHINING BLITZSCALE!' : `HQ Tier ${startup.hqTier || 1} · Booth Tier ${startup.boothTier || 1}`
+          winning
+            ? escapeHtml(t('journal.milestones.rivalry.tag'))
+            : escapeHtml(t('journal.milestones.rivalry.status').replace('{hq}', startup.hqTier || 1).replace('{booth}', startup.boothTier || 1))
         }</span>
       </div>
       <div class="sv-rivalry-row">
@@ -693,7 +697,7 @@ export function createJournalAndDiplomaUI(container, worldMap, callbacks = {}) {
         <strong style="font-family:var(--font-pixel);font-size:10px;color:var(--cal-blue);text-align:right;">$${valuation.toLocaleString()}</strong>
       </div>
       <div class="sv-rivalry-row">
-        <span style="color:#643685;">BlitzScale (Chadwick)</span>
+        <span style="color:#643685;">${escapeHtml(t('journal.milestones.rivalry.rival'))}</span>
         <div class="sv-rivalry-track"><div class="sv-rivalry-fill rival" style="width:${rivalPct}%"></div></div>
         <strong style="font-family:var(--font-pixel);font-size:10px;color:#643685;text-align:right;">$${rivalHype.toLocaleString()}</strong>
       </div>
@@ -707,8 +711,8 @@ export function createJournalAndDiplomaUI(container, worldMap, callbacks = {}) {
     partnerHeader.style.justifyContent = 'space-between';
     partnerHeader.style.alignItems = 'center';
     partnerHeader.innerHTML = `
-      <span class="sv-field-label">🤝 Local Berkeley Shop Partners (${partnerIds.length}/${PARTNER_SHOP_IDS.length})</span>
-      <span style="font-size:11.5px;color:var(--sv-ink-muted);">Buy/visit shops after shipping a build to earn passive daily revenue!</span>
+      <span class="sv-field-label">${escapeHtml(t('journal.partners.header').replace('{n}', partnerIds.length).replace('{total}', PARTNER_SHOP_IDS.length))}</span>
+      <span style="font-size:11.5px;color:var(--sv-ink-muted);">${escapeHtml(t('journal.partners.subtitle'))}</span>
     `;
     containerEl.appendChild(partnerHeader);
 
@@ -751,7 +755,7 @@ export function createJournalAndDiplomaUI(container, worldMap, callbacks = {}) {
     const msTitle = document.createElement('div');
     msTitle.className = 'sv-field-label';
     msTitle.style.marginTop = '4px';
-    msTitle.textContent = '★ Storyline Milestones — From Sproul Table to SkyDeck';
+    msTitle.textContent = t('journal.milestones.header');
     containerEl.appendChild(msTitle);
 
     const statuses = getMilestoneStatuses(currentGameState);
@@ -785,7 +789,7 @@ export function createJournalAndDiplomaUI(container, worldMap, callbacks = {}) {
         </div>
         <div style="font-size:12px;color:var(--sv-ink-muted);margin-top:2px;">${escapeHtml(ms.subtitle)}</div>
         <div style="margin-top:4px;">${reqHtml}</div>
-        <div style="margin-top:5px;font-size:11.5px;font-weight:700;color:#7c431d;">🎁 Reward: ${escapeHtml(ms.rewardSummary)}</div>
+        <div style="margin-top:5px;font-size:11.5px;font-weight:700;color:#7c431d;">${escapeHtml(t('journal.milestones.reward'))} ${escapeHtml(ms.rewardSummary)}</div>
       `;
 
       leftGroup.appendChild(seal);
@@ -797,7 +801,7 @@ export function createJournalAndDiplomaUI(container, worldMap, callbacks = {}) {
       rightBadge.style.alignItems = 'flex-end';
       rightBadge.style.gap = '6px';
       rightBadge.innerHTML = `<span class="sv-buff-tag ${ms.completed ? 'energy' : 'vibe'}">${
-        ms.completed ? 'COMPLETE' : `${ms.progress}/${ms.total}`
+        ms.completed ? escapeHtml(t('journal.milestones.complete')) : `${ms.progress}/${ms.total}`
       }</span>`;
 
       if (ms.id === 'm5_demo_day' && (ms.completed || startup.demoDayReady || startup.demoDayUnlocked)) {
@@ -831,13 +835,13 @@ export function createJournalAndDiplomaUI(container, worldMap, callbacks = {}) {
 
     const activeTitle = document.createElement('div');
     activeTitle.className = 'sv-field-label';
-    activeTitle.textContent = `Active Quests (${active.length})`;
+    activeTitle.textContent = t('journal.quests.active').replace('{n}', active.length);
     containerEl.appendChild(activeTitle);
 
     if (active.length === 0) {
       const empty = document.createElement('div');
       empty.className = 'sv-panel sv-quest-card';
-      empty.innerHTML = `<div><strong>🎉 All Semester Quests Completed!</strong><div class="sv-modal-sub">You conquered Berkeley Valley — claim your Founder &amp; Graduation Diploma anytime!</div></div>`;
+      empty.innerHTML = `<div><strong>${escapeHtml(t('journal.quests.empty-title'))}</strong><div class="sv-modal-sub">${escapeHtml(t('journal.quests.empty-sub'))}</div></div>`;
       containerEl.appendChild(empty);
     }
 
@@ -871,7 +875,7 @@ export function createJournalAndDiplomaUI(container, worldMap, callbacks = {}) {
       const pinBtn = document.createElement('button');
       pinBtn.type = 'button';
       pinBtn.className = `sv-btn sv-btn-sm ${isPinned ? 'sv-btn-gold' : 'sv-btn-wood'}`;
-      pinBtn.textContent = isPinned ? '★ Pinned' : 'Pin';
+      pinBtn.textContent = isPinned ? `★ ${t('journal.quests.pinned')}` : t('journal.quests.pin');
       pinBtn.addEventListener('click', () => {
         currentGameState.pinnedQuestId = q.id;
         containerEl.innerHTML = '';
@@ -887,7 +891,7 @@ export function createJournalAndDiplomaUI(container, worldMap, callbacks = {}) {
       const doneTitle = document.createElement('div');
       doneTitle.className = 'sv-field-label';
       doneTitle.style.marginTop = '8px';
-      doneTitle.textContent = `Completed Quests (${completed.length})`;
+      doneTitle.textContent = t('journal.quests.completed').replace('{n}', completed.length);
       containerEl.appendChild(doneTitle);
 
       for (const q of completed) {
@@ -898,7 +902,7 @@ export function createJournalAndDiplomaUI(container, worldMap, callbacks = {}) {
             <div style="font-family:var(--font-pixel);font-size:11px;color:#24662c;">✓ ${escapeHtml(q.title)}</div>
             <div style="font-size:12px;color:var(--sv-ink-muted);margin-top:2px;">${escapeHtml(q.shortHint)}</div>
           </div>
-          <span class="sv-buff-tag energy">COMPLETE</span>
+          <span class="sv-buff-tag energy">${escapeHtml(t('journal.milestones.complete'))}</span>
         `;
         containerEl.appendChild(card);
       }
@@ -925,7 +929,7 @@ export function createJournalAndDiplomaUI(container, worldMap, callbacks = {}) {
 
     const summaryPill = document.createElement('span');
     summaryPill.className = 'sv-buff-tag vibe';
-    summaryPill.textContent = `♥ Friends Met: ${friendsMade} / ${DEJVICE_ROSTER.length}`;
+    summaryPill.textContent = t('journal.friends.summary').replace('{n}', friendsMade).replace('{total}', DEJVICE_ROSTER.length);
 
     controls.appendChild(searchInput);
     controls.appendChild(zoneSelect);
@@ -986,7 +990,7 @@ export function createJournalAndDiplomaUI(container, worldMap, callbacks = {}) {
           visitBtn.className = 'sv-btn sv-btn-gold sv-btn-sm';
           visitBtn.style.padding = '3px 7px';
           visitBtn.style.fontSize = '8.5px';
-          visitBtn.textContent = 'Visit';
+          visitBtn.textContent = t('journal.friends.visit');
           visitBtn.addEventListener('click', (e) => {
             e.stopPropagation();
             callbacks.onLocateNpc(npc);
@@ -1011,18 +1015,6 @@ export function createJournalAndDiplomaUI(container, worldMap, callbacks = {}) {
     const locations = [
       ...(worldMap?.buildings || []),
       ...(worldMap?.landmarks || []),
-      {
-        id: 'berkeley_bowl',
-        name: 'Berkeley Bowl Original',
-        zone: 'downtown',
-        description: 'BART/AC Transit hop to South Berkeley\'s world-famous produce paradise.',
-      },
-      {
-        id: 'cheese_board',
-        name: 'Cheese Board Collective',
-        zone: 'northside',
-        description: 'North Shattuck worker-owned pizzeria with daily sourdough pie & live jazz.',
-      },
     ];
 
     const visitedCount = locations.filter((l) => discovered.has(l.id)).length;
@@ -1032,8 +1024,8 @@ export function createJournalAndDiplomaUI(container, worldMap, callbacks = {}) {
     summary.style.alignItems = 'center';
     summary.style.marginBottom = '4px';
     summary.innerHTML = `
-      <span class="sv-field-label">UC Berkeley &amp; Downtown Scrapbook</span>
-      <span class="sv-buff-tag gpa">Stamps: ${visitedCount} / ${locations.length}</span>
+      <span class="sv-field-label">${escapeHtml(t('journal.landmarks.summary'))}</span>
+      <span class="sv-buff-tag gpa">${escapeHtml(t('journal.landmarks.stamps').replace('{visited}', visitedCount).replace('{total}', locations.length))}</span>
     `;
     containerEl.appendChild(summary);
 
@@ -1075,41 +1067,41 @@ export function createJournalAndDiplomaUI(container, worldMap, callbacks = {}) {
     const modal = document.createElement('div');
     modal.className = 'sv-panel sv-sleep-modal';
     modal.setAttribute('role', 'dialog');
-    modal.setAttribute('aria-label', 'End of Day Founder Summary');
+    modal.setAttribute('aria-label', t('journal.sleep.aria'));
 
-    const dormName = summaryData.dormName || 'Berkeley Studio HQ';
+    const dormName = summaryData.dormName || t('journal.sleep.dormFallback');
     const dayLabel = formatDayLabel(summaryData);
     const gpaDelta = Number(summaryData.gpaDelta) || 0;
     const gpaDeltaStr = gpaDelta > 0 ? ` (+${gpaDelta.toFixed(2)})` : gpaDelta < 0 ? ` (${gpaDelta.toFixed(2)})` : '';
     const stSum = summaryData.startupSummary || summaryData.startup || null;
 
     const weatherNames = {
-      sunny: 'Sunny California Sky ☀',
-      fog: 'Karl the Fog Rolling In 🌫',
-      drizzle: 'Gentle East Bay Drizzle 🌧',
-      golden: 'California Golden Glow 🌅',
+      sunny: t('journal.weather.sunny'),
+      fog: t('journal.weather.fog'),
+      drizzle: t('journal.weather.drizzle'),
+      golden: t('journal.weather.golden'),
     };
 
     const startupRowsHtml = stSum
       ? `
         <div class="sv-inset-box sv-sleep-row">
-          <span>🎪 Sproul Launch Sales</span>
+          <span>${escapeHtml(t('journal.sleep.rows.sales'))}</span>
           <strong>+$${stSum.sproulSales || 0} (${stSum.unitsSoldToday || 0} sold)</strong>
         </div>
         <div class="sv-inset-box sv-sleep-row">
-          <span>🤝 Shop Partner Passive Income</span>
+          <span>${escapeHtml(t('journal.sleep.rows.partner'))}</span>
           <strong>+$${stSum.partnerIncome || 0} (${stSum.partnersCount || 0} partners)</strong>
         </div>
         ${
           stSum.autoBotUnlocked
             ? `<div class="sv-inset-box sv-sleep-row">
-                <span>🤖 Maya's Solar Auto-Builder Bot</span>
-                <strong>${stSum.autoBotTicks || 0} benches tinkered!</strong>
+                <span>${escapeHtml(t('journal.sleep.rows.autobot'))}</span>
+                <strong>${escapeHtml(t('journal.sleep.rows.autobot.val').replace('{ticks}', stSum.autoBotTicks || 0))}</strong>
               </div>`
             : ''
         }
         <div class="sv-inset-box sv-sleep-row">
-          <span>📈 ${escapeHtml(stSum.startupName || 'Startup')} Valuation</span>
+          <span>${escapeHtml(t('journal.sleep.rows.valuation').replace('{name}', stSum.startupName || 'Startup'))}</span>
           <strong>$${Number(stSum.valuation || 500).toLocaleString()}${
             stSum.valuationGain ? ` (+$${Number(stSum.valuationGain).toLocaleString()})` : ''
           }</strong>
@@ -1119,33 +1111,36 @@ export function createJournalAndDiplomaUI(container, worldMap, callbacks = {}) {
 
     modal.innerHTML = `
       <div>
-        <div style="font-family:var(--font-pixel);font-size:10px;color:var(--sv-ink-muted);margin-bottom:4px;">🌙 END OF DAY · ${escapeHtml(dormName.toUpperCase())}</div>
-        <h2 class="sv-modal-title" style="font-size:18px;">${escapeHtml(dayLabel)} Complete!</h2>
+        <div style="font-family:var(--font-pixel);font-size:10px;color:var(--sv-ink-muted);margin-bottom:4px;">${escapeHtml(t('journal.sleep.header').replace('{name}', dormName.toUpperCase()))}</div>
+        <h2 class="sv-modal-title" style="font-size:18px;">${escapeHtml(t('journal.sleep.title').replace('{dayLabel}', dayLabel))}</h2>
       </div>
       <div class="sv-sleep-rows">
         ${startupRowsHtml}
         <div class="sv-inset-box sv-sleep-row">
-          <span>📚 Credits &amp; GPA</span>
-          <strong>+${summaryData.creditsEarned || 0} Cr (${summaryData.totalCredits || 0}/${summaryData.graduationCredits || 120}) · ${Number(summaryData.gpa ?? 3.2).toFixed(2)}${escapeHtml(gpaDeltaStr)}</strong>
+          <span>${escapeHtml(t('journal.sleep.rows.credits'))}</span>
+          <strong>${escapeHtml(t('journal.credits.val').replace('{earned}', summaryData.creditsEarned || 0).replace('{total}', summaryData.totalCredits || 0).replace('{goal}', summaryData.graduationCredits || 120))} · ${Number(summaryData.gpa ?? 3.2).toFixed(2)}${escapeHtml(gpaDeltaStr)}</strong>
         </div>
         <div class="sv-inset-box sv-sleep-row">
-          <span>🐻 Bear Bucks Balance</span>
+          <span>${escapeHtml(t('journal.sleep.rows.balance'))}</span>
           <strong>$${summaryData.currentBucks ?? 0} (+$${summaryData.bucksEarned || 0} / -$${summaryData.bucksSpent || 0})</strong>
         </div>
         <div class="sv-inset-box sv-sleep-row">
-          <span>♥ Friends &amp; Stamps Today</span>
-          <strong>+${summaryData.newFriends || 0} Friends · +${summaryData.landmarksFound || 0} Stamps</strong>
+          <span>${escapeHtml(t('journal.sleep.rows.friends'))}</span>
+          <strong>${escapeHtml(t('journal.sleep.rows.friends.val').replace('{n}', summaryData.newFriends || 0).replace('{s}', summaryData.landmarksFound || 0))}</strong>
         </div>
       </div>
       <div style="font-size:13px;color:var(--sv-ink-muted);font-weight:600;">
-        Tomorrow: Day ${summaryData.nextDay || (summaryData.day || 1) + 1} (${escapeHtml(formatWeekday(summaryData.nextWeekday))}) · ${escapeHtml(weatherNames[summaryData.nextWeather] || 'Sunny California Sky ☀')}
+        ${escapeHtml(t('journal.sleep.next')
+          .replace('{nextDay}', summaryData.nextDay || (summaryData.day || 1) + 1)
+          .replace('{weekday}', formatWeekday(summaryData.nextWeekday))
+          .replace('{weather}', weatherNames[summaryData.nextWeather] || weatherNames.sunny || t('journal.weather.sunny')))}
       </div>
     `;
 
     const wakeBtn = document.createElement('button');
     wakeBtn.type = 'button';
     wakeBtn.className = 'sv-btn sv-btn-gold';
-    wakeBtn.textContent = '☀ Wake Up for Next Day';
+    wakeBtn.textContent = t('journal.sleep.wake');
     wakeBtn.addEventListener('click', (e) => {
       e.stopPropagation();
       close(true);
@@ -1179,21 +1174,21 @@ export function createJournalAndDiplomaUI(container, worldMap, callbacks = {}) {
     const modal = document.createElement('div');
     modal.className = 'sv-panel sv-diploma-modal';
     modal.setAttribute('role', 'dialog');
-    modal.setAttribute('aria-label', 'Unofficial Berkeley Valley Founder and Graduation Diploma');
+    modal.setAttribute('aria-label', t('journal.diploma.aria'));
 
     const header = document.createElement('div');
     header.className = 'sv-modal-header';
     header.innerHTML = `
       <div>
-        <div style="font-family:var(--font-pixel);font-size:9.5px;color:#b87306;">🎓 CONGRATULATIONS, GOLDEN BEAR FOUNDER!</div>
-        <h2 class="sv-modal-title">Your Unofficial Founder &amp; Graduation Diploma</h2>
+        <div style="font-family:var(--font-pixel);font-size:9.5px;color:#b87306;">${escapeHtml(t('journal.diploma.congrats'))}</div>
+        <h2 class="sv-modal-title">${escapeHtml(t('journal.diploma.title'))}</h2>
       </div>
     `;
 
     const closeBtn = document.createElement('button');
     closeBtn.type = 'button';
     closeBtn.className = 'sv-close-btn';
-    closeBtn.setAttribute('aria-label', 'Close diploma');
+    closeBtn.setAttribute('aria-label', t('journal.diploma.close'));
     closeBtn.textContent = '✕';
     closeBtn.addEventListener('click', () => close());
     header.appendChild(closeBtn);
@@ -1215,18 +1210,18 @@ export function createJournalAndDiplomaUI(container, worldMap, callbacks = {}) {
     const downloadBtn = document.createElement('button');
     downloadBtn.type = 'button';
     downloadBtn.className = 'sv-btn sv-btn-gold';
-    downloadBtn.textContent = '⬇ Download Diploma PNG';
+    downloadBtn.textContent = t('journal.diploma.download');
     downloadBtn.addEventListener('click', (e) => {
       e.stopPropagation();
       try {
         const link = document.createElement('a');
-        link.download = 'berkeley-valley-founder-diploma.png';
+        link.download = 'dejvice-founder-diploma.png';
         link.href = dipCanvas.toDataURL('image/png');
         link.click();
-        statusLine.textContent = '🎓 Saved berkeley-valley-founder-diploma.png! Go Bears!';
+        statusLine.textContent = t('journal.diploma.saved').replace('{filename}', 'dejvice-founder-diploma.png');
         statusLine.classList.remove('hidden');
       } catch {
-        statusLine.textContent = 'Right-click the diploma image to save PNG!';
+        statusLine.textContent = t('journal.diploma.rightclick');
         statusLine.classList.remove('hidden');
       }
     });
@@ -1234,7 +1229,7 @@ export function createJournalAndDiplomaUI(container, worldMap, callbacks = {}) {
     const shareBtn = document.createElement('button');
     shareBtn.type = 'button';
     shareBtn.className = 'sv-btn sv-btn-blue';
-    shareBtn.textContent = '📋 Copy Share Text';
+    shareBtn.textContent = t('journal.diploma.share');
     shareBtn.addEventListener('click', async (e) => {
       e.stopPropagation();
       const st = currentGameState.startup || {};
@@ -1242,10 +1237,14 @@ export function createJournalAndDiplomaUI(container, worldMap, callbacks = {}) {
       const val = Math.floor(Number(st.valuation) || 500).toLocaleString();
       const sName = st.startupName || 'Dejvice Labs';
       const mName = majorShortName(st.major);
-      const text = `I grew "${sName}" (${mName}) to a $${val} valuation & graduated from Dejvická Valley with a ${gpa} GPA! 🐻🎓 Outshined BlitzScale at Greek Theatre Demo Day! #DejvickáValley #Dejvice`;
+      const text = t('journal.diploma.share.text')
+        .replace('{startupName}', sName)
+        .replace('{major}', mName)
+        .replace('{valuation}', val)
+        .replace('{gpa}', gpa);
       try {
         await navigator.clipboard.writeText(text);
-        statusLine.textContent = '📋 Copied Founder share caption to clipboard!';
+        statusLine.textContent = t('journal.diploma.copied');
       } catch {
         statusLine.textContent = text;
       }
@@ -1255,7 +1254,7 @@ export function createJournalAndDiplomaUI(container, worldMap, callbacks = {}) {
     const keepBtn = document.createElement('button');
     keepBtn.type = 'button';
     keepBtn.className = 'sv-btn sv-btn-wood';
-    keepBtn.textContent = '🌿 Keep Exploring';
+    keepBtn.textContent = t('journal.diploma.keep');
     keepBtn.addEventListener('click', () => close());
 
     actions.appendChild(downloadBtn);

@@ -884,7 +884,7 @@ function bootBerkeleyValley() {
     surfaceMilestoneFeedback(res.milestoneResult);
 
     if (res.discovered && res.title) {
-      spawnFloatingWorldText(player.x, player.y - 28, 'NEW STAMP!', '#fdb515');
+      spawnFloatingWorldText(player.x, player.y - 28, t('session.new-stamp'), '#fdb515');
     }
     if (res.xpResult?.toast) {
       hud.showToast(res.xpResult.toast, '🌟');
@@ -1891,6 +1891,31 @@ function bootBerkeleyValley() {
       const list = npcSystem.npcs || [];
       const target = (npcId ? list.find((n) => n.id === npcId) : list[0]) || list[0];
       if (!target) return false;
+      const safe = worldMap.findNearestWalkableTile(Math.round(target.x / TILE_SIZE), Math.round(target.y / TILE_SIZE) + 1);
+      player.setPosition(safe.x, safe.y, 'up');
+      camera.snapTo(player.x, player.y);
+      closeAllModals();
+      dialogueUI.openNpcDialogue(target, gameState);
+      return target.id;
+    },
+    talkNpc(npcId) {
+      // Faithful overworld talk path: records talkedNpcs, friendship, quest
+      // progression and milestones — then opens the dialogue.
+      if (activeScene === 'studio') exitStudio({ immediate: true });
+      const list = npcSystem.npcs || [];
+      const target = (npcId ? list.find((n) => n.id === npcId) : list[0]) || list[0];
+      if (!target) return false;
+      if (!Array.isArray(gameState.talkedNpcs)) gameState.talkedNpcs = [];
+      if (!gameState.talkedNpcs.includes(target.id)) {
+        gameState.talkedNpcs.push(target.id);
+      }
+      addFriendship(gameState, target.id, 20);
+      let qRes = null;
+      try {
+        qRes = checkQuestProgress(gameState, 'talk_npc', { npc: target, zone: target.zone });
+        surfaceQuestFeedback(qRes);
+      } catch { /* non-fatal in QA hook */ }
+      saveGameState(gameState);
       const safe = worldMap.findNearestWalkableTile(Math.round(target.x / TILE_SIZE), Math.round(target.y / TILE_SIZE) + 1);
       player.setPosition(safe.x, safe.y, 'up');
       camera.snapTo(player.x, player.y);

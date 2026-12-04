@@ -652,7 +652,7 @@ export function createGameState(options = {}) {
     giftedToday: {},         // npcId -> count gifted today
     foodsEaten: [],
     favoriteFood: 'Top Dog Garlic Frank',
-    favoriteHangout: 'Memorial Glade',
+    favoriteHangout: 'Kulaťák náměstí',
     visitCounts: {},         // landmarkId -> visit count
 
     // Gameplay Milestone Counters

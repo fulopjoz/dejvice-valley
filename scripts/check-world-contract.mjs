@@ -65,6 +65,18 @@ try {
   rmSync(tmp, { recursive: true, force: true });
 }
 
+// invariant 17: post-wave building count within the design target [30,40]
+// (expansion_registry.waves[].gate CLAIMS this assertion — the checker makes it real)
+{
+  const registry = contract.expansion_registry || {};
+  const claimsCountGate = (registry.waves || []).some((w) => String(w.gate || '').includes('asserted'));
+  const n = contract.buildings.length;
+  if (claimsCountGate && (n < 30 || n > 40)) {
+    violations.push(
+      `invariant-17: post-wave building count ${n} outside the asserted [30,40] gate (expansion_registry.waves[].gate claims this assertion)`
+    );
+  }
+}
 const names = [
   'bounds+margin', 'gap>=1', 'doorTile', 'metadata', 'displacement<=zone cap',
   'zone first-match', 'corridor/plaza reach + footprint non-crossing (7b)',
@@ -73,6 +85,7 @@ const names = [
   'topology order', 'landmarks + NPC slots (doorTiles, footprints, BFS)',
   'no solid cell in walkable set',
   'v1 pins byte-identical (N5.2)',
+  'post-wave building count [30,40] (registry gate made real)',
 ];
 
 console.log(`=== CHECK (${names.length} invariants) — ${path.relative(ROOT, inArg)} ===`);

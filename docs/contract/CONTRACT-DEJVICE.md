@@ -43,7 +43,7 @@ Parks (letna, stromovka) are zone flavor — ground/decor layers + wildlife, no 
 
 ## 3. Building Registry
 
-All 23 buildings are placed by the generator (greedy + worst-offender local search over the 14 invariants; deterministic; two deterministic starts — least-constrained-first and largest-footprint-first — keeping the lowest total-conflict assignment). Sizes are game-scale, not literal meters.
+All 23 buildings are placed by the generator (greedy + worst-offender local search over the 15 invariants; deterministic; two deterministic starts — least-constrained-first and largest-footprint-first — keeping the lowest total-conflict assignment). Sizes are game-scale, not literal meters.
 
 **Two-tier displacement policy.** Buildings are assigned a hard cap by zone class — campus zones (`technicka`, `thakurova`, `rektorat`, `vitezne_namesti`, `podbaba`) ≤ **14** tiles; edge zones (`evropska`, `letna_edge`, `sarka_edge`) ≤ **6** tiles. Soft target ≤6 stays documented as the preferred outcome. `displacement` is the Manhattan distance from the building's `source_tile` anchor to the **nearest tile of the placed footprint** (0 if the anchor is inside the footprint) — not to the footprint center. Each building carries `displacement_class`: `tight` (≤6) | `compressed` (7–14) | `over-cap` (>cap; never emitted — the validator fails instead).
 
@@ -153,6 +153,8 @@ Tram stops are generator-synthesized (the T1 extract records the 10 tram line re
 
 The generator emits 8 base corridors — six roads (median-per-cell coverage, simplified to ≤8 waypoints, then sanitized to integer, axis-aligned, footprint-clean segments: L-route xy/yx else BFS routing around footprints), the Kulaťák ring (explicit closed axis-aligned rectangle at 1 clear tile from the plaza), and the tram (a copy of Evropská, kind `tram`) — plus footpath stubs for every building:
 
+**Raster policy (canonical — machine-readable as `raster_policy` in the JSON):** road width 2 (centerline + one adjacent row/col), tram/path width 1; the walkable set = the expanded raster MINUS all solid footprints (buildings + solid landmarks) — roads legitimately narrow to 1 tile beside buildings; plaza walkable; booth solid; the spawn tile is added to the walkable set regardless of footprint overlap. Invariant-15 enforces that no cell of the subtracted raster is inside a solid footprint.
+
 | id | kind | waypoints |
 |----|------|-----------|
 | evropska | road | 16 |
@@ -217,7 +219,7 @@ The generator emits 8 base corridors — six roads (median-per-cell coverage, si
 
 ## 7. Invariants (the check script contract)
 
-`scripts/check-world-contract.mjs` enforces **14 invariants** (exit 1 with violation list on any failure):
+`scripts/check-world-contract.mjs` enforces **15 invariants** (exit 1 with violation list on any failure):
 
 1. All footprints in bounds with ≥2-tile margin.
 2. Zero footprint overlap AND ≥1 tile gap between buildings.
@@ -230,13 +232,14 @@ The generator emits 8 base corridors — six roads (median-per-cell coverage, si
 9. Deterministic output — re-run of the generator produces a byte-identical file.
 10. Every doorTile AND its 2-tile outward run are in-bounds, inside no footprint, and no usedDoor (the run must never collide with another building’s doorTile).
 11. Every corridor point is an integer and every segment is axis-aligned (all corridor kinds).
-12. BFS from the spawn tile reaches every building doorTile AND the booth tile (roads are rasterized 2-wide, tram/paths 1-wide; plaza + booth are walkable).
+12. BFS from the spawn tile reaches every building doorTile AND the booth doorTile (roads are rasterized 2-wide, tram/paths 1-wide; plaza is walkable; booth tiles are solid and NOT in the walkable set — the booth doorTile is the BFS target).
 13. Topology order: placed-center signs of non-coincident source anchors must match the source deltas — except pairs documented in `topology_exceptions` (29 documented; 0 undocumented violations).
 14. Landmark doorTiles: present for every landmark except park markers (point markers, no footprint, no door). Present doorTiles are in-bounds, outside every building footprint, BFS-reachable from spawn, pairwise distinct among landmarks (club = shared building door, documented). NPC slots (`npc_slice`): pairwise distinct, BFS-reachable, clear of building footprints, building doorTiles, landmark footprints, landmark doorTiles, the booth, the rival tile, and each other.
+15. No solid cell in the final walkable set: every cell of the subtracted raster (roads 2-wide, tram/path 1-wide, plaza walkable) is outside every building footprint and every solid landmark footprint.
 
 ### Known deviations
 
-**None at this commit.** `node scripts/gen-world-contract.mjs` and `node scripts/check-world-contract.mjs` both exit 0 (14/14 invariants pass); 0 gap violations, 0 doorSide mismatches, 0 corridor-reach violations, 0 BFS-connectivity violations.
+**None at this commit.** `node scripts/gen-world-contract.mjs` and `node scripts/check-world-contract.mjs` both exit 0 (15/15 invariants pass); 0 gap violations, 0 doorSide mismatches, 0 corridor-reach violations, 0 BFS-connectivity violations.
 
 **i18n rule** (T3+): every display name consumed via the `t()` keys in T3 with cs/en parity.
 

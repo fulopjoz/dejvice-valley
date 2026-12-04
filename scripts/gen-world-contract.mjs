@@ -694,12 +694,14 @@ function buildPathStubs(bs, corridors, plazaRect, doors) {
 }
 
 // ---- shared walkable raster + BFS (invariants 12/14 + NPC slot picker) ----
-// Rasterize corridors (roads 2-wide = along-axis + 1 perpendicular tile; tram/paths 1-wide),
-// the plaza, the booth and the spawn, then BFS from the spawn tile.
+// ---- raster policy (N1): canonical, machine-readable ----
+// road width 2 (centerline + 1 adjacent row/col), tram/path width 1, plaza walkable,
+// booth solid. The walkable set = expanded raster MINUS all solid footprints
+// (buildings + solid landmarks) — roads legitimately narrow to 1 tile beside buildings.
+function landmarkSolid(l) { return l.kind === 'booth'; }
 function computeWalkable(contract) {
   const walkable = new Set();
   const plaza = contract.landmarks.find((l) => l.id === 'kulatak_plaza');
-  const booth = contract.landmarks.find((l) => l.id === 'kulatak_booth');
   for (const c of contract.corridors) {
     const pts = c.points;
     for (let i = 0; i < pts.length - 1; i++) {
@@ -717,7 +719,14 @@ function computeWalkable(contract) {
     }
   }
   if (plaza) { for (let y = plaza.tile[1]; y <= plaza.tile[1] + plaza.h - 1; y++) for (let x = plaza.tile[0]; x <= plaza.tile[0] + plaza.w - 1; x++) walkable.add(x + ',' + y); }
-  if (booth) walkable.add(booth.tile[0] + ',' + booth.tile[1]);
+  // subtract all solid footprints (buildings + solid landmarks)
+  for (const b of contract.buildings) {
+    for (let y = b.tile[1]; y <= b.tile[1] + b.h - 1; y++) for (let x = b.tile[0]; x <= b.tile[0] + b.w - 1; x++) walkable.delete(x + ',' + y);
+  }
+  for (const l of contract.landmarks) {
+    if (!landmarkSolid(l)) continue;
+    for (let y = l.tile[1]; y <= l.tile[1] + l.h - 1; y++) for (let x = l.tile[0]; x <= l.tile[0] + l.w - 1; x++) walkable.delete(x + ',' + y);
+  }
   const spawn = contract.spawn.tile;
   walkable.add(spawn[0] + ',' + spawn[1]);
   const seen = new Set([spawn[0] + ',' + spawn[1]]);
@@ -787,7 +796,7 @@ function attachLandmarkSchema(contract, seen) {
       }
       // booth — the booth door may sit on the plaza footprint (booth is on the plaza);
       // other landmark kinds must not land inside another landmark footprint
-      const isBooth = l.kind === 'booth';
+      const isBooth = landmarkSolid(l);
       const plazaFootprint = lmRects.find((o) => o.id === 'kulatak_plaza');
       const onPlaza = plazaFootprint && c[0] >= plazaFootprint.x0 && c[0] <= plazaFootprint.x1 && c[1] >= plazaFootprint.y0 && c[1] <= plazaFootprint.y1;
       if (overlapB) continue;
@@ -797,8 +806,8 @@ function attachLandmarkSchema(contract, seen) {
     if (!door) throw new Error(`landmark ${l.id}: no free BFS-reachable doorTile candidate`);
     l.doorTile = [door[0], door[1]];
     chosenDoors.add(door[0] + ',' + door[1]);
-    l.solid = l.kind === 'booth';
-    l.walkable = l.kind !== 'booth';
+    l.solid = landmarkSolid(l);
+    l.walkable = !landmarkSolid(l);
     l.interaction = { kind: kindInteraction[l.kind] || l.kind, note: `${l.kind} — ${l.name_en}` };
   }
 }
@@ -1271,6 +1280,13 @@ function buildContract(bs, landmarks, corridors, doors, topology_exceptions = []
       example_tile: [0, 0],
       example_zone: getZoneAt(0, 0),
     },
+    raster_policy: {
+      road_width: 2,
+      tram_path_width: 1,
+      footprint_subtraction: ['buildings', 'solid_landmarks'],
+      plaza: 'walkable',
+      booth: 'solid',
+    },
     offmap_destinations: [
       { id: 'divoka_sarka', name_cs: 'Divoká Šárka', name_en: 'Divoká Šárka', kind: 'park', zone: 'sarka_edge', notes: 'Off-map destination — reachable narratively (T5); wild boars roam the zone edge; NOT an in-map marker.' },
     ],
@@ -1348,7 +1364,7 @@ function sha256File(file) {
   return createHash('sha256').update(readFileSync(file)).digest('hex');
 }
 
-// ---- invariants (same 9 as the checker) ----
+// ---- invariants (same 15 as the checker) ----
 function corridorPoints(c) { return c.points.map((p) => p); }
 
 function minDistToCorridors(x, y, corridors, plaza) {
@@ -1521,7 +1537,8 @@ function runCheck(contract, report = true) {
       if (px !== qx && py !== qy) violations.push(`invariant-11: ${c.id} segment ${i} is diagonal (${px},${py})->(${qx},${qy})`);
     }
   }
-  // 12) BFS from spawn: every building doorTile + booth tile must be reachable
+  // 12) BFS from spawn: every building doorTile + booth doorTile must be reachable
+  //     (booth is solid — its tiles are NOT in the walkable set; the booth doorTile is)
   {
     const { seen } = computeWalkable(contract);
     for (const b of contract.buildings) {
@@ -1529,9 +1546,25 @@ function runCheck(contract, report = true) {
       if (!seen.has(k)) violations.push(`invariant-12: ${b.id} doorTile ${b.doorTile} not reachable from spawn [${contract.spawn.tile[0]},${contract.spawn.tile[1]}]`);
     }
     const booth = contract.landmarks.find((l) => l.id === 'kulatak_booth');
-    if (booth) {
-      const k = booth.tile[0] + ',' + booth.tile[1];
-      if (!seen.has(k)) violations.push(`invariant-12: booth tile ${booth.tile} not reachable from spawn`);
+    if (booth && booth.doorTile) {
+      const k = booth.doorTile[0] + ',' + booth.doorTile[1];
+      if (!seen.has(k)) violations.push(`invariant-12: booth doorTile ${booth.doorTile} not reachable from spawn`);
+    }
+  }
+  // 15) no solid cell in the final walkable set: every cell of the raster must be
+  //     outside every building footprint and every solid landmark footprint
+  {
+    const { walkable } = computeWalkable(contract);
+    const solids = [...contract.buildings.map((b) => ({ id: b.id, x0: b.tile[0], y0: b.tile[1], x1: b.tile[0] + b.w - 1, y1: b.tile[1] + b.h - 1 })),
+                    ...contract.landmarks.filter((l) => landmarkSolid(l)).map((l) => ({ id: l.id, x0: l.tile[0], y0: l.tile[1], x1: l.tile[0] + l.w - 1, y1: l.tile[1] + l.h - 1 }))];
+    for (const key of walkable) {
+      const [x, y] = key.split(',').map(Number);
+      for (const r of solids) {
+        if (x >= r.x0 && x <= r.x1 && y >= r.y0 && y <= r.y1) {
+          violations.push(`invariant-15: walkable cell [${x},${y}] overlaps solid footprint ${r.id}`);
+          break;
+        }
+      }
     }
   }
   // 14) landmark doorTiles + NPC slots: in-bounds, out of building footprints,
@@ -1617,12 +1650,12 @@ function runCheck(contract, report = true) {
   // landmark buildings must also have both names — covered in 4
   const out = { violations, contract };
   if (report) {
-    console.log('=== invariants (14 checks) ===');
-    const names14 = ['bounds+margin', 'gap>=1', 'doorTile', 'metadata', 'displacement<=zone cap', 'zone first-match', 'corridor/plaza reach', 'names+Czech locale', 'determinism', 'door clearance', 'integer+axis-aligned', 'BFS reachability', 'topology order', 'landmark doorTiles + NPC slots'];
-    for (let i = 1; i <= 14; i++) {
+    console.log('=== invariants (15 checks) ===');
+    const names15 = ['bounds+margin', 'gap>=1', 'doorTile', 'metadata', 'displacement<=zone cap', 'zone first-match', 'corridor/plaza reach', 'names+Czech locale', 'determinism', 'door clearance', 'integer+axis-aligned', 'BFS reachability', 'topology order', 'landmark doorTiles + NPC slots', 'no solid cell in walkable set'];
+    for (let i = 1; i <= 15; i++) {
       if (i === 9) { console.log(`  [--] invariant 9 (determinism — checker-only)`); continue; }
       const fails = violations.filter((v) => v.startsWith(`invariant-${i}:`));
-      console.log(`  [${fails.length ? 'FAIL' : 'OK'}] invariant ${i} (${names14[i - 1]})${fails.length ? ' → ' + fails.length + ' violation(s)' : ''}`);
+      console.log(`  [${fails.length ? 'FAIL' : 'OK'}] invariant ${i} (${names15[i - 1]})${fails.length ? ' → ' + fails.length + ' violation(s)' : ''}`);
     }
   }
   return out;
@@ -1721,7 +1754,7 @@ function renderMarkdown(contract) {
   lines.push('');
   lines.push('## 3. Building Registry');
   lines.push('');
-  lines.push(`All ${contract.buildings.length} buildings are placed by the generator (greedy + worst-offender local search over the 14 invariants; deterministic; two deterministic starts — least-constrained-first and largest-footprint-first — keeping the lowest total-conflict assignment). Sizes are game-scale, not literal meters.`);
+  lines.push(`All ${contract.buildings.length} buildings are placed by the generator (greedy + worst-offender local search over the 15 invariants; deterministic; two deterministic starts — least-constrained-first and largest-footprint-first — keeping the lowest total-conflict assignment). Sizes are game-scale, not literal meters.`);
   lines.push('');
   lines.push('**Two-tier displacement policy.** Buildings are assigned a hard cap by zone class — campus zones (`technicka`, `thakurova`, `rektorat`, `vitezne_namesti`, `podbaba`) ≤ **14** tiles; edge zones (`evropska`, `letna_edge`, `sarka_edge`) ≤ **6** tiles. Soft target ≤6 stays documented as the preferred outcome. `displacement` is the Manhattan distance from the building\'s `source_tile` anchor to the **nearest tile of the placed footprint** (0 if the anchor is inside the footprint) — not to the footprint center. Each building carries `displacement_class`: `tight` (≤6) | `compressed` (7–14) | `over-cap` (>cap; never emitted — the validator fails instead).');
   lines.push('');
@@ -1783,6 +1816,8 @@ function renderMarkdown(contract) {
   lines.push('');
   lines.push('The generator emits 8 base corridors — six roads (median-per-cell coverage, simplified to ≤8 waypoints, then sanitized to integer, axis-aligned, footprint-clean segments: L-route xy/yx else BFS routing around footprints), the Kulaťák ring (explicit closed axis-aligned rectangle at 1 clear tile from the plaza), and the tram (a copy of Evropská, kind `tram`) — plus footpath stubs for every building:');
   lines.push('');
+  lines.push('**Raster policy (canonical — machine-readable as `raster_policy` in the JSON):** road width 2 (centerline + one adjacent row/col), tram/path width 1; the walkable set = the expanded raster MINUS all solid footprints (buildings + solid landmarks) — roads legitimately narrow to 1 tile beside buildings; plaza walkable; booth solid; the spawn tile is added to the walkable set regardless of footprint overlap. Invariant-15 enforces that no cell of the subtracted raster is inside a solid footprint.');
+  lines.push('');
   lines.push('| id | kind | waypoints |');
   lines.push('|----|------|-----------|');
   const stubIds = new Set(contract.corridors.filter((c) => c.kind === 'path').map((c) => c.id));
@@ -1823,7 +1858,7 @@ function renderMarkdown(contract) {
   lines.push('');
   lines.push('## 7. Invariants (the check script contract)');
   lines.push('');
-  lines.push('`scripts/check-world-contract.mjs` enforces **14 invariants** (exit 1 with violation list on any failure):');
+  lines.push('`scripts/check-world-contract.mjs` enforces **15 invariants** (exit 1 with violation list on any failure):');
   lines.push('');
   lines.push('1. All footprints in bounds with ≥2-tile margin.');
   lines.push('2. Zero footprint overlap AND ≥1 tile gap between buildings.');
@@ -1836,13 +1871,14 @@ function renderMarkdown(contract) {
   lines.push('9. Deterministic output — re-run of the generator produces a byte-identical file.');
   lines.push("10. Every doorTile AND its 2-tile outward run are in-bounds, inside no footprint, and no usedDoor (the run must never collide with another building\u2019s doorTile).");
   lines.push('11. Every corridor point is an integer and every segment is axis-aligned (all corridor kinds).');
-  lines.push('12. BFS from the spawn tile reaches every building doorTile AND the booth tile (roads are rasterized 2-wide, tram/paths 1-wide; plaza + booth are walkable).');
+  lines.push('12. BFS from the spawn tile reaches every building doorTile AND the booth doorTile (roads are rasterized 2-wide, tram/paths 1-wide; plaza is walkable; booth tiles are solid and NOT in the walkable set — the booth doorTile is the BFS target).');
   lines.push(`13. Topology order: placed-center signs of non-coincident source anchors must match the source deltas — except pairs documented in \`topology_exceptions\` (${contract.topology_exceptions.length} documented; 0 undocumented violations).`);
   lines.push('14. Landmark doorTiles: present for every landmark except park markers (point markers, no footprint, no door). Present doorTiles are in-bounds, outside every building footprint, BFS-reachable from spawn, pairwise distinct among landmarks (club = shared building door, documented). NPC slots (\`npc_slice\`): pairwise distinct, BFS-reachable, clear of building footprints, building doorTiles, landmark footprints, landmark doorTiles, the booth, the rival tile, and each other.');
+  lines.push('15. No solid cell in the final walkable set: every cell of the subtracted raster (roads 2-wide, tram/path 1-wide, plaza walkable) is outside every building footprint and every solid landmark footprint.');
   lines.push('');
   lines.push('### Known deviations');
   lines.push('');
-  lines.push('**None at this commit.** `node scripts/gen-world-contract.mjs` and `node scripts/check-world-contract.mjs` both exit 0 (14/14 invariants pass); 0 gap violations, 0 doorSide mismatches, 0 corridor-reach violations, 0 BFS-connectivity violations.');
+  lines.push('**None at this commit.** `node scripts/gen-world-contract.mjs` and `node scripts/check-world-contract.mjs` both exit 0 (15/15 invariants pass); 0 gap violations, 0 doorSide mismatches, 0 corridor-reach violations, 0 BFS-connectivity violations.');
   lines.push('');
   lines.push("**i18n rule** (T3+): every display name consumed via the `t()` keys in T3 with cs/en parity.");
   lines.push('');

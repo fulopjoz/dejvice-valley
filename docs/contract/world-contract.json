@@ -1880,6 +1880,16 @@
     ],
     "example_zone": "sarka_edge"
   },
+  "raster_policy": {
+    "road_width": 2,
+    "tram_path_width": 1,
+    "footprint_subtraction": [
+      "buildings",
+      "solid_landmarks"
+    ],
+    "plaza": "walkable",
+    "booth": "solid"
+  },
   "offmap_destinations": [
     {
       "id": "divoka_sarka",

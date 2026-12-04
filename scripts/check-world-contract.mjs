@@ -4,7 +4,7 @@
  *
  * Loads docs/contract/world-contract.json (default) and re-derives every
  * invariant from it (no re-placement, no re-derivation of placements — the
- * contract is treated as data). Prints a table of the 14 invariants and
+ * contract is treated as data). Prints a table of the 15 invariants and
  * exits 1 with a violation list if any fail.
  *
  * Invariant 9 (determinism) is checked separately: this script shells out to
@@ -67,8 +67,9 @@ const names = [
   'bounds+margin', 'gap>=1', 'doorTile', 'metadata', 'displacement<=zone cap',
   'zone first-match', 'corridor/plaza reach + footprint non-crossing (7b)',
   'names + Czech locale', 'determinism', 'door clearance',
-  'integer + axis-aligned corridors', 'BFS spawn→every door/booth',
+  'integer + axis-aligned corridors', 'BFS spawn→every door/booth doorTile',
   'topology order', 'landmarks + NPC slots (doorTiles, footprints, BFS)',
+  'no solid cell in walkable set',
 ];
 
 console.log(`=== CHECK (${names.length} invariants) — ${path.relative(ROOT, inArg)} ===`);

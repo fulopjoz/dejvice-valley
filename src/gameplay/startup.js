@@ -2230,9 +2230,13 @@ export function evaluateMilestones(state, audio = null) {
   return { newlyCompleted, hqUpgraded, newBeats };
 }
 
+// V1 visibility: only m1_proof is shown until T5 re-targets milestones.
+// Completion tracking/persistence remains untouched for all five.
+export const V1_VISIBLE_MILESTONES = ['m1_proof'];
+
 export function getMilestoneStatuses(state) {
   const st = ensureStartup(state);
-  return MILESTONES.map((m) => {
+  return MILESTONES.filter((m) => V1_VISIBLE_MILESTONES.includes(m.id)).map((m) => {
     const completed = Boolean(st?.milestonesCompleted?.includes(m.id));
     const requirements = m.requirements.map((req) => ({
       key: req.key,

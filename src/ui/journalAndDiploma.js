@@ -21,6 +21,7 @@ import {
   TROPHY_CATALOG,
   unlockSkill,
   getMilestoneStatuses,
+  MILESTONES,
 } from '../gameplay/startup.js';
 import { drawItemIconToCanvas, renderHeartsHTML } from './hud.js';
 import { formatDayLabel, formatWeekday } from '../i18n.js';
@@ -468,10 +469,11 @@ export function createJournalAndDiplomaUI(container, worldMap, callbacks = {}) {
     const tabsBar = document.createElement('div');
     tabsBar.className = 'sv-tabs';
 
-    const doneMilestones = Array.isArray(startup.milestonesCompleted) ? startup.milestonesCompleted.length : 0;
+    const visibleMilestones = getMilestoneStatuses(currentGameState);
+    const doneMilestones = visibleMilestones.filter((ms) => ms.completed).length;
     const spAvail = Number(startup.skillPoints) || 0;
     const tabDefs = [
-      { id: 'milestones', label: t('journal.tab.milestones').replace('{done}', doneMilestones) },
+      { id: 'milestones', label: t('journal.tab.milestones').replace('{done}', doneMilestones).replace('{total}', visibleMilestones.length) },
       { id: 'skills', label: t('journal.tab.skills').replace('{sp}', spAvail > 0 ? ` (${spAvail} SP)` : '') },
       { id: 'quests', label: t('journal.tab.quests') },
       { id: 'friends', label: t('journal.tab.friends').replace('{n}', DEJVICE_ROSTER.length) },
@@ -826,6 +828,19 @@ export function createJournalAndDiplomaUI(container, worldMap, callbacks = {}) {
       card.appendChild(leftGroup);
       card.appendChild(rightBadge);
       containerEl.appendChild(card);
+    }
+
+    // V1 visibility: m2-m5 stay hidden until T5 re-targets them.
+    if (statuses.length < MILESTONES.length) {
+      const more = document.createElement('div');
+      more.className = 'sv-field-label';
+      more.style.marginTop = '8px';
+      more.style.fontSize = '11.5px';
+      more.style.fontWeight = '400';
+      more.style.color = 'var(--sv-ink-muted)';
+      more.style.textAlign = 'center';
+      more.textContent = t('journal.milestones.more');
+      containerEl.appendChild(more);
     }
   }
 

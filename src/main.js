@@ -775,13 +775,13 @@ function bootBerkeleyValley() {
       exitStudio({ immediate: true });
     }
     let destTile = null;
-    let locName = null;
+    let bannerName = null;
 
     if (typeof targetIdOrTx === 'string') {
       const loc = worldMap.getLocationById(targetIdOrTx);
       if (loc) {
         destTile = loc.doorTile || { x: loc.tx + Math.floor(loc.w / 2), y: loc.ty + loc.h };
-        locName = locName(loc);
+        bannerName = locName(loc);
       }
     } else if (Number.isFinite(targetIdOrTx) && Number.isFinite(ty)) {
       destTile = { x: targetIdOrTx, y: ty };
@@ -795,7 +795,7 @@ function bootBerkeleyValley() {
     const zone = worldMap.getZoneAt(safe.x, safe.y);
     if (zone) {
       currentZoneId = zone.id;
-      hud.showZoneBanner(locName || zoneName(zone), zoneSubtitle(zone));
+      hud.showZoneBanner(bannerName || zoneName(zone), zoneSubtitle(zone));
     }
     return true;
   }

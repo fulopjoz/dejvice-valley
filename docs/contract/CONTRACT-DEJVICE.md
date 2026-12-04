@@ -334,7 +334,7 @@ B4 — v1 = the 23 T1-verified buildings frozen by this contract (pinned, v1_pin
 
 | wave | ticket | scope | target | gate |
 |------|--------|-------|--------|------|
-| wave_a | T4 | remaining T1-verified campus buildings outside the 4 slice buildings (23 − 4 = 19 ids; see note) | ≥30 and ≤44 total (23 v1 + 7–17 additional) | post-wave count asserted >=30 and <=44 |
+| wave_a | T4 | remaining T1-verified campus buildings outside the 4 slice buildings (23 − 4 = 19 ids; see note) | ≥30 and ≤40 total (23 v1 + 7–17 additional = 30–40) | post-wave count asserted >=30 and <=40 |
 | wave_b | T5 | edges, food spots, rival arc, finale venues | 30–40 total | post-wave total asserted toward 30–40 (its own count assertion) |
 
 **Selection.** IDs are selected AT T4/T5 time against the real 208-building OSM list (campus zones first for wave A) — selecting them now, unseen, would violate the no-untraceable-facts rule. v1 (23 frozen) is already committed; wave-A/T5 selections are a T4/T5-time act, not pre-frozen.

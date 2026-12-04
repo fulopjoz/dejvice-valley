@@ -3540,8 +3540,8 @@
         "ticket": "T4",
         "scope": "remaining T1-verified campus buildings outside the 4 slice buildings (23 − 4 = 19 ids; see note)",
         "list": "docs/research/osm/tile-coords.json (208 named OSM buildings, campus zones first)",
-        "target": "≥30 and ≤44 total (23 v1 + 7–17 additional)",
-        "gate": "post-wave count asserted >=30 and <=44",
+        "target": "≥30 and ≤40 total (23 v1 + 7–17 additional = 30–40)",
+        "gate": "post-wave count asserted >=30 and <=40",
         "provenance": "every addition records its OSM way id + name through the generator wave manifest"
       },
       {

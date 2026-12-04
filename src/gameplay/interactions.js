@@ -959,7 +959,7 @@ export function handleWorldInteraction(target, gameState, player, audio) {
     };
   }
 
-  if (id === 'evans_hall') {
+  if (id === 'evans_hall' || id === 'fs') {
     audio?.playYawn?.();
     const questResult = checkQuestProgress(gameState, 'visit', { id });
     saveGameState(gameState);

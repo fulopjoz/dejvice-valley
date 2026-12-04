@@ -1,7 +1,7 @@
 // Berkeley Valley — Main Entry Point, Game Loop & Full Mega-Expansion Integration
 // Wires 200x140 Overworld (73 buildings + True-to-Life Memorial Glade) + 3-Tier Walkable Studio HQ,
 // 6 Mobility Toys (Walk/Scooter/Bike/Pogo/Glider/Spider-Bear), 3D Printer Skill Tree + Pitches +
-// Boring Evans Lecture, 4 Playable Arcade Minigames (Tennis, Soccer, Finals Week, Big Game),
+// FS Boring Lecture, 4 Playable Arcade Minigames (Tennis, Soccer, Finals Week, Big Game),
 // Online Multiplayer Tag & 5v5 Capture the Flag, and Authentic Stardew UI!
 
 import { TILE_SIZE, WORLD_W, WORLD_H, WEATHER_TYPES } from './config.js';
@@ -391,7 +391,7 @@ function bootBerkeleyValley() {
   }
 
   // ---------------------------------------------------------------------------
-  // Minigames, Online Tag/CTF, Skill Tree, Pitches & Boring Evans Lecture
+  // Minigames, Online Tag/CTF, Skill Tree, Pitches & FS Boring Lecture
   // ---------------------------------------------------------------------------
   function launchCampusMinigame(gameType = 'tennis') {
     const typeKey = typeof gameType === 'string' ? gameType : (gameType?.game || 'tennis');
@@ -546,7 +546,7 @@ function bootBerkeleyValley() {
   function handleBoringLectureChoice(choiceId) {
     const res = runBoringLecture(gameState, choiceId, audio);
     if (!res) return null;
-    const qRes = checkQuestProgress(gameState, 'boring_lecture', { id: 'evans_hall', choice: choiceId });
+    const qRes = checkQuestProgress(gameState, 'boring_lecture', { id: 'fs', choice: choiceId });
     surfaceQuestFeedback(qRes);
     surfaceMilestoneFeedback(res.milestoneRes || evaluateMilestones(gameState, audio));
     saveGameState(gameState);
@@ -561,15 +561,15 @@ function bootBerkeleyValley() {
     if (res.xpResult?.toast) hud.showToast(res.xpResult.toast, '🌟');
     spawnFloatingWorldText(player.x, player.y - 24, unlockedSecret ? 'SECRET CAD UNLOCKED!' : '+XP & CREDITS!', '#8cf57a');
 
-    dialogueUI.openInfoBox(res.title || 'Evans Hall 8:00 AM Survived!', res.body || res.toast || '', {
-      subtitle: res.subtitle || 'Berkeley Academic Rite of Passage',
+    dialogueUI.openInfoBox(res.title || 'FS 8:00 AM Lecture Survived!', res.body || res.toast || '', {
+      subtitle: res.subtitle || 'The FS 8:00 Amenity',
     });
     return res;
   }
 
   function triggerBoringClassModal() {
     closeAllModals();
-    const res = handleWorldInteraction({ id: 'evans_hall' }, gameState, player, audio);
+    const res = handleWorldInteraction({ id: 'fs' }, gameState, player, audio);
     processInteractionResult(res);
     return true;
   }

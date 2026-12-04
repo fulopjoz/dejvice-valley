@@ -2,7 +2,7 @@
 // Pure Startup Craft Engine, 3 Academic Majors, 12 Berkeley 3D-Print & Craft Blueprints,
 // Milk-to-Cheese Refiners (Jacobs 3D Printer ×2.4 + Multi-Printer Rack & Haas Packaging ×3.4),
 // 9-Skill 3D Printer / Haas Pitch / Office Scaling Skill Tree, Interactive Investor Pitches,
-// Evans Hall Boring 8:00 AM Lecture, Studio Trophies, 9 Local Shop Partners,
+// FS Boring 8:00 AM Lecture, Studio Trophies, 9 Local Shop Partners,
 // 5 Storyline Milestones, HQ Tier 1->2->3 Upgrades & Act I-III Story Beats.
 // Aligned 1:1 with CONTRACT.md Sections 6 & 7.4.
 
@@ -288,17 +288,17 @@ export const BLUEPRINTS = {
   },
   daydream_cad: {
     id: 'daydream_cad',
-    name: 'Daydream Campanile Kinetic Clock',
-    shortName: 'Kinetic Clock',
+    name: 'FS 3D Alarm Clock',
+    shortName: 'FS Clock',
     icon: 'daydream_cad',
     color: '#d99126',
     buildDays: 2,
     cost: 22,
     basePrice: 105,
     tier: 2,
-    secretUnlock: 'evans_lecture',
-    tagline: 'Secret CAD blueprint doodled during an 8:00 AM Evans Hall lecture!',
-    description: 'A mesmerizing 3D-printed planetary-gear miniature Campanile clock sketched while fighting sleep in Evans!',
+    secretUnlock: 'fs_lecture',
+    tagline: 'Secret CAD blueprint doodled during an 8:00 AM FS lecture!',
+    description: 'A mesmerizing 3D-printed planetary-gear miniature FS alarm clock sketched while fighting sleep in the FS lecture hall!',
   },
 };
 
@@ -1454,7 +1454,7 @@ export function runBoringLecture(state, choice = 'doodle', audio = null) {
     body = t('boring.body.nap');
     audio?.playYawn?.();
   } else {
-    // 'doodle' — discover the secret Daydream CAD Blueprint!
+    // 'doodle' — discover the secret FS 3D CAD Blueprint!
     if (!st.unlockedBlueprints.includes('daydream_cad')) {
       st.unlockedBlueprints.push('daydream_cad');
       discoveredSecret = true;

@@ -57,6 +57,7 @@ function buildingRoofColor(b) {
     case 'wurster_hall':
     case 'evans_hall':
     case 'dwinelle_hall':
+    case 'fs':
       return { roof: '#b8b0a2', trim: '#736c61', accent: '#dfd7c8' };
     case 'amoeba_music':
       return { roof: '#d43f35', trim: '#781d18', accent: '#ffd652' };

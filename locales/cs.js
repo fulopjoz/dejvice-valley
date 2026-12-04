@@ -172,7 +172,7 @@ export default {
   'boring.body.coffee': 'Kofola a energie tě postavily na nohy v přednášce na FS — polovina učebny spí a tvoje myšlenky světě dostávají profesorovu chválu! (+15 Credits, +0.16 GPA, +25 Founder XP)',
   'boring.body.nap': 'Dvanáct minut mikrosna v čtvrté řadě — a vzbudí tě právě při oznámení zkoušky! (+18 Energy, +10 Credits, +15 XP)',
   'boring.body.doodle': 'V marginách svého sešitu vylepšuješ 3D-šroubky při hodině 8:00! (+15 Credits, +0.12 GPA, +30 Founder XP)',
-  'boring.body.doodleUnlocked': 'Zatímco jsi bojoval se spánkem v 8:00 v FS, tvá kresba v marginu se proměnila v mistrovský CAD sketch planetárních strojů!\n\n✨ TAJEMNÝ PLÁN UNLOCKED: "Daydream Campanile Kinetic Clock" (Base 105 Kč) — postav ho na jakémkoli Studio Workbench! (+15 Credits, +30 Founder XP)',
+  'boring.body.doodleUnlocked': 'Zatímco jsi bojoval se spánkem v 8:00 v FS, tvá kresba v marginu se proměnila v mistrovský CAD sketch planetárních strojů!\n\n✨ TAJEMNÝ PLÁN UNLOCKED: "FS 3D Alarm Clock" (Base 105 Kč) — postav ho na jakémkoli Studio Workbench! (+15 Credits, +30 Founder XP)',
   'partner.menza_studentsky_dum.name': 'Menza Studentský dům',
   'partner.menza_studentsky_dum.perk': 'Výdejní okénko u pokladny',
   'partner.menza_studentsky_dum.dealQuote': 'Fronta u naší menzy je náš nejlepší výdej potřeb — přidej se k nim taky.',
@@ -609,7 +609,7 @@ export default {
   "session.ctf-live": "🚩 5v5 Chyťte vlajku!",
   "session.invite-copied": "📋 Pozvánka zkopírována pro místnost {code}!",
   "session.pitch-funded": "🎤 Pitch financován! +{bucks} Kč a +{valuation} Hodnota!",
-  "session.secret-blueprint": "✨ Odemčen tajný blueprint: Program Denní hodiny Campanile!",
+  "session.secret-blueprint": "✨ Odemčen tajný blueprint: FS 3D Alarm Clock!",
   // --- T3 fix round 2: m1_proof re-theme + sale path + journal/milestones + stragglers ---
   'story.beat.m1.chapter': 'Akt I · Rival se hlásí',
   'story.beat.m1.title': 'Vojta ze Shipnul.to',

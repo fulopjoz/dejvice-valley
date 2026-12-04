@@ -1689,7 +1689,7 @@ export function createSoundEngine() {
     const c = readyCtx();
     if (!c || !sfxGain) return;
     const now = c.currentTime;
-    // Cozy comedic sleepy sigh for Evans Hall 8:00 AM lecture!
+    // Cozy comedic sleepy sigh for the FS 8:00 AM lecture!
     const osc = c.createOscillator();
     const lp = c.createBiquadFilter();
     lp.type = 'lowpass';

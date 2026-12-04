@@ -3117,8 +3117,14 @@
     "semantics": "B1 — parity table against Berkeley Valley CONTRACT.md; statuses: unchanged | concrete | interface-unchanged",
     "rows": [
       {
-        "area": "Config exports",
-        "upstream": "src/config.js (TILE_TYPES/ZONES/WEATHER_TYPES)",
+        "area": "Config exports — dimensions + zones",
+        "upstream": "src/config.js (TILE_SIZE/MAP_W/MAP_H/ZONES)",
+        "status": "concrete",
+        "note": "map frozen to 160×112 (was upstream 200×140): MAP_W=160 / MAP_H=112, TILE_SIZE=16 unchanged; 8 Dejvice zones (rektorat, technicka, thakurova, vitezne_namesti, podbaba, evropska, letna_edge, sarka_edge) — bounds + first-match order recorded in the contract; zone ids are not upstream numeric tiers"
+      },
+      {
+        "area": "Config exports — tokens + types",
+        "upstream": "src/config.js (TILE_TYPES/WEATHER_TYPES/PALETTE_TOKENS)",
         "status": "unchanged",
         "note": "game-code values unchanged; the contract records zone bounds + first-match order, not numeric tiers"
       },

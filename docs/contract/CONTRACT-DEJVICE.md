@@ -307,7 +307,8 @@ B1 — parity table against Berkeley Valley CONTRACT.md; statuses: unchanged | c
 
 | area | status | note |
 |------|--------|------|
-| Config exports | unchanged | game-code values unchanged; the contract records zone bounds + first-match order, not numeric tiers |
+| Config exports — dimensions + zones | concrete | map frozen to 160×112 (was upstream 200×140): MAP_W=160 / MAP_H=112, TILE_SIZE=16 unchanged; 8 Dejvice zones (rektorat, technicka, thakurova, vitezne_namesti, podbaba, evropska, letna_edge, sarka_edge) — bounds + first-match order recorded in the contract; zone ids are not upstream numeric tiers |
+| Config exports — tokens + types | unchanged | game-code values unchanged; the contract records zone bounds + first-match order, not numeric tiers |
 | createWorldMap() arrays + helpers | unchanged | water = EMPTY in v1 (no creek), creekPoints = [], fountains deferred; collision/elevation unchanged; roofAnchors/isBuildingTile/isLowObstacle/getNearestRoofAnchor unchanged (anchors from Dejvice footprints) |
 | Module interfaces | unchanged | renderer/player/npcSystem/wildlife/state/interactions/quests/soundEngine/UI unchanged; BERKELEY_ROSTER → DEJVICE_ROSTER (roster content T4, interface unchanged) |
 | Startup engine | concrete | MAJORS {haas, engineering, met} → {fit, fel, hybrid} (concrete); QUALITY_TIERS 1/1.25/1.5/2.0× unchanged; REFINERY_STATIONS printer+packaging unchanged; BLUEPRINTS (8) + MILESTONES (5) + PARTNER_SHOPS (6) → feature keys reserved T5 |

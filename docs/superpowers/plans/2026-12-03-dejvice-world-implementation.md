@@ -63,10 +63,20 @@ T2 freezes **23 buildings** for v1 (`docs/contract/world-contract.json` → `exp
 - Source: `docs/contract/world-contract.json` (T2 contract — never hand-edit coordinates)
 
 **Interfaces:**
-- Produces: `SLICE_IDS` (the 5 ids above), `sliceBuildings()`, `sliceLandmarks()`, `sliceSpawn()` (returns `{x, y, dir}`), `sliceNpcSlots()` (the 10 `npc_slice_*` slots from the contract).
+- Produces: `SLICE_IDS` (the 5 ids above), `playerDir()` (the ONE contract→player dir adapter), `sliceBuildings()`, `sliceLandmarks()`, `sliceSpawn()` (returns `{x, y, dir}` — `dir` is a player-space dir via `playerDir()`, never a raw contract letter), `sliceNpcSlots()` (the 10 `npc_slice_*` slots from the contract).
 - Consumes: the contract JSON only. No engine imports.
 
-- [ ] **Step 1: Verify the slice ids resolve in the contract**
+- [ ] **Step 1: Adopt the frozen dimensions in `src/config.js`**
+
+The T2 contract froze the Dejvická Valley canvas at **160×112** (`docs/contract/world-contract.json` → `map`). Upstream Berkeley Valley shipped a 200×140 canvas — change `src/config.js`: `MAP_W = 160`, `MAP_H = 112` (keep `TILE_SIZE = 16`; `WORLD_W`/`WORLD_H` derive from `MAP_W`/`MAP_H`). This is an explicit step, not a side effect of T3.3.
+
+```bash
+node -e "import('./src/config.js').then(c => { if (c.MAP_W !== 160 || c.MAP_H !== 112) { console.error('MAP_W=' + c.MAP_W + ' MAP_H=' + c.MAP_H + ' — expected MAP_W=160, MAP_H=112'); process.exit(1); } })"
+```
+
+Expected: exit 0, no error output; exits 1 with the mismatch printed otherwise. (The literal spec form — `console.assert(...)` — warns but exits 0, so a wrong canvas would pass silently; the exit-1 form above is the honest check.)
+
+- [ ] **Step 2: Verify the slice ids resolve in the contract**
 
 ```bash
 node --input-type=module -e "
@@ -88,7 +98,7 @@ import('node:fs').then(({readFileSync}) => {
 
 Expected output: one line per id, e.g. `ntk -> building [56,57]` — exit 0.
 
-- [ ] **Step 2: Implement `src/world/sliceData.js`**
+- [ ] **Step 3: Implement `src/world/sliceData.js`**
 
 The game imports the contract JSON directly (Vite handles JSON imports natively) — never hand-edit coordinates. Create `src/world/sliceData.js` with exactly this:
 
@@ -109,9 +119,18 @@ export function sliceLandmarks() {
   return SLICE_IDS.filter(id => landmarks.has(id)).map(id => landmarks.get(id));
 }
 
+// Contract door-side letters (N/E/S/W) → the player/sprite API's world dirs
+// ('up'|'right'|'down'|'left', the convention src/entities/player.js uses).
+// Every contract.spawn.dir use goes through this one function — never interpolate a
+// raw contract letter into player/sprite code. Returns null for an unknown letter (honest, never a silent default).
+const CONTRACT_DIR_TO_PLAYER_DIR = { N: 'up', E: 'right', S: 'down', W: 'left' };
+export function playerDir(contractDir) {
+  return CONTRACT_DIR_TO_PLAYER_DIR[contractDir] ?? null;
+}
+
 export function sliceSpawn() {
   // contract.spawn = { building, tile, dir } — Dejvická kolej dorm-door spawn
-  return { x: contract.spawn.tile[0], y: contract.spawn.tile[1], dir: contract.spawn.dir };
+  return { x: contract.spawn.tile[0], y: contract.spawn.tile[1], dir: playerDir(contract.spawn.dir) };
 }
 
 export function sliceNpcSlots() {
@@ -122,7 +141,7 @@ export function sliceNpcSlots() {
 export { buildings, landmarks };
 ```
 
-- [ ] **Step 3: Verify** — parse succeeds + slice ids resolve:
+- [ ] **Step 4: Verify** — parse succeeds + slice ids resolve:
 
 ```bash
 node --check src/world/sliceData.js && node --input-type=module -e "import('./src/world/sliceData.js').then(m => { const b = m.sliceBuildings(); const l = m.sliceLandmarks(); if (b.length !== 4 || l.length !== 1) { console.error('slice mismatch', b.length, l.length); process.exit(1); } console.log('buildings:', b.map(x => x.id).join(', '), '| landmarks:', l.map(x => x.id).join(', ')); });"
@@ -130,7 +149,7 @@ node --check src/world/sliceData.js && node --input-type=module -e "import('./sr
 
 Expected: `buildings: metro_dejvicka, ntk, fel, dejvicka_kolej | landmarks: kulatak_plaza`
 
-- [ ] **Step 4: Commit**
+- [ ] **Step 5: Commit**
 
 ```bash
 git add src/world/sliceData.js
@@ -143,7 +162,7 @@ git commit -m "T3: slice data module (contract-driven)"
 - Modify: `src/main.js` (spawn wiring — the `spawnTile`/start position alongside the existing `window.__DEJVICE_VALLEY__` bootstrap)
 - Modify: `src/world/mapData.js` (seed slice corridors from contract)
 
-- [ ] **Step 1: Set the spawn** — in `src/main.js`, after world-map creation, read `sliceSpawn()` and seed the player at `{x, y, dir}` from `src/world/sliceData.js` instead of the hardcoded free-explore position. Story mode keeps the Tier-1 dorm interior open.
+- [ ] **Step 1: Set the spawn** — in `src/main.js`, after world-map creation, read `sliceSpawn()` and seed the player at `{x, y, dir}` from `src/world/sliceData.js` instead of the hardcoded free-explore position. `dir` arrives player-space via `playerDir()` — do NOT pass `contract.spawn.dir` directly anywhere. Story mode keeps the Tier-1 dorm interior open.
 - [ ] **Step 2: Verify**
 
 ```bash
@@ -163,7 +182,7 @@ git commit -m "T3: spawn at Dejvická kolej door"
 
 **Files:**
 - Modify: `src/world/mapData.js` (slice buildings `metro_dejvicka`, `ntk`, `fel`, `dejvicka_kolej`; landmarks `kulatak_plaza` + `kulatak_booth`)
-- Modify: `src/config.js` (map sizing / zone band for the campus spine — reuse the 200×140 canvas; no coordinate edits)
+- Modify: `src/config.js` (map sizing / zone band for the campus spine — adopt the frozen 160×112 canvas; no coordinate edits)
 - Modify: `src/art/` (building sprites for the 4 buildings — reuse existing procedural sprite conventions)
 - Modify: `locales/cs.js` + `locales/en.js` (slice ids + plaza/booth names)
 
@@ -209,9 +228,16 @@ git commit -m "T3: slice NPC roster (bilingual)"
 
 **Files:**
 - Modify: `src/main.js` (`teleport(id)`: resolve ids through the contract-backed location map — buildings + landmarks + interiors)
+- Create: `scripts/verify-slice-teleport.mjs` (T3-owned, pure Node — no browser globals; the teleport sweep's runnable form)
 
 - [ ] **Step 1: Extend the hook** — `teleport(locationId)` must resolve `SLICE_IDS` (and every building id) through `getLocationById`; unresolvable ids return false (never crash).
-- [ ] **Step 2: Verify** — slice sweep via the hook (manual or scripted): each slice id teleports and lands on the plaza/campus spine. Expected: no crash, no unresolved id.
+- [ ] **Step 2: Run the slice teleport sweep** — write `scripts/verify-slice-teleport.mjs` (T3-owned, pure Node, no browser globals): import `createWorldMap()` from `src/world/mapData.js` + `SLICE_IDS` from `src/world/sliceData.js`; for each slice id: (a) assert `getLocationById(id)` resolves (unresolvable → exit 1, never crash); (b) take the resolved location's `doorTile` (the tile the player actually lands on — for `kulatak_plaza`, its footprint center is not a tile: use its nearest walkable tile); (c) assert `isTileBlocked(doorX, doorY) === false`; (d) print one line per id: `<id> -> resolved, doorTile [x,y], unblocked`. Exit 1 on any failure.
+
+```bash
+node scripts/verify-slice-teleport.mjs
+```
+
+Expected: one line per slice id, exit 0. This is the runnable form of the sweep — wire it into the T3.7 regression gates (`npm run build && npm run check:i18n && node scripts/verify-slice-teleport.mjs`).
 - [ ] **Step 3: Commit**
 
 ```bash

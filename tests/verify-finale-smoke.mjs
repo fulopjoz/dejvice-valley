@@ -145,6 +145,9 @@ try {
 
     const readyAfterVisit = await page.evaluate(() => __DEJVICE_VALLEY__.getStartupState()?.demoDayReady);
     console.log(`demoDayReady after visit: ${readyAfterVisit}`);
+    const m5DoneAfterVisit = await page.evaluate(() => (__DEJVICE_VALLEY__.getStartupState()?.milestonesCompleted || []).includes('m5_demo_day'));
+    check(`${lang}: m5_demo_day milestone completes on the ciirc visit`, m5DoneAfterVisit === true, `m5Done=${m5DoneAfterVisit}`);
+    check(`${lang}: demoDayReady set`, readyAfterVisit === true, String(readyAfterVisit));
 
     // 8. trigger the finale — second ciirc interact (the bible's path)
     await page.evaluate(() => __DEJVICE_VALLEY__.interact());

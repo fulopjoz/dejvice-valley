@@ -178,14 +178,14 @@ try {
 
     // 8. interact again — the finale must NOT fire without the pitch (B3):
     // the CIIRC interact only opens the pitch modal; a passing pitch triggers
-    // the finale via main.js onComplete → runDemoDayFinale.
+    // the finale via evaluatePitchResult -> triggerDemoDayFinale.
     await page.evaluate(() => __DEJVICE_VALLEY__.interact());
     await page.waitForTimeout(700);
 
-    const demoDayCompleted = await page.evaluate(() => __DEJVICE_VALLEY__.getStartupState()?.demoDayCompleted);
-    const pitchModalShown = await page.evaluate(() => Boolean(document.querySelector('.sv-pitch-modal')));
-    check(`${lang}: no finale on interact without the pitch`, demoDayCompleted === false, String(demoDayCompleted));
-    check(`${lang}: demo pitch modal opens on interact`, pitchModalShown === true, String(pitchModalShown));
+    const demoDayCompleted0 = await page.evaluate(() => __DEJVICE_VALLEY__.getStartupState()?.demoDayCompleted);
+    const pitchModalShown0 = await page.evaluate(() => Boolean(document.querySelector('.sv-pitch-modal')));
+    check(`${lang}: no finale on interact without the pitch`, demoDayCompleted0 === false, String(demoDayCompleted0));
+    check(`${lang}: demo pitch modal opens on interact`, pitchModalShown0 === true, String(pitchModalShown0));
 
     // close the pitch modal without a passing pitch — the finale must never land
     await page.evaluate(() => __DEJVICE_VALLEY__.closeModals?.());
@@ -197,12 +197,74 @@ try {
     const chainAfterPitchModal = await page.evaluate(() => {
       __DEJVICE_VALLEY__.openJournal('quests');
       return new Promise((r) => setTimeout(() => {
-        const text = document.body.innerText;
         const completed = Array.from(document.querySelectorAll('.sv-quest-card.completed')).map((c) => c.innerText.split('\n')[0].trim());
-        r({ text, completed });
+        r({ completed });
       }, 800));
     });
-    check(`${lang}: Q7 (road_to_demo_day) does NOT complete without the pitch`, !chainAfterPitchModal.completed.some((t) => /Cesta na demo day|Road to Demo Day/i.test(t)), JSON.stringify(chainAfterPitchModal.completed));
+    check(`${lang}: Q7 (road_to_demo_day) does NOT complete without the pitch`, !chainAfterPitchModal.completed.some((t) => /Road to Demo Day|Cesta na demo day/i.test(t)), JSON.stringify(chainAfterPitchModal.completed));
+
+    await page.evaluate(() => __DEJVICE_VALLEY__.closeModals?.());
+    await page.waitForTimeout(500);
+
+    // 8b. FAIL the pitch — click the score-0 choice (index 1, "c1") for all three
+    // questions, verdict "See Judges' Verdict!", then close.
+    await page.evaluate(() => __DEJVICE_VALLEY__.interact());
+    await page.waitForTimeout(700);
+    const missModalShown = await page.evaluate(() => Boolean(document.querySelector('.sv-pitch-modal')));
+    check(`${lang}: modal re-opens after retry (failed pitch)`, missModalShown === true, String(missModalShown));
+    for (let q = 0; q < 3; q++) {
+      const choice = page.locator('.sv-pitch-modal .sv-pitch-choice-btn').nth(1);
+      await choice.waitFor({ state: 'visible', timeout: 5000 });
+      await choice.click({ force: true });
+      await page.waitForTimeout(400);
+      const next = page.locator('.sv-pitch-modal .sv-btn-gold').first();
+      await next.waitFor({ state: 'visible', timeout: 5000 });
+      await next.click({ force: true });
+      await page.waitForTimeout(400);
+    }
+    await page.waitForTimeout(600);
+    const failedFinale = await page.evaluate(() => __DEJVICE_VALLEY__.getStartupState()?.demoDayCompleted);
+    check(`${lang}: no finale on a failed pitch`, failedFinale === false, String(failedFinale));
+    const failedStillOpen = await page.evaluate(() => Boolean(document.querySelector('.sv-pitch-modal')));
+    check(`${lang}: pitch modal remains open after the failed verdict`, failedStillOpen === true, String(failedStillOpen));
+    await page.evaluate(() => __DEJVICE_VALLEY__.closeModals?.());
+    await page.waitForTimeout(400);
+
+    // 8c. PASS the pitch — click the score-2 choice (index 0, "c0") for all three
+    // questions, verdict "See Judges' Verdict!" → the finale fires.
+    await page.evaluate(() => __DEJVICE_VALLEY__.interact());
+    await page.waitForTimeout(700);
+    const passModalShown = await page.evaluate(() => Boolean(document.querySelector('.sv-pitch-modal')));
+    check(`${lang}: modal re-opens for the retry (pass)`, passModalShown === true, String(passModalShown));
+    for (let q = 0; q < 3; q++) {
+      const choice = page.locator('.sv-pitch-modal .sv-pitch-choice-btn').nth(0);
+      await choice.waitFor({ state: 'visible', timeout: 5000 });
+      await choice.click({ force: true });
+      await page.waitForTimeout(400);
+      const next = page.locator('.sv-pitch-modal .sv-btn-gold').first();
+      await next.waitFor({ state: 'visible', timeout: 5000 });
+      await next.click({ force: true });
+      await page.waitForTimeout(400);
+    }
+    // the verdict click triggers onComplete → evaluatePitchResult → finale → openFinaleReward
+    await page.waitForTimeout(1000);
+    const delivered = await page.evaluate(() => __DEJVICE_VALLEY__.getStartupState()?.demoDayCompleted);
+    check(`${lang}: demoDayCompleted true after the passing pitch`, delivered === true, String(delivered));
+    const applauseFired = await page.evaluate(() => (__DEJVICE_VALLEY__.getStartupState()?.milestonesCompleted || []).includes('m5_demo_day'));
+    check(`${lang}: m5 stays completed after the passing pitch`, applauseFired === true, String(applauseFired));
+
+    // close the finale reward (story-beat modal + diploma) and check Q7
+    await page.evaluate(() => __DEJVICE_VALLEY__.closeModals?.());
+    await page.waitForTimeout(500);
+    const chainAfterPass = await page.evaluate(() => {
+      __DEJVICE_VALLEY__.openJournal('quests');
+      return new Promise((r) => setTimeout(() => {
+        const completed = Array.from(document.querySelectorAll('.sv-quest-card.completed')).map((c) => c.innerText.split('\n')[0].trim());
+        r({ completed });
+      }, 800));
+    });
+    check(`${lang}: Q7 (road_to_demo_day) completes after the passing pitch`, chainAfterPass.completed.some((t) => /Road to Demo Day|Cesta na demo day/i.test(t)), JSON.stringify(chainAfterPass.completed));
+
     check(`${lang}: no console errors`, errors.length === 0, errors.slice(0, 3).join(' | '));
     await ctx.close();
   }

@@ -756,7 +756,7 @@ function bootDejviceValley() {
     },
   };
 
-  const sproulBoothCallbacks = {
+  const boothCallbacks = {
     onSellProduct(productIdx) {
       const boothLoc = (worldMap.landmarks || []).find(
         (l) => (l.kind || l.interaction?.kind) === 'booth'
@@ -982,7 +982,7 @@ function bootDejviceValley() {
         dialogueUI.openRefinerModal(res.stationKind || 'printer', gameState, refinerCallbacks);
         break;
       case 'booth':
-        dialogueUI.openSproulBoothModal(gameState, sproulBoothCallbacks);
+        dialogueUI.openLaunchBoothModal(gameState, boothCallbacks);
         break;
       case 'minigame':
         launchCampusMinigame(res.game || 'tennis', res.id || 'arena');
@@ -1200,8 +1200,8 @@ function bootDejviceValley() {
         gameState.talkedNpcs.push(nearNpc.id);
       }
       addFriendship(gameState, nearNpc.id, 20);
-      const nearSproul = String(nearNpc.zone || '').toLowerCase().includes('booth') || (worldMap.landmarks || []).some((l) => (l.kind || l.interaction?.kind) === 'booth' && String(l.zone).toLowerCase() === String(nearNpc.zone || '').toLowerCase());
-      const qRes = checkQuestProgress(gameState, 'talk_npc', { npc: nearNpc, zone: nearNpc.zone, nearSproul });
+      const nearBooth = String(nearNpc.zone || '').toLowerCase().includes('booth') || (worldMap.landmarks || []).some((l) => (l.kind || l.interaction?.kind) === 'booth' && String(l.zone).toLowerCase() === String(nearNpc.zone || '').toLowerCase());
+      const qRes = checkQuestProgress(gameState, 'talk_npc', { npc: nearNpc, zone: nearNpc.zone, nearBooth });
       surfaceQuestFeedback(qRes);
       surfaceMilestoneFeedback(evaluateMilestones(gameState, audio));
       saveGameState(gameState);
@@ -1912,7 +1912,7 @@ function bootDejviceValley() {
     },
     openSproulBooth() {
       closeAllModals();
-      dialogueUI.openSproulBoothModal(gameState, sproulBoothCallbacks);
+      dialogueUI.openLaunchBoothModal(gameState, boothCallbacks);
       return true;
     },
     openWorkbench(slotIndex = 0) {

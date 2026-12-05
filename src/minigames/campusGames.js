@@ -1101,7 +1101,7 @@ function createSoccerGame(audio, fx) {
             }
             fx.shake(3.5, 0.16);
             fx.spawnBurst(state.ball.targetX, state.ball.targetY, 20, [PAL.calGold, '#ffffff', PAL.calBlueLight], 125);
-            audio?.playOskiFanfare?.() || audio?.playPickup?.();
+            audio?.playFanfare?.() || audio?.playPickup?.();
           }
           state.phase = 'roundPause';
           state.phaseTimer = 1.0;
@@ -1926,7 +1926,7 @@ function createBigGame(audio, fx) {
     };
     if (won) {
       fx.spawnConfetti(70);
-      audio?.playFightSongChord?.() || audio?.playOskiFanfare?.();
+      audio?.playFightSongChord?.() || audio?.playFanfare?.();
     }
   }
 
@@ -2068,7 +2068,7 @@ function createBigGame(audio, fx) {
         fx.spawnConfetti(42);
         fx.shake(3.5, 0.18);
         fx.popup(W / 2, 118, t('mg.biggame.touchdown'), PAL.calGoldBright);
-        audio?.playFightSongChord?.() || audio?.playOskiFanfare?.();
+        audio?.playFightSongChord?.() || audio?.playFanfare?.();
         state.phase = 'drivePause';
         state.phaseTimer = 1.25;
       }

@@ -913,7 +913,7 @@ export function createSoundEngine() {
     }
   }
 
-  function playOskiFanfare() {  // (rename → playBoarFanfare? keep save-compat)
+  function playFanfare() {  // (rename → playBoarFanfare? keep save-compat)
     const c = readyCtx();
     if (!c || !sfxGain) return;
     duckBgm(2.2, 0.28);
@@ -1112,7 +1112,7 @@ export function createSoundEngine() {
       g.connect(sfxGain);
       src.start(now, 0, 2.1);
     }
-    playOskiFanfare();
+    playFanfare();
   }
 
   function playGreekChords() {
@@ -1783,7 +1783,7 @@ export function createSoundEngine() {
     playPurchase,
     playQuestComplete,
     playTramBell,
-    playOskiFanfare,
+    playFanfare,
     playCurseChime,
     playBlessingChime,
     playScooterBell,

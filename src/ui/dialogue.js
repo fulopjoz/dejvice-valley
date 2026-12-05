@@ -1557,7 +1557,7 @@ export function createDialogueUI(container, callbacks = {}) {
   // --------------------------------------------------------------------------
   // 8. Sproul Plaza Pop-Up Launch Booth Modal
   // --------------------------------------------------------------------------
-  function openSproulBoothModal(gameState, modalCallbacks = {}) {
+  function openLaunchBoothModal(gameState, modalCallbacks = {}) {
     stopTypewriter();
     activeStoryFinish = null;
     open = true;
@@ -2468,7 +2468,7 @@ export function createDialogueUI(container, callbacks = {}) {
     openStoryBeatModal,
     openWorkbenchModal,
     openRefinerModal,
-    openSproulBoothModal,
+    openLaunchBoothModal,
     openDormEntryModal,
     openPitchModal,
     openOnlineLobbyModal,

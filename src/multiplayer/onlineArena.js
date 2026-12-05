@@ -1534,7 +1534,7 @@ export function createOnlineArena(worldMap, initialGameState = null, callbacks =
       localCaptures += 1;
       addWorldPopup(blueBase.x, blueBase.y - 30, t('arena.ctf.capturePopup').replace('{blue}', blueScore).replace('{gold}', goldScore), CAL_GOLD);
       emitToast(t('arena.ctf.captureToast').replace('{blue}', blueScore).replace('{gold}', goldScore), '🏆');
-      audio?.playOskiFanfare?.() || audio?.playPickup?.();
+      audio?.playFanfare?.() || audio?.playPickup?.();
       broadcastCtfUpdate('score');
     }
 

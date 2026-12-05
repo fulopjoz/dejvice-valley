@@ -817,7 +817,7 @@ export function executeGiftNpc(gameState, npc, slotIndex, audio) {
   } else if (isBeloved) {
     reactionLine = L(`Koblihy z naší kavárny?! To je radost — děkuji mockrát!!`, `Coffee from our campus cafe?! This is joy — thank you so much!!`);
   } else {
-    reactionLine = L(`Wow, ${itemName} pro mě?! Děkuji — je to tolik důležité!`, `Wow, ${itemName} for me?! Thank you — that is so thoughtful!`);
+    reactionLine = L(`Páni, ${itemName} pro mě?! Děkuji, to je od tebe moc milé!`, `Wow, ${itemName} for me?! Thank you — that is so thoughtful!`);
   }
 
   return {

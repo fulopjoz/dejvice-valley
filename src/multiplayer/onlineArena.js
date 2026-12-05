@@ -348,17 +348,17 @@ export function createOnlineArena(worldMap, initialGameState = null, callbacks =
   const blueBase = resolveTilePx(77, 82);
   const goldBase = resolveTilePx(59, 64);
 
-  // Scenic walkable campus waypoints for obstacle-aware AI pathing on 200×140 map!
+  // Scenic walkable campus waypoints for obstacle-aware AI pathing on the
+  // live 160×112 Dejvice contract map (§7.5: Kulaťák plaza + NTK forecourt are
+  // the CTF base tiles; the rest are live landmark/building anchors).
   const campusWaypoints = [
-    resolveTilePx(77, 82), // Blue Base
-    resolveTilePx(59, 64), // Gold Base center
-    resolveLandmarkPx('doe_library', 88, 61),
-    resolveLandmarkPx('campanile', 110, 62),
-    resolveLandmarkPx('wheeler_hall', 97, 82),
-    resolveLandmarkPx('moffitt_fsm', 70, 48),
-    resolveLandmarkPx('south_hall', 100, 69),
-    resolveLandmarkPx('dwinelle_hall', 74, 81),
-    resolveLandmarkPx('mlk_union', 80, 97),
+    resolveLandmarkPx('kulatak_plaza', 77, 82),      // Victory Square plaza — crowds
+    resolveLandmarkPx('ntk', 59, 64),                // NTK forecourt — quiet study noise
+    resolveLandmarkPx('tram_stop_dejvicka', 76, 77), // Dejvická tram stop
+    resolveLandmarkPx('tram_stop_thakurova', 55, 80),// Thákurova tram stop
+    resolveLandmarkPx('park_stromovka', 139, 50),    // Stromovka lawn
+    resolveLandmarkPx('sportoviste_sinkuleho', 52, 70), // Sinkuleho sports field
+    resolveLandmarkPx('park_letna', 132, 97),        // Letná park edge
   ];
 
   // Match State

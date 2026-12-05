@@ -375,6 +375,101 @@ async function main() {
       check('D zero console errors', errors.length === 0, errors.slice(0, 3).join(' | '));
       await ctx.close();
     }
+
+    // ---- Pass E: EN new-content surfaces (T5 R3) ----
+    // EN t-render of every new Menza/Hotel/Transit string must be English —
+    // no raw Czech, no raw fallback.
+    {
+      const ctx = await browser.newContext();
+      await ctx.addInitScript(() => {
+        window.localStorage.setItem('dejvice_valley_lang_v1', 'en');
+      });
+      const page = await ctx.newPage();
+      page.setDefaultTimeout(20000);
+      const errors = [];
+      collectErrors(page, errors);
+      await page.goto(URL, { waitUntil: 'load' });
+      await page.waitForFunction(`Boolean(window.__DEJVICE_VALLEY__)`);
+      await page.evaluate(() => __DEJVICE_VALLEY__.startGame('story', 'Student', 'hybrid', 'Dejvice Labs', { showIntro: false }));
+      await page.waitForTimeout(400);
+
+      // 1. Menza shop — EN title, subtitle, greeting, item names + descriptions
+      await page.evaluate(() => {
+        __DEJVICE_VALLEY__.teleport('menza_studentsky_dum');
+        __DEJVICE_VALLEY__.interact();
+      });
+      await page.waitForSelector('.sv-shop-modal', { timeout: 10000 });
+      const menza = await page.evaluate(() => {
+        const m = document.querySelector('.sv-shop-modal');
+        return {
+          title: m.querySelector('.sv-modal-title')?.textContent.trim(),
+          sub: m.querySelector('.sv-modal-sub')?.textContent.trim(),
+          greeting: m.querySelector('.sv-inset-box')?.textContent.trim(),
+          name: [...m.querySelectorAll('.sv-shop-item-name')].map((e) => e.textContent.trim()),
+          descs: [...m.querySelectorAll('.sv-shop-item-desc')].map((e) => e.textContent.trim()),
+        };
+      });
+      check('E menza title EN', menza.title === 'Studentský dům Canteen', menza.title);
+      check('E menza subtitle EN', menza.sub?.includes('Canteen'), menza.sub);
+      check('E menza greeting EN', /Welcome/.test(menza.greeting || ''), menza.greeting);
+      check('E menza items EN', menza.name.length === 3 && menza.name.includes('Tomato Soup') && menza.name.includes('Chicken Schnitzel'), JSON.stringify(menza.name));
+      check('E menza descriptions EN', menza.descs.some((d) => /mid-afternoon/.test(d)) && menza.descs.some((d) => /creamy/.test(d)), JSON.stringify(menza.descs));
+      await page.evaluate(() => __DEJVICE_VALLEY__.closeModals?.());
+
+      // 2. Technická menza
+      await page.evaluate(() => {
+        __DEJVICE_VALLEY__.teleport('technicka_menza');
+        __DEJVICE_VALLEY__.interact();
+      });
+      await page.waitForSelector('.sv-shop-modal', { timeout: 10000 });
+      const tech = await page.evaluate(() => {
+        const m = document.querySelector('.sv-shop-modal');
+        return {
+          title: m.querySelector('.sv-modal-title')?.textContent.trim(),
+          greeting: m.querySelector('.sv-inset-box')?.textContent.trim(),
+          name: [...m.querySelectorAll('.sv-shop-item-name')].map((e) => e.textContent.trim()),
+          descs: [...m.querySelectorAll('.sv-shop-item-desc')].map((e) => e.textContent.trim()),
+        };
+      });
+      check('E technicka title EN', tech.title === 'Technická Canteen', tech.title);
+      check('E technicka greeting EN', /Welcome/.test(tech.greeting || ''), tech.greeting);
+      check('E technicka items EN', tech.name.includes('Workshop Lunch') && tech.name.includes('Technická Soup'), JSON.stringify(tech.name));
+      check('E technicka descriptions EN', tech.descs.some((d) => /people who build/.test(d)), JSON.stringify(tech.descs));
+      await page.evaluate(() => __DEJVICE_VALLEY__.closeModals?.());
+
+      // 3. Hotel International — items incl. the repaired tea
+      await page.evaluate(() => {
+        __DEJVICE_VALLEY__.teleport('hotel_international');
+        __DEJVICE_VALLEY__.interact();
+      });
+      await page.waitForSelector('.sv-shop-modal', { timeout: 10000 });
+      const hotel = await page.evaluate(() => {
+        const m = document.querySelector('.sv-shop-modal');
+        return {
+          title: m.querySelector('.sv-modal-title')?.textContent.trim(),
+          greeting: m.querySelector('.sv-inset-box')?.textContent.trim(),
+          name: [...m.querySelectorAll('.sv-shop-item-name')].map((e) => e.textContent.trim()),
+          descs: [...m.querySelectorAll('.sv-shop-item-desc')].map((e) => e.textContent.trim()),
+        };
+      });
+      check('E hotel title EN', hotel.title === 'Hotel International Prague', hotel.title);
+      check('E hotel greeting EN', /lobby café/.test(hotel.greeting || ''), hotel.greeting);
+      check('E hotel items EN', hotel.name.includes('Lobby Latte') && hotel.name.includes('Royal Tea'), JSON.stringify(hotel.name));
+      check('E hotel descriptions EN', hotel.descs.some((d) => /kept its charm/.test(d)), JSON.stringify(hotel.descs));
+      await page.evaluate(() => __DEJVICE_VALLEY__.closeModals?.());
+
+      // 4. Transit modal — EN name/address/description/fareLabel for all 3 stops
+      await page.evaluate(() => __DEJVICE_VALLEY__.openTransitModal());
+      await page.waitForSelector('.sv-transit-modal', { timeout: 10000 });
+      const transit = await page.evaluate(() => document.querySelector('.sv-transit-modal')?.textContent || '');
+      check('E transit modal includes Metro A', /Metro line A/.test(transit) && /brisk hop/.test(transit), transit.slice(0, 220));
+      check('E transit modal includes both tram hops', /back to Thákurova/.test(transit) && /short hop/.test(transit), transit.slice(0, 220));
+      check('E transit fare rendered Free', /Free/.test(transit), transit.slice(0, 120));
+      await page.evaluate(() => __DEJVICE_VALLEY__.closeModals?.());
+
+      check('E zero console errors', errors.length === 0, errors.slice(0, 3).join(' | '));
+      await ctx.close();
+    }
   } finally {
     if (browser) await browser.close();
     preview.kill('SIGTERM');

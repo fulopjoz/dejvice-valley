@@ -27,6 +27,27 @@ function escapeHtml(str) {
     .replace(/"/g, '&quot;');
 }
 
+// Resolve a localized record field: t(key) when the record carries a *Key field,
+// otherwise the raw string (raw-EN records for legacy shops, raw-Czech records
+// kept as fallback for the new Dejvice Menza/Hotel/Transit content).
+function localized(record, keyField, rawField, fallback = '') {
+  if (!record) return fallback;
+  const key = record[keyField];
+  if (key) return t(key);
+  return record[rawField] || fallback;
+}
+
+function shopName(shop) { return localized(shop, 'nameKey', 'name', 'Berkeley Shop'); }
+function shopSubtitle(shop) { return localized(shop, 'subtitleKey', 'subtitle', 'Fresh local Berkeley favorite'); }
+function shopGreeting(shop) { return localized(shop, 'greetingKey', 'greeting', 'Welcome in! Pick up fresh food, boba, or gifts for your campus friends!'); }
+function itemName(item) { return localized(item, 'nameKey', 'name', ''); }
+function itemShortName(item) { return localized(item, 'shortNameKey', 'shortName', itemName(item)); }
+function itemDescription(item) { return localized(item, 'descriptionKey', 'description', ''); }
+function transitName(dest) { return localized(dest, 'nameKey', 'name', ''); }
+function transitAddress(dest) { return localized(dest, 'addressKey', 'address', ''); }
+function transitFareLabel(dest) { return localized(dest, 'fareLabelKey', 'fareLabel', 'Free w/ Cal Pass'); }
+function transitDescription(dest) { return localized(dest, 'descriptionKey', 'description', ''); }
+
 function getHeldGiftItem(gameState) {
   if (!gameState || !Array.isArray(gameState.hotbar)) return null;
   const slot = gameState.hotbar[gameState.selectedSlot || 0];
@@ -268,7 +289,7 @@ export function createDialogueUI(container, callbacks = {}) {
     giftBtn.type = 'button';
     giftBtn.className = 'sv-btn sv-btn-green sv-btn-sm';
     giftBtn.textContent = heldGift
-      ? `🎁 ${t('dialogue.gift')} ${heldGift.shortName}`
+      ? `🎁 ${t('dialogue.gift')} ${itemShortName(heldGift)}`
       : `🎁 ${t('dialogue.giftHeldItem')}`;
 
     const tagBtn = document.createElement('button');
@@ -392,7 +413,7 @@ export function createDialogueUI(container, callbacks = {}) {
       heartsEl.innerHTML = renderHeartsHTML(pts);
       const nextGift = getHeldGiftItem(activeGameState);
       giftBtn.textContent = nextGift
-        ? `🎁 ${t('dialogue.gift')} ${nextGift.shortName}`
+        ? `🎁 ${t('dialogue.gift')} ${itemShortName(nextGift)}`
         : `🎁 ${t('dialogue.giftHeldItem')}`;
     }
 
@@ -506,15 +527,15 @@ export function createDialogueUI(container, callbacks = {}) {
     const modal = document.createElement('div');
     modal.className = 'sv-panel sv-shop-modal';
     modal.setAttribute('role', 'dialog');
-    modal.setAttribute('aria-label', shopData.name || 'Berkeley Shop');
+    modal.setAttribute('aria-label', shopName(shopData));
 
     const header = document.createElement('div');
     header.className = 'sv-modal-header';
 
     const titleCol = document.createElement('div');
     titleCol.innerHTML = `
-      <h2 class="sv-modal-title">${escapeHtml(shopData.name || 'Berkeley Shop')}</h2>
-      <div class="sv-modal-sub">${escapeHtml(shopData.subtitle || 'Fresh local Berkeley favorite')}</div>
+      <h2 class="sv-modal-title">${escapeHtml(shopName(shopData))}</h2>
+      <div class="sv-modal-sub">${escapeHtml(shopSubtitle(shopData))}</div>
     `;
 
     const rightControls = document.createElement('div');
@@ -542,7 +563,7 @@ export function createDialogueUI(container, callbacks = {}) {
     greetingBox.style.padding = '9px 12px';
     greetingBox.style.fontSize = '13.5px';
     greetingBox.style.lineHeight = '1.35';
-    greetingBox.textContent = shopData.greeting || 'Welcome in! Pick up fresh food, boba, or gifts for your campus friends!';
+    greetingBox.textContent = shopGreeting(shopData);
 
     const feedbackEl = document.createElement('div');
     feedbackEl.className = 'sv-modal-sub hidden';
@@ -590,8 +611,8 @@ export function createDialogueUI(container, callbacks = {}) {
       else if (item.isBelovedGift) buffTags.push(`<span class="sv-buff-tag vibe">♥ Beloved Gift</span>`);
 
       infoCol.innerHTML = `
-        <div class="sv-shop-item-name">${escapeHtml(item.name)}</div>
-        <div class="sv-shop-item-desc">${escapeHtml(item.description || '')}</div>
+        <div class="sv-shop-item-name">${escapeHtml(itemName(item))}</div>
+        <div class="sv-shop-item-desc">${escapeHtml(itemDescription(item))}</div>
         <div class="sv-buff-tags">${buffTags.join('')}</div>
       `;
 
@@ -614,7 +635,7 @@ export function createDialogueUI(container, callbacks = {}) {
           feedbackEl.classList.remove('hidden');
           if (res.ok) {
             feedbackEl.style.color = '#24662c';
-            feedbackEl.textContent = res.toast || `Bought ${item.name}! Added to your hotbar.`;
+            feedbackEl.textContent = res.toast || `Bought ${itemName(item)}! Added to your hotbar.`;
           } else {
             feedbackEl.style.color = '#a82828';
             feedbackEl.textContent = res.reason || t('dialogue.insufficient-funds');
@@ -715,8 +736,8 @@ export function createDialogueUI(container, callbacks = {}) {
       const nameBlock = document.createElement('div');
       nameBlock.innerHTML = `
         <div class="sv-transit-route">${escapeHtml(dest.line || 'AC Transit')}</div>
-        <div class="sv-transit-name">${escapeHtml(dest.name)}</div>
-        <div style="font-size:11px;color:var(--sv-ink-muted);">${escapeHtml(dest.address || '')}</div>
+        <div class="sv-transit-name">${escapeHtml(transitName(dest))}</div>
+        <div style="font-size:11px;color:var(--sv-ink-muted);">${escapeHtml(transitAddress(dest))}</div>
       `;
 
       headerRow.appendChild(iconWrap);
@@ -724,7 +745,7 @@ export function createDialogueUI(container, callbacks = {}) {
 
       const desc = document.createElement('div');
       desc.className = 'sv-transit-desc';
-      desc.textContent = dest.description || '';
+      desc.textContent = transitDescription(dest);
 
       top.appendChild(headerRow);
       top.appendChild(desc);
@@ -737,7 +758,7 @@ export function createDialogueUI(container, callbacks = {}) {
 
       const fareSpan = document.createElement('span');
       fareSpan.className = 'sv-buff-tag gpa';
-      fareSpan.textContent = dest.fareLabel || 'Free w/ Cal Pass';
+      fareSpan.textContent = transitFareLabel(dest);
 
       const rideBtn = document.createElement('button');
       rideBtn.type = 'button';

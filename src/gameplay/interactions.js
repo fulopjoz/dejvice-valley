@@ -346,8 +346,11 @@ export const SHOP_MENUS = {
   menza_studentsky_dum: {
     id: 'menza_studentsky_dum',
     name: 'Menza Studentský dům',
+    nameKey: 'shop.menza_studentsky_dum.name',
     subtitle: 'Studentský dům · Studentská menza',
+    subtitleKey: 'shop.menza_studentsky_dum.subtitle',
     greeting: 'Vítej v Studentské menze! Oběd, polévka i řízky — pořádné jídlo pro pořádné studenty.',
+    greetingKey: 'shop.menza_studentsky_dum.greeting',
     themeColor: '#4c7399',
     itemIds: ['menza_studentsky_obed', 'menza_studentsky_soup', 'menza_studentsky_schnitzel'],
     items: hydrateMenuItems(['menza_studentsky_obed', 'menza_studentsky_soup', 'menza_studentsky_schnitzel']),
@@ -356,8 +359,11 @@ export const SHOP_MENUS = {
   technicka_menza: {
     id: 'technicka_menza',
     name: 'Technická menza',
+    nameKey: 'shop.technicka_menza.name',
     subtitle: 'Rektorát · Technická menza',
+    subtitleKey: 'shop.technicka_menza.subtitle',
     greeting: 'Vítej v Technické menze! Oběd a polévka — klasika pro lidi, kteří stavějí.',
+    greetingKey: 'shop.technicka_menza.greeting',
     themeColor: '#b37a45',
     itemIds: ['menza_technicka_obed', 'menza_technicka_soup'],
     items: hydrateMenuItems(['menza_technicka_obed', 'menza_technicka_soup']),
@@ -366,8 +372,11 @@ export const SHOP_MENUS = {
   hotel_international: {
     id: 'hotel_international',
     name: 'Hotel International',
+    nameKey: 'shop.hotel_international.name',
     subtitle: 'Štvanice · Lobby restaurace',
+    subtitleKey: 'shop.hotel_international.subtitle',
     greeting: 'Hotel International — lobby s kaviárnou se nalévá v původním šedesátkém stylu.',
+    greetingKey: 'shop.hotel_international.greeting',
     themeColor: '#b85a3a',
     itemIds: ['hotel_international_lobby_latte', 'hotel_international_croissant', 'hotel_international_tea'],
     items: hydrateMenuItems(['hotel_international_lobby_latte', 'hotel_international_croissant', 'hotel_international_tea']),
@@ -378,10 +387,13 @@ export const TRANSIT_DESTINATIONS = [
   {
     id: 'metro_dejvicka',
     name: 'Dejvická Metro A',
+    nameKey: 'transit.metro_dejvicka.name',
     line: 'Metro line A',
     address: 'Stanice Dejvická → Kulaťák',
+    addressKey: 'transit.metro_dejvicka.address',
     fare: 0,
     fareLabel: 'Free',
+    fareLabelKey: 'transit.metro_dejvicka.fareLabel',
     travelMinutes: 5,
     icon: 'metro',
     badge: 'Metro A',
@@ -389,14 +401,18 @@ export const TRANSIT_DESTINATIONS = [
     vibeGain: 12,
     spiritGain: 5,
     description: 'Metro A ze stanice Dejvická přímo pod Kulaťák — rychle přeletíš pod kampus.',
+    descriptionKey: 'transit.metro_dejvicka.description',
   },
   {
     id: 'tram_stop_dejvicka',
-    name: 'Dejvická Tram Stop',
+    name: 'Zastávka Dejvická',
+    nameKey: 'transit.tram_stop_dejvicka.name',
     line: 'Tram 8/26',
     address: 'Zastávka Dejvická → Thákurova',
+    addressKey: 'transit.tram_stop_dejvicka.address',
     fare: 0,
     fareLabel: 'Free',
+    fareLabelKey: 'transit.tram_stop_dejvicka.fareLabel',
     travelMinutes: 12,
     icon: 'tram',
     badge: 'Tram 8/26',
@@ -404,21 +420,26 @@ export const TRANSIT_DESTINATIONS = [
     vibeGain: 14,
     spiritGain: 6,
     description: 'Tramvaj 8 nebo 26 z Dejvické vás po Evropské doveze zpátky k Thákurově.',
+    descriptionKey: 'transit.tram_stop_dejvicka.description',
   },
   {
     id: 'tram_stop_thakurova',
-    name: 'Thákurova Tram Stop',
+    name: 'Zastávka Thákurova',
+    nameKey: 'transit.tram_stop_thakurova.name',
     line: 'Tram 8/26',
     address: 'Zastávka Thákurova → Dejvická',
+    addressKey: 'transit.tram_stop_thakurova.address',
     fare: 0,
     fareLabel: 'Free',
+    fareLabelKey: 'transit.tram_stop_thakurova.fareLabel',
     travelMinutes: 12,
     icon: 'tram',
     badge: 'Tram 8/26',
     shopId: null,
     vibeGain: 14,
     spiritGain: 6,
-    description: 'Tramvaj 8 nebo 26 z Thákurově zpátky k Dejvické — flavor hop pod Evropské.',
+    description: 'Tramvaj 8 nebo 26 z Thákurovy zpátky k Dejvické — krátký výlet pod Evropské.',
+    descriptionKey: 'transit.tram_stop_thakurova.description',
   },
 ];
 
@@ -1817,7 +1838,8 @@ export function executeShopPurchase(gameState, itemId, audio) {
   finalizeQuestFeedback(questResult, audio);
   saveGameState(gameState);
 
-  const baseToast = `Bought ${item.name}! Eat for a Founder Flow Buff or gift to a friend!`;
+  const itemName = item?.nameKey ? t(item.nameKey) : item.name;
+  const baseToast = `Bought ${itemName}! Eat for a Founder Flow Buff or gift to a friend!`;
   const toast = partnerResult?.unlocked
     ? `${baseToast} ${partnerResult.toast}`
     : baseToast;
@@ -1954,13 +1976,14 @@ export function executeGiftNpc(gameState, npc, slotIndex, audio) {
   const npcName = localNpcName(npc) || 'Friend';
   let reactionLine;
   if (isLegendary) {
-    reactionLine = L(`Počkej — je to ${item.name}?! Tohle je víc než jen dárek — jsi můj nejoblíbenější student!`, `Wait — is that ${item.name}?! This is more than a gift — you are my favorite student!`);
+    const itemName = item?.nameKey ? t(item.nameKey) : item.name;
+    reactionLine = L(`Počkej — je to ${itemName}?! Tohle je víc než jen dárek — jsi můj nejoblíbenější student!`, `Wait — is that ${itemName}?! This is more than a gift — you are my favorite student!`);
   } else if (isNpcFav) {
-    reactionLine = L(`OMG!! Jak jsi tušil, že mi ${item.name} je nejoblíbenější v Dejvicích?! Učinil jsi mi tento den skvělým!`, `OMG!! How did you know ${item.name} is my absolute favorite in Dejvice?! You totally made my whole week!`);
+    reactionLine = L(`OMG!! Jak jsi tušil, že mi ${itemName} je nejoblíbenější v Dejvicích?! Učinil jsi mi tento den skvělým!`, `OMG!! How did you know ${itemName} is my absolute favorite in Dejvice?! You totally made my whole week!`);
   } else if (isBeloved) {
     reactionLine = L(`Koblihy z naší kavárny?! To je radost — děkuji mockrát!!`, `Coffee from our campus cafe?! This is joy — thank you so much!!`);
   } else {
-    reactionLine = L(`Wow, ${item.name} pro mě?! Děkuji — je to tolik důležité!`, `Wow, ${item.name} for me?! Thank you — that is so thoughtful!`);
+    reactionLine = L(`Wow, ${itemName} pro mě?! Děkuji — je to tolik důležité!`, `Wow, ${itemName} for me?! Thank you — that is so thoughtful!`);
   }
 
   return {
@@ -1973,8 +1996,8 @@ export function executeGiftNpc(gameState, npc, slotIndex, audio) {
     leveledUp: friendRes.leveledUp,
     reactionLine,
     toast: friendRes.leveledUp
-      ? L(`❤️ ${npcName} miloval: ${item.shortName}! Přátelství: ${friendRes.hearts}`, `❤️ ${npcName} loved: ${item.shortName}! Friendship: ${friendRes.hearts}`)
-      : L(`💛 Získal ${item.shortName} od ${npcName} (+${friendRes.delta} přátelství)!`, `💛 ${item.shortName} given to ${npcName} (+${friendRes.delta} Friendship)!`),
+      ? L(`❤️ ${npcName} miloval: ${item.shortNameKey ? t(item.shortNameKey) : item.shortName}! Přátelství: ${friendRes.hearts}`, `❤️ ${npcName} loved: ${item.shortNameKey ? t(item.shortNameKey) : item.shortName}! Friendship: ${friendRes.hearts}`)
+      : L(`💛 Získal ${item.shortNameKey ? t(item.shortNameKey) : item.shortName} od ${npcName} (+${friendRes.delta} přátelství)!`, `💛 ${item.shortNameKey ? t(item.shortNameKey) : item.shortName} given to ${npcName} (+${friendRes.delta} Friendship)!`),
     questResult,
   };
 }

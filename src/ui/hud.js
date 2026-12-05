@@ -1207,7 +1207,7 @@ export function createHud(container, callbacks = {}) {
     if (item.id === 'scooter_pass') buffs.push('[B] Toggle Scooter');
     else if (item.consumable) buffs.push('Click again to enjoy');
 
-    hotbarTooltip.innerHTML = `${item.name}${
+    hotbarTooltip.innerHTML = `${item.nameKey ? t(item.nameKey) : item.name}${
       buffs.length ? `<span class="sv-tip-sub">${buffs.join(' · ')}</span>` : ''
     }`;
     hotbarTooltip.classList.add('visible');

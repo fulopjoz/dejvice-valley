@@ -898,7 +898,7 @@ function bootBerkeleyValley() {
       if (res.effects?.vibe) parts.push(`+${res.effects.vibe}V`);
       if (res.effects?.gpa) parts.push(`+${res.effects.gpa.toFixed(2)} GPA`);
       const buffNote = res.founderBuff ? ` · ⚡ ${res.founderBuff.name}!` : '';
-      hud.showToast(t('session.enjoyed').replace('{item}', res.item.name).replace('{parts}', parts.join(' ')).replace('{buff}', buffNote), '🧋');
+      hud.showToast(t('session.enjoyed').replace('{item}', res.item.nameKey ? t(res.item.nameKey) : res.item.name).replace('{parts}', parts.join(' ')).replace('{buff}', buffNote), '🧋');
       spawnFloatingWorldText(player.x, player.y - 20, parts.join(' '), '#8cf57a');
       saveGameState(gameState);
     }
@@ -1325,7 +1325,7 @@ function bootBerkeleyValley() {
         surfaceQuestFeedback(res.questResult);
         surfaceMilestoneFeedback(res.milestoneResult);
         hud.showToast(res.toast, '🛍️');
-        spawnFloatingWorldText(player.x, player.y - 20, `Got ${res.item.shortName}!`, '#ffd954');
+        spawnFloatingWorldText(player.x, player.y - 20, `Got ${res.item.shortNameKey ? t(res.item.shortNameKey) : res.item.shortName}!`, '#ffd954');
         if (res.partnerResult?.unlocked) {
           hud.showToast(res.partnerResult.toast, '🤝');
         }

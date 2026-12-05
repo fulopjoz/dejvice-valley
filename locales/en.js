@@ -1074,7 +1074,7 @@ export default {
   'shop.technicka_menza.subtitle': 'Rectorate · Technická menza',
   'shop.technicka_menza.greeting': 'Welcome to the Technická Canteen! Lunch and soup — classics for the people who build.',
   'shop.hotel_international.name': 'Hotel International Prague',
-  'shop.hotel_international.subtitle': 'Štvanice · Lobby Restaurant',
+  'shop.hotel_international.subtitle': 'Koulová · Lobby Restaurant',
   'shop.hotel_international.greeting': 'Hotel International — the lobby café is poured in the original sixties style.',
   'transit.metro_dejvicka.name': 'Dejvická Metro (Line A)',
   'transit.metro_dejvicka.address': 'Dejvická Station → Kulaťák',

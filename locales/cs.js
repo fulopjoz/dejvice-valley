@@ -1075,7 +1075,7 @@ export default {
   'shop.technicka_menza.subtitle': 'Rektorát · Technická menza',
   'shop.technicka_menza.greeting': 'Vítej v Technické menze! Oběd a polévka — klasika pro lidi, kteří stavějí.',
   'shop.hotel_international.name': 'Hotel International',
-  'shop.hotel_international.subtitle': 'Štvanice · Lobby restaurace',
+  'shop.hotel_international.subtitle': 'Koulová · Lobby restaurace',
   'shop.hotel_international.greeting': 'Hotel International — lobby s kaviárnou v původním šedesátkém stylu, kde si pořádně vychutnáte kávu i čaj.',
   'transit.metro_dejvicka.name': 'Dejvická Metro A',
   'transit.metro_dejvicka.address': 'Stanice Dejvická → Kulaťák',

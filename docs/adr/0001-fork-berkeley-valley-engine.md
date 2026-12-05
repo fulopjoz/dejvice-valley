@@ -24,11 +24,12 @@ first, then additive expansion waves — never a "rebuild everything" blob ticke
 The engine layer is not bit-identical to upstream. Recorded deviations, all
 content-driven, none changing render/input/physics semantics:
 
-- `src/entities/npcSystem.js` — the schedule table was re-pointed to Dejvice
-  venues for the `DEJVICE_ROSTER` students (T4), and a time-driven retargeting
-  pass over those roster NPCs was added (T7); `triggerSproulBoothBuzz` renamed
-  `triggerBoothBuzz` (T8); `getAllNpcs` exported for the QA hook. The rival's
-  booth canvas (`getRivalBoothCanvas`) is an additive renderable.
+- `src/entities/npcSystem.js` — the schedule table was introduced and
+  re-pointed to Dejvice venues for the `DEJVICE_ROSTER` students (T3,
+  `6440302`), and a time-driven retargeting pass over those roster NPCs was
+  added (T7); `triggerSproulBoothBuzz` renamed `triggerBoothBuzz` (T8);
+  `getAllNpcs` exported for the QA hook. The rival's booth canvas
+  (`getRivalBoothCanvas`) is an additive renderable.
 - Dead Berkeley content inside engine files was deleted rather than preserved
   (T7/T8: landmark dispatches, lecture/library rosters, commerce chains) after
   zero-dispatch verification — the deletion rule from the fork standard.

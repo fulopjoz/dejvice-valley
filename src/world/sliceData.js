@@ -7,17 +7,6 @@ import contract from '../../docs/contract/world-contract.json' with { type: 'jso
 
 export const SLICE_IDS = ['metro_dejvicka', 'kulatak_plaza', 'ntk', 'fel', 'dejvicka_kolej'];
 
-const buildings = new Map(contract.buildings.map(b => [b.id, b]));
-const landmarks = new Map(contract.landmarks.map(l => [l.id, l]));
-
-export function sliceBuildings() {
-  return SLICE_IDS.filter(id => buildings.has(id)).map(id => buildings.get(id));
-}
-
-export function sliceLandmarks() {
-  return SLICE_IDS.filter(id => landmarks.has(id)).map(id => landmarks.get(id));
-}
-
 // Contract door-side letters (N/E/S/W) → the player/sprite API's world dirs
 // ('up'|'right'|'down'|'left', the convention src/entities/player.js uses).
 // Every contract.spawn.dir use goes through this one function — never interpolate a
@@ -37,7 +26,7 @@ export function sliceNpcSlots() {
   return contract.npc_slice.slots.map(s => ({ ...s }));
 }
 
-export { buildings, landmarks, contract };
+export { contract };
 
 // Rival slot (contract §1 — [79, 86]) — the contract's reserved rival tile,
 // never hand-edited. T5 rival arc (Vojtěch Král / Shipnul.to) reads this.

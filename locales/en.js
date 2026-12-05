@@ -1107,7 +1107,7 @@ export default {
   'lifecycle.tinker.low-energy': 'Low Energy! Grab a meal at the menza or nap in your dorm to recharge.',
   'lifecycle.float.collected': 'COLLECTED ({price})!',
   'dialogue.lobby.tag.title': 'Online Multiplayer Tag',
-  'dialogue.lobby.tag.desc': '90s campus-wide chase! Sprinting drains Energy — eat Top Dog or boba mid-match to stay fast!',
+  'dialogue.lobby.tag.desc': '90s campus-wide chase! Sprinting drains Energy — grab food or boba mid-match to stay fast!',
   'dialogue.lobby.tag.cta': '🏃 Launch Online Tag',
   'dialogue.lobby.ctf.title': 'Capture the Flag (5v5)',
   'dialogue.lobby.ctf.desc': 'Blue Base (Kulaťák Plaza) vs. Gold Base (NTK Forecourt)! Steal the enemy flag & refuel with boba!',

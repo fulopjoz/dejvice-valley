@@ -1108,7 +1108,7 @@ export default {
   'lifecycle.tinker.low-energy': 'Nízká energie! Zajdi do menze na jídlo nebo spi v koleji a nabíjej se!',
   'lifecycle.float.collected': 'NASBÍRÁNO ({price})!',
   'dialogue.lobby.tag.title': 'Online multiplayer Tag',
-  'dialogue.lobby.tag.desc': 'Kampusový závod na 90 sekund! Sprint vybíjí Energy — sněz Top Dog nebo boba mid-match a zůstaň rychlý!',
+  'dialogue.lobby.tag.desc': 'Kampusový závod na 90 sekund! Sprint vybíjí energii — v mezizávodě si dejte jídlo nebo boba čaj a zůstaňte rychlí!',
   'dialogue.lobby.tag.cta': '🏃 Spusť Online Tag',
   'dialogue.lobby.ctf.title': 'Capture the Flag (5v5)',
   'dialogue.lobby.ctf.desc': 'Modrá základna (Kulaťák Plaza) vs. Zlatá základna (NTK Forecourt)! Odeber soupeřovu vlajku a naplň se bobem!',

@@ -108,7 +108,7 @@ function createAtmospherePools(worldMap) {
 }
 
 /**
- * Create the Berkeley Valley pixel-art renderer.
+ * Create the Dejvická Valley pixel-art renderer.
  * @param {HTMLCanvasElement} canvas
  * @param {object} worldMap
  */
@@ -612,7 +612,7 @@ export function createRenderer(canvas, worldMap) {
     }
 
     // 6. Rising Warm Grill/Udon/Firepit Steam Wisps & World Ambient Particles
-    // 6a. Subtle steam wisps rising from Top Dog, Marugame Udon, Sliver, Freehouse & Jupiter fire pits!
+    // 6a. Subtle steam wisps rising from fire pits!
     for (let i = 0; i < atmo.steamAnchors.length; i++) {
       const sa = atmo.steamAnchors[i];
       if (sa.x < viewLeft - 24 || sa.x > viewRight + 24 || sa.y < viewTop - 24 || sa.y > viewBottom + 24) continue;

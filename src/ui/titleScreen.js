@@ -1,5 +1,5 @@
-// Berkeley Valley — Live Animated Stardew Valley Title Screen
-// Carved wooden banner over the living pixel Berkeley canvas with Student Name,
+// Dejvická Valley — Live Animated Stardew Valley Title Screen
+// Carved wooden banner over the living pixel canvas with Student Name,
 // Startup Name, 3 Major Track Cards (Haas / Engineering / M.E.T.), 4 live pixel
 // avatar presets, and Story / Free Explore / Continue buttons.
 
@@ -12,7 +12,7 @@ import { t, getLang, setLang, onChange } from '../i18n.js';
 const FALLBACK_PRESETS = [
   {
     id: 'golden-bear-hoodie',
-    label: 'Cal Hoodie',
+    label: 'Campus Hoodie',
     appearance: {
       skinTone: 0xf1c7a6,
       hairStyle: 'wavy',
@@ -27,7 +27,7 @@ const FALLBACK_PRESETS = [
   },
   {
     id: 'sunny-varsity',
-    label: 'Cal Varsity',
+    label: 'Varsity Jacket',
     appearance: {
       skinTone: 0x8a5436,
       hairStyle: 'afro',
@@ -57,7 +57,7 @@ const FALLBACK_PRESETS = [
   },
   {
     id: 'southside-cap',
-    label: 'Bear Cap',
+    label: 'Campus Cap',
     appearance: {
       skinTone: 0xf5d2b8,
       hairStyle: 'cap',
@@ -252,7 +252,7 @@ export function createTitleScreen(container, callbacks = {}) {
 
     const labelEl = document.createElement('span');
     labelEl.className = 'sv-avatar-name';
-    labelEl.textContent = preset.label || `Bear ${idx + 1}`;
+    labelEl.textContent = preset.label || `Avatar ${idx + 1}`;
 
     btn.appendChild(canvas);
     btn.appendChild(labelEl);

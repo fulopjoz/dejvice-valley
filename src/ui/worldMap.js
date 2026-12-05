@@ -1,8 +1,8 @@
-// Berkeley Valley — Interactive Illustrated Parchment World Map ([M]) — 200x140 Mega-Expansion
-// Pre-bakes a gorgeous Stardew-style miniature cartography canvas directly from worldMap (73 buildings,
-// 11 landmarks, true-to-life sweeping oval Memorial Glade, Gourmet Ghetto, Berkeley Bowl, Sports Courts),
+// Dejvická Valley — Interactive Illustrated Parchment World Map ([M])
+// Pre-bakes a gorgeous Stardew-style miniature cartography canvas directly from worldMap
+// (40 buildings, 8 landmarks),
 // layered with live pulsing Player pin, active quest '!' beacons,
-// Online Multiplayer Peer & CTF Flag pins, hover tooltips, and Bear Transit Fast Travel!
+// Online Multiplayer Peer & CTF Flag pins, and hover tooltips.
 
 import { TILE_TYPES, TILE_SIZE, ZONES } from '../config.js';
 import { getActiveQuests } from '../gameplay/quests.js';
@@ -385,42 +385,11 @@ function buildStaticIllustratedMap(worldMap) {
     }
   }
 
-  // 5. Micro-Landmark Special Drawings (Big C, 4.0 Ball, UC Seal, Sproul Booth, SkyDeck HQ)
+  // 5. Micro-Landmark Special Drawings (plaza, booth, parks)
   for (const lm of worldMap.landmarks || []) {
     const cx = (lm.tx + (lm.w || 2) / 2) * SCALE;
     const cy = (lm.ty + (lm.h || 2) / 2) * SCALE;
-    if (lm.id === 'big_c_hill') {
-      ctx.fillStyle = '#4a2511';
-      ctx.beginPath();
-      ctx.arc(cx, cy, 10, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.fillStyle = '#fdb515';
-      ctx.beginPath();
-      ctx.arc(cx, cy, 8, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.fillStyle = '#003262';
-      ctx.font = 'bold 11px "Silkscreen", monospace';
-      ctx.textAlign = 'center';
-      ctx.textBaseline = 'middle';
-      ctx.fillText('C', cx, cy + 1);
-    } else if (lm.id === 'four_oh_ball') {
-      ctx.fillStyle = '#4a2511';
-      ctx.beginPath();
-      ctx.arc(cx, cy, 4.5, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.fillStyle = '#f2ede2';
-      ctx.beginPath();
-      ctx.arc(cx, cy, 3, 0, Math.PI * 2);
-      ctx.fill();
-    } else if (lm.id === 'uc_seal') {
-      ctx.fillStyle = '#b8832c';
-      ctx.beginPath();
-      ctx.arc(cx, cy, 4, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.strokeStyle = '#4a2511';
-      ctx.lineWidth = 1;
-      ctx.stroke();
-    } else if (lm.id === 'kulatak_booth') {
+    if (lm.id === 'kulatak_booth') {
       ctx.fillStyle = '#003262';
       ctx.fillRect(cx - 5, cy - 3.5, 10, 7);
       ctx.fillStyle = '#fdb515';
@@ -428,62 +397,17 @@ function buildStaticIllustratedMap(worldMap) {
       ctx.strokeStyle = '#4a2511';
       ctx.lineWidth = 1;
       ctx.strokeRect(cx - 5, cy - 3.5, 10, 7);
-    } else if (lm.id === 'skydeck_hq') {
-      ctx.fillStyle = '#003262';
-      ctx.beginPath();
-      ctx.arc(cx, cy, 5.5, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.strokeStyle = '#fdb515';
-      ctx.lineWidth = 1.5;
-      ctx.stroke();
-      ctx.fillStyle = '#fdb515';
-      ctx.font = 'bold 7.5px "Silkscreen", monospace';
-      ctx.textAlign = 'center';
-      ctx.textBaseline = 'middle';
-      ctx.fillText('★', cx, cy + 0.5);
     }
   }
 
-  // 6. Warm Parchment Vignette & Updated 200x140 Region Cartography Banners
+  // 6. Warm Parchment Vignette
   const edgeGrad = ctx.createRadialGradient(W / 2, H / 2, W * 0.34, W / 2, H / 2, W * 0.62);
   edgeGrad.addColorStop(0, 'rgba(248, 231, 196, 0)');
   edgeGrad.addColorStop(1, 'rgba(130, 76, 32, 0.28)');
   ctx.fillStyle = edgeGrad;
   ctx.fillRect(0, 0, W, H);
 
-  const regionLabels = [
-    { text: 'GOURMET GHETTO', tx: 22, ty: 3 },
-    { text: 'DOWNTOWN BERKELEY', tx: 20, ty: 32 },
-    { text: 'BERKELEY BOWL', tx: 16, ty: 98 },
-    { text: 'WEST CRESCENT', tx: 54, ty: 67 },
-    { text: 'MEMORIAL GLADE', tx: 88, ty: 39 },
-    { text: 'SPROUL & SATHER GATE', tx: 88, ty: 88 },
-    { text: 'FACULTY GLADE', tx: 124, ty: 83 },
-    { text: 'NORTHSIDE', tx: 112, ty: 7 },
-    { text: 'EAST HILLS · STADIUM · SPORTS', tx: 170, ty: 33 },
-    { text: 'SOUTHSIDE · TELEGRAPH · DURANT · FREEHOUSE', tx: 100, ty: 137 },
-  ];
-
-  const labelBoxes = [];
-  ctx.font = 'bold 9px "Silkscreen", "Courier New", monospace';
-  ctx.textAlign = 'center';
-  ctx.textBaseline = 'middle';
-  for (const lbl of regionLabels) {
-    const lx = lbl.tx * SCALE;
-    const ly = lbl.ty * SCALE;
-    const tw = ctx.measureText(lbl.text).width + 10;
-    const bx = lx - tw / 2;
-    const by = ly - 7;
-    labelBoxes.push({ x1: bx - 4, y1: by - 4, x2: bx + tw + 4, y2: by + 18 });
-    ctx.fillStyle = 'rgba(250, 236, 202, 0.9)';
-    ctx.strokeStyle = '#4a2511';
-    ctx.lineWidth = 1.4;
-    ctx.fillRect(bx, by, tw, 14);
-    ctx.strokeRect(bx, by, tw, 14);
-    ctx.fillStyle = '#3b1e0e';
-    ctx.fillText(lbl.text, lx, ly);
-  }
-  canvas._labelBoxes = labelBoxes;
+  canvas._labelBoxes = [];
 
   // Compass Rose in bottom-left corner
   const rx = 34;

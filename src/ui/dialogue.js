@@ -815,14 +815,14 @@ export function createDialogueUI(container, callbacks = {}) {
     const box = document.createElement('div');
     box.className = 'sv-panel sv-info-box';
     box.setAttribute('role', 'dialog');
-    box.setAttribute('aria-label', title || 'Berkeley Valley');
+    box.setAttribute('aria-label', title || 'Dejvická Valley');
 
     const header = document.createElement('div');
     header.className = 'sv-modal-header';
 
     const titleWrap = document.createElement('div');
     titleWrap.innerHTML = `
-      <h2 class="sv-modal-title">${escapeHtml(title || 'Berkeley Valley')}</h2>
+      <h2 class="sv-modal-title">${escapeHtml(title || 'Dejvická Valley')}</h2>
       ${opts.subtitle ? `<div class="sv-modal-sub">${escapeHtml(opts.subtitle)}</div>` : ''}
     `;
 
@@ -952,14 +952,14 @@ export function createDialogueUI(container, callbacks = {}) {
     const modal = document.createElement('div');
     modal.className = 'sv-panel sv-story-modal';
     modal.setAttribute('role', 'dialog');
-    modal.setAttribute('aria-label', beat.title || 'Berkeley Valley Story');
+    modal.setAttribute('aria-label', beat.title || 'Dejvická Valley Story');
 
     // Chapter Ribbon Header
     const ribbon = document.createElement('div');
     ribbon.className = 'sv-story-ribbon';
     ribbon.innerHTML = `
       <div>
-        <div class="sv-story-chapter">${escapeHtml(beat.chapter || 'Berkeley Valley Story')}</div>
+        <div class="sv-story-chapter">${escapeHtml(beat.chapter || 'Dejvická Valley Story')}</div>
         <div class="sv-story-title">${escapeHtml(beat.title || t('dialogue.story-fallback-title'))}</div>
       </div>
     `;
@@ -990,7 +990,7 @@ export function createDialogueUI(container, callbacks = {}) {
     const speakerMeta = document.createElement('div');
     speakerMeta.innerHTML = `
       <div class="sv-npc-name">${escapeHtml(beat.speakerName || 'Nový student')}</div>
-      <div class="sv-npc-meta">${escapeHtml(beat.speakerRole || 'UC Berkeley')}</div>
+      <div class="sv-npc-meta">${escapeHtml(beat.speakerRole || 'Dejvická kolej')}</div>
     `;
 
     speakerCol.appendChild(frame);

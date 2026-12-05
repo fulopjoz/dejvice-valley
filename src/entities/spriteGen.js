@@ -16,11 +16,11 @@ export const CAL_BLUE = '#003262';
 export const CAL_GOLD = '#fdb515';
 export const WARM_OUTLINE = '#321f18';
 
-// 4 playable Golden Bear student avatar presets for Title Screen & Player
+// 4 playable student avatar presets for Title Screen & Player
 export const PLAYER_PRESETS = [
   {
     id: 'golden-bear-hoodie',
-    label: 'Cal Hoodie',
+    label: 'Campus Hoodie',
     appearance: {
       skinTone: 0xf1c7a6,
       hairStyle: 'wavy',
@@ -35,7 +35,7 @@ export const PLAYER_PRESETS = [
   },
   {
     id: 'sunny-varsity',
-    label: 'Cal Varsity',
+    label: 'Varsity Jacket',
     appearance: {
       skinTone: 0x8a5436,
       hairStyle: 'afro',
@@ -65,7 +65,7 @@ export const PLAYER_PRESETS = [
   },
   {
     id: 'southside-cap',
-    label: 'Bear Cap',
+    label: 'Campus Cap',
     appearance: {
       skinTone: 0xf5d2b8,
       hairStyle: 'cap',

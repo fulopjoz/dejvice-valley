@@ -71,9 +71,9 @@ function countFriendsMade(gameState) {
 }
 
 // ============================================================================
-// Downloadable Unofficial Berkeley Valley Founder & Graduation Diploma (1200x760)
-// Strictly unofficial community artwork — Campanile silhouette & Golden Bear
-// emblem, NEVER the official UC Berkeley seal.
+// Downloadable Unofficial Dejvická Valley Founder & Graduation Diploma (1200x760)
+// Strictly unofficial community artwork — inspired by the campus landmarks
+// this milestone's arc references (NEVER the official UC/CTU seal).
 // ============================================================================
 
 function roundRect(ctx, x, y, w, h, r) {
@@ -116,7 +116,7 @@ function drawPixelPoppy(ctx, cx, cy, size = 16) {
   ctx.restore();
 }
 
-export function renderBerkeleyValleyDiplomaCanvas(gameState = {}, worldMap = null) {
+export function renderDiplomaCanvas(gameState = {}, worldMap = null) {
   const W = 1200;
   const H = 760;
   const canvas = document.createElement('canvas');
@@ -139,7 +139,7 @@ export function renderBerkeleyValleyDiplomaCanvas(gameState = {}, worldMap = nul
     day: 'numeric',
   });
 
-  // 1. Deep UC Berkeley Blue outer velvet + diagonal California sunbeams
+  // 1. Deep campus-blue outer velvet + diagonal sunbeams
   const bgGrad = ctx.createLinearGradient(0, 0, W, H);
   bgGrad.addColorStop(0, '#002347');
   bgGrad.addColorStop(0.5, '#003262');
@@ -189,7 +189,7 @@ export function renderBerkeleyValleyDiplomaCanvas(gameState = {}, worldMap = nul
   drawPixelPoppy(ctx, pPad + 44, H - pPad - 44, 14);
   drawPixelPoppy(ctx, W - pPad - 44, H - pPad - 44, 14);
 
-  // 3. Subtle Sather Tower (Campanile) Watermark
+  // 3. Subtle CTU campus tower Watermark
   ctx.save();
   ctx.translate(W / 2, H / 2 + 10);
   ctx.fillStyle = 'rgba(0, 50, 98, 0.05)';
@@ -293,7 +293,7 @@ export function renderBerkeleyValleyDiplomaCanvas(gameState = {}, worldMap = nul
     ctx.fillText(val, x + cardW / 2, y + 56);
   });
 
-  // 7. Unofficial Golden Bear Medallion & Signatures
+  // 7. Unofficial Campus Medallion & Signatures
   const emblemX = W / 2;
   const emblemY = 612;
   ctx.fillStyle = '#FDB515';
@@ -1174,7 +1174,7 @@ export function createJournalAndDiplomaUI(container, worldMap, callbacks = {}) {
   }
 
   // --------------------------------------------------------------------------
-  // 3. Unofficial Berkeley Valley Founder & Graduation Diploma Modal
+  // 3. Unofficial Dejvická Valley Founder & Graduation Diploma Modal
   // --------------------------------------------------------------------------
   function openDiploma(gameState = {}) {
     currentGameState = gameState || {};
@@ -1216,7 +1216,7 @@ export function createJournalAndDiplomaUI(container, worldMap, callbacks = {}) {
 
     const preview = document.createElement('div');
     preview.className = 'sv-diploma-preview';
-    const dipCanvas = renderBerkeleyValleyDiplomaCanvas(currentGameState, worldMap);
+    const dipCanvas = renderDiplomaCanvas(currentGameState, worldMap);
     dipCanvas.className = 'sv-diploma-canvas';
     preview.appendChild(dipCanvas);
 

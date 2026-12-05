@@ -764,7 +764,7 @@ export function createOnlineArena(worldMap, initialGameState = null, callbacks =
     // Open zero-config cross-tab BroadcastChannel
     if (typeof BroadcastChannel !== 'undefined') {
       try {
-        bc = new BroadcastChannel(`berkeley_valley_room_${roomCode}`);
+        bc = new BroadcastChannel(`dejvicka_valley_room_${roomCode}`);
         bc.onmessage = (ev) => {
           const msg = ev && ev.data;
           if (!msg || msg.id === localId) return;

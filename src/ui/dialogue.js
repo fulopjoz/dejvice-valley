@@ -2180,8 +2180,8 @@ export function createDialogueUI(container, callbacks = {}) {
         title: t('dialogue.lobby.tennis-soccer.title'),
         desc: t('dialogue.lobby.tennis-soccer.desc'),
         dual: [
-          { label: '🎾 Tennis', style: 'green', onClick: () => cb.onLaunchMinigame?.('tennis') },
-          { label: '⚽ Soccer', style: 'gold', onClick: () => cb.onLaunchMinigame?.('soccer') },
+          { label: t('lobby.btn.tennis'), style: 'green', onClick: () => cb.onLaunchMinigame?.('tennis') },
+          { label: t('lobby.btn.soccer'), style: 'gold', onClick: () => cb.onLaunchMinigame?.('soccer') },
         ],
       },
       {

@@ -863,15 +863,15 @@ function createTennisGame(audio, fx) {
 
       drawHudBar(
         ctx,
-        `YOU: ${state.playerScore}/${WIN_SCORE}`,
-        `KOTLÁŘKA TENIS · RALLY ${state.rally}`,
+        t('mg.tennis.score').replace('{p}', state.playerScore).replace('{n}', WIN_SCORE),
+        t('mg.tennis.rally').replace('{r}', state.rally),
         `MATFYZ: ${state.rivalScore}/${WIN_SCORE}`
       );
       drawBottomHint(
         ctx,
         state.phase === 'serve'
-          ? 'PRESS SPACE OR TAP TO SERVE!'
-          : 'A/D or Drag: Move  ·  SPACE / Tap on Gold Ring: POWER SMASH!'
+          ? t('mg.tennis.serve')
+          : t('mg.tennis.hint')
       );
     },
     getState: () => state,
@@ -1087,9 +1087,9 @@ function createSoccerGame(audio, fx) {
               state.ball.targetY < GOAL.top + 38;
             if (isCorner || state.ball.isSweet) {
               state.topBins++;
-              fx.popup(W / 2, 106, '⚽ TOP BINS GOLAZO!!', PAL.calGoldBright);
+              fx.popup(W / 2, 106, t('mg.soccer.topBins'), PAL.calGoldBright);
             } else {
-              fx.popup(W / 2, 106, '⚽ GOAL!! ČVUT!', PAL.calGoldBright);
+              fx.popup(W / 2, 106, t('mg.soccer.goal'), PAL.calGoldBright);
             }
             fx.shake(3.5, 0.16);
             fx.spawnBurst(state.ball.targetX, state.ball.targetY, 20, [PAL.calGold, '#ffffff', PAL.calBlueLight], 125);
@@ -1127,7 +1127,7 @@ function createSoccerGame(audio, fx) {
               audio?.playPickup?.();
             } else {
               state.netRipple = 0.8;
-              fx.popup(W / 2, 118, 'RIVAL SCORED! SHAKE IT OFF!', '#ff9b9b');
+              fx.popup(W / 2, 118, t('mg.soccer.rivalScored'), '#ff9b9b');
               audio?.playBlip?.(240);
             }
             state.didDefendThisRound = true;
@@ -1324,10 +1324,10 @@ function createSoccerGame(audio, fx) {
       drawBottomHint(
         ctx,
         isDefend
-          ? 'A/D or Tap LEFT / CENTER / RIGHT to Dive & Save!'
+          ? t('mg.soccer.dive')
           : state.phase === 'power'
-            ? 'PRESS SPACE OR TAP NOW TO KICK!'
-            : 'SPACE or Tap Target Corner to Lock Aim!'
+            ? t('mg.soccer.kick')
+            : t('mg.soccer.aim')
       );
     },
     getState: () => state,
@@ -1552,7 +1552,7 @@ function createFinalsWeekGame(audio, fx) {
           fx.popup(
             pu.x,
             pu.y - 14,
-            pu.kind === 'boba' ? '🧋 BOBA BOOST! +36 EN' : '☕ STRADA ESPRESSO! +36 EN',
+            pu.kind === 'boba' ? t('mg.pickup.boba') : t('mg.pickup.coffee'),
             '#a3ffcb'
           );
           audio?.playPickup?.();
@@ -1609,7 +1609,7 @@ function createFinalsWeekGame(audio, fx) {
             const idx = state.openSeats.indexOf(seat);
             if (idx >= 0) {
               state.openSeats.splice(idx, 1);
-              fx.popup(seat.x, seat.y - 12, 'RIVAL TOOK SEAT!', '#ffb0b0');
+              fx.popup(seat.x, seat.y - 12, t('mg.finals.rivalSeat'), '#ffb0b0');
               audio?.playBlip?.(280);
             }
           }
@@ -1801,11 +1801,11 @@ function createFinalsWeekGame(audio, fx) {
 
       drawHudBar(
         ctx,
-        `SEATS: ${state.seatsClaimed}/${TARGET_SEATS}`,
-        `FINALS SEAT HUNT · ${Math.round(state.mastery)}% MASTERY`,
+        t('mg.finals.seats').replace('{c}', state.seatsClaimed).replace('{n}', TARGET_SEATS),
+        t('mg.finals.hud').replace('{m}', Math.round(state.mastery)),
         `TIME: ${Math.ceil(state.timeLeft)}s`
       );
-      drawBottomHint(ctx, 'WASD / Drag: Claim Sparkling Seats · Space: Sprint Burst · Grab Boba/Coffee!');
+      drawBottomHint(ctx, t('mg.finals.hint'));
     },
     getState: () => state,
   };
@@ -2039,11 +2039,11 @@ function createBigGame(audio, fx) {
             if (state.downsLeft > 0) {
               p.y = Math.min(FIELD.startY, p.y + 42);
               p.invulnTimer = 1.15;
-              fx.popup(p.x, p.y - 24, 'TACKLED! 2ND & GOAL — PUSH ON!', '#ffb0b0');
+              fx.popup(p.x, p.y - 24, t('mg.biggame.tackled'), '#ffb0b0');
               audio?.playBlip?.(200);
             } else {
               state.stanfordScore += 3;
-              fx.popup(W / 2, 138, 'TURNOVER ON DOWNS! MATFYZ +3', '#ff8c8c');
+              fx.popup(W / 2, 138, t('mg.biggame.turnover'), '#ff8c8c');
               audio?.playWhistle?.();
               state.phase = 'drivePause';
               state.phaseTimer = 1.1;
@@ -2205,10 +2205,10 @@ function createBigGame(audio, fx) {
       drawHudBar(
         ctx,
         `ČVUT ${state.calScore} — ${state.stanfordScore} MATFYZ`,
-        `🪓 BIG GAME · DRIVE ${state.drive}/${TOTAL_DRIVES}`,
+        t('mg.biggame.drive').replace('{d}', state.drive).replace('{n}', TOTAL_DRIVES),
         `DOWNS: ${state.downsLeft}`
       );
-      drawBottomHint(ctx, 'WASD / Drag: Sprint to ČVUT Endzone · SPACE / Tap: JUKE SPIN past defenders!');
+      drawBottomHint(ctx, t('mg.biggame.hint'));
     },
     getState: () => state,
   };

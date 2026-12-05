@@ -658,7 +658,7 @@ async function main() {
         await page.evaluate(() => __DEJVICE_VALLEY__.interact());
         await page.waitForTimeout(250);
         const started = await page.evaluate(() => {
-          const card = [...document.querySelectorAll('.sv-blueprint-card')].find((c) => /Indie Zine/.test(c.textContent || ''));
+          const card = [...document.querySelectorAll('.sv-blueprint-card')].find((c) => /zine/i.test(c.textContent || ''));
           if (!card) return false;
           const btn = card.querySelector('button');
           if (btn && !btn.disabled) { btn.click(); return true; }
@@ -743,14 +743,14 @@ async function main() {
 
       // Flow A: printer — quality 2 (Silver)
       await driveLifecycle(0, 'printer', 'Vyleštit', 'printer', 2,
-        /Stříbrný Indie Zine/, /3D tiskárna vyleštila Indie Zine → Vyleštěný hardware/,
-        /3D vyleštěný Indie Zine/, /Stříbrný/, /3D vyleštěný/);
+        /Stříbrný Zine/, /3D tiskárna vyleštila Zine → Vyleštěný hardware/,
+        /3D vyleštěný Zine/, /Stříbrný/, /3D vyleštěný/);
 
       // Flow B: packaging — quality 4 (4.0)
       await page.evaluate(() => { Math.random = () => 0.05; });
       await driveLifecycle(1, 'packaging', 'Zabalit', 'packaging', 4,
-        /4.0 Kvalita Indie Zine/, /Balicí stůl zabalil Indie Zine → Zabalená edice/,
-        /Zabalený Indie Zine/, /4.0 Kvalita/, /Zabalený/, 0.05);
+        /4.0 Kvalita Zine/, /Balicí stůl zabalil Zine → Zabalená edice/,
+        /Zabalený Zine/, /4.0 Kvalita/, /Zabalený/, 0.05);
 
       // Zero-energy path — tinker must return the Czech low-energy reason
       const zerodoor = stationDoor['bench_0'];
@@ -759,7 +759,7 @@ async function main() {
       await page.waitForTimeout(250);
       // Re-start a fresh project on bench_0
       await page.evaluate(() => {
-        const card = [...document.querySelectorAll('.sv-blueprint-card')].find((c) => /Indie Zine/.test(c.textContent || ''));
+        const card = [...document.querySelectorAll('.sv-blueprint-card')].find((c) => /zine/i.test(c.textContent || ''));
         if (card) card.querySelector('button').click();
       });
       await page.waitForTimeout(300);

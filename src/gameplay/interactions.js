@@ -846,7 +846,9 @@ export function handleWorldInteraction(target, gameState, player, audio) {
   // 0A. DEJVICE CONTRACT DISPATCH — the slice's one live branch.
   // Read the landmark/building's contract kind/category, never hardcoded ids.
   const data = (target && typeof target === 'object') ? (target.data ?? target) : null;
-  const contractKind = data?.kind || data?.interaction?.kind;
+  // Prefer the interaction surface (e.g. park_marker) — parks/landmarks carry
+  // kind:'park' but their contract surface lives in interaction.kind.
+  const contractKind = data?.interaction?.kind || data?.kind;
   const contractCategory = data?.category;
   if (
     contractKind === 'booth' ||

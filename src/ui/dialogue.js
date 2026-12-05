@@ -1,7 +1,7 @@
-// Berkeley Valley — Stardew Dialogue Box, General-Store Shops, BART Transit & Founder Craft Modals
-// Includes NPC dialogue (Chadwick Vance portrait path), Pierre-style shops, BART transit board,
+// Dejvická Valley — Stardew Dialogue Box, Partner Shops, Transit & Founder Craft Modals
+// Includes NPC dialogue (Chadwick Vance portrait path), partner shops, transit board,
 // Story Cutscene Chapter Cards, Studio Workbench Crafting, 3D Printer & Packaging
-// Refiners, Sproul Plaza Launch Booth, and Dorm / Studio HQ Entry Modal.
+// Refiners, Launch Booth, and Dorm / Studio HQ Entry Modal.
 
 import {
   renderPortraitToCanvas,
@@ -39,8 +39,8 @@ function localized(record, keyField, rawField, fallback = '') {
   return record[rawField] || fallback;
 }
 
-function shopName(shop) { return localized(shop, 'nameKey', 'name', 'Berkeley Shop'); }
-function shopSubtitle(shop) { return localized(shop, 'subtitleKey', 'subtitle', 'Fresh local Berkeley favorite'); }
+function shopName(shop) { return localized(shop, 'nameKey', 'name', 'Dejvice Shop'); }
+function shopSubtitle(shop) { return localized(shop, 'subtitleKey', 'subtitle', 'Fresh local Dejvice favorite'); }
 function shopGreeting(shop) { return localized(shop, 'greetingKey', 'greeting', 'Welcome in! Pick up fresh food, boba, or gifts for your campus friends!'); }
 function itemName(item) { return localized(item, 'nameKey', 'name', ''); }
 function itemShortName(item) { return localized(item, 'shortNameKey', 'shortName', itemName(item)); }
@@ -671,7 +671,7 @@ export function createDialogueUI(container, callbacks = {}) {
   }
 
   // --------------------------------------------------------------------------
-  // 3. Downtown Berkeley BART / AC Transit Board Modal
+  // 3. Dejvice transit board modal
   // --------------------------------------------------------------------------
   function openTransitModal(destinations = [], gameState) {
     stopTypewriter();
@@ -2068,7 +2068,7 @@ export function createDialogueUI(container, callbacks = {}) {
     modal.setAttribute('role', 'dialog');
     modal.setAttribute('aria-label', t('dialogue.arena-label'));
 
-    const roomCode = arena?.getRoomCode?.() || 'BEAR-1868';
+    const roomCode = arena?.getRoomCode?.() || 'DJV-1868';
     const shareUrl = arena?.getShareUrl?.() || (typeof window !== 'undefined' ? `${window.location.origin}${window.location.pathname}?room=${roomCode}` : '');
     const peersCount = Array.isArray(arena?.getPeers?.()) ? arena.getPeers().length : 0;
     const matchState = arena?.getMatchState?.() || null;
@@ -2145,40 +2145,40 @@ export function createDialogueUI(container, callbacks = {}) {
     const cardSpecs = [
       {
         icon: '🏷️',
-        title: 'Online Multiplayer Tag',
-        desc: '90s campus-wide chase! Sprinting drains Energy — eat Top Dog or boba mid-match to stay fast!',
-        cta: '🏃 Launch Online Tag',
+        title: t('dialogue.lobby.tag.title'),
+        desc: t('dialogue.lobby.tag.desc'),
+        cta: t('dialogue.lobby.tag.cta'),
         style: 'gold',
         onClick: () => cb.onStartTag?.(),
       },
       {
         icon: '🚩',
-        title: 'Capture the Flag (5v5)',
-        desc: 'Blue Base (Sather Gate) vs. Gold Base (Memorial Glade)! Grab the enemy flag & refuel with boba!',
-        cta: '🚩 Start Blue vs. Gold CTF',
+        title: t('dialogue.lobby.ctf.title'),
+        desc: t('dialogue.lobby.ctf.desc'),
+        cta: t('dialogue.lobby.ctf.cta'),
         style: 'blue',
         onClick: () => cb.onStartCtf?.(),
       },
       {
         icon: '📚',
-        title: 'Finals Week: Seat Hunt!',
-        desc: '45s Doe & Moffitt scramble! Race rival Bears for rare open study seats, grab coffee & earn +0.35 GPA!',
-        cta: '📚 Play Finals Week',
+        title: t('dialogue.lobby.finals.title'),
+        desc: t('dialogue.lobby.finals.desc'),
+        cta: t('dialogue.lobby.finals.cta'),
         style: 'gold',
         onClick: () => cb.onLaunchMinigame?.('finals_week'),
       },
       {
         icon: '🏈',
-        title: 'Big Game vs. Stanford!',
-        desc: 'Juke past the Stanford Tree on Memorial Stadium turf to defend the Golden Stanford Axe Trophy!',
-        cta: '🏈 Defend the Axe!',
+        title: t('dialogue.lobby.big-game.title'),
+        desc: t('dialogue.lobby.big-game.desc'),
+        cta: t('dialogue.lobby.big-game.cta'),
         style: 'blue',
         onClick: () => cb.onLaunchMinigame?.('big_game'),
       },
       {
         icon: '🎾',
-        title: 'Cal Tennis & Soccer',
-        desc: 'Smash sweet-spot winners at Hellman Tennis Courts or curve top-corner goals at Witter Soccer Field!',
+        title: t('dialogue.lobby.tennis-soccer.title'),
+        desc: t('dialogue.lobby.tennis-soccer.desc'),
         dual: [
           { label: '🎾 Tennis', style: 'green', onClick: () => cb.onLaunchMinigame?.('tennis') },
           { label: '⚽ Soccer', style: 'gold', onClick: () => cb.onLaunchMinigame?.('soccer') },
@@ -2186,11 +2186,11 @@ export function createDialogueUI(container, callbacks = {}) {
       },
       {
         icon: '⚡',
-        title: '3D Printer Skills & Pitch',
+        title: t('dialogue.lobby.printer.title'),
         desc: t('dialogue.lobby.skill-desc'),
         dual: [
-          { label: '⚡ Skill Tree', style: 'gold', onClick: () => cb.onOpenSkillTree?.() },
-          { label: '🎤 Pitch!', style: 'blue', onClick: () => cb.onOpenPitch?.() },
+          { label: t('dialogue.lobby.printer.cta-tree'), style: 'gold', onClick: () => cb.onOpenSkillTree?.() },
+          { label: t('dialogue.lobby.printer.cta-pitch'), style: 'blue', onClick: () => cb.onOpenPitch?.() },
         ],
       },
     ];

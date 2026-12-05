@@ -526,19 +526,19 @@ function bootBerkeleyValley() {
         const res = evaluatePitchResult(gameState, id, score, audio);
         surfaceMilestoneFeedback(evaluateMilestones(gameState, audio));
         saveGameState(gameState);
-        if (res?.won) {
+        if (res?.won && res.bucksEarned > 0) {
           hud.showToast(t('session.pitch-funded').replace('{bucks}', res.bucksEarned).replace('{valuation}', res.valuationGain), '💰');
           spawnFloatingWorldText(player.x, player.y - 24, `+${formatKoruny(res.bucksEarned)} FUNDED!`, '#ffd954');
-          // The CIIRC demo pitch is the only door to the finale — a passing
-          // pitch calls the finale; the CIIRC interact never does. The finale
-          // fires only when the demo day is armed and not yet completed (an
-          // idempotent re-win must not re-open the reward or re-fire the quest).
-          if (id === 'skydeck_demo_pitch' && res?.finale) {
-            const qRes = checkQuestProgress(gameState, 'graduate', { id: 'ciirc' });
-            surfaceQuestFeedback(qRes);
-            surfaceMilestoneFeedback(qRes?.milestoneResult);
-            openFinaleReward(res.finale);
-          }
+        }
+        // The CIIRC demo pitch is the only door to the finale — a passing
+        // pitch calls the finale; the CIIRC interact never does. The finale
+        // fires only when the demo day is armed and not yet completed (an
+        // idempotent re-win must not re-open the reward or re-fire the quest).
+        if (id === 'skydeck_demo_pitch' && res?.finale) {
+          const qRes = checkQuestProgress(gameState, 'graduate', { id: 'ciirc' });
+          surfaceQuestFeedback(qRes);
+          surfaceMilestoneFeedback(qRes?.milestoneResult);
+          openFinaleReward(res.finale);
         }
         return res;
       },

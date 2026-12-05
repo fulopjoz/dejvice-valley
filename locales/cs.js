@@ -883,7 +883,7 @@ export default {
   'refiner.packaging.title': '🎁 {name} (×3,4)',
   'refiner.button.polish': '🖨️ Vyleštit (×2,4)',
   'refiner.button.box': '🎁 Zabalit (×3,4)',
-  'refiner.printer.empty': 'Nejprve vyrobte a sklidte surový prototyp na Workbenches — vyleštíte ho sem na 2,4×.',
+  'refiner.printer.empty': 'Nejprve na pracovním stole vyrobte a sklidte surový prototyp — tady z něj 3D tiskárna udělá vyleštěný díl (2,4× hodnota).',
   'refiner.packaging.empty': 'Nejprve vyrobte (nebo vyleštěte na 3D tiskárně) prototyp — pak ho zabalte sem do 3,4× edice.',
   'refiner.collect.fallback': 'Přidáno do inventáře studia!',
   'refiner.start.fallback': 'Vyleštěný výrobek je připraven ke sběru!',

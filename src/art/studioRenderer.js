@@ -44,7 +44,7 @@ const PARTNER_BADGES = [
   { id: 'cafe_prostoru', label: 'CP', bg: PAL.woodDark, fg: PAL.calGoldHi },
   { id: 'hotel_international', label: 'HI', bg: PAL.awningRedMid, fg: PAL.calGoldHi },
   { id: 'letensky_zamecek', label: 'LZ', bg: PAL.oakDeep, fg: PAL.poppyHi },
-  { id: 'slechtovka', label: 'ŠL', bg: PAL.calBlueDark, fg: PAL.calGoldHi },
+  { id: 'slechtovka', label: 'SL', bg: PAL.calBlueDark, fg: PAL.calGoldHi },
   { id: 'vozovna_stromovka', label: 'VS', bg: PAL.charcoalMid, fg: '#66f0ff' },
 ];
 

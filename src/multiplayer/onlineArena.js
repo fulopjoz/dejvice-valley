@@ -14,6 +14,7 @@
 
 import { drawRemotePlayer, PLAYER_PRESETS, CAL_BLUE, CAL_GOLD } from '../entities/spriteGen.js';
 import { t, formatKoruny } from '../i18n.js';
+import { DEJVICE_ROSTER, npcName } from '../entities/roster.js';
 
 const SYNC_INTERVAL_MS = 100; // 10 Hz throttled peer sync
 const POLL_FALLBACK_MS = 400;
@@ -33,38 +34,19 @@ const CTF_TAG_CARRIER_DIST = 21; // px tag carrier radius
 const LOW_ENERGY_THRESHOLD = 20;
 // Low-energy prompt resolved at use time (F9) — boot-time snapshot would stay in the boot language after a toggle.
 
-const AI_RUNNER_PROFILES = [
-  {
-    id: 'ai-maya',
-    name: 'Maya',
-    appearance: { skinTone: 0xf1c7a6, hairStyle: 'ponytail', hairColor: 0x1c1512, outfitType: 'hoodie', topColor: 0x003262, bottomColor: 0x263241, shoeColor: 0xf5f2ea, accessory: 'backpack', prop: 'none' },
-  },
-  {
-    id: 'ai-devon',
-    name: 'Devon',
-    appearance: { skinTone: 0x8a5436, hairStyle: 'afro', hairColor: 0x141210, outfitType: 'varsity_jacket', topColor: 0xfdb515, bottomColor: 0x2c3540, shoeColor: 0xffffff, accessory: 'headphones', prop: 'none' },
-  },
-  {
-    id: 'ai-chloe',
-    name: 'Chloe',
-    appearance: { skinTone: 0xf5d2b8, hairStyle: 'wavy', hairColor: 0x4b2e1b, outfitType: 'sweater', topColor: 0x3b7ea1, bottomColor: 0x2a2f38, shoeColor: 0xf0ece4, accessory: 'lanyard', prop: 'none' },
-  },
-  {
-    id: 'ai-mateo',
-    name: 'Mateo',
-    appearance: { skinTone: 0xc68642, hairStyle: 'cap', hairColor: 0x1a1715, outfitType: 'jacket', topColor: 0x1b4d3e, bottomColor: 0x252a33, shoeColor: 0xfdb515, accessory: 'none', prop: 'none' },
-  },
-  {
-    id: 'ai-priya',
-    name: 'Priya',
-    appearance: { skinTone: 0xa66e46, hairStyle: 'ponytail', hairColor: 0x171412, outfitType: 'hoodie', topColor: 0x8c2d3b, bottomColor: 0x2d2f36, shoeColor: 0xf2eee6, accessory: 'scarf', prop: 'none' },
-  },
-  {
-    id: 'ai-liam',
-    name: 'Liam',
-    appearance: { skinTone: 0xebd0b4, hairStyle: 'wavy', hairColor: 0x6b4428, outfitType: 'sweater', topColor: 0x4c3575, bottomColor: 0x2b3340, shoeColor: 0xffffff, accessory: 'none', prop: 'none' },
-  },
-];
+const TAG_AI_SLOTS = ['npc_slice_7', 'npc_slice_4', 'npc_slice_5', 'npc_slice_9', 'npc_slice_14', 'npc_slice_11'];
+
+function tagAiProfiles() {
+  // Tag AI competitors are roster-linked campus NPCs (Dejvice roster), never
+  // unlinked placeholder names. Names/appearance resolve at spawn time (use
+  // time) so the roster stays bilingual.
+  return TAG_AI_SLOTS.map((slotId) => {
+    const npc = DEJVICE_ROSTER.find((n) => n.id === slotId);
+    if (!npc) return null;
+    return { id: `ai-${slotId}`, name: npcName(npc), appearance: npc.appearance };
+  }).filter(Boolean);
+}
+
 
 const CTF_BLUE_NAMES = ['Alex', 'Jordan', 'Nadia', 'Sam'];
 const CTF_GOLD_NAMES = ['Dylan', 'Avery', 'Hana', 'Omar', 'Ruby'];
@@ -362,14 +344,14 @@ export function createOnlineArena(worldMap, initialGameState = null, callbacks =
     return resolveTilePx(fallbackTx, fallbackTy);
   }
 
-  // Canonical CTF Bases (CONTRACT Section 7.5: Blue Base (88,93) vs Gold Base (88,48))
-  const blueBase = resolveTilePx(88, 93);
-  const goldBase = resolveTilePx(88, 48);
+  // Canonical CTF Bases (world-contract.json §7.5: Blue = Kulaťák plaza [77,82]; Gold = NTK forecourt [59,64])
+  const blueBase = resolveTilePx(77, 82);
+  const goldBase = resolveTilePx(59, 64);
 
   // Scenic walkable campus waypoints for obstacle-aware AI pathing on 200×140 map!
   const campusWaypoints = [
-    resolveTilePx(88, 93), // Blue Base
-    resolveTilePx(88, 48), // Gold Base center
+    resolveTilePx(77, 82), // Blue Base
+    resolveTilePx(59, 64), // Gold Base center
     resolveLandmarkPx('doe_library', 88, 61),
     resolveLandmarkPx('campanile', 110, 62),
     resolveLandmarkPx('wheeler_hall', 97, 82),
@@ -812,8 +794,9 @@ export function createOnlineArena(worldMap, initialGameState = null, callbacks =
   // --------------------------------------------------------------------------
 
   function spawnTagBots(centerX, centerY) {
-    aiRunners = AI_RUNNER_PROFILES.map((profile, idx) => {
-      const ang = (idx / AI_RUNNER_PROFILES.length) * Math.PI * 2;
+    const profiles = tagAiProfiles();
+    aiRunners = profiles.map((profile, idx) => {
+      const ang = (idx / profiles.length) * Math.PI * 2;
       const distTiles = 6 + (idx % 2) * 3;
       const spawn = resolveTilePx(
         Math.floor(centerX / tileSize) + Math.round(Math.cos(ang) * distTiles),

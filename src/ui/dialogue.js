@@ -16,6 +16,8 @@ import {
   REFINEMENT_TIERS,
   getUnlockedBlueprints,
   computeProductPrice,
+  qualityLabel,
+  refineBadge,
 } from '../gameplay/startup.js';
 import { drawItemIconToCanvas, renderHeartsHTML } from './hud.js';
 
@@ -60,13 +62,13 @@ function getHeldGiftItem(gameState) {
 function renderStarBadgeHTML(stars = 1) {
   const s = Math.max(1, Math.min(4, Math.floor(Number(stars) || 1)));
   const info = QUALITY_TIERS[s] || QUALITY_TIERS[1];
-  return `<span class="sv-star-badge q${s}">${escapeHtml(info.shortLabel)} ${escapeHtml(info.label)} (${info.mult}×)</span>`;
+  return `<span class="sv-star-badge q${s}">${escapeHtml(info.shortLabel)} ${escapeHtml(qualityLabel(info))} (${info.mult}×)</span>`;
 }
 
 function renderRefineBadgeHTML(refinement = 'raw') {
   const r = refinement || 'raw';
   const info = REFINEMENT_TIERS[r] || REFINEMENT_TIERS.raw;
-  return `<span class="sv-refine-badge ${escapeHtml(r)}">${escapeHtml(info.badge)} (${info.mult}×)</span>`;
+  return `<span class="sv-refine-badge ${escapeHtml(r)}">${escapeHtml(refineBadge(r))} (${info.mult}×)</span>`;
 }
 
 function renderSpeakerPortrait(canvas, speakerId, mood = 'happy', explicitAppearance = null) {

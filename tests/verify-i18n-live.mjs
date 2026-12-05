@@ -652,7 +652,7 @@ async function main() {
         return page.evaluate(() => document.querySelector('.sv-modal-backdrop')?.innerHTML || '');
       }
 
-      async function driveLifecycle(slotIdx, refinerKind, refineButtonRe, refinerName, quality, qualityExpect, refinedOutExpect, boxedExpect) {
+      async function driveLifecycle(slotIdx, refinerKind, refineButtonRe, refinerName, quality, qualityExpect, refinedOutExpect, boxedExpect, starExpectRe, refineBadgeExpectRe, randDraw = 0.7) {
         const door = stationDoor[`bench_${slotIdx}`];
         await page.evaluate(({ x, y }) => __DEJVICE_VALLEY__.moveInStudio(x, y), door);
         await page.evaluate(() => __DEJVICE_VALLEY__.interact());
@@ -668,7 +668,7 @@ async function main() {
         lifecycleToasts.push(startToast);
         check(`L ${refinerName}: start resolved`, started === true, startToast.slice(0, 160));
         // Pin quality + deterministic quality roll (the game's own logic, controlled)
-        await page.evaluate(() => { Math.random = () => 0.7; });
+        await page.evaluate((r) => { Math.random = () => r; }, randDraw);
         await page.evaluate(({ i, q }) => __DEJVICE_VALLEY__.setBenchQuality(i, q), { i: slotIdx, q: quality });
         await page.waitForFunction(() => [...document.querySelectorAll('.sv-modal-backdrop button')].some((b) => /Doladit/.test(b.textContent || '') && !b.disabled), { timeout: 6000 }).catch(() => {});
         const clicked = await clickButton('Doladit');
@@ -700,13 +700,33 @@ async function main() {
           window.__DEJVICE_VALLEY__.interact();
         }, refinerKind);
         await page.waitForTimeout(250);
-        const refineClicked = await clickButton(refineButtonRe);
+        const refineClicked = await page.evaluate((re) => {
+          const rx = new RegExp(re);
+          // The pick-raw row is distinguished by its refine badge (raw = 'Prototyp')
+          const rows = [...document.querySelectorAll('.sv-shop-row, .sv-inset-box')];
+          for (const row of rows) {
+            if (/Prototyp/.test(row.textContent || '')) {
+              const btn = row.querySelector('button');
+              if (btn && !btn.disabled && rx.test(btn.textContent || '')) { btn.click(); return true; }
+            }
+          }
+          return false;
+        }, refineButtonRe);
         const refinedToast = await readToasts();
         lifecycleToasts.push(refinedToast);
         check(`L ${refinerName}: refine resolved — complete string`,
           refineClicked === true && refinedOutExpect.test(refinedToast),
           refinedToast.slice(0, 200));
+        // R10: assert the ready-card badges render the KEYED labels (not undefined)
         await waitForButton('Nasbírat', 6000);
+        const starBadgeHtml = await page.evaluate(() => [...document.querySelectorAll('.sv-star-badge')].map((s) => s.textContent || '').join(' ||| '));
+        const refineBadgeHtml = await page.evaluate(() => [...document.querySelectorAll('.sv-refine-badge')].map((s) => s.textContent || '').join(' | '));
+        check(`L ${refinerName}: star-badge renders Czech quality label`,
+          starExpectRe.test(starBadgeHtml) && !/undefined/.test(starBadgeHtml),
+          starBadgeHtml.slice(0, 900));
+        check(`L ${refinerName}: refine-badge renders Czech badge`,
+          refineBadgeExpectRe.test(refineBadgeHtml) && !/undefined/.test(refineBadgeHtml),
+          refineBadgeHtml.slice(0, 200));
         const collected = await clickButton('Nasbírat');
         await page.waitForTimeout(500);
         const collectToast = await readToasts();
@@ -724,13 +744,13 @@ async function main() {
       // Flow A: printer — quality 2 (Silver)
       await driveLifecycle(0, 'printer', 'Vyleštit', 'printer', 2,
         /Stříbrný Indie Zine/, /3D tiskárna vyleštila Indie Zine → Vyleštěný hardware/,
-        /3D vyleštěný Indie Zine/);
+        /3D vyleštěný Indie Zine/, /Stříbrný/, /3D vyleštěný/);
 
       // Flow B: packaging — quality 4 (4.0)
       await page.evaluate(() => { Math.random = () => 0.05; });
       await driveLifecycle(1, 'packaging', 'Zabalit', 'packaging', 4,
         /4.0 Kvalita Indie Zine/, /Balicí stůl zabalil Indie Zine → Zabalená edice/,
-        /Zabalený Indie Zine/);
+        /Zabalený Indie Zine/, /4.0 Kvalita/, /Zabalený/, 0.05);
 
       // Zero-energy path — tinker must return the Czech low-energy reason
       const zerodoor = stationDoor['bench_0'];

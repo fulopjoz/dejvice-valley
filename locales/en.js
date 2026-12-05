@@ -524,7 +524,7 @@ export default {
   'dialogue.stay-up': "Stay Up",
   'dialogue.close-chapter': "Close chapter",
   'dialogue.workbench-header': "🔧 Workbench #",
-  'dialogue.workbench-sub': "Craft authentic Berkeley creations · Tinker once per day to build &amp; roll Star Quality!",
+  'dialogue.workbench-sub': "Craft authentic Dejvice creations · Tinker once per day to build &amp; roll Star Quality!",
   'dialogue.close-workbench': "Close workbench",
   'dialogue.price-est': 'Est. ',
   'dialogue.raw-arrow': 'Raw →',

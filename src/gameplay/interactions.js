@@ -367,65 +367,30 @@ export function handleWorldInteraction(target, gameState, player, audio) {
       };
     }
     if (contractCategory === 'library') {
-      // Contract §tiers: tier 1 = dorm entrance, tier 2/3 = NTK entrance. At
-      // tier >=2 the NTK is the studio entrance — skip the study-session event.
+      // Contract §tiers: tier 1 = dorm entrance, tier 2/3 = NTK entrance. NTK is
+      // ALSO the contracted study spot (§3 / design §5.4): zapoctovy_tyzden needs
+      // study_ntk + win_seat_hunt at venue ntk in ANY legal progression order, so
+      // at tier >=2 the interaction enters the studio (the entrance matrix asserts
+      // interact() resolves to the studio scene) AND carries studyOption — main
+      // offers the study/Zápočtový týden flow alongside the entrance, so Q4 never
+      // soft-locks on progression order.
       if (hqTier >= 2) {
-        return { type: 'enter_studio', id, discovered: firstVisit, questResult };
-      }
-      // NTK — study spot (contract §3 / design §5.4). Mirrors the study-session
-      // analog: fire 'study' (zapoctovy_tyzden → study_ntk) with the finals_week
-      // option at the door (Zápočtový týden → win_seat_hunt).
-      audio?.playNtkAmbience?.();
-      const energyCost = 10;
-      if (gameState.mode !== 'free' && (gameState.energy || 0) < energyCost) {
-        audio?.playClick?.();
         return {
-          type: 'event',
+          type: 'enter_studio',
           id,
-          title: t('interactions.study.low-energy-title'),
-          subtitle: locShortName(data) || id,
-          icon: 'coffee_latte',
-          body: t('interactions.study.low-energy-body'),
           discovered: firstVisit,
+          questResult,
+          studyOption: {
+            id,
+            title: t('interactions.study.title'),
+            subtitle: locShortName(data) || 'NTK',
+            body: t('interactions.study.body'),
+            choiceLabel: t('interact.finals-option'),
+            dismissLabel: t('dialogue.close-generic'),
+          },
         };
       }
-      if (gameState.mode !== 'free') addEnergy(gameState, -energyCost);
-      addVibe(gameState, 6);
-      addBucks(gameState, 8);
-      addGpa(gameState, 0.18);
-      const credRes = addCredits(gameState, 12);
-      const xpResult = addFounderXp(gameState, 18, audio);
-      gameState.studySessions = (gameState.studySessions || 0) + 1;
-      if (gameState.todayStats) gameState.todayStats.studySessions = (gameState.todayStats.studySessions || 0) + 1;
-      audio?.playPickup?.();
-      const studyQuest = checkQuestProgress(gameState, 'study', { id });
-      const mergedStudy = {
-        ...questResult,
-        completedSteps: [...questResult.completedSteps, ...studyQuest.completedSteps],
-        completedQuests: [...questResult.completedQuests, ...studyQuest.completedQuests],
-        rewardsGranted: {
-          credits: questResult.rewardsGranted.credits + studyQuest.rewardsGranted.credits,
-          bucks: questResult.rewardsGranted.bucks + studyQuest.rewardsGranted.bucks,
-          gpa: questResult.rewardsGranted.gpa + studyQuest.rewardsGranted.gpa,
-        },
-        updated: questResult.updated || studyQuest.updated,
-        graduationJustUnlocked: questResult.graduationJustUnlocked || studyQuest.graduationJustUnlocked,
-        milestoneResult: studyQuest.milestoneResult,
-      };
-      finalizeQuestFeedback(mergedStudy, audio);
-      saveGameState(gameState);
-      return {
-        type: 'event',
-        id,
-        title: `${t('interactions.study.title')} · ${locShortName(data) || 'NTK'}`,
-        subtitle: t('interactions.study.subtitle').replace('{credits}', '12').replace('{gpa}', '0.18').replace('{xp}', '18'),
-        icon: 'notebook',
-        body: t('interactions.study.body'),
-        minigameOption: { game: 'finals_week', label: t('interact.finals-option') },
-        xpResult,
-        discovered: firstVisit,
-        questResult: mergedStudy,
-      };
+      return runNtkStudySession(gameState, id, { audio, firstVisit, shortName: locShortName(data) });
     }
     // Athletics — real launches at the contract venues (bible §3 Q5):
     // Kotlářka → tennis, Pod Juliskou → soccer. The minigame completes
@@ -618,6 +583,65 @@ export function handleWorldInteraction(target, gameState, player, audio) {
     statsDelta: { vibe: 10 },
     discovered: firstVisit,
     questResult,
+  };
+}
+
+// NTK — study spot (contract §3 / design §5.4). Shared by the tier-1 direct path
+// and the tier>=2 entrance's studyOption (main runs it after entering the studio):
+// fire 'study' (zapoctovy_tyzden → study_ntk) with the finals_week option at the
+// door (Zápočtový týden → win_seat_hunt). Mirrors the study-session analog.
+export function runNtkStudySession(gameState, id, { audio, firstVisit = false, shortName = null } = {}) {
+  const questResult = checkQuestProgress(gameState, 'visit', { id });
+  audio?.playNtkAmbience?.();
+  const energyCost = 10;
+  if (gameState.mode !== 'free' && (gameState.energy || 0) < energyCost) {
+    audio?.playClick?.();
+    return {
+      type: 'event',
+      id,
+      title: t('interactions.study.low-energy-title'),
+      subtitle: shortName || id,
+      icon: 'coffee_latte',
+      body: t('interactions.study.low-energy-body'),
+      discovered: firstVisit,
+    };
+  }
+  if (gameState.mode !== 'free') addEnergy(gameState, -energyCost);
+  addVibe(gameState, 6);
+  addBucks(gameState, 8);
+  addGpa(gameState, 0.18);
+  const credRes = addCredits(gameState, 12);
+  const xpResult = addFounderXp(gameState, 18, audio);
+  gameState.studySessions = (gameState.studySessions || 0) + 1;
+  if (gameState.todayStats) gameState.todayStats.studySessions = (gameState.todayStats.studySessions || 0) + 1;
+  audio?.playPickup?.();
+  const studyQuest = checkQuestProgress(gameState, 'study', { id });
+  const mergedStudy = {
+    ...questResult,
+    completedSteps: [...questResult.completedSteps, ...studyQuest.completedSteps],
+    completedQuests: [...questResult.completedQuests, ...studyQuest.completedQuests],
+    rewardsGranted: {
+      credits: questResult.rewardsGranted.credits + studyQuest.rewardsGranted.credits,
+      bucks: questResult.rewardsGranted.bucks + studyQuest.rewardsGranted.bucks,
+      gpa: questResult.rewardsGranted.gpa + studyQuest.rewardsGranted.gpa,
+    },
+    updated: questResult.updated || studyQuest.updated,
+    graduationJustUnlocked: questResult.graduationJustUnlocked || studyQuest.graduationJustUnlocked,
+    milestoneResult: studyQuest.milestoneResult,
+  };
+  finalizeQuestFeedback(mergedStudy, audio);
+  saveGameState(gameState);
+  return {
+    type: 'event',
+    id,
+    title: `${t('interactions.study.title')} · ${shortName || 'NTK'}`,
+    subtitle: t('interactions.study.subtitle').replace('{credits}', '12').replace('{gpa}', '0.18').replace('{xp}', '18'),
+    icon: 'notebook',
+    body: t('interactions.study.body'),
+    minigameOption: { game: 'finals_week', label: t('interact.finals-option') },
+    xpResult,
+    discovered: firstVisit,
+    questResult: mergedStudy,
   };
 }
 

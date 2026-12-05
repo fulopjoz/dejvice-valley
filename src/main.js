@@ -6,7 +6,7 @@
 
 import { TILE_SIZE, WORLD_W, WORLD_H, WEATHER_TYPES } from './config.js';
 import { createWorldMap } from './world/mapData.js';
-import { sliceSpawn } from './world/sliceData.js';
+import { contract, sliceSpawn } from './world/sliceData.js';
 import { createStudioInterior, STUDIO_W, STUDIO_H } from './world/studioInterior.js';
 import { createCamera } from './engine/camera.js';
 import { createInput } from './engine/input.js';
@@ -894,6 +894,19 @@ function bootDejviceValley() {
     return true;
   }
 
+  // Contract transit destinations (docs/contract/world-contract.json,
+  // frozen at T2): interactive stops teleport the player onto the
+  // frozen contract target tile, not just the departure stop.
+  const transitTargets = Object.fromEntries(
+    (contract.transit_destinations || []).map((d) => [d.id, d.to?.tile])
+  );
+
+  function teleportToTransitTarget(stationId) {
+    const tile = transitTargets[stationId];
+    if (!tile) return false;
+    return teleportTo(tile[0], tile[1]);
+  }
+
   function useHotbarSlot(slotIdx) {
     const res = consumeItem(gameState, slotIdx);
     if (!res) return;
@@ -1025,6 +1038,7 @@ function bootDejviceValley() {
         // Real trip — surface the trip's feedback and toast (quest, milestones, vibe).
         if (res.transitTrip?.ok) {
           surfaceQuestFeedback(res.questResult);
+          teleportToTransitTarget(res.transitTrip.destination?.id || res.id);
           hud.showToast(res.transitTrip.toast || `🚇 ${res.title || ''}`, '🚌');
         } else {
           hud.showToast(`🚇 ${res.title || ''} · ${t('interactions.transit.toast')}`, '🚇');
@@ -1342,6 +1356,7 @@ function bootDejviceValley() {
       if (res.ok) {
         surfaceQuestFeedback(res.questResult);
         surfaceMilestoneFeedback(res.milestoneResult);
+        teleportToTransitTarget(res.destination?.id || destId);
         hud.showToast(res.toast, '🚌');
         if (res.shop) {
           dialogueUI.openShopModal(res.shop, gameState);

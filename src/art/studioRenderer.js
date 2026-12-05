@@ -4,13 +4,13 @@
  * Exports `createStudioRenderer(canvas)` returning `{ resize(), render(dt, renderState, playerRenderable, camera) }`.
  *
  * Renders the 22×16 tile (352×256 logical px) walkable pixel-art Startup HQ across 3 rich upgrade tiers:
- *   - Tier 1: Cozy Dorm Room Desk (cedar planks, braided Cal rug, stitched bed, Campanile window,
+ *   - Tier 1: Cozy Dorm Room Desk (cedar planks, braided Cal rug, stitched bed, campus window,
  *             milestone corkboard, mini-fridge & textbooks, Cal pennant, 3 workbenches, starter 3D printer & packaging)
  *   - Tier 2: Polytechnic Makerspace Studio (wood + workshop concrete, twin windows, pegboard tool wall,
  *             prototype trophy shelf, animated makerspace 3D Printer, packaging desk, 6 workbenches,
  *             Maya's hovering Solar Auto-Builder Bot)
  *   - Tier 3: Vector Space HQ (NTK ground floor) (walnut parquet, huge panoramic view window +
- *             Golden Gate Bridge skyline art, illuminated Local Partner Wall, glowing "VECTOR SPACE" neon,
+ *             skyline art, illuminated Local Partner Wall, glowing "VECTOR SPACE" neon,
  *             Demo Day trophy podium, overhead Edison string lights, 9 workbenches!)
  */
 
@@ -409,7 +409,7 @@ function bakeRoomShell(tier) {
  * LIVE DYNAMIC PANORAMIC WINDOWS (City skylines + Live Sky!)
  * ========================================================================== */
 
-function drawBerkeleyWindow(ctx, x, y, w, h, style, time, nightFactor, goldenFactor) {
+function drawInteriorWindow(ctx, x, y, w, h, style, time, nightFactor, goldenFactor) {
   // Compute rich live California sky gradient behind window panes!
   let skyTop, skyMid, skyHorizon;
   if (nightFactor > 0.55) {
@@ -427,8 +427,8 @@ function drawBerkeleyWindow(ctx, x, y, w, h, style, time, nightFactor, goldenFac
   }
 
   // Outer window casing
-  const frameCol = style === 'skydeck' ? PAL.charcoalMid : style === 'jacobs' ? PAL.concDark : PAL.woodDark;
-  const frameHi = style === 'skydeck' ? PAL.concHi : PAL.woodHi;
+  const frameCol = style === 'hq' ? PAL.charcoalMid : style === 'makerspace' ? PAL.concDark : PAL.woodDark;
+  const frameHi = style === 'hq' ? PAL.concHi : PAL.woodHi;
   box(ctx, x, y, w, h, skyMid, PAL.outSlate);
   const ix = x + 2;
   const iy = y + 2;
@@ -463,16 +463,16 @@ function drawBerkeleyWindow(ctx, x, y, w, h, style, time, nightFactor, goldenFac
 
   // Horizon landmarks seen through window!
   const horY = iy + ih - 6;
-  if (style === 'skydeck') {
-    // Panoramic San Francisco Bay + Golden Gate Bridge + Campanile silhouette!
+  if (style === 'hq') {
+    // Panoramic Bay view + suspension bridge + campus-tower silhouette!
     // Sparkling Bay water strip
     rect(ctx, ix, horY + 1, iw, 5, nightFactor > 0.5 ? '#15294d' : goldenFactor > 0.3 ? '#d9885b' : '#3d8bc2');
     // Shimmering water reflection line
     const glintX = ix + Math.floor((time * 4) % Math.max(6, iw - 6));
     rect(ctx, glintX, horY + 3, 4, 1, nightFactor > 0.5 ? PAL.calGoldHi : '#fff5c4');
-    // Distant Marin Headlands & SF silhouette
+    // Distant hills & campus skyline silhouette
     rect(ctx, ix, horY - 1, Math.floor(iw * 0.35), 2, '#3a4a63');
-    // Iconic International-Orange Golden Gate Bridge twin towers + suspension cable!
+    // Twin-tower suspension bridge silhouette + cable!
     const ggX = ix + Math.floor(iw * 0.30);
     const ggCol = nightFactor > 0.5 ? '#d95b43' : '#e05334';
     rect(ctx, ggX, horY - 8, 2, 10, ggCol);
@@ -486,7 +486,7 @@ function drawBerkeleyWindow(ctx, x, y, w, h, style, time, nightFactor, goldenFac
       px(ctx, ggX, horY - 8, PAL.winNightCore);
       px(ctx, ggX + 14, horY - 8, PAL.winNightCore);
     }
-    // Campanile silhouette rising on east side of panorama!
+    // Campus tower silhouette rising on east side of panorama!
     const cX = ix + iw - 14;
     rect(ctx, cX, horY - 11, 4, 12, nightFactor > 0.5 ? '#6d7891' : '#f0ece1');
     rect(ctx, cX + 1, horY - 14, 2, 3, nightFactor > 0.5 ? '#90a3b0' : '#d6e0d5');
@@ -495,7 +495,7 @@ function drawBerkeleyWindow(ctx, x, y, w, h, style, time, nightFactor, goldenFac
     // Classic Dorm / Makerspace view: Hills, Eucalyptus trees & a tower silhouette!
     rect(ctx, ix, horY, iw, 6, nightFactor > 0.5 ? '#1b332c' : '#4e8a3b');
     rect(ctx, ix, horY + 2, iw, 4, nightFactor > 0.5 ? '#122422' : '#35662b');
-    // Slender Campanile spire rising proudly in the center of the view!
+    // Slender tower spire rising proudly in the center of the view!
     const cX = ix + (iw >> 1) - 2;
     rect(ctx, cX, horY - 10, 4, 12, nightFactor > 0.5 ? '#7c8596' : '#f2efe6');
     rect(ctx, cX + 1, horY - 13, 2, 3, '#c8d6c7');
@@ -512,7 +512,7 @@ function drawBerkeleyWindow(ctx, x, y, w, h, style, time, nightFactor, goldenFac
   rect(ctx, x + 1, y + h - 2, w - 2, 1, frameCol);
   rect(ctx, x + 1, y + 1, 1, h - 2, frameCol);
   rect(ctx, x + w - 2, y + 1, 1, h - 2, frameCol);
-  if (style === 'skydeck') {
+  if (style === 'hq') {
     for (let mx = ix + 24; mx < ix + iw - 8; mx += 24) {
       rect(ctx, mx, iy, 1, ih, PAL.charcoalDark);
     }
@@ -912,7 +912,7 @@ function drawTrophyShowcase(ctx, nctx, trophies, tier, time) {
 
   const shimmer = Math.sin(time * 4.5) > 0.35;
 
-  // 1. FINALS WEEK SURVIVOR PLAQUE mounted proudly on the upper-left wall (`x=2..4, y=14..30`)!
+  // 1. CREDIT-WEEK SURVIVOR PLAQUE mounted proudly on the upper-left wall (`x=2..4, y=14..30`)!
   if (hasFinals) {
     const px0 = 2 * T + 2;
     const py0 = 15;
@@ -928,7 +928,7 @@ function drawTrophyShowcase(ctx, nctx, trophies, tier, time) {
     }
   }
 
-  // 2. TROPHY DISPLAY PEDESTAL/SHELF ON LEFT WALL (`x=1, y=7..9` -> 16..34px, 98..146px)
+  // 2. TROPHY SHELF ON LEFT WALL (`x=1, y=7..9` -> 16..34px, 98..146px)
   // Renders cleanly right above the existing left-wall shelf/podium without affecting walkability!
   const baseX = 16;
   const shelfY = tier === 1 ? 136 : 94;
@@ -939,7 +939,7 @@ function drawTrophyShowcase(ctx, nctx, trophies, tier, time) {
     rect(ctx, baseX + 1, shelfY + 1, 18, 1, PAL.woodHi);
   }
 
-  // 2a. GOLDEN STANFORD AXE TROPHY (Big Game Champion!)
+  // 2a. GOLDEN SLIDE-RULE TROPHY (Matfyz showcase!)
   if (hasAxe) {
     const ax = baseX + 2;
     const ay = shelfY - 15;
@@ -956,7 +956,7 @@ function drawTrophyShowcase(ctx, nctx, trophies, tier, time) {
     }
   }
 
-  // 2b. CAL TENNIS CHAMPIONSHIP CUP + NEON TENNIS BALL (mounted cleanly below/beside shelf at y=144..158)
+  // 2b. KOTLÁŘKA CUP + NEON TENNIS BALL (mounted cleanly beside shelf at y=144..158)
   if (hasTennis) {
     const tx = baseX + 1;
     const ty = 144;
@@ -1169,16 +1169,16 @@ export function createStudioRenderer(canvas) {
     // 2. Draw Pre-Baked Room Shell (Flooring, Rugs, Walls, Bed, Left-Wall Furniture, Welcome Mat)
     ctx.drawImage(roomShells[tier] || roomShells[1], 0, 0);
 
-    // 3. Draw Live Dynamic NTK Windows on Back Wall!
+    // 3. Draw Live Dynamic Interior Windows on Back Wall!
     if (tier === 1) {
-      drawBerkeleyWindow(ctx, 5 * T + 2, 12, 44, 22, 'dorm', time, nightFactor, goldenFactor);
+      drawInteriorWindow(ctx, 5 * T + 2, 12, 44, 22, 'dorm', time, nightFactor, goldenFactor);
     } else if (tier === 2) {
-      drawBerkeleyWindow(ctx, 5 * T + 2, 12, 44, 22, 'jacobs', time, nightFactor, goldenFactor);
-      drawBerkeleyWindow(ctx, 17 * T, 12, 42, 22, 'jacobs', time, nightFactor, goldenFactor);
+      drawInteriorWindow(ctx, 5 * T + 2, 12, 44, 22, 'makerspace', time, nightFactor, goldenFactor);
+      drawInteriorWindow(ctx, 17 * T, 12, 42, 22, 'makerspace', time, nightFactor, goldenFactor);
     } else {
-      // Tier 3 Panoramic NTK Ground Floor + Campanile-free skyline Windows!
-      drawBerkeleyWindow(ctx, 4 * T, 9, 84, 24, 'skydeck', time, nightFactor, goldenFactor);
-      drawBerkeleyWindow(ctx, 13 * T + 12, 9, 98, 24, 'skydeck', time, nightFactor, goldenFactor);
+      // Tier 3 Panoramic NTK skyline Windows!
+      drawInteriorWindow(ctx, 4 * T, 9, 84, 24, 'hq', time, nightFactor, goldenFactor);
+      drawInteriorWindow(ctx, 13 * T + 12, 9, 98, 24, 'hq', time, nightFactor, goldenFactor);
       drawPartnerWall(ctx, nctx, startup.partners, time);
       // Glowing "VECTOR SPACE" neon night layer!
       drawCenteredPixelText(nctx, 'VECTOR SPACE', 9 * T + 7, 9, 50, '#8ceeff', 1);
@@ -1203,7 +1203,7 @@ export function createStudioRenderer(canvas) {
     // 5. Milestone Corkboard on Back Wall (`station_milestone_board`: x=10..12, y=2)
     drawMilestoneCorkboard(ctx, nctx, 10, 2, startup.milestonesCompleted, time);
 
-    // 5b. Studio Trophy Showcase (Stanford Axe, Cal Tennis Cup, Golden Boot Soccer, Finals Week Plaque!)
+    // 5b. Studio Trophy Showcase (Slide Rule, Kotlářka Cup, Golden Boot Soccer, Finals Week Plaque!)
     const unlockedTrophies = [
       ...(Array.isArray(startup.trophies) ? startup.trophies : []),
       ...(Array.isArray(gameState.trophies) ? gameState.trophies : []),

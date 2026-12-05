@@ -349,14 +349,19 @@ export function createDialogueUI(container, callbacks = {}) {
       return 1;
     }
 
+    function rivalPanelLine() {
+      const startup = activeGameState?.startup || {};
+      if (startup.demoDayCompleted) return t('npc.rival_vojtech.panel.gone');
+      return t('npc.rival_vojtech.panel').replace('{waitlist}', formatNumber(rivalWaitlist()));
+    }
+
     function rivalWaitlist() {
       const startup = activeGameState?.startup || {};
       return Math.floor(Number(startup.rivalWaitlist) || 5000);
     }
 
     function rivalLines() {
-      const startup = activeGameState?.startup || {};
-      const panel = t('npc.rival_vojtech.panel').replace('{waitlist}', formatNumber(rivalWaitlist()));
+      const panel = rivalPanelLine();
       const tier = rivalTauntTier();
       const prefix = tier === 'friendly' ? `npc.rival_vojtech.friendly` : `npc.rival_vojtech.taunt.${tier}`;
       const keys = tier === 'friendly' ? [0, 1] : tier === 3 ? [0, 1] : [0, 1, 2];
@@ -496,7 +501,7 @@ export function createDialogueUI(container, callbacks = {}) {
 
     const initialLine =
       isRival
-        ? t('npc.rival_vojtech.panel').replace('{waitlist}', formatNumber(rivalWaitlist()))
+        ? rivalPanelLine()
         : (npcGreeting(npc) || t('npc.default.greeting'));
     startTypewriter(textBox, initialLine);
   }

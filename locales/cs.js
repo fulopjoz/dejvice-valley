@@ -122,6 +122,7 @@ export default {
   'npc.rival_vojtech.year': 'Shipnul.to',
   'npc.rival_vojtech.greeting': 'Ahoj. Mám čekací listinu na Shipnul.to — teď na ní je pět tisíc lidí.',
   'npc.rival_vojtech.panel': 'Čekací listina Shipnul.to: {waitlist} lidí. A roste. (Technicky roste.)',
+  'npc.rival_vojtech.panel.gone': 'Čekací listina Shipnul.to: pryč. (Technicky pryč.)',
   'npc.rival_vojtech.taunt.1.0': 'Na čekací listině stojí pět tisíc lidí. Ty jsi prodal kolik? …Aha.',
   'npc.rival_vojtech.taunt.1.1': 'Kdybys chtěl, naučím tě pitchovat. Studentská cena — jen pro tebe.',
   'npc.rival_vojtech.taunt.1.2': 'Shipnul.to má produkt-market fit. Zatím spíš market, ale to už je něco.',

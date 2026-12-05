@@ -122,6 +122,7 @@ export default {
   'npc.rival_vojtech.year': 'Shipnul.to',
   'npc.rival_vojtech.greeting': 'Hey. I have a waitlist for Shipnul.to — five thousand people now.',
   'npc.rival_vojtech.panel': 'Shipnul.to waitlist: {waitlist} people. And growing. (Technically growing.)',
+  'npc.rival_vojtech.panel.gone': 'Shipnul.to waitlist: gone. (Technically gone.)',
   'npc.rival_vojtech.taunt.1.0': 'Five thousand people on the waitlist. How many have you sold? …Ah.',
   'npc.rival_vojtech.taunt.1.1': "If you want, I'll teach you to pitch. Student price — just for you.",
   'npc.rival_vojtech.taunt.1.2': 'Shipnul.to has product-market fit. So far mostly the market, but that is something.',

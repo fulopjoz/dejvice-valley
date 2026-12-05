@@ -1129,7 +1129,7 @@ export function normalizeStartupState(existing, fallbackMajor = 'hybrid', fallba
 
   const level = clamp(Number(existing.level) || 1, 1, 10);
 
-  return {
+  const reconciled = {
     ...base,
     ...existing,
     major: MAJORS[existing.major] ? existing.major : base.major,
@@ -1181,6 +1181,8 @@ export function normalizeStartupState(existing, fallbackMajor = 'hybrid', fallba
     boringLecturesSurvived: Math.max(0, Number(existing.boringLecturesSurvived) || 0),
     activeEvent: existing.activeEvent || null,
   };
+
+  return reconciled;
 }
 
 function ensureStartup(state) {
@@ -1294,7 +1296,6 @@ export function unlockSkill(state, skillId, audio = null) {
   if (bucksCost > 0 && (state.bucks || 0) >= bucksCost) adjustBucks(state, -bucksCost);
 
   st.skills.push(skillId);
-  let hqUpgraded = false;
 
   // Apply immediate structural unlocks
   if (Array.isArray(skill.unlocksBlueprints)) {
@@ -1305,17 +1306,9 @@ export function unlockSkill(state, skillId, audio = null) {
     }
   }
   if (skillId === 'dorm_upgrade_1') {
-    if (st.hqTier < 2) {
-      st.hqTier = 2;
-      hqUpgraded = true;
-    }
     st.autoBotUnlocked = true;
     st.valuation = (st.valuation || 1000) + 1800;
   } else if (skillId === 'dorm_upgrade_2') {
-    if (st.hqTier < 3) {
-      st.hqTier = 3;
-      hqUpgraded = true;
-    }
     st.autoBotUnlocked = true;
     st.sweepUnlocked = true;
     if (st.boothTier < 3) st.boothTier = 3;
@@ -1330,7 +1323,7 @@ export function unlockSkill(state, skillId, audio = null) {
   return {
     ok: true,
     skill,
-    hqUpgraded,
+    hqUpgraded: false,
     hqTier: st.hqTier,
     skillPointsRemaining: st.skillPoints,
     toast: t('skill.unlocked.toast')
@@ -2160,9 +2153,9 @@ export function upgradeHqIfReady(state, audio = null) {
   if (!st) return { upgraded: false, hqTier: 1 };
 
   let targetTier = st.hqTier || 1;
-  if (st.milestonesCompleted.includes('m4_berkeley_soul') || hasSkill(state, 'dorm_upgrade_2')) {
+  if (st.milestonesCompleted.includes('m4_berkeley_soul')) {
     targetTier = Math.max(targetTier, 3);
-  } else if (st.milestonesCompleted.includes('m3_lab_stacks') || hasSkill(state, 'dorm_upgrade_1')) {
+  } else if (st.milestonesCompleted.includes('m3_lab_stacks')) {
     targetTier = Math.max(targetTier, 2);
   }
 

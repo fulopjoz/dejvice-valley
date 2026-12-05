@@ -42,7 +42,6 @@ import {
   TRANSIT_DESTINATIONS,
   handleWorldInteraction,
   handleStudioInteraction,
-  triggerUcSealStep,
   executeShopPurchase,
   executeTransitTrip,
   executeGiftNpc,
@@ -1207,21 +1206,6 @@ function bootBerkeleyValley() {
     return false;
   }
 
-  // Wire Bronze UC Seal Step Detection Callback on Player
-  if (typeof player.setOnUcSealStep === 'function') {
-    player.setOnUcSealStep(() => {
-      if (activeScene !== 'overworld' || isAnyModalOpen()) return;
-      const res = triggerUcSealStep(gameState, audio);
-      if (res) {
-        if (gameState.ucSealCursed && !gameState.fourOhBlessed) {
-          camera.shake(4, 0.38);
-          spawnFloatingWorldText(player.x, player.y - 22, 'UC SEAL CURSE! -0.05 GPA', '#ff6b6b');
-        }
-        processInteractionResult(res);
-      }
-    });
-  }
-
   // 3. Instantiate Stardew Valley UI Modules
   const hud = createHud(hudLayer, {
     onSelectSlot(idx) {
@@ -1710,10 +1694,8 @@ function bootBerkeleyValley() {
         if (
           nearLandmark &&
           nearLandmark.kind === 'landmark' &&
-          nearLandmark.id !== 'uc_seal' &&
           (nearLandmark.data?.kind || nearLandmark.data?.interaction?.kind) !== 'booth' &&
-          (nearLandmark.data?.category) !== 'dorm' &&
-          nearLandmark.id !== 'skydeck_hq'
+          (nearLandmark.data?.category) !== 'dorm'
         ) {
           const isNew = discoverLandmark(gameState, nearLandmark.id);
           if (isNew) {
@@ -2113,8 +2095,6 @@ function bootBerkeleyValley() {
           energy: Math.round(gameState.energy),
           vibe: Math.round(gameState.vibe),
           discoveredCount: gameState.discoveredLandmarks?.length || 0,
-          ucSealCursed: gameState.ucSealCursed,
-          fourOhBlessed: gameState.fourOhBlessed,
           founderBuff: gameState.founderBuff || null,
           graduated: Boolean(gameState.graduated),
           transitTrips: gameState.transitTrips || 0,

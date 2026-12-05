@@ -79,7 +79,6 @@ export default {
   'hud.quest.badge': '★ QUEST',
   'hud.quest.completeTitle': 'Campus Legend!',
   'hud.quest.completeDesc': 'All Dejvice Valley quests complete!',
-  "hud.curse": "⚠ 4.0 Ball Curse! Rub the Granite 4.0 Ball",
   'hud.tag': '🏃 CAMPUS TAG!',
   'hud.flow': '⚡ Founder Flow Active',
   'hud.keybind': '<kbd>E</kbd> Interact · <kbd>B</kbd> Scooter · <kbd>M</kbd> Map · <kbd>J</kbd> Journal · <kbd>P</kbd> Photo',

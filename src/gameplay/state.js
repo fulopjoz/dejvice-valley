@@ -449,9 +449,7 @@ export function createGameState(options = {}) {
     bucks: 45,
     spirit: 0,
 
-    // Berkeley Lore Flags
-    ucSealCursed: false,
-    fourOhBlessed: false,
+    // Graduation Flags
     graduated: false,
     graduationReady: false,
 

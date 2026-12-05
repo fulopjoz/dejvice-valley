@@ -403,51 +403,6 @@ function finalizeQuestFeedback(questResult, audio) {
   }
 }
 
-// Helper for stepping directly on the Bronze UC Seal tile (callable from player.js or main.js!)
-export function triggerUcSealStep(gameState, audio) {
-  if (!gameState) return null;
-  const discovered = discoverLandmark(gameState, 'uc_seal');
-
-  if (gameState.fourOhBlessed) {
-    audio?.playClick?.();
-    return {
-      type: 'toast',
-      id: 'uc_seal',
-      icon: 'sparkles',
-      text: 'Whoa — you stepped on the Bronze UC Seal, but your 4.0 Ball Blessing protected your GPA!',
-      discovered,
-    };
-  }
-
-  if (gameState.ucSealCursed) {
-    audio?.playCurseChime?.();
-    return {
-      type: 'toast',
-      id: 'uc_seal',
-      icon: 'warning',
-      text: 'Careful! The UC Seal GPA Curse is still active — hurry to rub the 4.0 Ball at the Campanile!',
-      discovered,
-    };
-  }
-
-  gameState.ucSealCursed = true;
-  addGpa(gameState, -0.05);
-  addVibe(gameState, -6);
-  audio?.playCurseChime?.();
-  saveGameState(gameState);
-
-  return {
-    type: 'event',
-    id: 'uc_seal',
-    title: 'Uh-oh! You Stepped on the UC Seal!',
-    subtitle: 'UC Berkeley Campus Superstition',
-    icon: 'warning',
-    body: 'Legend says stepping on the Bronze UC Seal curses your 4.0 GPA! (-0.05 GPA)\n\nQuick — jog east to the Campanile Esplanade and rub the granite 4.0 Ball to lift the curse and earn exam luck!',
-    statsDelta: { gpa: -0.05, vibe: -6 },
-    discovered,
-  };
-}
-
 export function handleStudioInteraction(target, gameState, audio) {
   if (!target || !gameState) return null;
   const id = typeof target === 'string' ? target : (target.id || target.data?.id || '');
@@ -749,29 +704,6 @@ export function handleWorldInteraction(target, gameState, player, audio) {
     };
   }
 
-  // 0B. DOWNTOWN BERKELEY SKYDECK HQ ENTRANCE & SKYDECK PENTHOUSE TOWER
-  if (id === 'skydeck_hq' || id === 'skydeck_tower') {
-    audio?.playClick?.();
-    const hqTier = gameState.startup?.hqTier || 1;
-    const questResult = checkQuestProgress(gameState, 'visit', { id });
-    finalizeQuestFeedback(questResult, audio);
-    saveGameState(gameState);
-    return {
-      type: 'dorm_entry',
-      id,
-      dormName: hqTier >= 3 ? 'Berkeley SkyDeck Penthouse HQ' : 'Berkeley SkyDeck Tower Studio HQ',
-      isSkyDeck: true,
-      hqTier,
-      title: id === 'skydeck_tower' ? 'Berkeley SkyDeck Penthouse Tower' : 'UC Berkeley Startup Studio HQ',
-      subtitle: `Tier ${hqTier} Studio · Craft, 3D Print, Pitch & Scale`,
-      body: hqTier >= 3
-        ? 'Your flagship Downtown Berkeley SkyDeck Penthouse awaits on the top floor — 9 Workbenches, Multi-Printer Rack, Haas Packaging Desk, and panoramic Golden Gate views!'
-        : 'Take the sleek Downtown Berkeley SkyDeck elevator right into your Startup Studio HQ to 3D-print prototypes, check your Skill Tree, or rest until morning!',
-      discovered: firstVisit,
-      questResult,
-    };
-  }
-
   // 0C. PLAYABLE CAMPUS MINIGAMES & BORING 8AM EVANS LECTURE!
   if (id === 'hellman_tennis') {
     audio?.playTennisHit?.();
@@ -895,8 +827,7 @@ export function handleWorldInteraction(target, gameState, player, audio) {
     }
 
     const studyBonus = (gameState.buffs?.studyTimer || 0) > 0 ? 0.05 : 0;
-    const blessBonus = gameState.fourOhBlessed ? 0.03 : 0;
-    const totalGpa = Number((hall.gpa + studyBonus + blessBonus).toFixed(2));
+    const totalGpa = Number((hall.gpa + studyBonus).toFixed(2));
 
     if (gameState.mode !== 'free') addEnergy(gameState, -effectiveCost);
     addVibe(gameState, hall.vibeGain);
@@ -1107,145 +1038,6 @@ export function handleWorldInteraction(target, gameState, player, audio) {
   }
 
   // 7. CAMPUS LORE MICRO-LANDMARKS & HISTORIC GEMS
-  if (id === 'uc_seal') {
-    return triggerUcSealStep(gameState, audio);
-  }
-
-  if (id === 'four_oh_ball') {
-    const wasCursed = Boolean(gameState.ucSealCursed);
-    const firstBlessing = !gameState.fourOhBlessed;
-    gameState.ucSealCursed = false;
-    gameState.fourOhBlessed = true;
-
-    const gpaBoost = (wasCursed ? 0.05 : 0) + (firstBlessing ? 0.15 : 0.02);
-    addGpa(gameState, gpaBoost);
-    addVibe(gameState, 24);
-    gameState.spirit = (gameState.spirit || 0) + 8;
-
-    audio?.playBlessingChime?.();
-    const questResult = checkQuestProgress(gameState, 'rub_four_oh_ball', { id });
-    finalizeQuestFeedback(questResult, audio);
-    saveGameState(gameState);
-
-    const curseLine = wasCursed
-      ? '✨ The UC Seal GPA Curse shatters into golden sparkles! '
-      : '✨ Golden sparkles swirl off the warm Sierra granite sphere! ';
-    return {
-      type: 'event',
-      id,
-      title: 'The 4.0 Ball Blessing!',
-      subtitle: `+${gpaBoost.toFixed(2)} GPA · Exam Luck Active`,
-      icon: 'sparkles',
-      body: `${curseLine}You give the 4.0 Ball a lucky spin on the Campanile steps. Your finals confidence surges — and you're now shielded against the UC Seal curse!`,
-      statsDelta: { gpa: gpaBoost, vibe: 24, spirit: 8 },
-      discovered: firstVisit,
-      questResult,
-    };
-  }
-
-  if (id === 'big_c_hill') {
-    addVibe(gameState, 40);
-    gameState.spirit = (gameState.spirit || 0) + 20;
-    addEnergy(gameState, 12);
-    audio?.playDiplomaFanfare?.();
-    const questResult = checkQuestProgress(gameState, 'visit', { id });
-    finalizeQuestFeedback(questResult, audio);
-    saveGameState(gameState);
-    return {
-      type: 'event',
-      id,
-      title: 'Summit of Charter Hill — The Big "C"!',
-      subtitle: 'Panoramic Bay View · +40 Vibe · +20 Golden Bear Spirit',
-      icon: 'hill',
-      body: 'Painted gleaming California Gold since 1905! From here you can see the Campanile spire, lush Memorial Glade, Downtown Berkeley, and the sparkling San Francisco Bay stretching toward the Golden Gate!',
-      statsDelta: { vibe: 40, energy: 12, spirit: 20 },
-      discovered: firstVisit,
-      questResult,
-    };
-  }
-
-  if (id === 'founders_rock') {
-    addVibe(gameState, 18);
-    gameState.spirit = (gameState.spirit || 0) + 8;
-    if (firstVisit) addCredits(gameState, 4);
-    audio?.playPickup?.();
-    const questResult = checkQuestProgress(gameState, 'visit', { id });
-    finalizeQuestFeedback(questResult, audio);
-    saveGameState(gameState);
-    return {
-      type: 'event',
-      id,
-      title: "Founders' Rock (1860)",
-      subtitle: 'Birthplace of UC Berkeley · +18 Vibe',
-      icon: 'landmark',
-      body: 'In April 1860, twelve founders stood on this mossy hillside boulder, looked west toward the Golden Gate, and dedicated this land to the University of California!',
-      statsDelta: { vibe: 18, spirit: 8, credits: firstVisit ? 4 : 0 },
-      discovered: firstVisit,
-      questResult,
-    };
-  }
-
-  if (id === 'nl_parking') {
-    const gpaGain = firstVisit ? 0.10 : 0.02;
-    addGpa(gameState, gpaGain);
-    addVibe(gameState, 18);
-    if (firstVisit) addCredits(gameState, 6);
-    audio?.playBlessingChime?.();
-    const questResult = checkQuestProgress(gameState, 'visit', { id });
-    finalizeQuestFeedback(questResult, audio);
-    saveGameState(gameState);
-    return {
-      type: 'event',
-      id,
-      title: 'Nobel Laureate ("NL") Reserved Parking!',
-      subtitle: `Iconic Cal Easter Egg · +${gpaGain.toFixed(2)} GPA`,
-      icon: 'sparkles',
-      body: 'Only at UC Berkeley does winning a Nobel Prize come with the ultimate campus perk: your very own blue-and-gold "NL" parking space right beside Physics Hall!',
-      statsDelta: { gpa: gpaGain, vibe: 18, credits: firstVisit ? 6 : 0 },
-      discovered: firstVisit,
-      questResult,
-    };
-  }
-
-  if (id === 'memorial_glade') {
-    const goal = gameState.graduationCredits || 120;
-    if ((gameState.credits || 0) >= goal || gameState.startup?.demoDayReady) {
-      gameState.graduated = true;
-      gameState.graduationReady = true;
-      audio?.playDiplomaFanfare?.();
-      const questResult = checkQuestProgress(gameState, 'graduate', { id });
-      saveGameState(gameState);
-      return {
-        type: 'diploma',
-        id,
-        title: 'Congratulations, Berkeley Valley Graduate!',
-        subtitle: `Class of Fall · ${gameState.gpa.toFixed(2)} GPA · Go Bears!`,
-        body: 'The Campanile carillon chimes in triumph across Memorial Glade! You\'ve completed your Berkeley Valley Founder & Graduation journey!',
-        discovered: firstVisit,
-        questResult,
-      };
-    }
-
-    addVibe(gameState, 18);
-    addEnergy(gameState, 12);
-    audio?.playPickup?.();
-    const questResult = checkQuestProgress(gameState, 'visit', { id });
-    finalizeQuestFeedback(questResult, audio);
-    saveGameState(gameState);
-    const remaining = Math.max(0, goal - (gameState.credits || 0));
-    return {
-      type: 'event',
-      id,
-      title: 'Memorial Glade — Heart of Campus',
-      subtitle: `${gameState.credits}/${goal} Credits · +18 Vibe · +12 Energy`,
-      icon: 'leaf',
-      body: `You stretch out on the sunlit emerald lawn while frisbees arc between Doe Library and C.V. Starr!\n\n🎓 Earn ${remaining} more Credits from classes, studying, and quests, then return right here to Memorial Glade to walk the stage & claim your Diploma!`,
-      statsDelta: { vibe: 18, energy: 12 },
-      discovered: firstVisit,
-      questResult,
-    };
-  }
-
   if (id === 'mlk_union') {
     addVibe(gameState, 12);
     addEnergy(gameState, 10);
@@ -1261,26 +1053,6 @@ export function handleWorldInteraction(target, gameState, player, audio) {
       icon: 'landmark',
       body: 'You browse Cal hoodies on the sunny terrace and grab a complimentary student-union granola bar while listening to acoustic guitar on Lower Sproul!',
       statsDelta: { vibe: 12, energy: 10 },
-      discovered: firstVisit,
-      questResult,
-    };
-  }
-
-  if (id === 'ludwigs_fountain') {
-    addVibe(gameState, 16);
-    addEnergy(gameState, 8);
-    audio?.playPickup?.();
-    const questResult = checkQuestProgress(gameState, 'visit', { id });
-    finalizeQuestFeedback(questResult, audio);
-    saveGameState(gameState);
-    return {
-      type: 'event',
-      id,
-      title: "Ludwig's Fountain",
-      subtitle: 'Sproul Plaza · +16 Vibe · +8 Energy',
-      icon: 'water',
-      body: 'Sparkling fountain mist cools the afternoon air! Named after Ludwig, a friendly German Shorthaired Pointer who loved splashing right here in the 1960s.',
-      statsDelta: { vibe: 16, energy: 8 },
       discovered: firstVisit,
       questResult,
     };
@@ -1343,46 +1115,6 @@ export function handleWorldInteraction(target, gameState, player, audio) {
       icon: 'leaf',
       body: 'Warm brown cedar shingles tucked into the redwoods of Faculty Glade — soft piano notes drift through the leaded-glass windows beside Strawberry Creek.',
       statsDelta: { vibe: 18, energy: 14 },
-      discovered: firstVisit,
-      questResult,
-    };
-  }
-
-  if (id === 'eucalyptus_grove') {
-    addVibe(gameState, 15);
-    addEnergy(gameState, 12);
-    audio?.playPickup?.();
-    const questResult = checkQuestProgress(gameState, 'visit', { id });
-    finalizeQuestFeedback(questResult, audio);
-    saveGameState(gameState);
-    return {
-      type: 'event',
-      id,
-      title: 'Eucalyptus Grove & West Crescent',
-      subtitle: 'North America\'s Tallest Hardwood Stand · +15 Vibe · +12 Energy',
-      icon: 'leaf',
-      body: 'Crisp eucalyptus scent fills the shaded forest path between Downtown BART and central campus as Strawberry Creek sparkles underneath the footbridge.',
-      statsDelta: { vibe: 15, energy: 12 },
-      discovered: firstVisit,
-      questResult,
-    };
-  }
-
-  if (id === 'faculty_glade') {
-    addVibe(gameState, 18);
-    addEnergy(gameState, 12);
-    audio?.playPickup?.();
-    const questResult = checkQuestProgress(gameState, 'visit', { id });
-    finalizeQuestFeedback(questResult, audio);
-    saveGameState(gameState);
-    return {
-      type: 'event',
-      id,
-      title: 'Faculty Glade',
-      subtitle: 'Redwood Meadow & Strawberry Creek · +18 Vibe · +12 Energy',
-      icon: 'leaf',
-      body: 'Golden sunbeams slice through towering Coast Redwoods onto mossy stone bridges while bold Berkeley squirrels scamper across the meadow.',
-      statsDelta: { vibe: 18, energy: 12 },
       discovered: firstVisit,
       questResult,
     };

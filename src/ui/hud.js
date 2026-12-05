@@ -702,10 +702,6 @@ export function createHud(container, callbacks = {}) {
     callbacks.onToggleJournal?.('quests');
   });
 
-  const curseBadge = document.createElement('div');
-  curseBadge.className = 'sv-curse-badge hidden';
-  curseBadge.textContent = t('hud.curse');
-
   const tagBanner = document.createElement('div');
   tagBanner.className = 'sv-tag-banner hidden';
   tagBanner.textContent = t('hud.tag');
@@ -726,7 +722,6 @@ export function createHud(container, callbacks = {}) {
   topLeft.appendChild(questScroll);
   topLeft.appendChild(studioBadge);
   topLeft.appendChild(flowBadge);
-  topLeft.appendChild(curseBadge);
   topLeft.appendChild(tagBanner);
   root.appendChild(topLeft);
 
@@ -1489,9 +1484,6 @@ export function createHud(container, callbacks = {}) {
       questDescEl.textContent = t('hud.quest.completeDesc');
     }
 
-    // UC Seal Curse indicator
-    curseBadge.classList.toggle('hidden', !gameState.ucSealCursed);
-
     // 5. 9-Slot Wooden Hotbar
     const sel = Number(gameState.selectedSlot) || 0;
     if (sel !== lastSelectedSlot) {
@@ -1552,7 +1544,6 @@ export function createHud(container, callbacks = {}) {
     gradReadyBtn.textContent = `🎓 ${t('hud.diploma.cta')}`;
     keybindHint.innerHTML = t(currentSceneMode === 'studio' ? 'hud.keybind.studio' : 'hud.keybind.overworld');
     photoExitPill.textContent = t('hud.photo.exit');
-    curseBadge.textContent = t('hud.curse');
     tagBanner.textContent = t('hud.tag');
     studioBadge.title = t('hud.studio.title');
     if (currentSceneMode === 'studio') {

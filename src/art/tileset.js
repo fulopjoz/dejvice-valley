@@ -898,27 +898,6 @@ export function createTileset() {
         }
       }
 
-      // Smooth Southern Granite Plaza Landing directly in front (north) of Doe Library framing the Bronze UC Seal!
-      const sealLm = (worldMap.landmarks || []).find((l) => l.id === 'uc_seal');
-      if (sealLm) {
-        const scx = (sealLm.tx + (sealLm.w || 2) * 0.5) * T;
-        const scy = (sealLm.ty + (sealLm.h || 2) * 0.5) * T;
-        const lx0 = Math.max(0, Math.floor(scx - 42));
-        const lx1 = Math.min(w * T - 1, Math.ceil(scx + 42));
-        const ly0 = Math.max(0, Math.floor(scy - 22));
-        const ly1 = Math.min(h * T - 1, Math.ceil(scy + 24));
-        for (let py = ly0; py <= ly1; py++) {
-          for (let px0 = lx0; px0 <= lx1; px0++) {
-            const ed = Math.hypot((px0 - scx) / 40, (py - scy) / 22);
-            if (ed <= 1.0) {
-              const rim = ed > 0.93;
-              const seam = ((px0 % 8) === 0 || (py % 8) === 0);
-              ctx.fillStyle = rim ? PAL.graniteDark : seam ? PAL.graniteMid : PAL.graniteLight;
-              ctx.fillRect(px0, py, 1, 1);
-            }
-          }
-        }
-      }
     }
 
     // 4. Static Decor (pebbles, clover, fall leaves, shade ferns; skip inner Glade oval so bowl stays pristine!)

@@ -810,20 +810,6 @@ body:has(.sv-dialogue-backdrop) .sv-touch-controls {
   }
 }
 
-.sv-curse-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 5px 10px;
-  border-radius: 5px;
-  border: 2px solid #4a1426;
-  background: linear-gradient(180deg, #692246 0%, #45142d 100%);
-  color: #ffdce8;
-  font-family: var(--font-pixel);
-  font-size: 9px;
-  box-shadow: 0 3px 0 rgba(26, 6, 15, 0.6);
-  width: fit-content;
-}
 
 .sv-tag-banner {
   padding: 7px 11px;

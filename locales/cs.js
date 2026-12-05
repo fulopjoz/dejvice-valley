@@ -79,7 +79,6 @@ export default {
   'hud.quest.badge': '★ ÚKOL',
   'hud.quest.completeTitle': 'Kampusová legenda!',
   'hud.quest.completeDesc': 'Všechny úkoly v Dejvicích dokončeny!',
-  "hud.curse": "⚠ Kletba 4.0 míče! Otři žulový 4.0 míč",
   'hud.tag': '🏃 KAMPUSOVÝ TAG!',
   'hud.flow': '⚡ Aktivní Founder Flow',
   'hud.keybind': '<kbd>E</kbd> Interakce · <kbd>B</kbd> Skutr · <kbd>M</kbd> Map · <kbd>J</kbd> Deník · <kbd>P</kbd> Foto',

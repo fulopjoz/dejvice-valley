@@ -1589,10 +1589,9 @@ function rollQualityStars(state, currentQuality = 1) {
   if (state?.founderBuff && (!state.founderBuff.expiresAt || state.founderBuff.expiresAt > Date.now())) {
     founderBonus = Number(state.founderBuff.qualityBonus) || 0;
   }
-  const blessBonus = state?.fourOhBlessed ? 0.10 : 0;
   const gpaBonus = Math.max(0, ((state?.gpa || 3.2) - 3.2) * 0.18);
   const filamentBonus = hasSkill(state, 'carbon_filament') ? 0.30 : 0;
-  const totalBonus = (majorDef.qualityBonus || 0) + founderBonus + blessBonus + gpaBonus + filamentBonus;
+  const totalBonus = (majorDef.qualityBonus || 0) + founderBonus + gpaBonus + filamentBonus;
 
   const r = Math.random() - totalBonus;
   let rolled = 1;

@@ -30,7 +30,7 @@ function createAtmospherePools(worldMap) {
     size: rng() < 0.5 ? 2 : 1,
   }));
 
-  // Golden nighttime fireflies dynamically anchored to real worldMap glades & creek (works on ANY map size!)
+  // Golden nighttime fireflies dynamically anchored to real worldMap glades (works on ANY map size!)
   const locCenter = (id, fbX, fbY) => {
     const loc = typeof worldMap.getLocationById === 'function' ? worldMap.getLocationById(id) : null;
     if (loc && Number.isFinite(loc.tx) && Number.isFinite(loc.ty)) {
@@ -38,20 +38,14 @@ function createAtmospherePools(worldMap) {
     }
     return { x: fbX * T, y: fbY * T };
   };
-  const gladeCenter = worldMap.gladeOval
-    ? { x: (worldMap.gladeOval.cx + 0.5) * T, y: (worldMap.gladeOval.cy + 0.5) * T }
-    : locCenter('memorial_glade', 96, 48);
-  const fgC = locCenter('faculty_glade', 118, 78);
-  const eucC = locCenter('eucalyptus_grove', 56, 62);
+  const parkLetna = locCenter('park_letna', 96, 48);
+  const parkStromovka = locCenter('park_stromovka', 56, 62);
   const plazaC = locCenter('kulatak_plaza', 0, 0);
-  const bigC = locCenter('big_c_hill', 180, 28);
 
   const fireflyAnchors = [
-    { x: fgC.x, y: fgC.y, rx: 14 * T, ry: 8 * T },
-    { x: gladeCenter.x, y: gladeCenter.y, rx: 16 * T, ry: 9 * T },
-    { x: eucC.x, y: eucC.y, rx: 10 * T, ry: 8 * T },
+    { x: parkLetna.x, y: parkLetna.y, rx: 14 * T, ry: 8 * T },
+    { x: parkStromovka.x, y: parkStromovka.y, rx: 16 * T, ry: 9 * T },
     { x: plazaC.x, y: plazaC.y - 2 * T, rx: 8 * T, ry: 4 * T },
-    { x: bigC.x, y: bigC.y, rx: 9 * T, ry: 6 * T },
   ];
   const fireflies = Array.from({ length: 64 }, (_, i) => {
     const a = fireflyAnchors[i % fireflyAnchors.length];

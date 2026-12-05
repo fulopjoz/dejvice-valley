@@ -155,9 +155,6 @@ export function createPlayer(worldMap, gameState) {
   let animTimer = 0;
   let stepAudioToggle = -1;
   let dustCooldown = 0;
-  let wasOnUcSeal = false;
-  let ucSealCooldown = 0;
-  let onUcSealStepCallback = null;
   let explicitHeldItem = null;
 
   // Dynamic sandbox mobility physics state
@@ -219,14 +216,8 @@ export function createPlayer(worldMap, gameState) {
     webLine: null, // null | { fromX, fromY, toX, toY, timer, maxTimer }
     heldItem: null,
     appearance: gameState?.playerAppearance || { ...PLAYER_PRESETS[0].appearance },
-    justSteppedOnUcSeal: false,
-
     setAppearance(app) {
       if (app) this.appearance = { ...app };
-    },
-
-    setOnUcSealStep(cb) {
-      onUcSealStepCallback = typeof cb === 'function' ? cb : null;
     },
 
     setHeldItem(itemId) {
@@ -516,8 +507,6 @@ export function createPlayer(worldMap, gameState) {
         this.webLine = null;
       }
 
-      this.justSteppedOnUcSeal = false;
-      if (ucSealCooldown > 0) ucSealCooldown = Math.max(0, ucSealCooldown - clampedDt);
       if (pogoGroundedCooldown > 0) pogoGroundedCooldown = Math.max(0, pogoGroundedCooldown - clampedDt);
 
       // Keep held item & appearance synced with gameState
@@ -921,7 +910,7 @@ export function createPlayer(worldMap, gameState) {
             dustCooldown -= clampedDt;
             if ((canSprint || isScooter || activeState?.spiritBoostTimer > 0) && dustCooldown <= 0) {
               dustCooldown = isScooter ? 0.075 : 0.14;
-              const golden = activeState?.spiritBoostTimer > 0 || activeState?.fourOhBlessed;
+              const golden = activeState?.spiritBoostTimer > 0;
               dustPuffs.push({
                 x: this.x - nx * 4 + (Math.random() - 0.5) * 4,
                 y: this.y - 1 + (Math.random() - 0.5) * 2,
@@ -948,40 +937,6 @@ export function createPlayer(worldMap, gameState) {
       this.tx = Math.floor(this.x / activeTileSize);
       this.ty = Math.floor(this.y / activeTileSize);
 
-      // Bronze UC Seal step check (only on overworld ground — flying/rooftop clears it!)
-      const ucSealDef =
-        !isInterior && this.altitude < 4 && !this.onRoof
-          ? (activeMap?.landmarks || []).find((lm) => lm.id === 'uc_seal' || lm.triggerOnStep)
-          : null;
-      const onSeal = Boolean(
-        ucSealDef &&
-          this.tx >= ucSealDef.tx &&
-          this.tx < ucSealDef.tx + (ucSealDef.w ?? 2) &&
-          this.ty >= ucSealDef.ty &&
-          this.ty < ucSealDef.ty + (ucSealDef.h ?? 2)
-      );
-
-      if (onSeal && !wasOnUcSeal && ucSealCooldown <= 0) {
-        this.justSteppedOnUcSeal = true;
-        ucSealCooldown = 4.0;
-        for (let i = 0; i < 8; i++) {
-          const ang = (i / 8) * Math.PI * 2;
-          dustPuffs.push({
-            x: this.x + Math.cos(ang) * 4,
-            y: this.y - 2 + Math.sin(ang) * 3,
-            vx: Math.cos(ang) * 18,
-            vy: -12 + Math.sin(ang) * 10,
-            life: 0.55,
-            maxLife: 0.55,
-            size: 2.4,
-            color: i % 2 === 0 ? '#b77be8' : '#fdb515',
-          });
-        }
-        if (onUcSealStepCallback) {
-          onUcSealStepCallback(ucSealDef || { id: 'uc_seal', name: 'The Bronze UC Seal' });
-        }
-      }
-      wasOnUcSeal = onSeal;
     },
 
     getRenderable() {

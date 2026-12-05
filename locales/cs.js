@@ -182,7 +182,7 @@ export default {
   'pitch.localShop.q3.r1': '"Hm, Kulaťák je už dost hlasitý..."',
   'pitch.localShop.q3.r2': '"Upřímně, odolnost v studentském batohu je silné lákadlo na Dejvicích!"',
   'pitch.angel.title': 'Angel Pitch Vector Space',
-  'pitch.angel.subtitle': 'Přednášíš angelům Vector Space v areálu CIIRC o seed kapitálu!',
+  'pitch.angel.subtitle': 'Přednášíš angelům Vector Space v areálu CIIRC o rozjezdovém kapitálu!',
   'pitch.angel.speakerName': 'Panel angelů Vector Space',
   'pitch.angel.q1.prompt': 'Angel investor si upraví límeček: "Pojď nám vysvětlit unit ekonomiku na 3D tištěné startovací edici."',
   'pitch.angel.q1.c0': 'Nízké filamentové náklady v koleji → ×2.4 3D lesk → ×3.4 vyražená edice = velké marže!',

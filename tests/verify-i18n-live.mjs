@@ -467,6 +467,39 @@ async function main() {
       check('E transit fare rendered Free', /Free/.test(transit), transit.slice(0, 120));
       await page.evaluate(() => __DEJVICE_VALLEY__.closeModals?.());
 
+      // 5. Transit trip toast — EN then CS (T5 R3 keyed toasts)
+      await page.evaluate(() => {
+        __DEJVICE_VALLEY__.teleport('metro_dejvicka');
+        __DEJVICE_VALLEY__.interact();
+      });
+      await page.waitForFunction(
+        () => [...document.querySelectorAll('.sv-toast')].some((el) => /Arrived at/.test(el.textContent)),
+        undefined,
+        { timeout: 10000 },
+      );
+      const enTripToast = await page.evaluate(() => {
+        const toasts = [...document.querySelectorAll('.sv-toast')].map((e) => e.textContent.trim());
+        return toasts[toasts.length - 1] || '';
+      });
+      check('E transit trip toast EN', /Arrived at/.test(enTripToast) && /Metro line A/.test(enTripToast), enTripToast.slice(0, 160));
+
+      await page.evaluate(() => __DEJVICE_VALLEY__.setLang('cs'));
+      await page.evaluate(() => {
+        __DEJVICE_VALLEY__.teleport('metro_dejvicka');
+        __DEJVICE_VALLEY__.interact();
+      });
+      await page.waitForFunction(
+        () => [...document.querySelectorAll('.sv-toast')].some((el) => /Cíl/.test(el.textContent) && !/Arrived at/.test(el.textContent)),
+        undefined,
+        { timeout: 10000 },
+      );
+      const csTripToast = await page.evaluate(() => {
+        const toasts = [...document.querySelectorAll('.sv-toast')].map((e) => e.textContent.trim());
+        return toasts[toasts.length - 1] || '';
+      });
+      check('E transit trip toast CS', !/Arrived at/.test(csTripToast) && /Cíl/.test(csTripToast) && /Metro A/.test(csTripToast), csTripToast.slice(0, 160));
+      await page.evaluate(() => __DEJVICE_VALLEY__.setLang('en'));
+
       check('E zero console errors', errors.length === 0, errors.slice(0, 3).join(' | '));
       await ctx.close();
     }

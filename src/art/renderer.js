@@ -1,5 +1,5 @@
 /**
- * Berkeley Valley — Master 2D Pixel-Art Renderer, Seamless Y-Sorting,
+ * Dejvická Valley — Master 2D Pixel-Art Renderer, Seamless Y-Sorting,
  * Dynamic Time-of-Day Lightmap, Weather Atmosphere & Interaction Indicators
  *
  * Exports `createRenderer(canvas, worldMap)` returning `{ resize(), render(dt, renderState, renderables, camera) }`.
@@ -96,14 +96,8 @@ function createAtmospherePools(worldMap) {
     alpha: 0.08 + rng() * 0.09,
   }));
 
-  // Rising warm steam/smoke emitters (Top Dog, Marugame, Sliver, Jupiter, Freehouse, Bears/Bansho Ramen, Ippudo!)
-  const steamIds = new Set(['top_dog', 'marugame_udon', 'jupiter', 'sliver_downtown', 'freehouse', 'bears_ramen', 'bansho_ramen', 'ippudo', 'ibs_cheesesteaks']);
+  // Rising warm steam/smoke emitters (fire pits)
   const steamAnchors = [];
-  for (const b of worldMap.buildings || []) {
-    if (steamIds.has(b.id)) {
-      steamAnchors.push({ x: (b.tx + b.w * 0.5) * T, y: (b.ty + 1.4) * T });
-    }
-  }
   for (const p of worldMap.props || []) {
     if (p.type === 'firepit' || p.type === 'fire_pit') {
       steamAnchors.push({ x: (p.tx + 0.5) * T, y: (p.ty + 0.3) * T });

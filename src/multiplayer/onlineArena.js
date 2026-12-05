@@ -1,18 +1,19 @@
 // ============================================================================
-// Berkeley Valley — Online Multiplayer Presence, Campus Tag & Capture the Flag
+// Dejvická Valley — Online Multiplayer Presence, Campus Tag & Capture the Flag
 // Supports:
 //  1. Zero-config real-time cross-tab sync via BroadcastChannel (?room=BEAR-XXXX)
 //  2. Optional live Firebase RTDB REST + EventSource SSE sync (?firebase=... or
 //     window.__FIREBASE_RTDB_URL__) with automatic fallback & clean disconnect
-//  3. Obstacle-aware Berkeley AI Competitors (6 runners in Tag, 5v5 Blue vs Gold
+//  3. Obstacle-aware Dejvice AI Competitors (6 runners in Tag, 5v5 Blue vs Gold
 //     in CTF) so matches are ALWAYS thrilling solo or with online friends
 //  4. Real Energy & Food/Boba Refuel Loop during Tag & CTF:
 //     running drains gameState.energy (~4.5/s sprinting, ~1.8/s jogging);
 //     below 20 Energy slows player (tiredSlow = true) & prompts eating hotbar
-//     food/boba or visiting Top Dog / Asha to recover full speed mid-match!
+//     food/boba or visiting the menza partners to recover full speed mid-match!
 // ============================================================================
 
 import { drawRemotePlayer, PLAYER_PRESETS, CAL_BLUE, CAL_GOLD } from '../entities/spriteGen.js';
+import { t } from '../i18n.js';
 
 const SYNC_INTERVAL_MS = 100; // 10 Hz throttled peer sync
 const POLL_FALLBACK_MS = 400;
@@ -30,37 +31,37 @@ const CTF_SCORE_DIST = 28;       // px base score radius
 const CTF_TAG_CARRIER_DIST = 21; // px tag carrier radius
 
 const LOW_ENERGY_THRESHOLD = 20;
-const LOW_ENERGY_PROMPT = 'LOW ENERGY! Eat food/boba or hit Top Dog/Asha!';
+const LOW_ENERGY_PROMPT = t('arena.lowEnergyPrompt');
 
 const AI_RUNNER_PROFILES = [
   {
     id: 'ai-maya',
-    name: 'Maya (CS)',
+    name: 'Maya',
     appearance: { skinTone: 0xf1c7a6, hairStyle: 'ponytail', hairColor: 0x1c1512, outfitType: 'hoodie', topColor: 0x003262, bottomColor: 0x263241, shoeColor: 0xf5f2ea, accessory: 'backpack', prop: 'none' },
   },
   {
     id: 'ai-devon',
-    name: 'Devon (Haas)',
+    name: 'Devon',
     appearance: { skinTone: 0x8a5436, hairStyle: 'afro', hairColor: 0x141210, outfitType: 'varsity_jacket', topColor: 0xfdb515, bottomColor: 0x2c3540, shoeColor: 0xffffff, accessory: 'headphones', prop: 'none' },
   },
   {
     id: 'ai-chloe',
-    name: 'Chloe (MCB)',
+    name: 'Chloe',
     appearance: { skinTone: 0xf5d2b8, hairStyle: 'wavy', hairColor: 0x4b2e1b, outfitType: 'sweater', topColor: 0x3b7ea1, bottomColor: 0x2a2f38, shoeColor: 0xf0ece4, accessory: 'lanyard', prop: 'none' },
   },
   {
     id: 'ai-mateo',
-    name: 'Mateo (EECS)',
+    name: 'Mateo',
     appearance: { skinTone: 0xc68642, hairStyle: 'cap', hairColor: 0x1a1715, outfitType: 'jacket', topColor: 0x1b4d3e, bottomColor: 0x252a33, shoeColor: 0xfdb515, accessory: 'none', prop: 'none' },
   },
   {
     id: 'ai-priya',
-    name: 'Priya (Arch)',
+    name: 'Priya',
     appearance: { skinTone: 0xa66e46, hairStyle: 'ponytail', hairColor: 0x171412, outfitType: 'hoodie', topColor: 0x8c2d3b, bottomColor: 0x2d2f36, shoeColor: 0xf2eee6, accessory: 'scarf', prop: 'none' },
   },
   {
     id: 'ai-liam',
-    name: 'Liam (Music)',
+    name: 'Liam',
     appearance: { skinTone: 0xebd0b4, hairStyle: 'wavy', hairColor: 0x6b4428, outfitType: 'sweater', topColor: 0x4c3575, bottomColor: 0x2b3340, shoeColor: 0xffffff, accessory: 'none', prop: 'none' },
   },
 ];
@@ -361,14 +362,14 @@ export function createOnlineArena(worldMap, initialGameState = null, callbacks =
     return resolveTilePx(fallbackTx, fallbackTy);
   }
 
-  // Canonical CTF Bases (CONTRACT Section 7.5: North Base (88,93) vs Library Glade (88,48))
+  // Canonical CTF Bases (CONTRACT Section 7.5: Blue Base (88,93) vs Gold Base (88,48))
   const blueBase = resolveTilePx(88, 93);
   const goldBase = resolveTilePx(88, 48);
 
   // Scenic walkable campus waypoints for obstacle-aware AI pathing on 200×140 map!
   const campusWaypoints = [
-    resolveTilePx(88, 93), // North Base
-    resolveTilePx(88, 48), // Memorial Glade bowl center
+    resolveTilePx(88, 93), // Blue Base
+    resolveTilePx(88, 48), // Gold Base center
     resolveLandmarkPx('doe_library', 88, 61),
     resolveLandmarkPx('campanile', 110, 62),
     resolveLandmarkPx('wheeler_hall', 97, 82),
@@ -979,7 +980,7 @@ export function createOnlineArena(worldMap, initialGameState = null, callbacks =
       sendFirebasePut('ctf', payload);
     }
 
-    emitToast(`🚩 5v5 CAPTURE THE FLAG! Grab the Gold Flag at Memorial Glade & sprint back to Sather Gate!`, '🚩');
+    emitToast(t('arena.ctfStart'), '🚩');
     return getMatchState();
   }
 
@@ -996,7 +997,7 @@ export function createOnlineArena(worldMap, initialGameState = null, callbacks =
       initialGameState.tiredSlow = false;
     }
     if (wasActive && !silent) {
-      emitToast('Online Arena match ended. Back to cozy Berkeley exploration!', '🐻');
+      emitToast(t('arena.matchEnd'), '🐻');
     }
   }
 
@@ -1238,7 +1239,7 @@ export function createOnlineArena(worldMap, initialGameState = null, callbacks =
           addWorldPopup(player.x, player.y - 28, '⚡ LOW ENERGY! EAT FOOD!', '#ff6b6b');
           audio?.playYawn?.() || audio?.playBlip?.(220);
         } else if (!tiredSlow && prevWasTired) {
-          emitToast('🧋 Refueled! Back to full Berkeley sprint speed!', '⚡');
+          emitToast(t('arena.refueled'), '⚡');
           addWorldPopup(player.x, player.y - 28, '⚡ REFUELED! FULL SPEED!', '#7affb2');
           audio?.playPickup?.();
         }
@@ -1517,7 +1518,7 @@ export function createOnlineArena(worldMap, initialGameState = null, callbacks =
           bot.stunTimer = 1.4;
           if (wasLocal) {
             addWorldPopup(player.x, player.y - 24, 'TAGGED! FLAG RETURNED!', '#ff7676');
-            emitToast(`💥 Tagged by ${bot.name}! Gold Flag returned to Memorial Glade.`, '💥');
+            emitToast(t('arena.taggedFlagReturned').replace('{name}', bot.name || ''), '💥');
             audio?.playBlip?.(230);
           } else {
             addWorldPopup(cPos.x, cPos.y - 24, 'FLAG RETURNED!', '#a8e6ff');
@@ -1532,13 +1533,13 @@ export function createOnlineArena(worldMap, initialGameState = null, callbacks =
     if (!goldFlag.carrierId && Math.hypot(player.x - goldFlag.x, player.y - goldFlag.y) <= CTF_GRAB_DIST + 4) {
       goldFlag.carrierId = localId;
       goldFlag.atBase = false;
-      addWorldPopup(player.x, player.y - 26, '🚩 GOT GOLD FLAG! SPRINT TO SATHER GATE!', CAL_GOLD);
-      emitToast('🚩 YOU GRABBED THE GOLD FLAG! Sprint back to Blue Base (Sather Gate)!', '🚩');
+      addWorldPopup(player.x, player.y - 26, t('arena.gotGoldFlag'), CAL_GOLD);
+      emitToast(t('arena.grabbedGoldFlag'), '🚩');
       audio?.playPickup?.();
       broadcastCtfUpdate('grab');
     }
 
-    // Score Gold Flag at Blue Base (Sather Gate)
+    // Score Gold Flag at Blue Base
     if (goldFlag.carrierId === localId && Math.hypot(player.x - blueBase.x, player.y - blueBase.y) <= CTF_SCORE_DIST + 6) {
       goldFlag.carrierId = null;
       goldFlag.atBase = true;
@@ -1903,10 +1904,10 @@ export function createOnlineArena(worldMap, initialGameState = null, callbacks =
       headline = `BLUE ${blueScore} — ${goldScore} GOLD (First to ${CTF_TARGET_CAPTURES})`;
       subline =
         goldFlag.carrierId === localId
-          ? 'YOU HAVE THE GOLD FLAG! Run to Sather Gate!'
+          ? t('arena.hasGoldFlag')
           : blueFlag.carrierId
             ? 'BLUE FLAG STOLEN! Intercept carrier!'
-            : 'Grab Gold Flag at Memorial Glade!';
+            : t('arena.grabGoldFlag');
     }
 
     return {

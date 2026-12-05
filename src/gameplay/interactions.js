@@ -886,10 +886,10 @@ export function handleWorldInteraction(target, gameState, player, audio) {
       return {
         type: 'event',
         id,
-        title: `Too Sleepy for ${hall.name}!`,
-        subtitle: 'Low Energy Warning',
+        title: t('interaction.lecture.lowEnergy.title').replace('{hall}', hall.name),
+        subtitle: t('interaction.lecture.lowEnergy.subtitle'),
         icon: 'coffee_latte',
-        body: `You're running on ${Math.round(gameState.energy)}% Energy! Grab a Caffe Strada Mocha, Top Dog, or Boba — or take a cozy nap at your Dorm first.`,
+        body: t('interaction.lecture.lowEnergy.body').replace('{n}', Math.round(gameState.energy)),
         discovered: firstVisit,
       };
     }
@@ -917,16 +917,18 @@ export function handleWorldInteraction(target, gameState, player, audio) {
     saveGameState(gameState);
 
     const line = pickRotatingLine(hall.lines, visits - 1);
-    const buffNote = studyBonus > 0 ? ' (Coffee Study Focus Bonus!)' : '';
+    const buffNote = studyBonus > 0 ? t('interaction.lecture.buffNote') : '';
     const gradNote = (credRes.justReachedGraduation || questResult.graduationJustUnlocked)
-      ? '\n\n🎓 YOU HIT 120 CREDITS! Head to Memorial Glade to claim your Berkeley Valley Diploma!'
+      ? t('interaction.lecture.gradNote')
       : '';
 
     return {
       type: 'event',
       id,
-      title: `Class Attended · ${hall.name}`,
-      subtitle: `+${hall.credits} Credits · +${totalGpa.toFixed(2)} GPA · +${formatKoruny(hall.bucks)} · +${xpEarned} XP`,
+      title: t('interaction.lecture.success.title').replace('{hall}', hall.name),
+      subtitle: t('interaction.lecture.success.sub')
+        .replace('{c}', hall.credits).replace('{g}', totalGpa.toFixed(2))
+        .replace('{k}', formatKoruny(hall.bucks)).replace('{x}', xpEarned),
       icon: 'notebook',
       body: `${line}${buffNote}${gradNote}`,
       statsDelta: { credits: hall.credits, gpa: totalGpa, bucks: hall.bucks, energy: -effectiveCost, vibe: hall.vibeGain, xp: xpEarned },
@@ -973,7 +975,7 @@ export function handleWorldInteraction(target, gameState, player, audio) {
 
     const line = pickRotatingLine(lib.lines, visits - 1);
     const gradNote = (credRes.justReachedGraduation || questResult.graduationJustUnlocked)
-      ? '\n\n🎓 YOU HIT 120 CREDITS! Visit Memorial Glade to claim your Berkeley Valley Diploma!'
+      ? t('interaction.lecture.gradNote')
       : '';
     const finalsOption = (id === 'doe_library' || id === 'moffitt_fsm')
       ? { game: 'finals_week', label: '📚 Play Finals Week: Great Seat Hunt!' }

@@ -389,6 +389,7 @@ export const TRANSIT_DESTINATIONS = [
     name: 'Dejvická Metro A',
     nameKey: 'transit.metro_dejvicka.name',
     line: 'Metro line A',
+    lineKey: 'transit.metro_dejvicka.line',
     address: 'Stanice Dejvická → Kulaťák',
     addressKey: 'transit.metro_dejvicka.address',
     fare: 0,
@@ -408,6 +409,7 @@ export const TRANSIT_DESTINATIONS = [
     name: 'Zastávka Dejvická',
     nameKey: 'transit.tram_stop_dejvicka.name',
     line: 'Tram 8/26',
+    lineKey: 'transit.tram_stop_dejvicka.line',
     address: 'Zastávka Dejvická → Thákurova',
     addressKey: 'transit.tram_stop_dejvicka.address',
     fare: 0,
@@ -427,6 +429,7 @@ export const TRANSIT_DESTINATIONS = [
     name: 'Zastávka Thákurova',
     nameKey: 'transit.tram_stop_thakurova.name',
     line: 'Tram 8/26',
+    lineKey: 'transit.tram_stop_thakurova.line',
     address: 'Zastávka Thákurova → Dejvická',
     addressKey: 'transit.tram_stop_thakurova.address',
     fare: 0,
@@ -1839,7 +1842,7 @@ export function executeShopPurchase(gameState, itemId, audio) {
   saveGameState(gameState);
 
   const itemName = item?.nameKey ? t(item.nameKey) : item.name;
-  const baseToast = `Bought ${itemName}! Eat for a Founder Flow Buff or gift to a friend!`;
+  const baseToast = t('shop.purchase.toast').replace('{item}', itemName);
   const toast = partnerResult?.unlocked
     ? `${baseToast} ${partnerResult.toast}`
     : baseToast;
@@ -1884,7 +1887,10 @@ export function executeTransitTrip(gameState, destId, audio) {
     destination: dest,
     questResult,
     milestoneResult,
-    toast: `🚌 Arrived at ${dest.name} via ${dest.line}! (+${dest.vibeGain} Vibe)`,
+    toast: t('transit.trip.toast')
+      .replace('{name}', dest.nameKey ? t(dest.nameKey) : dest.name)
+      .replace('{line}', dest.lineKey ? t(dest.lineKey) : dest.line)
+      .replace('{vibe}', String(dest.vibeGain)),
   };
 }
 

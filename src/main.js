@@ -1328,7 +1328,7 @@ function bootBerkeleyValley() {
         surfaceQuestFeedback(res.questResult);
         surfaceMilestoneFeedback(res.milestoneResult);
         hud.showToast(res.toast, '🛍️');
-        spawnFloatingWorldText(player.x, player.y - 20, `Got ${res.item.shortNameKey ? t(res.item.shortNameKey) : res.item.shortName}!`, '#ffd954');
+        spawnFloatingWorldText(player.x, player.y - 20, t('shop.item-got.toast').replace('{item}', res.item.shortNameKey ? t(res.item.shortNameKey) : res.item.shortName), '#ffd954');
         if (res.partnerResult?.unlocked) {
           hud.showToast(res.partnerResult.toast, '🤝');
         }

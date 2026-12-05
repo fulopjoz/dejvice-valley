@@ -831,4 +831,10 @@ export default {
   'transit.tram_stop_thakurova.address': 'Thákurova Tram Stop → Dejvická',
   'transit.tram_stop_thakurova.description': 'Tram 8 or 26 from Thákurova back to Dejvická — a short hop along Evropská.',
   'transit.tram_stop_thakurova.fareLabel': 'Free',
+  'shop.purchase.toast': 'Bought {item}! Eat for a Founder Flow Buff or gift to a friend!',
+  'shop.item-got.toast': 'Got {item}!',
+  'transit.trip.toast': '🚌 Arrived at {name} via {line}! (+{vibe} Vibe)',
+  'transit.metro_dejvicka.line': 'Metro line A',
+  'transit.tram_stop_dejvicka.line': 'Tram 8/26',
+  'transit.tram_stop_thakurova.line': 'Tram 8/26',
 };

@@ -832,4 +832,10 @@ export default {
   'transit.tram_stop_thakurova.address': 'Zastávka Thákurova → Dejvická',
   'transit.tram_stop_thakurova.description': 'Tramvaj 8 nebo 26 z Thákurovy zpátky k Dejvické — krátký výlet pod Evropské.',
   'transit.tram_stop_thakurova.fareLabel': 'Zdarma',
+  'shop.purchase.toast': 'Koupeno: {item}! Sněz si ho pro Founder Flow Buff, nebo ho daruj kamarádovi!',
+  'shop.item-got.toast': 'Dostal jsi {item}!',
+  'transit.trip.toast': '🚌 Dorazil jsi na {name} — {line}! (+{vibe} Vibe)',
+  'transit.metro_dejvicka.line': 'Metro A',
+  'transit.tram_stop_dejvicka.line': 'Tramvaj 8/26',
+  'transit.tram_stop_thakurova.line': 'Tramvaj 8/26',
 };

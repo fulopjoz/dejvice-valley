@@ -4,7 +4,7 @@
  * Pre-bakes multi-layered crisp pixel sprites onto offscreen canvases:
  * - Coast Live Oaks, Blue-Gum Eucalyptus, Coast Redwoods, Pollarded London Planes, Blossom trees
  *   (split into trunk + swaying canopy so player walks naturally behind canopies with smooth fade)
- * - Living Campus Props: Sproul Club Canopies, Vintage Lampposts (with night glow), Benches,
+ * - Living Campus Props: Launch-Booth Canopies, Vintage Lampposts (with night glow), Benches,
  *   Picnic Blankets, California Golden Poppies, Bike Racks, Fire Pits, Umbrella Bistro Tables, Signposts
  */
 
@@ -14,12 +14,9 @@ import {
   px,
   rect,
   box,
-  roundBox,
   pixelEllipse,
   drawGroundShadow,
-  drawPixelText,
   drawCenteredPixelText,
-  hash2D,
   createRng,
 } from './palette.js';
 
@@ -358,8 +355,8 @@ function bakeBlossomTree(variant = 0) {
  * LIVING CAMPUS & TOWN PROPS
  * ========================================================================== */
 
-function bakeSproulCanopy(variant = 0) {
-  // Vibrant UC Berkeley Sproul Plaza club tabling pop-up canopy + folding table!
+function bakeLaunchCanopy(variant = 0) {
+  // Vibrant Kulaťák Launch Booth pop-up canopy + folding table!
   const w = 38;
   const h = 36;
   const { canvas, ctx } = createPixelCanvas(w, h);
@@ -920,10 +917,10 @@ export function createPropsAndFloraBank() {
     cherry: [bakeBlossomTree(0), bakeBlossomTree(1)],
   };
 
-  const canopyBlue = bakeSproulCanopy(0);
-  const canopyGold = bakeSproulCanopy(1);
-  const canopyRed = bakeSproulCanopy(2);
-  const canopyTeal = bakeSproulCanopy(3);
+  const canopyBlue = bakeLaunchCanopy(0);
+  const canopyGold = bakeLaunchCanopy(1);
+  const canopyRed = bakeLaunchCanopy(2);
+  const canopyTeal = bakeLaunchCanopy(3);
   const firePitSprite = bakeFirePit();
   const umbTables = [bakeUmbrellaTable(0), bakeUmbrellaTable(1), bakeUmbrellaTable(2), bakeUmbrellaTable(3)];
   const lavenderSprites = [bakeLavenderPatch(0), bakeLavenderPatch(1)];
@@ -1005,7 +1002,7 @@ export function createPropsAndFloraBank() {
 
   const props = {
 
-    sproul_canopy: [canopyBlue, canopyGold, canopyRed, canopyTeal],
+    launch_canopy: [canopyBlue, canopyGold, canopyRed, canopyTeal],
     canopy_blue: [canopyBlue],
     canopy_gold: [canopyGold],
     club_table: [canopyBlue, canopyGold, canopyRed, canopyTeal],
@@ -1071,7 +1068,7 @@ export function createPropsAndFloraBank() {
     if (key.includes('plane')) return { isTree: true, sprite: getTree('plane', variant) };
     if (key.includes('blossom') || key.includes('cherry')) return { isTree: true, sprite: getTree('blossom', variant) };
     if (key.includes('lamp') || key.includes('light')) return { isTree: false, sprite: props.lamppost[0] };
-    if (key.includes('canopy') || key.includes('table') || key.includes('tent')) return { isTree: false, sprite: props.sproul_canopy[Math.abs(variant | 0) % 4] };
+    if (key.includes('canopy') || key.includes('table') || key.includes('tent')) return { isTree: false, sprite: props.launch_canopy[Math.abs(variant | 0) % 4] };
     if (key.includes('bench')) return { isTree: false, sprite: props.bench[0] };
     if (key.includes('blanket') || key.includes('picnic')) return { isTree: false, sprite: props.picnic_blanket[Math.abs(variant | 0) % 3] };
     if (key.includes('poppy') || key.includes('flower')) return { isTree: false, sprite: props.poppies[Math.abs(variant | 0) % 3] };

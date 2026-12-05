@@ -270,6 +270,7 @@ function bootBerkeleyValley() {
     const immediate = Boolean(opts.immediate);
     if (activeScene === 'studio' && !opts.force) {
       syncStudioTier();
+      showBanner('tier');
       return true;
     }
     closeAllModals();
@@ -1821,6 +1822,13 @@ function bootBerkeleyValley() {
     },
     exitStudio(immediate = true) {
       return exitStudio({ immediate: Boolean(immediate) });
+    },
+    moveInStudio(tx, ty) {
+      if (activeScene !== 'studio') return false;
+      const safe = studioInterior.findNearestWalkableTile(Number(tx), Number(ty));
+      player.setPosition(safe.x, safe.y, 'up');
+      getActiveCamera().snapTo(player.x, player.y - 12);
+      return true;
     },
     setHqTier(tier) {
       const clamped = Math.max(1, Math.min(3, Math.floor(Number(tier) || 1)));

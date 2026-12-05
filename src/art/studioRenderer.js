@@ -1,16 +1,16 @@
 /**
- * Berkeley Valley — Walkable Cozy Stardew Interior Startup HQ Renderer (`src/art/studioRenderer.js`)
+ * Dejvická Valley — Walkable Cozy Stardew Interior Startup HQ Renderer (`src/art/studioRenderer.js`)
  *
  * Exports `createStudioRenderer(canvas)` returning `{ resize(), render(dt, renderState, playerRenderable, camera) }`.
  *
  * Renders the 22×16 tile (352×256 logical px) walkable pixel-art Startup HQ across 3 rich upgrade tiers:
  *   - Tier 1: Cozy Dorm Room Desk (cedar planks, braided Cal rug, stitched bed, Campanile window,
  *             milestone corkboard, mini-fridge & textbooks, Cal pennant, 3 workbenches, starter 3D printer & packaging)
- *   - Tier 2: Jacobs Makerspace Studio (wood + workshop concrete, twin windows, pegboard tool wall,
- *             prototype trophy shelf, animated Jacobs 3D Printer, Haas Packaging Desk, 6 workbenches,
+ *   - Tier 2: Polytechnic Makerspace Studio (wood + workshop concrete, twin windows, pegboard tool wall,
+ *             prototype trophy shelf, animated makerspace 3D Printer, packaging desk, 6 workbenches,
  *             Maya's hovering Solar Auto-Builder Bot)
- *   - Tier 3: Downtown SkyDeck Penthouse HQ (walnut parquet, huge panoramic Campanile + San Francisco Bay +
- *             Golden Gate Bridge skyline window, illuminated Local Partner Wall, glowing "SKYDECK HQ" neon,
+ *   - Tier 3: Vector Space HQ (NTK ground floor) (walnut parquet, huge panoramic view window +
+ *             Golden Gate Bridge skyline art, illuminated Local Partner Wall, glowing "VECTOR SPACE" neon,
  *             Demo Day trophy podium, overhead Edison string lights, 9 workbenches!)
  */
 
@@ -60,7 +60,7 @@ function bakeProductSprites() {
     map[id] = canvas;
   };
 
-  // 1. riso_zine — Risograph Berkeley Zine
+  // 1. riso_zine — Risograph Dejvice Zine
   make('riso_zine', (ctx) => {
     box(ctx, 2, 2, 10, 11, PAL.creamHi, PAL.outWarm);
     rect(ctx, 3, 3, 8, 3, PAL.awningRedHi);
@@ -79,7 +79,7 @@ function bakeProductSprites() {
     px(ctx, 7, 4, PAL.outWood);
   });
 
-  // 3. solar_lamp — Campanile Solar Desk Lamp
+  // 3. solar_lamp — Dejvice Solar Desk Lamp
   make('solar_lamp', (ctx) => {
     box(ctx, 4, 10, 6, 3, PAL.calBlueDark, PAL.outSlate);
     rect(ctx, 6, 6, 2, 4, PAL.concHi);
@@ -116,7 +116,7 @@ function bakeProductSprites() {
     px(ctx, 7, 8, PAL.matchaHi);
   });
 
-  // 7. lofi_synth — Pocket Lo-Fi Berkeley Synth
+  // 7. lofi_synth — Pocket Lo-Fi Dejvice Synth
   make('lofi_synth', (ctx) => {
     box(ctx, 1, 3, 12, 9, PAL.charcoalMid, PAL.outSlate);
     rect(ctx, 2, 4, 10, 3, '#17364d');
@@ -185,7 +185,7 @@ function bakeRoomShell(tier) {
     pixelEllipse(ctx, rcx, rcy, 24, 9, PAL.calBlue);
     pixelEllipse(ctx, rcx, rcy, 15, 5, PAL.calGoldHi);
   } else if (tier === 2) {
-    // Tier 2: Jacobs Makerspace — Warm Studio Oak + Polished Workshop Concrete Right Wing!
+    // Tier 2: Polytechnic Makerspace — Warm Studio Oak + Polished Workshop Concrete Right Wing!
     const splitX = 14 * T;
     // Left warm oak planks
     for (let y = fy0; y < fy0 + fh; y += 6) {
@@ -210,7 +210,7 @@ function bakeRoomShell(tier) {
     rect(ctx, 5.5 * T + 2, 7.2 * T + 2, 8 * T - 4, 2, PAL.calGold);
     rect(ctx, 5.5 * T + 2, 8.7 * T - 4, 8 * T - 4, 2, PAL.calGold);
   } else {
-    // Tier 3: Downtown SkyDeck Penthouse HQ — Rich Walnut Herringbone Parquet + Plush Carpet!
+    // Tier 3: Vector Space HQ (NTK ground floor) — Rich Walnut Herringbone Parquet + Plush Carpet!
     rect(ctx, fx0, fy0, fw, fh, '#7c4c2a');
     for (let y = fy0; y < fy0 + fh; y += 8) {
       for (let x = fx0; x < fx0 + fw; x += 16) {
@@ -221,7 +221,7 @@ function bakeRoomShell(tier) {
         rect(ctx, x + 15, y, 1, 8, '#573118');
       }
     }
-    // Plush SkyDeck Cal Blue & Gold Geometric Penthouse Rug
+    // Plush Vector Space Cal Blue & Gold Geometric Rug
     box(ctx, 5 * T, 5.2 * T, 12.5 * T, 6.2 * T, '#143963', '#091f38');
     rect(ctx, 5 * T + 3, 5.2 * T + 3, 12.5 * T - 6, 2, PAL.calGold);
     rect(ctx, 5 * T + 3, 11.4 * T - 5, 12.5 * T - 6, 2, PAL.calGold);
@@ -266,14 +266,14 @@ function bakeRoomShell(tier) {
     rect(ctx, fx0, 33, fw, 2, '#b87a44');
     rect(ctx, fx0, 46, fw, 2, PAL.outWood);
   } else if (tier === 2) {
-    // Jacobs Makerspace — clean studio loft brick accent + exposed steel beam header
+    // Polytechnic Makerspace — clean studio loft brick accent + exposed steel beam header
     drawBrickWall(ctx, fx0, 6, 4 * T, 28, 'tan', 712);
     rect(ctx, fx0, 6, fw, 4, PAL.charcoalMid);
     rect(ctx, fx0, 36, fw, 12, wainscot);
     rect(ctx, fx0, 35, fw, 2, PAL.concHi);
     rect(ctx, fx0, 46, fw, 2, PAL.outSlate);
   } else {
-    // SkyDeck Penthouse — refined deep slate architectural wall + warm walnut crown & wainscoting
+    // Vector Space HQ — refined deep slate architectural wall + warm walnut crown & wainscoting
     rect(ctx, fx0, 6, fw, 3, PAL.calGoldDark);
     rect(ctx, fx0, 36, fw, 12, wainscot);
     rect(ctx, fx0, 35, fw, 2, '#9c6338');
@@ -323,7 +323,7 @@ function bakeRoomShell(tier) {
     box(ctx, 20, 99, 9, 3, PAL.awningRedMid, PAL.outBrick);
     box(ctx, 21, 96, 7, 3, PAL.calGold, PAL.outWarm);
   } else if (tier === 2) {
-    // Jacobs Makerspace Pegboard Tool Wall (`x: 14..16, y: 12..34`)!
+    // Polytechnic Makerspace Pegboard Tool Wall (`x: 14..16, y: 12..34`)!
     box(ctx, 14 * T + 2, 12, 34, 22, PAL.woodLight, PAL.outWood);
     for (let py = 15; py < 32; py += 4) {
       for (let px0 = 14 * T + 5; px0 < 14 * T + 34; px0 += 4) {
@@ -351,9 +351,9 @@ function bakeRoomShell(tier) {
     rect(ctx, 27, 117, 4, 4, PAL.awningRedHi);
     rect(ctx, 21, 126, 8, 5, PAL.calBlueHi);
   } else {
-    // Tier 3 SkyDeck Penthouse: Glowing "SKYDECK HQ" Neon Header + Demo Day Trophy Podium (`x=1, y=7..8`)!
+    // Tier 3 Vector Space HQ: Glowing "VECTOR SPACE" Neon Header + Demo Day Trophy Podium (`x=1, y=7..8`)!
     box(ctx, 9 * T + 6, 7, 52, 9, '#122238', PAL.calGold);
-    drawCenteredPixelText(ctx, 'SKYDECK HQ', 9 * T + 7, 9, 50, '#8ceeff', 1);
+    drawCenteredPixelText(ctx, 'VECTOR SPACE', 9 * T + 7, 9, 50, '#8ceeff', 1);
 
     // Left wall: Illuminated Demo Day Golden Bear Trophy Podium (`x=1, y=7..8`)!
     drawGroundShadow(ctx, 16, 134, 18, 8, 0.30);
@@ -406,7 +406,7 @@ function bakeRoomShell(tier) {
 }
 
 /* ============================================================================
- * LIVE DYNAMIC BERKELEY WINDOWS (Campanile + Bay + Golden Gate + Live Sky!)
+ * LIVE DYNAMIC PANORAMIC WINDOWS (City skylines + Live Sky!)
  * ========================================================================== */
 
 function drawBerkeleyWindow(ctx, x, y, w, h, style, time, nightFactor, goldenFactor) {
@@ -492,7 +492,7 @@ function drawBerkeleyWindow(ctx, x, y, w, h, style, time, nightFactor, goldenFac
     rect(ctx, cX + 1, horY - 14, 2, 3, nightFactor > 0.5 ? '#90a3b0' : '#d6e0d5');
     if (nightFactor > 0.4) px(ctx, cX + 1, horY - 10, PAL.winNightCore);
   } else {
-    // Classic Dorm / Jacobs view: Berkeley Hills, Eucalyptus trees & Sather Tower Campanile!
+    // Classic Dorm / Makerspace view: Hills, Eucalyptus trees & a tower silhouette!
     rect(ctx, ix, horY, iw, 6, nightFactor > 0.5 ? '#1b332c' : '#4e8a3b');
     rect(ctx, ix, horY + 2, iw, 4, nightFactor > 0.5 ? '#122422' : '#35662b');
     // Slender Campanile spire rising proudly in the center of the view!
@@ -576,7 +576,7 @@ function drawMilestoneCorkboard(ctx, nctx, tx, ty, milestonesCompleted, time) {
 }
 
 function drawPartnerWall(ctx, nctx, partners, time) {
-  // Tier 3 Illuminated Local Berkeley Partner Wall along upper-left wall (`x: 4..9, y: 34..45`)
+  // Tier 3 Illuminated Local Partner Wall along upper-left wall (`x: 4..9, y: 34..45`)
   const unlocked = new Set(Array.isArray(partners) ? partners : []);
   const startX = 4 * T + 2;
   const y = 34;
@@ -622,12 +622,12 @@ function drawWorkbench(ctx, nctx, st, slotData, tier, productSprites, time) {
   box(ctx, x, y - 5, w, 12, topCol, outCol);
   rect(ctx, x + 1, y - 4, w - 2, 2, hiCol);
   if (tier === 2) {
-    // ESD cutting-mat grid lines on Jacobs Makerspace bench!
+    // ESD cutting-mat grid lines on Polytechnic Makerspace bench!
     for (let gx = x + 6; gx < x + w - 4; gx += 6) {
       rect(ctx, gx, y - 3, 1, 8, 'rgba(255,255,255,0.22)');
     }
   } else if (tier === 3) {
-    // Brass corner inlays on SkyDeck walnut bench!
+    // Brass corner inlays on Vector Space walnut bench!
     px(ctx, x + 2, y - 3, PAL.calGoldHi);
     px(ctx, x + w - 3, y - 3, PAL.calGoldHi);
   }
@@ -730,7 +730,7 @@ function drawPrinterStation(ctx, nctx, st, refinerData, tier, productSprites, ti
   box(ctx, x, y - 4, w, 19, tier >= 2 ? PAL.charcoalMid : PAL.woodDark, PAL.outSlate);
   rect(ctx, x + 2, y + 4, w - 4, 8, tier >= 2 ? PAL.charcoalDark : PAL.woodMid);
 
-  // 3D Printer Enclosure Frame (Upgrades from Starter Mini-Printer -> Jacobs Enclosed Laser/3D Printer!)
+  // 3D Printer Enclosure Frame (Starter Mini-Printer -> Makerspace Enclosed Laser/3D Printer!)
   const pH = tier >= 2 ? 22 : 17;
   const pY = y - 4 - pH;
   box(ctx, x + 2, pY, w - 4, pH, tier >= 2 ? '#232c3b' : '#3a424d', PAL.outSlate);
@@ -788,7 +788,7 @@ function drawPackagingStation(ctx, nctx, st, refinerData, tier, productSprites, 
 
   drawGroundShadow(ctx, x - 2, y + 6, w + 4, 12, 0.28);
 
-  // Warm Haas Design & Packaging Desk!
+  // Warm Vector Space Design & Packaging Desk!
   box(ctx, x + 2, y + 4, w - 4, 11, PAL.woodDark, PAL.outWood);
   box(ctx, x - 1, y - 6, w + 2, 13, PAL.woodLight, PAL.outWood);
   rect(ctx, x, y - 5, w, 2, PAL.woodHi);
@@ -1169,22 +1169,22 @@ export function createStudioRenderer(canvas) {
     // 2. Draw Pre-Baked Room Shell (Flooring, Rugs, Walls, Bed, Left-Wall Furniture, Welcome Mat)
     ctx.drawImage(roomShells[tier] || roomShells[1], 0, 0);
 
-    // 3. Draw Live Dynamic Berkeley Windows on Back Wall!
+    // 3. Draw Live Dynamic NTK Windows on Back Wall!
     if (tier === 1) {
       drawBerkeleyWindow(ctx, 5 * T + 2, 12, 44, 22, 'dorm', time, nightFactor, goldenFactor);
     } else if (tier === 2) {
       drawBerkeleyWindow(ctx, 5 * T + 2, 12, 44, 22, 'jacobs', time, nightFactor, goldenFactor);
       drawBerkeleyWindow(ctx, 17 * T, 12, 42, 22, 'jacobs', time, nightFactor, goldenFactor);
     } else {
-      // Tier 3 Panoramic San Francisco Bay + Golden Gate + Campanile Skyline Windows!
+      // Tier 3 Panoramic NTK Ground Floor + Campanile-free skyline Windows!
       drawBerkeleyWindow(ctx, 4 * T, 9, 84, 24, 'skydeck', time, nightFactor, goldenFactor);
       drawBerkeleyWindow(ctx, 13 * T + 12, 9, 98, 24, 'skydeck', time, nightFactor, goldenFactor);
       drawPartnerWall(ctx, nctx, startup.partners, time);
-      // Glowing "SKYDECK HQ" neon night layer!
-      drawCenteredPixelText(nctx, 'SKYDECK HQ', 9 * T + 7, 9, 50, '#8ceeff', 1);
+      // Glowing "VECTOR SPACE" neon night layer!
+      drawCenteredPixelText(nctx, 'VECTOR SPACE', 9 * T + 7, 9, 50, '#8ceeff', 1);
     }
 
-    // 4. Sunlit / Golden-Hour Floor Sunbeams streaming warmly through Berkeley window(s)!
+    // 4. Sunlit / Golden-Hour Floor Sunbeams streaming warmly through NTK window(s)!
     if (nightFactor < 0.7) {
       const sunAlpha = (1 - nightFactor / 0.7) * (goldenFactor > 0.25 ? 0.20 : 0.12);
       ctx.fillStyle = goldenFactor > 0.25 ? `rgba(255, 190, 96, ${sunAlpha})` : `rgba(255, 250, 214, ${sunAlpha})`;
@@ -1276,7 +1276,7 @@ export function createStudioRenderer(canvas) {
       drawQueue[i].draw();
     }
 
-    // 7. Tier 3 Cozy Overhead Edison String Lights draped across SkyDeck Penthouse!
+    // 7. Tier 3 Cozy Overhead Edison String Lights draped across Vector Space HQ!
     if (tier === 3) {
       for (const sy of [50, 120]) {
         for (let lx = 24; lx <= ROOM_W - 24; lx += 22) {
@@ -1322,9 +1322,9 @@ export function createStudioRenderer(canvas) {
       lightCtx.globalCompositeOperation = 'destination-out';
       const interiorLights = [
         { x: 2 * T + 40, y: 3 * T - 6, r: 78, col: '#ffcf74' },   // Bedside lamp
-        { x: 11.5 * T, y: 2.2 * T, r: 74, col: '#ffe182' },       // Milestone Board / SkyDeck Neon
+        { x: 11.5 * T, y: 2.2 * T, r: 74, col: '#ffe182' },       // Milestone Board / Vector Space Neon
         { x: 18 * T, y: 4.2 * T, r: 70, col: '#8ce8ff' },         // 3D Printer glow
-        { x: 18 * T, y: 10.2 * T, r: 68, col: '#ffd480' },        // Haas Packaging desk lamp
+        { x: 18 * T, y: 10.2 * T, r: 68, col: '#ffd480' },        // Vector Space Packaging desk lamp
         { x: 9.5 * T, y: 7.5 * T, r: 90, col: '#ffd98a' },        // Center workbenches ceiling lamp
       ];
       if (tier === 3) {

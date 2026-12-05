@@ -78,7 +78,7 @@ import { createHud } from './ui/hud.js';
 import { createDialogueUI } from './ui/dialogue.js';
 import { createWorldMapUI } from './ui/worldMap.js';
 import { createJournalAndDiplomaUI } from './ui/journalAndDiploma.js';
-import { formatDayLabel, L, t, setLang as i18nSetLang, onChange as i18nOnChange, formatKoruny } from './i18n.js';
+import { formatDayLabel, L, t, setLang as i18nSetLang, onChange as i18nOnChange, formatKoruny, formatNumber } from './i18n.js';
 import { zoneName, zoneSubtitle, locName, locShortName, tierName, tierLabel, majorName } from './nameAdapters.js';
 import { npcName, npcGreeting } from './entities/roster.js';
 
@@ -1309,7 +1309,10 @@ function bootBerkeleyValley() {
       return giftRes;
     },
     onJoinWaitlist(npc) {
-      hud.showToast(t('session.rival-join-waitlist'), '🎟️');
+      // Position reflects the current waitlist, not a hardcoded constant.
+      const startup = gameState.startup || {};
+      const position = Math.floor(Number(startup.rivalWaitlist) || 5000) + 1;
+      hud.showToast(t('session.rival-join-waitlist').replace('{pos}', formatNumber(position)), '🎟️');
       return { ok: true };
     },
     onStartTag(npc) {

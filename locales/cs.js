@@ -606,7 +606,7 @@ export default {
   "session.weather.golden": "Zlatá",
   "session.weather.drizzle": "Srážky",
   "session.arena-left": "Opustil(a) online arénu.",
-  "session.rival-join-waitlist": "🎟️ Přidán na čekací listinu. Pozice: 5001.",
+  "session.rival-join-waitlist": "🎟️ Přidán na čekací listinu. Pozice: {pos}.",
   "session.online-tag-started": "🏷️ Online Tag započat v místnosti {code}! Jíte, je-li únava nízká!",
   "session.ctf-live": "🚩 5v5 Chyťte vlajku!",
   "session.invite-copied": "📋 Pozvánka zkopírována pro místnost {code}!",

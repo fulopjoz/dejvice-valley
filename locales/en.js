@@ -606,7 +606,7 @@ export default {
   "session.weather.golden": "Golden",
   "session.weather.drizzle": "Drizzle",
   "session.arena-left": "Left Online Arena match.",
-  "session.rival-join-waitlist": "🎟️ Added to the waitlist. Position: 5001.",
+  "session.rival-join-waitlist": "🎟️ Added to the waitlist. Position: {pos}.",
   "session.online-tag-started": "🏷️ Online Tag started in Room {code}! Eat food/boba if Energy runs low!",
   "session.ctf-live": "🚩 5v5 Capture the Flag LIVE!",
   "session.invite-copied": "📋 Invite copied for Room {code}!",

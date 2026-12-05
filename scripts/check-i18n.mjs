@@ -41,6 +41,8 @@ const SCAN_LIST = [
   'src/ui/journalAndDiploma.js',
   'src/ui/worldMap.js',
   'src/world/studioInterior.js',
+  'src/multiplayer/onlineArena.js',
+  'src/minigames/campusGames.js',
 ];
 
 import { readFile } from 'node:fs/promises';

@@ -194,9 +194,10 @@ function drawBaseCircle(ctx, x, y, team, time) {
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
   ctx.fillStyle = '#24140c';
-  ctx.fillText(isBlue ? 'BLUE BASE' : 'GOLD BASE', Math.round(x) + 1, Math.round(y + 15));
+  const baseLabel = t(isBlue ? 'arena.blueBase' : 'arena.goldBase');
+  ctx.fillText(baseLabel, Math.round(x) + 1, Math.round(y + 15));
   ctx.fillStyle = isBlue ? '#a8d5ff' : '#fff0a6';
-  ctx.fillText(isBlue ? 'BLUE BASE' : 'GOLD BASE', Math.round(x), Math.round(y + 14));
+  ctx.fillText(baseLabel, Math.round(x), Math.round(y + 14));
   ctx.restore();
 }
 
@@ -405,7 +406,7 @@ export function createOnlineArena(worldMap, initialGameState = null, callbacks =
 
   function getLocalName(gs) {
     const s = gs || initialGameState;
-    return String(s?.playerName || 'Nový student').slice(0, 18);
+    return String(s?.playerName || t('arena.defaultName')).slice(0, 18);
   }
 
   function assignPeerTeam(peerId) {
@@ -516,7 +517,7 @@ export function createOnlineArena(worldMap, initialGameState = null, callbacks =
       const preset = PLAYER_PRESETS[hashString(pid) % PLAYER_PRESETS.length];
       peer = {
         id: pid,
-        name: String(data.name || 'Online Bear').slice(0, 18),
+        name: String(data.name || t('arena.defaultPeerName')).slice(0, 18),
         x: px,
         y: py,
         targetX: px,
@@ -537,7 +538,7 @@ export function createOnlineArena(worldMap, initialGameState = null, callbacks =
         lastSeen: now,
       };
       remotePeers.set(pid, peer);
-      emitToast(`🌐 ${peer.name} joined Room ${roomCode}!`, '🌐');
+      emitToast(t('arena.peerJoined').replace('{name}', peer.name).replace('{code}', roomCode), '🌐');
     } else {
       peer.name = String(data.name || peer.name).slice(0, 18);
       peer.targetX = px;
@@ -841,7 +842,7 @@ export function createOnlineArena(worldMap, initialGameState = null, callbacks =
         const hairStyle = HAIR_STYLES[idx % HAIR_STYLES.length];
         aiRunners.push({
           id: `ctf-${team}-${idx}`,
-          name: `${name} (${team === 'blue' ? 'Blue' : 'Gold'})`,
+          name: `${name} (${t(team === 'blue' ? 'arena.blueTeam' : 'arena.goldTeam')})`,
           appearance: {
             skinTone,
             hairStyle,
@@ -926,7 +927,7 @@ export function createOnlineArena(worldMap, initialGameState = null, callbacks =
       sendFirebasePut('tag', payload);
     }
 
-    emitToast(`🏃 ONLINE TAG LIVE (90s)! YOU ARE IT — chase runners! Eat food/boba if energy dips!`, '🏃');
+    emitToast(t('arena.tag.live'), '🏃');
     return getMatchState();
   }
 
@@ -1117,25 +1118,25 @@ export function createOnlineArena(worldMap, initialGameState = null, callbacks =
     immunityTimer = TAG_IMMUNITY_SEC;
     roundSeq += 1;
 
-    if (!tagScores[taggerId]) tagScores[taggerId] = { name: 'Runner', score: 0, tags: 0, isBot: true };
+    if (!tagScores[taggerId]) tagScores[taggerId] = { name: t('arena.defaultRunnerName'), score: 0, tags: 0, isBot: true };
     tagScores[taggerId].tags = (tagScores[taggerId].tags || 0) + 1;
 
     if (taggerId === localId) {
       localTagsMade += 1;
       localTagStreak += 1;
       tagScores[localId].score += 100 + localTagStreak * 25;
-      addWorldPopup(x, y - 22, `TAGGED ${newItName}! +${100 + localTagStreak * 25}`, CAL_GOLD);
-      emitToast(`⚡ Tagged ${newItName}! Run away before immunity ends!`, '⚡');
+      addWorldPopup(x, y - 22, t('arena.tag.tagged').replace('{name}', newItName).replace('{pts}', 100 + localTagStreak * 25), CAL_GOLD);
+      emitToast(t('arena.tag.youGotTagged').replace('{name}', newItName), '⚡');
       audio?.playTagBeep?.() || audio?.playPickup?.();
     } else if (newItId === localId) {
       localTagStreak = 0;
       tagScores[taggerId].score += 90;
-      addWorldPopup(x, y - 22, `YOU ARE IT!!`, '#ff5252');
-      emitToast(`🔥 ${tagScores[taggerId].name} tagged YOU! Chase the arrow!`, '🔥');
+      addWorldPopup(x, y - 22, t('arena.tag.youAreIt'), '#ff5252');
+      emitToast(t('arena.tag.gotTagged').replace('{name}', tagScores[taggerId].name), '🔥');
       audio?.playTagBeep?.() || audio?.playBlip?.(340);
     } else {
       tagScores[taggerId].score += 80;
-      addWorldPopup(x, y - 22, `${newItName} IS IT!`, '#ffd166');
+      addWorldPopup(x, y - 22, t('arena.tag.nameIsIt').replace('{name}', newItName), '#ffd166');
     }
 
     const payload = { type: 'tag_state', id: localId, roundId, seq: roundSeq, itId, itName, timeLeft, reason: 'tag' };
@@ -1225,7 +1226,7 @@ export function createOnlineArena(worldMap, initialGameState = null, callbacks =
           audio?.playYawn?.() || audio?.playBlip?.(220);
         } else if (!tiredSlow && prevWasTired) {
           emitToast(t('arena.refueled'), '⚡');
-          addWorldPopup(player.x, player.y - 28, '⚡ REFUELED! FULL SPEED!', '#7affb2');
+          addWorldPopup(player.x, player.y - 28, t('arena.refueledPopup'), '#7affb2');
           audio?.playPickup?.();
         }
         prevWasTired = tiredSlow;
@@ -1463,9 +1464,9 @@ export function createOnlineArena(worldMap, initialGameState = null, callbacks =
       if (!enemyFlag.carrierId && Math.hypot(bot.x - enemyFlag.x, bot.y - enemyFlag.y) <= CTF_GRAB_DIST) {
         enemyFlag.carrierId = bot.id;
         enemyFlag.atBase = false;
-        addWorldPopup(bot.x, bot.y - 24, isBlue ? 'BLUE GRABBED FLAG!' : 'GOLD STOLE FLAG!', isBlue ? '#6cb4ff' : CAL_GOLD);
+        addWorldPopup(bot.x, bot.y - 24, t(isBlue ? 'arena.ctf.blueGrabbed' : 'arena.ctf.goldStole'), isBlue ? '#6cb4ff' : CAL_GOLD);
         emitToast(
-          isBlue ? `🔵 ${bot.name} grabbed the Gold Flag!` : `🟡 ${bot.name} stole the Blue Flag! Intercept them!`,
+          t(isBlue ? 'arena.ctf.blueBotGrabbed' : 'arena.ctf.goldBotStole').replace('{name}', bot.name || ''),
           isBlue ? '🔵' : '🟡'
         );
         broadcastCtfUpdate('grab');
@@ -1479,14 +1480,13 @@ export function createOnlineArena(worldMap, initialGameState = null, callbacks =
         enemyFlag.y = isBlue ? goldBase.y : blueBase.y;
         if (isBlue) {
           blueScore += 1;
-          addWorldPopup(ownBase.x, ownBase.y - 26, `🔵 BLUE SCORES! (${blueScore}-${goldScore})`, '#7ce0ff');
-          emitToast(`🔵 BLUE TEAM SCORES! (${blueScore} — ${goldScore})`, '🔵');
+          addWorldPopup(ownBase.x, ownBase.y - 26, t('arena.ctf.blueScores').replace('{blue}', blueScore).replace('{gold}', goldScore), '#7ce0ff');
+          emitToast(t('arena.ctf.blueScoresToast').replace('{blue}', blueScore).replace('{gold}', goldScore), '🔵');
           audio?.playPickup?.();
         } else {
           goldScore += 1;
-          addWorldPopup(ownBase.x, ownBase.y - 26, `🟡 GOLD SCORES! (${blueScore}-${goldScore})`, CAL_GOLD);
-          emitToast(`🟡 GOLD TEAM SCORES! (${blueScore} — ${goldScore})`, '🟡');
-          audio?.playBlip?.(260);
+          addWorldPopup(ownBase.x, ownBase.y - 26, t('arena.ctf.goldScores').replace('{blue}', blueScore).replace('{gold}', goldScore), CAL_GOLD);
+          emitToast(t('arena.ctf.goldScoresToast').replace('{blue}', blueScore).replace('{gold}', goldScore), '🟡');
         }
         broadcastCtfUpdate('score');
       }
@@ -1502,11 +1502,11 @@ export function createOnlineArena(worldMap, initialGameState = null, callbacks =
           ownFlag.y = ownBase.y;
           bot.stunTimer = 1.4;
           if (wasLocal) {
-            addWorldPopup(player.x, player.y - 24, 'TAGGED! FLAG RETURNED!', '#ff7676');
+            addWorldPopup(player.x, player.y - 24, t('arena.ctf.taggedFlagReturnedPopup'), '#ff7676');
             emitToast(t('arena.taggedFlagReturned').replace('{name}', bot.name || ''), '💥');
             audio?.playBlip?.(230);
           } else {
-            addWorldPopup(cPos.x, cPos.y - 24, 'FLAG RETURNED!', '#a8e6ff');
+            addWorldPopup(cPos.x, cPos.y - 24, t('arena.ctf.flagReturnedPopup'), '#a8e6ff');
           }
           broadcastCtfUpdate('return');
         }
@@ -1532,8 +1532,8 @@ export function createOnlineArena(worldMap, initialGameState = null, callbacks =
       goldFlag.y = goldBase.y;
       blueScore += 1;
       localCaptures += 1;
-      addWorldPopup(blueBase.x, blueBase.y - 30, `🏆 CAPTURE!! BLUE ${blueScore}—${goldScore} GOLD`, CAL_GOLD);
-      emitToast(`🏆 FLAG CAPTURE! BLUE ${blueScore} — ${goldScore} GOLD!`, '🏆');
+      addWorldPopup(blueBase.x, blueBase.y - 30, t('arena.ctf.capturePopup').replace('{blue}', blueScore).replace('{gold}', goldScore), CAL_GOLD);
+      emitToast(t('arena.ctf.captureToast').replace('{blue}', blueScore).replace('{gold}', goldScore), '🏆');
       audio?.playOskiFanfare?.() || audio?.playPickup?.();
       broadcastCtfUpdate('score');
     }
@@ -1548,8 +1548,8 @@ export function createOnlineArena(worldMap, initialGameState = null, callbacks =
         blueFlag.atBase = true;
         blueFlag.x = blueBase.x;
         blueFlag.y = blueBase.y;
-        addWorldPopup(cPos.x, cPos.y - 24, '🛡️ BLUE FLAG RETURNED!', '#7ce0ff');
-        emitToast('🛡️ You tagged the carrier and returned the Blue Flag!', '🛡️');
+        addWorldPopup(cPos.x, cPos.y - 24, t('arena.ctf.blueFlagReturnedPopup'), '#7ce0ff');
+        emitToast(t('arena.ctf.blueFlagReturnToast'), '🛡️');
         audio?.playTagBeep?.() || audio?.playPickup?.();
         broadcastCtfUpdate('return');
       }
@@ -1701,7 +1701,7 @@ export function createOnlineArena(worldMap, initialGameState = null, callbacks =
                 }
               }
               if (nearest) {
-                drawCompassArrow(ctx, px, py, nearest.x, nearest.y, '#ff5252', 'CHASE');
+                drawCompassArrow(ctx, px, py, nearest.x, nearest.y, '#ff5252', t('arena.compass.chase'));
               }
             } else {
               // Compass arrow pointing AWAY from IT!
@@ -1709,7 +1709,7 @@ export function createOnlineArena(worldMap, initialGameState = null, callbacks =
               if (itPos) {
                 const awayX = px + (px - itPos.x);
                 const awayY = py + (py - itPos.y);
-                drawCompassArrow(ctx, px, py, awayX, awayY, '#52f295', 'RUN!');
+                drawCompassArrow(ctx, px, py, awayX, awayY, '#52f295', t('arena.compass.run'));
               }
               if (immunityTimer > 0) {
                 ctx.save();
@@ -1735,9 +1735,9 @@ export function createOnlineArena(worldMap, initialGameState = null, callbacks =
 
             if (goldFlag.carrierId === localId) {
               drawWorldFlag(ctx, px + 8, py - 4, 'gold', time);
-              drawCompassArrow(ctx, px, py, blueBase.x, blueBase.y, '#5cb3ff', 'SCORE!');
+              drawCompassArrow(ctx, px, py, blueBase.x, blueBase.y, '#5cb3ff', t('arena.compass.score'));
             } else {
-              drawCompassArrow(ctx, px, py, goldFlag.x, goldFlag.y, CAL_GOLD, 'FLAG');
+              drawCompassArrow(ctx, px, py, goldFlag.x, goldFlag.y, CAL_GOLD, t('arena.compass.flag'));
             }
           }
 
@@ -1750,7 +1750,7 @@ export function createOnlineArena(worldMap, initialGameState = null, callbacks =
             ctx.fillStyle = '#3b1010';
             ctx.fillRect(Math.round(px - 22), Math.round(py - 46 + bob), 44, 8);
             ctx.fillStyle = '#ff6b6b';
-            ctx.fillText('⚡ LOW EN!', Math.round(px), Math.round(py - 40 + bob));
+            ctx.fillText(t('arena.lowEnergyPill'), Math.round(px), Math.round(py - 40 + bob));
             ctx.restore();
           }
         },
@@ -1878,20 +1878,20 @@ export function createOnlineArena(worldMap, initialGameState = null, callbacks =
 
   function getHudSummary() {
     const active = mode !== 'idle';
-    let headline = `Room ${roomCode}`;
-    let subline = `${remotePeers.size + 1} Online`;
+    let headline = t('arena.roomCode').replace('{code}', roomCode);
+    let subline = t('arena.onlinePeers').replace('{n}', remotePeers.size + 1);
 
     if (mode === 'tag') {
       const isIt = itId === localId;
-      headline = isIt ? 'YOU ARE IT! Chase Runners!' : `DODGE ${itName} (IT!)`;
-      subline = `Tags: ${localTagsMade} · Streak: ${localTagStreak}x · Score: ${Math.round(tagScores[localId]?.score || 0)}`;
+      headline = isIt ? t('arena.tag.headline.it') : t('arena.tag.headline.dodge').replace('{name}', itName || '');
+      subline = t('arena.tag.subline').replace('{local}', localTagsMade).replace('{streak}', localTagStreak).replace('{score}', Math.round(tagScores[localId]?.score || 0));
     } else if (mode === 'ctf') {
-      headline = `BLUE ${blueScore} — ${goldScore} GOLD (First to ${CTF_TARGET_CAPTURES})`;
+      headline = t('arena.ctf.headline').replace('{blue}', blueScore).replace('{gold}', goldScore).replace('{target}', CTF_TARGET_CAPTURES);
       subline =
         goldFlag.carrierId === localId
           ? t('arena.hasGoldFlag')
           : blueFlag.carrierId
-            ? 'BLUE FLAG STOLEN! Intercept carrier!'
+            ? t('arena.ctf.blueFlagStolen')
             : t('arena.grabGoldFlag');
     }
 

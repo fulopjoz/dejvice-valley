@@ -1325,9 +1325,9 @@ function createSoccerGame(audio, fx) {
 
       drawHudBar(
         ctx,
-        `GOALS: ${state.goals}/${WIN_GOALS}`,
-        `POD JULISKOU FOTBAL · KOLO ${state.round}/${TOTAL_ROUNDS}`,
-        `SAVES: ${state.saves}`
+        t('mg.soccer.goals').replace('{g}', state.goals).replace('{w}', WIN_GOALS),
+        t('mg.soccer.center').replace('{r}', state.round).replace('{n}', TOTAL_ROUNDS),
+        t('mg.soccer.saves').replace('{s}', state.saves)
       );
       drawBottomHint(
         ctx,
@@ -1791,7 +1791,7 @@ function createFinalsWeekGame(audio, fx) {
         ctx.fillStyle = '#e6f0ff';
         ctx.textAlign = 'center';
         ctx.textBaseline = 'middle';
-        ctx.fillText('Zzz', z.x, z.y);
+        ctx.fillText(t('campusGames.snooze'), z.x, z.y);
         ctx.restore();
       }
 
@@ -2104,7 +2104,7 @@ function createBigGame(audio, fx) {
       ctx.fillStyle = PAL.calGold;
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
-      ctx.fillText('★  C A L   E N D Z O N E  ★', W / 2, (HUD_H + FIELD.endzoneBottom) / 2 + 2);
+      ctx.fillText(t('campusGames.endzone'), W / 2, (HUD_H + FIELD.endzoneBottom) / 2 + 2);
       ctx.restore();
 
       // Yard lines + hash marks + Midfield ČVUT Logo
@@ -2123,7 +2123,7 @@ function createBigGame(audio, fx) {
       ctx.fillStyle = 'rgba(253, 181, 21, 0.72)';
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
-      ctx.fillText('Cal', W / 2, 168);
+      ctx.fillText(t('campusGames.logo'), W / 2, 168);
       ctx.restore();
 
       // Golden Speed Boost Pads

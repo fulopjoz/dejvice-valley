@@ -872,7 +872,7 @@ export default {
   'studio.bed.title': 'Rest at {tier}',
   'studio.bed.subtitle': 'End {day} · Restore 100% Energy',
   'studio.bed.body': 'Wind down for the night? Your daily Startup Ledger, Shop Partner income, and Auto-Builder progress will tally at sunrise!',
-  'studio.bed.cook-note': '🍓 Fresh Berkeley Bowl produce is ready for a cozy late-night dorm snack (+15 Vibe)!',
+  'studio.bed.cook-note': '🍓 Fresh produce is ready for a cozy late-night dorm snack (+15 Vibe)!',
   'studio.sweep.toast': '🔔 Morning Sweep! Tinkered {tinkered} & harvested {harvested} creations!',
   'studio.sweep.reason-empty': 'All active benches are already tended or empty! Start new blueprints to sweep!',
   'studio.sweep.reason-locked': 'Complete Milestone 4 to unlock One-Tap Harvest Sweep!',
@@ -912,5 +912,5 @@ export default {
   'dorm.tier-desc.1': 'Tier 1 · Cozy Dorm Desk (3 Workbenches + Starter 3D Printer & Packaging)',
   'dorm.tier-desc.2': 'Tier 2 · Polytechnic Makerspace Studio (6 Workbenches + Solar Auto-Bot!)',
   'dorm.tier-desc.3': 'Tier 3 · Vector Space HQ (9 Workbenches + Bay View + Morning Sweep!)',
-  'dialogue.lobby.skill-desc': 'Spend Founder Skill Points on CAD/Multi-Printer upgrades or pitch Dejvice angels for seed checks!',
+  'dialogue.lobby.skill-desc': 'Spend Founder Skill Points on CAD/Multi-Printer upgrades or pitch Dejvice angels for seed checks!'
 };

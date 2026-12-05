@@ -14,6 +14,19 @@ import {
   upgradeHqIfReady,
   normalizeStartupState,
 } from '../src/gameplay/startup.js';
+import { loadGameState, SAVE_STORAGE_KEY } from '../src/gameplay/state.js';
+
+// Stub a minimal browser localStorage so the REAL load path
+// (loadGameState → createGameState + normalizeStartupState) can be driven
+// in a plain Node process.
+const store = new Map();
+globalThis.window = {
+  localStorage: {
+    getItem: (k) => (store.has(k) ? store.get(k) : null),
+    setItem: (k, v) => store.set(k, String(v)),
+    removeItem: (k) => store.delete(k),
+  },
+};
 
 const failures = [];
 function check(name, ok, detail = '') {
@@ -86,6 +99,49 @@ console.log('\n--- F3: legacy save tier reconciliation at load ---');
 {
   const s = normalizeStartupState({ major: 'hybrid', startupName: 'X', milestonesCompleted: ['m3_lab_stacks'], hqTier: 3 });
   check('F3 explicit hqTier=3 preserved (monotonic)', s.hqTier === 3, `hqTier=${s.hqTier}`);
+}
+
+console.log('\n--- F3: real save → loadGameState (end-to-end) ---');
+
+function loadLegacySave(startupOverrides = {}) {
+  store.clear();
+  store.set(SAVE_STORAGE_KEY, JSON.stringify({
+    version: 2,
+    mode: 'story',
+    playerName: 'Tier Gate',
+    avatarPreset: 0,
+    major: 'hybrid',
+    startupName: 'Tier Gate Lab',
+    startup: {
+      major: 'hybrid',
+      startupName: 'Tier Gate Lab',
+      hqTier: 1,
+      ...startupOverrides,
+    },
+  }));
+  return loadGameState();
+}
+
+{
+  const loaded = loadLegacySave({
+    milestonesCompleted: ['m3_lab_stacks', 'm4_berkeley_soul'],
+    hqTier: 1, // dropped below — legacy save carries tier 1
+  });
+  check('F3 e2e m3+m4 save → tier 3', loaded?.startup?.hqTier === 3, `hqTier=${loaded?.startup?.hqTier}`);
+}
+{
+  const loaded = loadLegacySave({
+    milestonesCompleted: ['m3_lab_stacks'],
+    hqTier: 1,
+  });
+  check('F3 e2e m3-only save → tier 2', loaded?.startup?.hqTier === 2, `hqTier=${loaded?.startup?.hqTier}`);
+}
+{
+  const loaded = loadLegacySave({
+    milestonesCompleted: ['m1_proof'],
+    hqTier: 1,
+  });
+  check('F3 e2e m1-only save → tier 1', loaded?.startup?.hqTier === 1, `hqTier=${loaded?.startup?.hqTier}`);
 }
 
 console.log(failures.length ? `\nverify-tier-gates: ${failures.length} check(s) FAILED` : '\nverify-tier-gates: all checks passed');

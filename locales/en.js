@@ -198,7 +198,7 @@ export default {
   'pitch.angel.q2.r1': '"Please get sleep! Burnout isn\'t a moat!"',
   'pitch.angel.q2.r2': '"Great team culture — very Dejvice!"',
   'pitch.angel.q3.prompt': 'Closing ask: "What will you build first with our 340 Kč seed check?"',
-  'pitch.angel.q3.c0': 'Upgrade straight toward our SkyDeck Penthouse — and expand the local shelves!',
+  'pitch.angel.q3.c0': 'Go straight to the loft in Vector Space — and expand the exhibits in the shops!',
   'pitch.angel.q3.c1': 'Buy matching beanies for everyone.',
   'pitch.angel.q3.c2': 'Throw a celebratory boba night on Kulaťák plaza.',
   'pitch.angel.q3.r0': '"Deal!! Welcome to the Dejvice Founders portfolio!"',

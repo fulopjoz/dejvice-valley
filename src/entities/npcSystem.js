@@ -25,7 +25,7 @@ const TAG_BANTER = [
   'npc.tag.5',
 ];
 
-const SPROUL_BUZZ_LINES = [
+const BOOTH_BUZZ_LINES = [
   'npc.booth.0',
   'npc.booth.1',
   'npc.booth.2',
@@ -840,7 +840,7 @@ export function createNpcSystem(worldMap, gameState) {
     npc.emoteTimer = duration;
   }
 
-  function triggerSproulBoothBuzz(boothWorldX, boothWorldY, productName = '') {
+  function triggerBoothBuzz(boothWorldX, boothWorldY, productName = '') {
     // Pick 3–5 enthusiastic Sproul students nearest the launch booth!
     const candidates = npcs
       .filter(
@@ -892,12 +892,12 @@ export function createNpcSystem(worldMap, gameState) {
       npc.emoteTimer = 5.5;
       // Show 2 crisp, light customer feedback bubbles (keep screen clean & legible!)
       if (idx === 0) {
-        npc.speechText = t(SPROUL_BUZZ_LINES[Math.floor(Math.random() * 3)]);
+        npc.speechText = t(BOOTH_BUZZ_LINES[Math.floor(Math.random() * 3)]);
         npc.speechTimer = 4.6;
       } else if (idx === 1) {
         npc.speechText = cleanProd && Math.random() < 0.5
           ? t('npc.booth.love').replace('{product}', cleanProd)
-          : t(SPROUL_BUZZ_LINES[2 + (Math.floor(Math.random() * 3))]);
+          : t(BOOTH_BUZZ_LINES[2 + (Math.floor(Math.random() * 3))]);
         npc.speechTimer = 4.6;
       } else if (idx === 2) {
         npc.speechText = t('npc.booth.fresh');
@@ -1071,7 +1071,7 @@ export function createNpcSystem(worldMap, gameState) {
       onTagCompleteCallback = typeof cb === 'function' ? cb : null;
     },
     triggerEmote,
-    triggerSproulBoothBuzz,
+    triggerBoothBuzz,
     getRenderables,
   };
 }

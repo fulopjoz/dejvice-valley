@@ -57,7 +57,7 @@ import {
   sweepAllWorkbenches,
   startRefining,
   collectRefined,
-  sellAtSproulBooth,
+  sellAtLaunchBooth,
   unlockSkill,
   getPitchChallenge,
   evaluatePitchResult,
@@ -81,7 +81,7 @@ import { formatDayLabel, L, t, setLang as i18nSetLang, onChange as i18nOnChange,
 import { zoneName, zoneSubtitle, locName, locShortName, tierName, tierLabel, majorName } from './nameAdapters.js';
 import { npcName, npcGreeting } from './entities/roster.js';
 
-function bootBerkeleyValley() {
+function bootDejviceValley() {
   const canvas = document.getElementById('game-canvas');
   const hudLayer = document.getElementById('ui-hud-layer');
   const dialogueLayer = document.getElementById('ui-dialogue-layer');
@@ -768,9 +768,9 @@ function bootBerkeleyValley() {
       const nearbyNpcs = (npcSystem.npcs || []).filter(
         (n) => Math.hypot(n.x - bx, n.y - by) <= 150
       );
-      const res = sellAtSproulBooth(gameState, productIdx, nearbyNpcs, audio);
+      const res = sellAtLaunchBooth(gameState, productIdx, nearbyNpcs, audio);
       if (res.ok) {
-        npcSystem.triggerSproulBoothBuzz?.(bx, by, res.product?.shortName || 'prototype');
+        npcSystem.triggerBoothBuzz?.(bx, by, res.product?.shortName || 'prototype');
         camera.shake(2.0, 0.22);
         hud.showToast(res.toast, '💰');
         spawnFloatingWorldText(bx, by - 18, `+${formatKoruny(res.price)} ${t('session.float.sold')}`, '#ffd954');
@@ -1950,7 +1950,7 @@ function bootBerkeleyValley() {
       startRefining(gameState, 'printer', invIdx, audio);
       collectRefined(gameState, 'printer', audio);
       const latestIdx = Math.max(0, gameState.startup.inventory.length - 1);
-      const sellRes = sellAtSproulBooth(gameState, latestIdx, npcSystem.npcs.slice(0, 3), audio);
+      const sellRes = sellAtLaunchBooth(gameState, latestIdx, npcSystem.npcs.slice(0, 3), audio);
       syncStudioTier();
       saveGameState(gameState);
       return { startRes, harvestRes, sellRes, startup: gameState.startup };
@@ -2134,7 +2134,7 @@ function bootBerkeleyValley() {
 }
 
 if (document.readyState === 'loading') {
-  document.addEventListener('DOMContentLoaded', bootBerkeleyValley);
+  document.addEventListener('DOMContentLoaded', bootDejviceValley);
 } else {
-  bootBerkeleyValley();
+  bootDejviceValley();
 }

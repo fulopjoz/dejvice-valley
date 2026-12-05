@@ -529,6 +529,11 @@ export const PITCH_CHALLENGES = {
       },
     ],
   },
+  // F3 audit disposition: id kept (not renamed) intentionally. Saved games
+  // store the pitch id ('haas_angel_pitch') in startup.completedPitches, so a
+  // rename would orphan completions for existing players; T7 also kept ids
+  // untouched (only content was re-themed, ids/requiresSkill/speaker ids
+  // unchanged). Content lives in the pitch.angel.* locale keys.
   haas_angel_pitch: {
     id: 'haas_angel_pitch',
     title: 'pitch.angel.title',
@@ -1955,7 +1960,7 @@ export function collectRefined(state, stationKind, audio = null) {
 // ---------------------------------------------------------------------------
 // 15. SPROUL PLAZA POP-UP LAUNCH BOOTH SALES
 // ---------------------------------------------------------------------------
-export function sellAtSproulBooth(state, productIdx, nearbyNpcs = [], audio = null) {
+export function sellAtLaunchBooth(state, productIdx, nearbyNpcs = [], audio = null) {
   const st = ensureStartup(state);
   if (!st) return { ok: false, reason: t('lifecycle.no-state') };
 

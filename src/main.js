@@ -829,13 +829,9 @@ function bootBerkeleyValley() {
     journalUI.close();
   }
 
-  function performSleepTransition(dormName = 'Berkeley Studio HQ') {
+  function performSleepTransition(dormName = 'Studio HQ') {
     activeSleepDorm = null;
     dialogueUI.close();
-    if (gameState.hasBerkeleyBowlGroceries) {
-      addVibe(gameState, 15);
-      gameState.hasBerkeleyBowlGroceries = false;
-    }
     const summary = advanceToNextMorning(gameState);
     const mRes = evaluateMilestones(gameState, audio);
     surfaceMilestoneFeedback(mRes);
@@ -989,7 +985,7 @@ function bootBerkeleyValley() {
         break;
       case 'dorm_entry':
         activeSleepDorm = res.dormName || 'Residence Hall';
-        dialogueUI.openDormEntryModal(res.dormName || 'Berkeley Dorm', gameState, {
+        dialogueUI.openDormEntryModal(res.dormName || 'Residence Hall', gameState, {
           onEnterStudio: () => enterStudio(),
           onSleep: () => performSleepTransition(activeSleepDorm),
           onClose: () => audio.playClick(),
@@ -2052,8 +2048,8 @@ function bootBerkeleyValley() {
       dialogueUI.openNpcDialogue(target, gameState);
       return target.id;
     },
-    openShop(shopId = 'top_dog') {
-      const shop = SHOP_MENUS[shopId] || SHOP_MENUS.top_dog;
+    openShop(shopId = 'menza_studentsky_dum') {
+      const shop = SHOP_MENUS[shopId] || SHOP_MENUS.menza_studentsky_dum;
       closeAllModals();
       dialogueUI.openShopModal(shop, gameState);
       return shop.id;

@@ -48,8 +48,6 @@ function buildingRoofColor(b) {
       return { roof: '#1c5b99', trim: '#003262', accent: '#fdb515' };
     case 'bampfa':
       return { roof: '#cfd6de', trim: '#6d7885', accent: '#f2f6fa' };
-    case 'freehouse':
-      return { roof: '#7c4828', trim: '#472512', accent: '#f2e4c4' };
     case 'bowles_hall':
       return { roof: '#8f949c', trim: '#4e545c', accent: '#c7ccd4' };
     case 'ihouse':
@@ -63,14 +61,9 @@ function buildingRoofColor(b) {
       return { roof: '#d43f35', trim: '#781d18', accent: '#ffd652' };
     case 'moes_books':
       return { roof: '#346e4c', trim: '#1d422c', accent: '#f0d89c' };
-    case 'berkeley_bowl_market':
-      return { roof: '#4c9e47', trim: '#285e25', accent: '#ff9d2e' };
-    case 'chez_panisse':
     case 'faculty_club':
     case 'foothill_dorm':
       return { roof: '#8c5533', trim: '#54301a', accent: '#c98a52' };
-    case 'cheese_board_bakery':
-      return { roof: '#d99126', trim: '#7d4d0e', accent: '#fff0b3' };
     case 'hellman_tennis':
       return { roof: '#2466a8', trim: '#1a4978', accent: '#4db55c' };
     case 'witter_soccer':

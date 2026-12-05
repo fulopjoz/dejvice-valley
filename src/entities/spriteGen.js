@@ -1215,22 +1215,9 @@ export function drawHeldProp(ctx, propId, x, y, dir = 'down', frame = 0, time = 
 
   ctx.save();
   switch (propId) {
-    case 'boba':
-    case 'asha_matcha':
-    case 'chicha_boba':
-    case 'heytea_grape': {
-      const liquid =
-        propId === 'asha_matcha'
-          ? '#7ab356'
-          : propId === 'heytea_grape'
-            ? '#9c5fb8'
-            : '#d9b07c';
-      const liquidHi =
-        propId === 'asha_matcha'
-          ? '#a6d67c'
-          : propId === 'heytea_grape'
-            ? '#c78ce0'
-            : '#f0d2a8';
+    case 'boba': {
+      const liquid = '#d9b07c';
+      const liquidHi = '#f0d2a8';
       // Wide boba straw
       rect(ctx, px0 + 2, py0 - 4, 1, 3, '#2d2420');
       // Dome lid
@@ -1244,8 +1231,7 @@ export function drawHeldProp(ctx, propId, x, y, dir = 'down', frame = 0, time = 
       px(ctx, px0 + 3, py0 + 4, '#241814');
       break;
     }
-    case 'hotdog':
-    case 'top_dog_frank': {
+    case 'hotdog': {
       // Golden toasted bun + plump sausage + mustard zig-zag
       rect(ctx, px0 - 1, py0 + 1, 7, 4, '#593319');
       rect(ctx, px0, py0 + 2, 5, 2, '#e8b668');
@@ -1254,8 +1240,7 @@ export function drawHeldProp(ctx, propId, x, y, dir = 'down', frame = 0, time = 
       px(ctx, px0 + 3, py0 + 2, '#ffd43b');
       break;
     }
-    case 'coffee':
-    case 'strada_latte': {
+    case 'coffee': {
       rect(ctx, px0, py0, 5, 5, '#422c1e');
       rect(ctx, px0, py0 - 1, 5, 1, '#faf7f0');
       rect(ctx, px0 + 1, py0 + 1, 3, 3, '#ebe3d5');
@@ -1266,45 +1251,6 @@ export function drawHeldProp(ctx, propId, x, y, dir = 'down', frame = 0, time = 
       } else {
         px(ctx, px0 + 3, py0 - 3, 'rgba(255,255,255,0.65)');
       }
-      break;
-    }
-    case 'sliver_slice':
-    case 'jupiter_pizza':
-    case 'lavals_pizza':
-    case 'cheese_board_slice': {
-      // Triangular pizza slice with crust & green sauce / pepperoni
-      rect(ctx, px0, py0, 6, 2, '#c9863c'); // crust
-      rect(ctx, px0 + 1, py0 + 2, 4, 2, '#f5cc53'); // cheese
-      rect(ctx, px0 + 2, py0 + 4, 2, 1, '#f5cc53');
-      px(ctx, px0 + 2, py0 + 2, propId === 'sliver_slice' || propId === 'cheese_board_slice' ? '#4fa847' : '#c93a2b');
-      px(ctx, px0 + 3, py0 + 3, '#c93a2b');
-      break;
-    }
-    case 'mezzo_salad':
-    case 'marugame_udon':
-    case 'gypsys_pasta':
-    case 'northside_burrito': {
-      const fill =
-        propId === 'mezzo_salad'
-          ? '#64b54a'
-          : propId === 'marugame_udon'
-            ? '#f0dec0'
-            : propId === 'gypsys_pasta'
-              ? '#e3773d'
-              : '#ebd8b2';
-      rect(ctx, px0 - 1, py0 + 1, 7, 4, '#473024');
-      rect(ctx, px0, py0 + 2, 5, 2, '#d4c8b4');
-      rect(ctx, px0, py0 + 1, 5, 2, fill);
-      px(ctx, px0 + 2, py0 + 1, '#fff3d6');
-      break;
-    }
-    case 'berkeley_bowl_fruit': {
-      // Ruby heirloom strawberries with leafy green top
-      rect(ctx, px0 + 1, py0, 3, 1, '#4ca33e');
-      rect(ctx, px0, py0 + 1, 5, 4, '#8c1c28');
-      rect(ctx, px0 + 1, py0 + 1, 3, 3, '#e03647');
-      px(ctx, px0 + 1, py0 + 2, '#ffcf87');
-      px(ctx, px0 + 3, py0 + 3, '#ffcf87');
       break;
     }
     case 'flyer': {
@@ -1388,7 +1334,7 @@ export function drawHeldProp(ctx, propId, x, y, dir = 'down', frame = 0, time = 
     default: {
       // Smart visual fallback for all 37 new Berkeley restaurants & specialty items!
       const id = String(propId).toLowerCase();
-      if (id.includes('boba') || id.includes('tea') || id.includes('matcha') || id.includes('yifang') || id.includes('teaspoon')) {
+      if (id.includes('boba') || id.includes('tea') || id.includes('matcha') || id.includes('yifang')) {
         rect(ctx, px0 + 2, py0 - 4, 1, 3, '#2d2420');
         rect(ctx, px0, py0 - 1, 5, 1, '#fffaf2');
         rect(ctx, px0, py0, 5, 6, '#4a3528');
@@ -1410,7 +1356,7 @@ export function drawHeldProp(ctx, propId, x, y, dir = 'down', frame = 0, time = 
         rect(ctx, px0, py0 + 2, 5, 2, '#a8362a');
         rect(ctx, px0, py0 + 1, 5, 2, '#f0d8a8');
         px(ctx, px0 + 2, py0 + 1, '#ffffff');
-      } else if (id.includes('pretzel') || id.includes('freehouse')) {
+      } else if (id.includes('pretzel')) {
         rect(ctx, px0, py0, 6, 5, '#5e3418');
         rect(ctx, px0 + 1, py0 + 1, 4, 3, '#c47b35');
         px(ctx, px0 + 2, py0 + 2, '#5e3418');

@@ -34,314 +34,8 @@ function hydrateMenuItems(ids) {
 
 // Cozy Stardew-style shop menus for all 12 walkable shops + 2 BART transit destinations
 export const SHOP_MENUS = {
-  top_dog: {
-    id: 'top_dog',
-    name: 'Top Dog',
-    subtitle: '2534 Durant Ave · Open Since 1966',
-    greeting: 'Step right up to the counter! Fresh garlic franks off the grill — help yourself to mustard & sauerkraut!',
-    themeColor: '#c95e3a',
-    itemIds: ['top_dog_frank'],
-    items: hydrateMenuItems(['top_dog_frank']),
-  },
-  asha_tea: {
-    id: 'asha_tea',
-    name: 'Asha Tea House',
-    subtitle: '2086 University Ave · Artisanal Tea & Matcha',
-    greeting: 'Welcome to Asha! Everything is whisked to order with stone-ground Uji matcha and house-simmered honey boba.',
-    themeColor: '#5a9a6e',
-    itemIds: ['asha_matcha', 'heytea_grape'],
-    items: hydrateMenuItems(['asha_matcha', 'heytea_grape']),
-  },
-  chicha_san_chen: {
-    id: 'chicha_san_chen',
-    name: 'Chicha San Chen (吃茶三千)',
-    subtitle: '2400A Bancroft Way · Taiwanese Teapresso',
-    greeting: 'Freshly extracted Taiwanese mountain oolong right off Sproul Plaza! Pick your sweetness and ice level.',
-    themeColor: '#b37a45',
-    itemIds: ['chicha_boba', 'asha_matcha'],
-    items: hydrateMenuItems(['chicha_boba', 'asha_matcha']),
-  },
-  caffe_strada: {
-    id: 'caffe_strada',
-    name: 'Caffe Strada',
-    subtitle: '2300 College Ave · Ivy Pergola Patio',
-    greeting: 'Pull up a bistro chair under the ivy! A steaming Strada Mocha will sharpen your Study Focus all afternoon.',
-    themeColor: '#7a4b2b',
-    itemIds: ['strada_latte', 'northside_burrito'],
-    items: hydrateMenuItems(['strada_latte', 'northside_burrito']),
-  },
-  sliver_downtown: {
-    id: 'sliver_downtown',
-    name: 'Sliver Pizzeria',
-    subtitle: '2174 Shattuck Ave · Daily Sourdough Pie',
-    greeting: 'One glorious vegetarian sourdough pie every day — don\'t forget extra green sauce on the side!',
-    themeColor: '#4e9c4e',
-    itemIds: ['sliver_slice'],
-    items: hydrateMenuItems(['sliver_slice']),
-  },
-  jupiter: {
-    id: 'jupiter',
-    name: 'Jupiter',
-    subtitle: '2181 Shattuck Ave · Beer Garden & Wood-Fired Pizza',
-    greeting: 'Grab a seat by the flickering brick fire pits! Our wood-fired flatbreads just came out of the stone oven.',
-    themeColor: '#b85a3a',
-    itemIds: ['jupiter_pizza', 'sliver_slice'],
-    items: hydrateMenuItems(['jupiter_pizza', 'sliver_slice']),
-  },
-  mezzo: {
-    id: 'mezzo',
-    name: 'Mezzo',
-    subtitle: '2442 Telegraph Ave · Massive Salads & Sandwiches',
-    greeting: 'Hungry after lecture? Our Telegraph Ave poppyseed salads are big enough to fuel two study sessions!',
-    themeColor: '#669944',
-    itemIds: ['mezzo_salad', 'strada_latte'],
-    items: hydrateMenuItems(['mezzo_salad', 'strada_latte']),
-  },
-  gypsys: {
-    id: 'gypsys',
-    name: "Gypsy's Trattoria Italiana",
-    subtitle: '2519 Durant Ave · Southside Pasta Legend',
-    greeting: 'Ciao Golden Bear! Nothing cures midterm week faster than a steaming bowl of Godfather Pasta!',
-    themeColor: '#b9382e',
-    itemIds: ['gypsys_pasta'],
-    items: hydrateMenuItems(['gypsys_pasta']),
-  },
-  marugame_udon: {
-    id: 'marugame_udon',
-    name: 'Marugame Udon',
-    subtitle: '1919 Shattuck Ave · Hand-Pulled Sanuki Udon',
-    greeting: 'Irasshaimase! Watch our noodles boil fresh — load up on Nikutama Udon, scallions & crunchy tempura flakes!',
-    themeColor: '#9c4328',
-    itemIds: ['marugame_udon'],
-    items: hydrateMenuItems(['marugame_udon']),
-  },
-  heytea: {
-    id: 'heytea',
-    name: 'HEYTEA',
-    subtitle: '2125 Shattuck Ave · Cheese-Foam & Fruit Tea',
-    greeting: 'Freshly crushed Kyoho grapes topped with our signature cloud cheese foam — super refreshing after walking Downtown!',
-    themeColor: '#6b4f8c',
-    itemIds: ['heytea_grape', 'chicha_boba'],
-    items: hydrateMenuItems(['heytea_grape', 'chicha_boba']),
-  },
-  lavals_pizza: {
-    id: 'lavals_pizza',
-    name: "La Val's Pizza",
-    subtitle: '1834 Euclid Ave · Northside Classic Since 1951',
-    greeting: 'Berkeley\'s oldest pizzeria! Grab a hot slice before heading back to Soda Hall or Foothill.',
-    themeColor: '#b34b30',
-    itemIds: ['lavals_pizza'],
-    items: hydrateMenuItems(['lavals_pizza']),
-  },
-  northside_cafe: {
-    id: 'northside_cafe',
-    name: 'Northside Café',
-    subtitle: '1878 Euclid Ave · Engineering Breakfast HQ',
-    greeting: 'Morning fuel for Northside Bears! Fresh breakfast burritos and warm coffee ready at the counter.',
-    themeColor: '#4c7399',
-    itemIds: ['northside_burrito', 'strada_latte'],
-    items: hydrateMenuItems(['northside_burrito', 'strada_latte']),
-  },
   // Transit Hop Exclusive Shops!
-  berkeley_bowl: {
-    id: 'berkeley_bowl',
-    name: 'Berkeley Bowl Original',
-    subtitle: '2020 Oregon St · World-Famous Produce Market',
-    greeting: 'Welcome to Berkeley Bowl! Our heirloom strawberry crates just arrived — every student on campus loves them as gifts!',
-    themeColor: '#4f9c4f',
-    itemIds: ['berkeley_bowl_fruit', 'mezzo_salad', 'asha_matcha'],
-    items: hydrateMenuItems(['berkeley_bowl_fruit', 'mezzo_salad', 'asha_matcha']),
-  },
-  cheese_board: {
-    id: 'cheese_board',
-    name: 'Cheese Board Collective',
-    subtitle: '1512 Shattuck Ave · North Shattuck Gourmet Ghetto',
-    greeting: 'Live jazz on the sidewalk & sourdough pizza straight from the collective oven! Today\'s pie is legendary.',
-    themeColor: '#d99126',
-    itemIds: ['cheese_board_slice', 'sliver_slice'],
-    items: hydrateMenuItems(['cheese_board_slice', 'sliver_slice']),
-  },
   // ---- Mega-Expansion: 20 New Walkable Shops across Downtown, Gourmet Ghetto, Southside, College & Northside ----
-  cheese_board_bakery: {
-    id: 'cheese_board_bakery',
-    name: 'Cheese Board Collective',
-    subtitle: '1512 Shattuck Ave · Gourmet Ghetto Legend',
-    greeting: 'Live sidewalk jazz & today\'s iconic vegetarian sourdough pie! Grab a slice and soak in North Shattuck magic!',
-    themeColor: '#d99126',
-    itemIds: ['cheese_board_slice', 'sliver_slice'],
-    items: hydrateMenuItems(['cheese_board_slice', 'sliver_slice']),
-  },
-  berkeley_bowl_market: {
-    id: 'berkeley_bowl_market',
-    name: 'Berkeley Bowl Original',
-    subtitle: '2020 Oregon St · World-Famous Produce Market',
-    greeting: 'Welcome to Berkeley Bowl Original! Heirloom strawberries, crisp salads & matcha snacks straight from our aisles!',
-    themeColor: '#4f9c4f',
-    itemIds: ['berkeley_bowl_fruit', 'mezzo_salad', 'asha_matcha'],
-    items: hydrateMenuItems(['berkeley_bowl_fruit', 'mezzo_salad', 'asha_matcha']),
-  },
-  chez_panisse: {
-    id: 'chez_panisse',
-    name: 'Chez Panisse',
-    subtitle: '1517 Shattuck Ave · Birthplace of California Cuisine',
-    greeting: 'Warm redwood glow & farm-to-table magic! Treat yourself (or a best friend) to today\'s Heirloom Fig Tart.',
-    themeColor: '#8a4c32',
-    itemIds: ['chez_panisse_tart'],
-    items: hydrateMenuItems(['chez_panisse_tart']),
-  },
-  cha_thai_tea: {
-    id: 'cha_thai_tea',
-    name: 'Cha Thai Tea',
-    subtitle: '1796 Shattuck Ave · Cult-Favorite Thai Milk Tea',
-    greeting: 'Slow-brewed North Shattuck Thai milk tea crowned with velvety cream — pure golden-hour energy!',
-    themeColor: '#d97724',
-    itemIds: ['cha_thai_milk_tea'],
-    items: hydrateMenuItems(['cha_thai_milk_tea']),
-  },
-  imm_thai: {
-    id: 'imm_thai',
-    name: 'Imm Thai Street Food',
-    subtitle: '2068 University Ave · Bustling Thai Kitchen',
-    greeting: 'Sizzling woks right next to Asha Tea House! Our Pad See Ew is fresh off the flame.',
-    themeColor: '#c95e3a',
-    itemIds: ['imm_thai_pad_see_ew', 'cha_thai_milk_tea'],
-    items: hydrateMenuItems(['imm_thai_pad_see_ew', 'cha_thai_milk_tea']),
-  },
-  teaspoon: {
-    id: 'teaspoon',
-    name: 'Teaspoon',
-    subtitle: '2129 University Ave · Handcrafted Boba & Fruit Tea',
-    greeting: 'Welcome to Teaspoon! Customize a bright Grasshopper matcha boba before heading back up campus!',
-    themeColor: '#5fa85a',
-    itemIds: ['teaspoon_boba'],
-    items: hydrateMenuItems(['teaspoon_boba']),
-  },
-  ippudo: {
-    id: 'ippudo',
-    name: 'Ippudo Berkeley',
-    subtitle: '2015 Kala Bagai Way · Hakata Tonkotsu Ramen',
-    greeting: 'Irasshaimase! Silky 18-hour Shiromaru tonkotsu broth — the ultimate fog-day comfort bowl in Downtown!',
-    themeColor: '#b9382e',
-    itemIds: ['ippudo_ramen'],
-    items: hydrateMenuItems(['ippudo_ramen']),
-  },
-  toss_noodle: {
-    id: 'toss_noodle',
-    name: 'Toss Noodle Bar',
-    subtitle: '2272 Shattuck Ave · Custom Asian Noodle Bowls',
-    greeting: 'Pick your noodles, pick your heat! Our Spicy Peanut Noodle Bowl fuels half of Downtown Berkeley.',
-    themeColor: '#c97b3e',
-    itemIds: ['toss_noodle_bowl'],
-    items: hydrateMenuItems(['toss_noodle_bowl']),
-  },
-  freehouse: {
-    id: 'freehouse',
-    name: 'The Freehouse',
-    subtitle: '2700 Bancroft Way · Historic Julia Morgan Tudor Pub',
-    greeting: 'Welcome to The Freehouse! Grab a giant warm garlic pretzel or frothy craft root-beer float on our string-lit patio right across from campus!',
-    themeColor: '#6d4c3d',
-    itemIds: ['freehouse_pretzel', 'freehouse_float'],
-    items: hydrateMenuItems(['freehouse_pretzel', 'freehouse_float']),
-  },
-  ibs_cheesesteaks: {
-    id: 'ibs_cheesesteaks',
-    name: "IB's Cheesesteaks",
-    subtitle: '2513 Durant Ave · Late-Night Tiger Sauce Legend',
-    greeting: 'Extra Tiger Sauce? Always! Hot cheesesteaks off the Durant Ave flattop!',
-    themeColor: '#b84b2c',
-    itemIds: ['ibs_cheesesteak'],
-    items: hydrateMenuItems(['ibs_cheesesteak']),
-  },
-  artichoke_pizza: {
-    id: 'artichoke_pizza',
-    name: "Artichoke Basille's Pizza",
-    subtitle: '2590 Durant Ave · Massive NY Late-Night Slices',
-    greeting: 'One giant Artichoke Cream slice coming right up — crispy crust & rich creamy magic!',
-    themeColor: '#4e8a45',
-    itemIds: ['artichoke_slice'],
-    items: hydrateMenuItems(['artichoke_slice']),
-  },
-  coffee_1951: {
-    id: 'coffee_1951',
-    name: '1951 Coffee Company',
-    subtitle: '2410 Channing Way · Specialty Coffee w/ Heart',
-    greeting: 'Every cup supports refugee barista training in the Bay Area! Enjoy a smooth Specialty Cortado (+Study Focus!).',
-    themeColor: '#5c4033',
-    itemIds: ['coffee_1951_latte'],
-    items: hydrateMenuItems(['coffee_1951_latte']),
-  },
-  yifang_tea: {
-    id: 'yifang_tea',
-    name: 'Yifang Taiwan Fruit Tea',
-    subtitle: '2516 Bancroft Way · Fresh Fruit & Brown Sugar Tea',
-    greeting: 'Packed with fresh sliced apples, pineapple & mountain oolong right off Bancroft Way!',
-    themeColor: '#d99126',
-    itemIds: ['yifang_fruit_tea'],
-    items: hydrateMenuItems(['yifang_fruit_tea']),
-  },
-  dyar_med: {
-    id: 'dyar_med',
-    name: "D'Yar Mediterranean",
-    subtitle: '2511 Durant Ave · Shawarma & Falafel Favorite',
-    greeting: 'Fresh off the spit on Durant Ave! Warm garlic chicken shawarma wrap ready in seconds!',
-    themeColor: '#b36b32',
-    itemIds: ['dyar_shawarma'],
-    items: hydrateMenuItems(['dyar_shawarma']),
-  },
-  cal_gyro: {
-    id: 'cal_gyro',
-    name: 'Cal Gyro Mediterranean',
-    subtitle: '2519 Durant Ave · Late-Night Chicken & Rice',
-    greeting: 'White sauce, red sauce, or both? Our saffron chicken-and-rice plate keeps Golden Bears running till midnight!',
-    themeColor: '#c9722c',
-    itemIds: ['cal_gyro_plate'],
-    items: hydrateMenuItems(['cal_gyro_plate']),
-  },
-  bears_ramen: {
-    id: 'bears_ramen',
-    name: "Bear's Ramen House",
-    subtitle: '2521 Durant Ave · Cozy Student Ramen Spot',
-    greeting: 'Steaming bowls of creamy Black Garlic Ramen right across from Unit 3 & Sproul!',
-    themeColor: '#8c3b2b',
-    itemIds: ['bears_ramen_bowl'],
-    items: hydrateMenuItems(['bears_ramen_bowl']),
-  },
-  bansho_ramen: {
-    id: 'bansho_ramen',
-    name: 'BanSho Ramen',
-    subtitle: '2502 Telegraph Ave · Telegraph Ramen & Small Plates',
-    greeting: 'Spicy Miso Ramen simmering hot on Telegraph Ave — cozy fuel for foggy East Bay evenings!',
-    themeColor: '#a34427',
-    itemIds: ['bansho_ramen_bowl'],
-    items: hydrateMenuItems(['bansho_ramen_bowl']),
-  },
-  blondies_pizza: {
-    id: 'blondies_pizza',
-    name: "Blondie's Pizza",
-    subtitle: '2340 Telegraph Ave · Classic Walk-Up Slice Window',
-    greeting: 'Hot golden Telegraph Ave slices right out of the window — a Berkeley rite of passage!',
-    themeColor: '#d94c38',
-    itemIds: ['blondies_slice'],
-    items: hydrateMenuItems(['blondies_slice']),
-  },
-  stuffed_inn: {
-    id: 'stuffed_inn',
-    name: 'Stuffed Inn',
-    subtitle: '1829 Euclid Ave · Northside Deli Classics',
-    greeting: 'Fresh Dutch-crunch deli sandwiches built tall for hungry Northside engineers!',
-    themeColor: '#5a8a4e',
-    itemIds: ['stuffed_inn_sando'],
-    items: hydrateMenuItems(['stuffed_inn_sando']),
-  },
-  abes_cafe: {
-    id: 'abes_cafe',
-    name: "Abe's Cafe",
-    subtitle: '1842 Euclid Ave · Sunny Northside Breakfast',
-    greeting: 'Good morning, Bear! Fluffy buttermilk pancakes & hot coffee ready on Euclid Ave!',
-    themeColor: '#4c7399',
-    itemIds: ['abes_breakfast'],
-    items: hydrateMenuItems(['abes_breakfast']),
-  },
   // Menza Studentský dům — contract-partner canteen menu (Q2 buy_lunch)
   menza_studentsky_dum: {
     id: 'menza_studentsky_dum',
@@ -770,17 +464,14 @@ export function handleStudioInteraction(target, gameState, audio) {
 
   if (id === 'studio_bed') {
     audio?.playSleepLullaby?.();
-    const canCook = Boolean(gameState.hasBerkeleyBowlGroceries);
     const tier = tierNames[hqTier] || t('interior.station.studio_bed.name');
-    const cookNote = canCook ? `\n\n${t('studio.bed.cook-note')}` : '';
     return {
       type: 'sleep',
       id,
       dormName: tier,
       title: t('studio.bed.title').replace('{tier}', tier),
       subtitle: t('studio.bed.subtitle').replace('{day}', formatDayLabel(timeInfo)),
-      body: `${t('studio.bed.body')}${cookNote}`,
-      canCookGroceries: canCook,
+      body: t('studio.bed.body'),
     };
   }
 
@@ -1076,7 +767,6 @@ export function handleWorldInteraction(target, gameState, player, audio) {
       body: hqTier >= 3
         ? 'Your flagship Downtown Berkeley SkyDeck Penthouse awaits on the top floor — 9 Workbenches, Multi-Printer Rack, Haas Packaging Desk, and panoramic Golden Gate views!'
         : 'Take the sleek Downtown Berkeley SkyDeck elevator right into your Startup Studio HQ to 3D-print prototypes, check your Skill Tree, or rest until morning!',
-      canCookGroceries: Boolean(gameState.hasBerkeleyBowlGroceries),
       discovered: firstVisit,
       questResult,
     };
@@ -1134,11 +824,8 @@ export function handleWorldInteraction(target, gameState, player, audio) {
     };
   }
 
-  // 1. ALL WALKABLE FOOD / BOBA / COFFEE SHOPS (INCLUDING FREEHOUSE, GOURMET GHETTO & BERKELEY BOWL!)
+  // 1. ALL WALKABLE FOOD / BOBA / COFFEE SHOPS
   if (SHOP_MENUS[id]) {
-    if (id === 'berkeley_bowl_market') {
-      gameState.hasBerkeleyBowlGroceries = true;
-    }
     audio?.playClick?.();
     const questResult = checkQuestProgress(gameState, 'visit', { id });
     finalizeQuestFeedback(questResult, audio);
@@ -1174,10 +861,6 @@ export function handleWorldInteraction(target, gameState, player, audio) {
     const dorm = DORM_INFO[id];
     audio?.playClick?.();
     const hqTier = gameState.startup?.hqTier || 1;
-    const canCook = Boolean(gameState.hasBerkeleyBowlGroceries);
-    const cookNote = canCook
-      ? '\n\n🍓 You also have fresh Berkeley Bowl produce ready to whip up a cozy late-night dorm snack (+15 Vibe)!'
-      : '';
     const questResult = checkQuestProgress(gameState, 'visit', { id });
     finalizeQuestFeedback(questResult, audio);
     return {
@@ -1188,8 +871,7 @@ export function handleWorldInteraction(target, gameState, player, audio) {
       hqTier,
       title: dorm.name,
       subtitle: `Studio HQ (Tier ${hqTier}) · ${formatDayLabel(timeInfo)}`,
-      body: `${dorm.flavor}${cookNote}\n\nStep inside your cozy Startup Studio HQ to craft & refine creations, or sleep until 8:30 AM tomorrow!`,
-      canCookGroceries: canCook,
+      body: `${dorm.flavor}\n\nStep inside your cozy Startup Studio HQ to craft & refine creations, or sleep until 8:30 AM tomorrow!`,
       discovered: firstVisit,
       questResult,
     };
@@ -1898,11 +1580,6 @@ export function executeShopPurchase(gameState, itemId, audio) {
     return { ok: false, reason: addedRes.reason || 'Inventory full' };
   }
 
-  // Track Berkeley Bowl grocery pickup for dorm cooking flavor
-  if (itemId === 'berkeley_bowl_fruit') {
-    gameState.hasBerkeleyBowlGroceries = true;
-  }
-
   audio?.playPurchase?.();
   const questResult = checkQuestProgress(gameState, 'buy_item', {
     itemId,
@@ -1974,33 +1651,10 @@ export function executeTransitTrip(gameState, destId, audio) {
   };
 }
 
-// Fuzzy match between roster favoriteFood keys (e.g. 'asha_boba', 'top_dog', 'sliver_pizza')
-// and canonical ITEM_CATALOG IDs (e.g. 'asha_matcha', 'top_dog_frank', 'sliver_slice')
+// Exact-id match between roster favoriteFood keys and canonical ITEM_CATALOG IDs
 function isFavoriteFoodMatch(itemId, npcFavorite) {
   if (!itemId || !npcFavorite) return false;
-  const fav = String(npcFavorite).toLowerCase();
-  const id = String(itemId).toLowerCase();
-  if (fav === id) return true;
-
-  const aliases = {
-    top_dog_frank: ['top_dog', 'topdog', 'hotdog', 'frank'],
-    asha_matcha: ['asha', 'matcha', 'asha_boba'],
-    chicha_boba: ['chicha', 'teapresso', 'boba'],
-    strada_latte: ['strada', 'coffee', 'latte', 'mocha', 'espresso'],
-    sliver_slice: ['sliver', 'sliver_pizza', 'green_sauce'],
-    jupiter_pizza: ['jupiter', 'flatbread'],
-    mezzo_salad: ['mezzo', 'salad'],
-    gypsys_pasta: ['gypsy', 'pasta'],
-    marugame_udon: ['marugame', 'udon'],
-    heytea_grape: ['heytea', 'grape'],
-    lavals_pizza: ['laval', 'lavals'],
-    northside_burrito: ['northside', 'burrito'],
-    berkeley_bowl_fruit: ['berkeley_bowl', 'strawberr', 'fruit', 'produce'],
-    cheese_board_slice: ['cheese_board', 'cheeseboard'],
-  };
-
-  const keys = aliases[id] || [];
-  return keys.some((k) => fav.includes(k));
+  return String(npcFavorite).toLowerCase() === String(itemId).toLowerCase();
 }
 
 export function executeGiftNpc(gameState, npc, slotIndex, audio) {
@@ -2023,7 +1677,7 @@ export function executeGiftNpc(gameState, npc, slotIndex, audio) {
     audio?.playClick?.();
     return {
       ok: false,
-      reason: `You can't gift your ${item?.name || 'tool'}! Pick up boba, Top Dog, or Berkeley Bowl berries to share!`,
+      reason: `You can't gift your ${item?.name || 'tool'}! Pick up a food or snack from the partner shops to share!`,
     };
   }
 

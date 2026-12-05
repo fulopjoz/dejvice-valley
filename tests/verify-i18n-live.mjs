@@ -503,6 +503,104 @@ async function main() {
       check('E zero console errors', errors.length === 0, errors.slice(0, 3).join(' | '));
       await ctx.close();
     }
+
+    // ---- Pass F: CS studio interiors — bilingual surface falsification (T6 F1) ----
+    // Czech session → bed, printer, packaging, sweep bell, workbench:
+    // every visible title/body/button is Czech; no Jacobs/Haas/SkyDeck anywhere.
+    {
+      const ctx = await browser.newContext();
+      await ctx.addInitScript(() => {
+        window.localStorage.setItem('dejvice_valley_lang_v1', 'cs');
+      });
+      const page = await ctx.newPage();
+      page.setDefaultTimeout(20000);
+      const errors = [];
+      collectErrors(page, errors);
+      await page.goto(URL, { waitUntil: 'load' });
+      await page.waitForFunction(`Boolean(window.__DEJVICE_VALLEY__)`);
+
+      await page.evaluate(() => __DEJVICE_VALLEY__.startGame('story', 'Student', 'hybrid', 'Dejvice Labs', { showIntro: false }));
+      await page.waitForTimeout(400);
+      await page.evaluate(() => {
+        __DEJVICE_VALLEY__.setHqTier(1);
+        __DEJVICE_VALLEY__.enterStudio(true);
+      });
+      await page.waitForTimeout(150);
+
+      const stationDoor = {
+        studio_bed: { x: 4, y: 5 },
+        station_3d_printer: { x: 17, y: 5 },
+        station_packaging: { x: 17, y: 11 },
+        station_sweep_bell: { x: 14, y: 13 },
+        bench_0: { x: 6, y: 7 },
+      };
+      const NO_LEFTOVER = /Jacobs|Haas|SkyDeck|Sky Deck|UC Berkeley/i;
+
+      async function engage(station, readyText = null) {
+        const door = stationDoor[station];
+        await page.evaluate(({ x, y }) => __DEJVICE_VALLEY__.moveInStudio(x, y), door);
+        const resolved = await page.evaluate(() => {
+          __DEJVICE_VALLEY__.interact();
+          return __DEJVICE_VALLEY__.lastResolvedTarget();
+        });
+        // Bed infobox body renders via a typewriter — wait for it to finish.
+        if (readyText) {
+          await page.waitForFunction(
+            (s) => document.querySelector('.sv-dialogue-text')?.textContent?.includes(s),
+            readyText,
+            { timeout: 10000 },
+          );
+        }
+        const text = await page.evaluate(() => {
+          const modal = document.querySelector('.sv-modal-backdrop');
+          const modalHtml = modal ? modal.innerHTML : '';
+          const toasts = [...document.querySelectorAll('.sv-toast')].map((t) => t.textContent || '').join(' | ');
+          return { modalHtml, toasts, hasModal: Boolean(modal), hasToast: Boolean(document.querySelector('.sv-toast')) };
+        });
+        return { resolved, ...text };
+      }
+
+      // ---- bed ----
+      const bed = await engage('studio_bed', 'spaním');
+      check('F bed: resolved', bed.resolved === 'studio_bed', `resolved=${bed.resolved}`);
+      check('F bed: title/body/button Czech', bed.hasModal && /Odpočiň si/.test(bed.modalHtml) && /spaním/.test(bed.modalHtml) && /Spát do rána/.test(bed.modalHtml), bed.modalHtml.slice(0, 220));
+      check('F bed: no leftover English brands', !NO_LEFTOVER.test(bed.modalHtml), '');
+      await page.evaluate(() => __DEJVICE_VALLEY__.closeModals());
+
+      // ---- printer ----
+      const printer = await engage('station_3d_printer');
+      check('F printer: resolved', printer.resolved === 'station_3d_printer', `resolved=${printer.resolved}`);
+      check('F printer: title Czech', printer.hasModal && /3D tiskárna/.test(printer.modalHtml), printer.modalHtml.slice(0, 220));
+      check('F printer: subtitle Czech', printer.hasModal && /vyleštěné díly/.test(printer.modalHtml), '');
+      check('F printer: no leftover English brands', !NO_LEFTOVER.test(printer.modalHtml), '');
+      await page.evaluate(() => __DEJVICE_VALLEY__.closeModals());
+
+      // ---- packaging ----
+      const packaging = await engage('station_packaging');
+      check('F packaging: resolved', packaging.resolved === 'station_packaging', `resolved=${packaging.resolved}`);
+      check('F packaging: title Czech', packaging.hasModal && /Balicí stůl/.test(packaging.modalHtml), packaging.modalHtml.slice(0, 220));
+      check('F packaging: subtitle Czech', packaging.hasModal && /balené edice/.test(packaging.modalHtml), '');
+      check('F packaging: no leftover English brands', !NO_LEFTOVER.test(packaging.modalHtml), '');
+      await page.evaluate(() => __DEJVICE_VALLEY__.closeModals());
+
+      // ---- sweep bell ----
+      const sweep = await engage('station_sweep_bell');
+      check('F sweep bell: resolved', sweep.resolved === 'station_sweep_bell', `resolved=${sweep.resolved}`);
+      check('F sweep bell: toast Czech', sweep.hasToast && /milník 4|Ranní úklid/.test(sweep.toasts), sweep.toasts.slice(0, 200));
+      check('F sweep bell: no leftover English brands', !NO_LEFTOVER.test(sweep.toasts), '');
+      await page.evaluate(() => __DEJVICE_VALLEY__.closeModals());
+
+      // ---- workbench ----
+      const bench = await engage('bench_0');
+      check('F workbench: resolved', bench.resolved === 'bench_0', `resolved=${bench.resolved}`);
+      check('F workbench: title Czech', bench.hasModal && /Pracovní stůl/.test(bench.modalHtml), bench.modalHtml.slice(0, 220));
+      check('F workbench: start button Czech', bench.hasModal && /Spustit stavbu/.test(bench.modalHtml), '');
+      check('F workbench: no leftover English brands', !NO_LEFTOVER.test(bench.modalHtml), '');
+      await page.evaluate(() => __DEJVICE_VALLEY__.closeModals());
+
+      check('F zero console errors', errors.length === 0, errors.slice(0, 3).join(' | '));
+      await ctx.close();
+    }
   } finally {
     if (browser) await browser.close();
     preview.kill('SIGTERM');

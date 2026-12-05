@@ -70,6 +70,17 @@ const visiblePerTier = Object.fromEntries(contract.interiors.tiers.map((t) => [t
 const tierRecordByUnlock = Object.fromEntries(contract.interiors.tiers.map((t) => [t.unlock, t]));
 const stationById = new Map(contract.interiors.stations.map((s) => [s.id, s]));
 
+// F5: expected visible CSS surface per contract station — resolved by exact id.
+const modalSelectorFor = (st) => {
+  if (st.id === 'studio_exit') return null;             // exits to the overworld
+  if (st.id === 'studio_bed') return '.sv-info-box';
+  if (st.id === 'station_milestone_board') return '.sv-modal-backdrop';
+  if (st.id === 'station_3d_printer' || st.id === 'station_packaging') return '.sv-refiner-modal';
+  if (st.id === 'station_sweep_bell') return '.sv-toast';
+  if (st.id.startsWith('bench_')) return '.sv-craft-modal';
+  return null;
+};
+
 const browser = await chromium.launch({ executablePath: findChromium(), args: ['--no-sandbox', '--disable-dev-shm-usage'] });
 const errorsByLang = {};
 try {
@@ -104,43 +115,60 @@ try {
       check(`${lang}: tier ${tier} scene + hqTier`, tierState.activeScene === 'studio' && tierState.hqTier === tier,
         `activeScene=${tierState.activeScene} hqTier=${tierState.hqTier}`);
 
+      const resolvedIds = new Set();
+
       for (const st of stations) {
         const doorOk = await page.evaluate(({ x, y }) => {
           const ok = window.__DEJVICE_VALLEY__.moveInStudio(x, y);
           return ok === true;
         }, { x: st.doorX, y: st.doorY });
+
+        const interacted = await page.evaluate(() => window.__DEJVICE_VALLEY__.interact());
+        const resolved = await page.evaluate(() => window.__DEJVICE_VALLEY__.lastResolvedTarget());
+        const scene = await page.evaluate(() => window.__DEJVICE_VALLEY__.getState());
+
         if (st.id === 'studio_exit') {
-          // The exit station exits the studio; verify the dispatch happened,
-          // then bounce back into the studio for the remaining stations.
-          const exited = await page.evaluate(() => {
-            const ok = window.__DEJVICE_VALLEY__.interact();
-            return ok === true;
-          });
-          await page.waitForTimeout(250);
-          const after = await page.evaluate(() => window.__DEJVICE_VALLEY__.getState());
-          const res = await page.evaluate(() => {
-            window.__DEJVICE_VALLEY__.exitStudio(true);
-            return true;
-          });
-          await page.waitForTimeout(120);
+          // The exit station exits the studio — the exit happens on a fade
+          // transition (non-immediate), so wait for it to complete before
+          // asserting the post-dispatch state, then bounce back in.
+          await page.waitForTimeout(600);
+          const afterExit = await page.evaluate(() => window.__DEJVICE_VALLEY__.getState());
+          check(`${lang}: tier ${tier} ${st.id} resolved + exit`,
+            doorOk && interacted === true && resolved === 'studio_exit' && afterExit.activeScene === 'overworld',
+            `resolved=${resolved} scene=${afterExit.activeScene}`);
           const reEnter = await page.evaluate(() => {
             window.__DEJVICE_VALLEY__.enterStudio(true);
             return window.__DEJVICE_VALLEY__.getState();
           });
-          check(`${lang}: tier ${tier} exit → overworld → re-enter`, res === true && reEnter.activeScene === 'studio' && reEnter.hqTier === tier,
-            `exit dispatched=${exited} scene=${reEnter.activeScene}`);
+          check(`${lang}: tier ${tier} exit → overworld → re-enter`,
+            reEnter.activeScene === 'studio' && reEnter.hqTier === tier,
+            `scene=${reEnter.activeScene} hqTier=${reEnter.hqTier}`);
+          resolvedIds.add('studio_exit');
           continue;
         }
 
-        const interacted = await page.evaluate(() => {
-          const ok = window.__DEJVICE_VALLEY__.interact();
-          window.__DEJVICE_VALLEY__.closeModals();
-          return ok === true;
-        });
-        const scene = await page.evaluate(() => window.__DEJVICE_VALLEY__.getState());
-        check(`${lang}: tier ${tier} ${st.id} interact`, doorOk && interacted && scene.activeScene === 'studio',
-          `scene=${scene.activeScene}`);
+        // F5: assert the exact contract station id the dispatch resolved to…
+        check(`${lang}: tier ${tier} ${st.id} resolved station`,
+          doorOk && interacted === true && resolved === st.id,
+          `resolved=${resolved}`);
+
+        // …and the expected surface kind for that door (modal/toast/scene).
+        const sel = modalSelectorFor(st);
+        const surfaceOk = sel === null
+          ? scene.activeScene === 'studio'
+          : await page.evaluate((s) => Boolean(s && document.querySelector(s)), sel);
+        check(`${lang}: tier ${tier} ${st.id} expected surface`, surfaceOk === true, `selector=${sel}`);
+        await page.evaluate(() => window.__DEJVICE_VALLEY__.closeModals());
+        const afterClose = await page.evaluate(() => window.__DEJVICE_VALLEY__.getState());
+        check(`${lang}: tier ${tier} ${st.id} scene intact after close`,
+          afterClose.activeScene === 'studio', `scene=${afterClose.activeScene}`);
+        resolvedIds.add(st.id);
       }
+
+      // F5: every expected station for this tier was resolved (never dropped).
+      check(`${lang}: tier ${tier} all expected stations resolved`,
+        expectedNames.size === resolvedIds.size && [...expectedNames].every((id) => resolvedIds.has(id)),
+        `saw=${[...resolvedIds].join(',')}`);
     }
     const errs = errors.filter((e) => !/favicon|manifest/i.test(e));
     check(`${lang}: no console errors`, errs.length === 0, errs.slice(0, 3).join(' | '));
@@ -158,5 +186,5 @@ if (failures.length) {
   console.error(`\nverify-studio-tiers: FAIL (${failures.length})`);
   process.exit(1);
 }
-console.log('\nverify-studio-tiers: OK — tiers 1/2/3 × cs/en, every station door dispatched');
+console.log('\nverify-studio-tiers: OK — tiers 1/2/3 × cs/en, every station door resolved to its contract id + surface');
 process.exit(0);

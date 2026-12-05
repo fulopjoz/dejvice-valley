@@ -109,7 +109,8 @@ function bootBerkeleyValley() {
   gameState.activeScene = 'overworld';
   initQuests(gameState);
 
-  let activeScene = 'overworld'; // 'overworld' | 'studio'
+  let activeScene = 'overworld';
+  let lastResolvedTarget = null;
   let studioInterior = createStudioInterior(gameState.startup?.hqTier || 1);
   let overworldReturnPos = {
     x: sliceSpawn().x,
@@ -1139,6 +1140,7 @@ function bootBerkeleyValley() {
     audio.unlock();
 
     const resolved = resolvePrimaryInteractTarget();
+    lastResolvedTarget = resolved?.target?.id || null;
 
     if (resolved?.type === 'studio_station') {
       const res = handleStudioInteraction(resolved.target, gameState, audio);
@@ -2043,6 +2045,9 @@ function bootBerkeleyValley() {
     closeModals() {
       closeAllModals();
       return true;
+    },
+    lastResolvedTarget() {
+      return lastResolvedTarget;
     },
     getState() {
       return {

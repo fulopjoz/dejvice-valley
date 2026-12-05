@@ -128,6 +128,15 @@ try {
         errors.push(`resource ${res.status()}: ${res.url()}`);
       }
     });
+    // Requests aborted before any HTTP response (e.g. CSS connection reset,
+    // net::ERR_FAILED) fire no response — listen for requestfailed too, with
+    // the same documented-exception filter, so an aborted non-font asset
+    // still fails the building.
+    page.on('requestfailed', (req) => {
+      if (isDocumentedException(req.url())) return;
+      const reason = req.failure()?.errorText || 'aborted';
+      errors.push(`request failed: ${reason}: ${req.url()}`);
+    });
     const dayPath = join(SHOT_DIR, `${id}-day.png`);
     const nightPath = join(SHOT_DIR, `${id}-night.png`);
     try {

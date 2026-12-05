@@ -4,8 +4,6 @@
  * Pre-bakes multi-layered crisp pixel sprites onto offscreen canvases:
  * - Coast Live Oaks, Blue-Gum Eucalyptus, Coast Redwoods, Pollarded London Planes, Blossom trees
  *   (split into trunk + swaying canopy so player walks naturally behind canopies with smooth fade)
- * - Cal Micro-Landmarks: Bronze UC Seal, 4.0 Ball, Founders' Rock, Ludwig's Fountain (4-frame anim),
- *   Physics Hall "NL" Nobel Laureate Parking, Charter Hill Big "C"
  * - Living Campus Props: Sproul Club Canopies, Vintage Lampposts (with night glow), Benches,
  *   Picnic Blankets, California Golden Poppies, Bike Racks, Fire Pits, Umbrella Bistro Tables, Signposts
  */
@@ -353,341 +351,6 @@ function bakeBlossomTree(variant = 0) {
     canopyTop: 3, canopyBottom: 31,
     swayAmp: 1.0,
     kind: 'blossom',
-  };
-}
-
-/* ============================================================================
- * MICRO-LANDMARKS — Photo-Accurate UC Berkeley Lore Spots!
- * (UC Seal, 4.0 Ball, Founders' Rock, Ludwig's Fountain, NL Parking, Big "C")
- * ========================================================================== */
-
-function bakeUcSeal() {
-  // Real photo (`campus-lore/uc-seal/closeup_01.jpg`):
-  // Flush circular weathered antiqued bronze medallion set inside light-gray diagonal Sierra granite pavers!
-  const w = 36;
-  const h = 32;
-  const { canvas, ctx } = createPixelCanvas(w, h);
-  const cx = 18;
-  const cy = 16;
-
-  // Light-gray granite paver surround with diagonal mortar seams
-  pixelEllipse(ctx, cx, cy, 16, 13, '#b5b4b0');
-  pixelEllipse(ctx, cx, cy, 15, 12, '#d6d5d0');
-  for (let d = -12; d <= 12; d++) {
-    px(ctx, cx + d, cy + Math.round(d * 0.78), '#a6a5a1');
-    px(ctx, cx + d, cy - Math.round(d * 0.78), '#a6a5a1');
-  }
-  // Antiqued bronze medallion rim & outer inscription ring ("MEMORIAL GLADE · 1997")
-  pixelEllipse(ctx, cx, cy, 12.5, 10, '#3a2c1e');
-  pixelEllipse(ctx, cx, cy, 11.6, 9.2, '#7d6245');
-  pixelEllipse(ctx, cx, cy, 10.6, 8.3, '#a6865f');
-  pixelEllipse(ctx, cx, cy, 9.4, 7.3, '#826748');
-
-  // Subtle beaded inner pearl ring
-  for (let a = 0; a < 16; a++) {
-    const ang = (a / 16) * Math.PI * 2;
-    px(ctx, Math.round(cx + Math.cos(ang) * 7.8), Math.round(cy + Math.sin(ang) * 6.0), '#caa97c');
-  }
-  // Inner seal face: radiant 5-pointed star + sunburst + large open book ("LET THERE BE LIGHT")
-  pixelEllipse(ctx, cx, cy, 7.0, 5.3, '#6b5339');
-  pixelEllipse(ctx, cx, cy, 6.2, 4.6, '#997a54');
-  // Starburst rays & bright 5-pointed star at top center
-  px(ctx, cx, cy - 3, '#f2d99b');
-  px(ctx, cx - 1, cy - 2, '#dfb976');
-  px(ctx, cx, cy - 2, '#fff0be');
-  px(ctx, cx + 1, cy - 2, '#dfb976');
-  px(ctx, cx - 2, cy - 1, '#c9a365');
-  px(ctx, cx + 2, cy - 1, '#c9a365');
-  // Large open book filling center of seal!
-  rect(ctx, cx - 4, cy, 8, 4, '#54402b');
-  rect(ctx, cx - 3, cy, 3, 3, '#d4b483');
-  rect(ctx, cx + 1, cy, 3, 3, '#d4b483');
-  px(ctx, cx - 2, cy + 1, '#7d6245');
-  px(ctx, cx + 2, cy + 1, '#7d6245');
-  // "1868" ribbon glint below book
-  rect(ctx, cx - 2, cy + 4, 4, 1, '#e0c082');
-
-  return { canvas, w, h, anchorX: 18, anchorY: 16, groundLayer: true };
-}
-
-function bakeFourOhBall() {
-  // Real photo (`campus-lore/4-0-ball/front_01.jpg`, `wide_01.jpg`):
-  // Classic tall tapered pale Sierra granite drinking fountain pedestal with a small dark-bronze
-  // drinking basin jutting out in front, crowned by the smooth spherical granite 4.0 Ball!
-  const w = 28;
-  const h = 38;
-  const { canvas, ctx } = createPixelCanvas(w, h);
-  const night = createPixelCanvas(w, h);
-  const cx = 14;
-
-  drawGroundShadow(ctx, 5, 29, 18, 7, 0.30);
-
-  // Flared granite foot plinth resting on Campanile Esplanade brick
-  box(ctx, cx - 7, 29, 14, 5, '#d5d2ca', PAL.outStone);
-  rect(ctx, cx - 6, 30, 12, 1, '#f2efe8');
-
-  // Tall gently tapering pale Sierra granite pedestal shaft
-  for (let y = 14; y <= 29; y++) {
-    const t = (y - 14) / 15;
-    const hw = Math.round(4 + t * 2);
-    px(ctx, cx - hw - 1, y, PAL.outStone);
-    px(ctx, cx + hw, y, PAL.outStone);
-    rect(ctx, cx - hw, y, hw, 1, '#e6e3db');
-    rect(ctx, cx, y, hw, 1, '#c8c4bc');
-  }
-  // Signature small dark-bronze drinking fountain basin jutting out from upper front face!
-  pixelEllipse(ctx, cx, 18, 5.2, 2.6, '#292c2e');
-  pixelEllipse(ctx, cx, 17.5, 4.2, 1.8, '#4e5457');
-  rect(ctx, cx - 2, 17, 4, 1, '#7a8285');
-  // Tiny silver water bubbler spout
-  px(ctx, cx, 16, '#dbe8ed');
-
-  // Iconic Smooth Polished Pale Sierra Granite Sphere ("The 4.0 Ball") perched cleanly on top!
-  pixelEllipse(ctx, cx, 9, 6.2, 6.2, PAL.outStone);
-  pixelEllipse(ctx, cx, 9, 5.2, 5.2, '#b0aca3');
-  pixelEllipse(ctx, cx - 0.6, 8.4, 4.4, 4.4, '#d8d4cc');
-  pixelEllipse(ctx, cx - 1.2, 7.6, 3.2, 3.1, '#ebe8e0');
-  pixelEllipse(ctx, cx - 1.8, 6.8, 1.8, 1.6, '#ffffff');
-  // Subtle lucky golden shimmer at dusk/night
-  pixelEllipse(night.ctx, cx - 1, 7, 2.8, 2.5, PAL.calGoldHi);
-  px(night.ctx, cx, 16, PAL.waterSparkle);
-
-  return {
-    canvas,
-    nightCanvas: night.canvas,
-    w, h, anchorX: cx, anchorY: 33,
-    lights: [{ rx: cx, ry: 10, radius: 36, color: '#ffe182' }],
-  };
-}
-
-function bakeFoundersRock() {
-  // Real photo (`campus-lore/founders-rock/front_01.jpg`):
-  // Rugged steeply-peaked dark-gray volcanic/granite crag draped with lush climbing woodland ferns
-  // & moss, inset with the real weathered pale cream-white marble tablet ("FOUNDERS ROCK 1860")!
-  const w = 48;
-  const h = 38;
-  const { canvas, ctx } = createPixelCanvas(w, h);
-
-  drawGroundShadow(ctx, 4, 27, 40, 9, 0.32);
-
-  // Steep asymmetric craggy dark-gray rock silhouette (peaking upper-right like real photo!)
-  pixelEllipse(ctx, 25, 21, 19, 12, '#2d2d2c');
-  pixelEllipse(ctx, 29, 13, 11, 10, '#2d2d2c');
-  pixelEllipse(ctx, 14, 24, 10, 7, '#2d2d2c');
-
-  pixelEllipse(ctx, 25, 21, 18, 11, '#545452');
-  pixelEllipse(ctx, 29, 13, 10, 9, '#5e5e5b');
-  pixelEllipse(ctx, 14, 24, 9, 6, '#5c5955');
-  // Weathered lighter stone ridges & sunlit upper crag highlights
-  pixelEllipse(ctx, 28, 10, 7, 5, '#7a7a75');
-  pixelEllipse(ctx, 27, 8, 4, 2.8, '#969690');
-  pixelEllipse(ctx, 14, 22, 6, 4, '#7d7569');
-  // Earthy russet mineral patch on left rock flank (exact detail from `front_01.jpg`!)
-  pixelEllipse(ctx, 17, 22, 5, 3.5, '#7d533c');
-
-  // Lush climbing green woodland ferns & deep olive moss draping left shoulder!
-  const fernPts = [[11, 18], [15, 15], [19, 13], [13, 21], [21, 22], [24, 25], [35, 24], [8, 25]];
-  for (const [fx, fy] of fernPts) {
-    pixelEllipse(ctx, fx, fy, 4, 2.8, '#284723');
-    pixelEllipse(ctx, fx, fy - 0.5, 3, 2, '#447835');
-    px(ctx, fx - 1, fy - 1, '#68a349');
-  }
-
-  // AUTHENTIC Pale Weathered Cream-White Marble Tablet inset on right rock face!
-  box(ctx, 23, 15, 13, 10, '#dedad2', '#3d3c39');
-  rect(ctx, 24, 16, 11, 2, '#f0ece4');
-  // Subtle engraved lettering lines ("FOUNDERS ROCK / 1860")
-  rect(ctx, 25, 18, 9, 1, '#9c968c');
-  rect(ctx, 26, 20, 7, 1, '#aba59b');
-  rect(ctx, 26, 22, 6, 1, '#9c968c');
-  // Lichen speckles on lower foreground stone
-  px(ctx, 20, 29, '#c8d1ba');
-  px(ctx, 22, 28, '#d4dcc7');
-  px(ctx, 29, 29, '#68a349');
-
-  return { canvas, w, h, anchorX: 24, anchorY: 31 };
-}
-
-function bakeLudwigsFountain() {
-  // Real photo (`campus-tier1/sproul-plaza/front_02.jpg`):
-  // Wide, low, circular warm-tan concrete rim basin embedded in Upper Sproul brick plaza
-  // (students sit right on its flat broad concrete ledge!), with vertical sparkling central jets!
-  const w = 52;
-  const h = 38;
-  const frames = [];
-  const night = createPixelCanvas(w, h);
-  const cx = 26;
-  const cy = 23;
-
-  for (let f = 0; f < 4; f++) {
-    const { canvas, ctx } = createPixelCanvas(w, h);
-
-    drawGroundShadow(ctx, 2, 16, 48, 19, 0.28);
-
-    // Low broad circular warm-tan concrete wall & flat wide seating rim (`front_02.jpg`!)
-    pixelEllipse(ctx, cx, cy + 3, 24, 12, PAL.outStone);
-    pixelEllipse(ctx, cx, cy + 3, 23, 11, '#998f80');
-    pixelEllipse(ctx, cx, cy, 23.5, 11.5, PAL.outStone);
-    pixelEllipse(ctx, cx, cy, 22.5, 10.6, '#c7bfb0');
-    pixelEllipse(ctx, cx - 1, cy - 0.6, 21.5, 9.8, '#dfd8cb');
-
-    // Recessed circular blue water pool inside broad rim
-    pixelEllipse(ctx, cx, cy + 0.5, 17.5, 7.6, PAL.outWater);
-    pixelEllipse(ctx, cx, cy + 0.8, 16.6, 6.8, PAL.waterDark);
-    pixelEllipse(ctx, cx, cy + 0.4, 15.6, 6.0, PAL.waterMid);
-    pixelEllipse(ctx, cx - 2, cy - 0.4, 11, 4.0, PAL.waterHi);
-
-    // Animated expanding ripples across pool
-    const rShift = (f * 3) % 10;
-    for (let a = 0; a < 8; a++) {
-      const ang = (a / 8) * Math.PI * 2 + f * 0.4;
-      px(ctx, Math.round(cx + Math.cos(ang) * (5 + (rShift % 8))), Math.round(cy + Math.sin(ang) * (2 + (rShift % 4) * 0.5)), PAL.waterFoam);
-    }
-
-    // Authentic Vertical Bubbling Sparkling White Water Jets rising directly from pool (NO tall statue!)
-    const mainH = 9 + (f & 1) * 2;
-    rect(ctx, cx - 1, cy - mainH, 3, mainH + 1, PAL.waterFoam);
-    rect(ctx, cx, cy - mainH - 1, 1, mainH + 1, '#ffffff');
-    px(ctx, cx - 2, cy - mainH + 2 + (f % 2), PAL.waterSparkle);
-    px(ctx, cx + 2, cy - mainH + 3 - (f % 2), PAL.waterSparkle);
-    // Two smaller flanking bubbling jets
-    const sideH = 5 + ((f + 1) & 1);
-    for (const sx of [cx - 8, cx + 8]) {
-      rect(ctx, sx, cy - sideH, 2, sideH + 1, PAL.waterFoam);
-      px(ctx, sx, cy - sideH - 1, '#ffffff');
-      px(ctx, sx + ((f & 1) ? 1 : -1), cy - 1, PAL.waterSparkle);
-    }
-    // White bubbling splash foam at jet bases
-    pixelEllipse(ctx, cx, cy + 1, 4, 1.8, PAL.waterSparkle);
-
-    frames.push(canvas);
-  }
-
-  // Soft sparkling underwater night pool glow
-  pixelEllipse(night.ctx, cx, cy + 1, 14, 5.5, 'rgba(130, 224, 255, 0.50)');
-  pixelEllipse(night.ctx, cx, cy - 3, 4, 5, 'rgba(220, 248, 255, 0.55)');
-
-  return {
-    frames,
-    canvas: frames[0],
-    nightCanvas: night.canvas,
-    w, h, anchorX: cx, anchorY: 29,
-    lights: [{ rx: cx, ry: cy, radius: 56, color: '#9ee8ff' }],
-  };
-}
-
-function bakeNlParking() {
-  // Real photo (`campus-lore/physics-nl-parking/nl_sign_01.jpg`):
-  // Asphalt bays marked in crisp white "NL" & T-bars, fronted by UC Berkeley's unmistakable
-  // Deep Berkeley Blue sign with California Gold diagonal header bar ("Reserved for Nobel Laureate")!
-  const w = 80;
-  const h = 44;
-  const { canvas, ctx } = createPixelCanvas(w, h);
-  const night = createPixelCanvas(w, h);
-
-  // Crisp painted white parking bay lines & T-bars on asphalt (3 bays side-by-side)
-  const bayW = 24;
-  for (let i = 0; i <= 3; i++) {
-    const lx = 4 + i * bayW;
-    rect(ctx, lx, 18, 2, 24, PAL.crosswalk);
-  }
-  rect(ctx, 4, 18, 74, 2, PAL.crosswalk);
-
-  // White stenciled "NL" pavement markings inside each bay (authentic `nl_sign_01.jpg`!)
-  for (let i = 0; i < 3; i++) {
-    const bx = 4 + i * bayW;
-    drawCenteredPixelText(ctx, 'NL', bx + 2, 26, bayW - 2, PAL.crosswalk, 1, PAL.asphaltDeep);
-    rect(ctx, bx + 6, 33, 12, 1, 'rgba(236, 231, 218, 0.72)');
-    drawCenteredPixelText(night.ctx, 'NL', bx + 2, 26, bayW - 2, PAL.calGoldHi, 1);
-  }
-
-  // Two Authentic Tall UC Berkeley "Reserved for Nobel Laureate" Metal Signs on Silver Posts!
-  for (const sx of [16, 64]) {
-    // Galvanized metal post
-    rect(ctx, sx - 1, 14, 2, 7, PAL.outSlate);
-    rect(ctx, sx - 1, 14, 1, 6, PAL.concHi);
-    // Tall dark Berkeley Blue sign plate (#0a2540)
-    box(ctx, sx - 8, 1, 16, 15, '#0a2540', PAL.outSlate);
-    // Iconic California Gold diagonal-cut top header bar!
-    rect(ctx, sx - 7, 2, 14, 2, PAL.calGold);
-    rect(ctx, sx - 7, 4, 9, 1, PAL.calGold);
-    // Crisp white "NL" & tiny white rule lines + light-gray footer bar
-    drawCenteredPixelText(ctx, 'NL', sx - 7, 6, 14, '#ffffff', 1);
-    rect(ctx, sx - 6, 12, 12, 1, '#9bb2c9');
-    rect(ctx, sx - 7, 14, 14, 1, '#cfd4d9');
-
-    // Reflective gleam at night
-    rect(night.ctx, sx - 7, 2, 14, 2, PAL.calGoldHi);
-    drawCenteredPixelText(night.ctx, 'NL', sx - 7, 6, 14, '#ffffff', 1);
-  }
-
-  return { canvas, nightCanvas: night.canvas, w, h, anchorX: 40, anchorY: 26, groundLayer: true };
-}
-
-function bakeBigC() {
-  // Real photo (`campus-lore/big-c/front_01.jpg`, `aerial_01.jpg`):
-  // Bold flat bright California-Gold concrete "C" embedded right into the steep emerald Charter Hill
-  // meadow slope, with subtle 3D concrete thickness along its inner lower rim + tiny overlook bench!
-  const w = 72;
-  const h = 54;
-  const { canvas, ctx } = createPixelCanvas(w, h);
-  const night = createPixelCanvas(w, h);
-
-  // Sunlit emerald Charter Hill grassy meadow clearing (`front_01.jpg`!)
-  pixelEllipse(ctx, 36, 31, 34, 20, PAL.grassShade);
-  pixelEllipse(ctx, 36, 29, 32, 18, PAL.grassMid);
-  pixelEllipse(ctx, 35, 27, 27, 15, PAL.grassSun);
-
-  // Giant Gleaming California Gold Concrete "C" tilted slightly onto the hillside!
-  const ox = 17;
-  const oy = 11;
-  // Subtle dark grass/earth trench border & 3D concrete thickness shadow
-  rect(ctx, ox + 4, oy + 2, 26, 6, PAL.outWarm);
-  rect(ctx, ox + 1, oy + 4, 10, 19, PAL.outWarm);
-  rect(ctx, ox + 4, oy + 21, 26, 6, PAL.outWarm);
-  rect(ctx, ox + 24, oy + 4, 6, 5, PAL.outWarm);
-  rect(ctx, ox + 24, oy + 18, 6, 5, PAL.outWarm);
-
-  // Thick warm golden concrete body (#fdb515 / #ffca28)
-  rect(ctx, ox + 4, oy + 1, 25, 5, '#fdb515');
-  rect(ctx, ox + 2, oy + 3, 8, 18, '#fdb515');
-  rect(ctx, ox + 4, oy + 19, 25, 5, '#fdb515');
-  rect(ctx, ox + 23, oy + 3, 6, 4, '#fdb515');
-  rect(ctx, ox + 23, oy + 17, 6, 4, '#fdb515');
-
-  // Crisp sunlit top edge highlight & stepped concrete bevel ribs inside bottom bar (`front_01.jpg`!)
-  rect(ctx, ox + 4, oy + 1, 24, 2, '#ffe066');
-  rect(ctx, ox + 2, oy + 3, 3, 17, '#ffe066');
-  rect(ctx, ox + 4, oy + 19, 24, 2, '#ffe066');
-  for (let rx = ox + 8; rx <= ox + 24; rx += 4) {
-    rect(ctx, rx, oy + 21, 1, 3, '#c98408');
-  }
-  rect(ctx, ox + 9, oy + 6, 14, 1, '#c98408');
-
-  // Authentic Tiny Wooden Charter Hill Overlook Bench sitting right beside the C's opening (`front_01.jpg`!)
-  box(ctx, ox + 35, oy + 12, 11, 5, PAL.woodMid, PAL.outWood);
-  rect(ctx, ox + 36, oy + 13, 9, 1, PAL.woodHi);
-
-  // Subtle California golden poppies & grass tufts framing the slope
-  const poppyCoords = [[10, 34], [14, 39], [57, 32], [60, 37], [46, 42], [20, 42]];
-  for (const [px0, py0] of poppyCoords) {
-    px(ctx, px0, py0 + 1, PAL.oakDark);
-    rect(ctx, px0 - 1, py0 - 1, 2, 2, PAL.poppyMid);
-    px(ctx, px0, py0 - 1, PAL.poppyHi);
-  }
-
-  // Nighttime golden illumination on the Big "C" visible across Berkeley & the Bay!
-  rect(night.ctx, ox + 4, oy + 1, 25, 5, PAL.calGoldHi);
-  rect(night.ctx, ox + 2, oy + 3, 8, 18, PAL.calGoldHi);
-  rect(night.ctx, ox + 4, oy + 19, 25, 5, PAL.calGoldHi);
-  rect(night.ctx, ox + 23, oy + 3, 6, 4, PAL.calGoldHi);
-  rect(night.ctx, ox + 23, oy + 17, 6, 4, PAL.calGoldHi);
-
-  return {
-    canvas,
-    nightCanvas: night.canvas,
-    w, h, anchorX: 36, anchorY: 44,
-    lights: [{ rx: 32, ry: 22, radius: 86, color: '#ffda6b' }],
   };
 }
 
@@ -1239,82 +902,12 @@ function bakeFlowerBed() {
   return { canvas, w, h, anchorX: 16, anchorY: 14, groundLayer: true };
 }
 
-function bakeScenicPlaque(label = 'CAL', style = 'wood') {
-  // Cozy trail / glade landmark plaque (Memorial Glade, Eucalyptus Grove, Faculty Glade)
-  const w = 26;
-  const h = 28;
-  const { canvas, ctx } = createPixelCanvas(w, h);
-  const night = createPixelCanvas(w, h);
-
-  drawGroundShadow(ctx, 4, 21, 18, 5, 0.25);
-  // Twin wooden/granite posts
-  const postCol = style === 'glade' ? PAL.graniteMid : PAL.woodMid;
-  const postOut = style === 'glade' ? PAL.outStone : PAL.outWood;
-  box(ctx, 5, 13, 3, 12, postCol, postOut);
-  box(ctx, 18, 13, 3, 12, postCol, postOut);
-
-  // Carved plaque board
-  const fill = style === 'glade' ? PAL.calBlue : PAL.woodLight;
-  const trim = style === 'glade' ? PAL.calGold : PAL.woodHi;
-  box(ctx, 3, 4, 20, 12, fill, postOut);
-  rect(ctx, 4, 5, 18, 1, trim);
-  rect(ctx, 4, 14, 18, 1, style === 'glade' ? PAL.calGoldDark : PAL.woodDark);
-  drawCenteredPixelText(ctx, label, 4, 7, 18, style === 'glade' ? PAL.calGoldHi : PAL.creamHi, 1, PAL.outWarm);
-
-  // Tiny wildflower beside base
-  px(ctx, 3, 23, PAL.oakDark);
-  px(ctx, 3, 22, PAL.poppyMid);
-  px(ctx, 22, 23, PAL.oakDark);
-  px(ctx, 22, 22, PAL.poppyHi);
-
-  if (style === 'glade') {
-    drawCenteredPixelText(night.ctx, label, 4, 7, 18, PAL.calGoldHi, 1);
-  }
-
-  return {
-    canvas,
-    nightCanvas: style === 'glade' ? night.canvas : null,
-    w, h, anchorX: 13, anchorY: 24,
-    lights: style === 'glade' ? [{ rx: 13, ry: 10, radius: 42, color: '#ffe182' }] : undefined,
-  };
-}
-
-function bakeSkydeckSign() {
-  // Sleek Downtown Berkeley SkyDeck Penthouse Entry Monument Sign (near BART Plaza!)
-  const w = 34;
-  const h = 36;
-  const { canvas, ctx } = createPixelCanvas(w, h);
-  const night = createPixelCanvas(w, h);
-  const cx = 17;
-
-  drawGroundShadow(ctx, 4, 28, 26, 6, 0.28);
-  // Brushed concrete & Berkeley Blue architectural pylon
-  box(ctx, 6, 26, 22, 7, PAL.graniteMid, PAL.outStone);
-  rect(ctx, 7, 27, 20, 2, PAL.graniteHi);
-  box(ctx, 4, 4, 26, 23, PAL.calBlueDark, PAL.outSlate);
-  rect(ctx, 5, 5, 24, 2, PAL.calGold);
-  rect(ctx, 5, 25, 24, 1, PAL.calGoldDark);
-  drawCenteredPixelText(ctx, 'SKYDECK', 5, 9, 24, PAL.calGoldHi, 1);
-  drawCenteredPixelText(ctx, 'HQ', 5, 17, 24, '#8ce8ff', 1);
-
-  // Glowing neon SkyDeck sign at night
-  drawCenteredPixelText(night.ctx, 'SKYDECK', 5, 9, 24, PAL.calGoldHi, 1);
-  drawCenteredPixelText(night.ctx, 'HQ', 5, 17, 24, '#aef2ff', 1);
-
-  return {
-    canvas,
-    nightCanvas: night.canvas,
-    w, h, anchorX: cx, anchorY: 32,
-    lights: [{ rx: cx, ry: 14, radius: 64, color: '#8ce8ff' }],
-  };
-}
-
 /* ============================================================================
  * PUBLIC REGISTRY & FACTORY
  * ========================================================================== */
 
 /**
- * Create and cache the complete sprite bank of trees, micro-landmarks, and props.
+ * Create and cache the complete sprite bank of trees and props.
  */
 export function createPropsAndFloraBank() {
   const trees = {
@@ -1335,7 +928,6 @@ export function createPropsAndFloraBank() {
   const umbTables = [bakeUmbrellaTable(0), bakeUmbrellaTable(1), bakeUmbrellaTable(2), bakeUmbrellaTable(3)];
   const lavenderSprites = [bakeLavenderPatch(0), bakeLavenderPatch(1)];
   const flowerBedSprite = bakeFlowerBed();
-  const skydeckSignSprite = bakeSkydeckSign();
   function bakeBoothStall() {
     // Kulaťák Launch Booth (2x1 stall) — red/cream striped canopy over a wood counter
     const w = 34;
@@ -1412,17 +1004,6 @@ export function createPropsAndFloraBank() {
 
 
   const props = {
-    uc_seal: [bakeUcSeal()],
-    four_oh_ball: [bakeFourOhBall()],
-    founders_rock: [bakeFoundersRock()],
-    ludwigs_fountain: [bakeLudwigsFountain()],
-    nl_parking: [bakeNlParking()],
-    big_c: [bakeBigC()],
-    big_c_hill: [bakeBigC()],
-    memorial_glade: [bakeScenicPlaque('GLADE', 'glade')],
-    eucalyptus_grove: [bakeScenicPlaque('GROVE', 'wood')],
-    faculty_glade: [bakeScenicPlaque('CREEK', 'wood')],
-    skydeck_hq: [skydeckSignSprite],
 
     sproul_canopy: [canopyBlue, canopyGold, canopyRed, canopyTeal],
     canopy_blue: [canopyBlue],
@@ -1496,12 +1077,6 @@ export function createPropsAndFloraBank() {
     if (key.includes('poppy') || key.includes('flower')) return { isTree: false, sprite: props.poppies[Math.abs(variant | 0) % 3] };
     if (key.includes('fire')) return { isTree: false, sprite: props.fire_pit[0] };
     if (key.includes('umbrella') || key.includes('bistro') || key.includes('patio')) return { isTree: false, sprite: props.bistro_table[Math.abs(variant | 0) % 4] };
-    if (key.includes('fountain')) return { isTree: false, sprite: props.ludwigs_fountain[0] };
-    if (key.includes('seal')) return { isTree: false, sprite: props.uc_seal[0] };
-    if (key.includes('ball') || key.includes('4.0')) return { isTree: false, sprite: props.four_oh_ball[0] };
-    if (key.includes('founder')) return { isTree: false, sprite: props.founders_rock[0] };
-    if (key.includes('big_c') || key.includes('bigc')) return { isTree: false, sprite: props.big_c[0] };
-    if (key.includes('nl')) return { isTree: false, sprite: props.nl_parking[0] };
     if (key.includes('bike')) return { isTree: false, sprite: props.bike_rack[0] };
     if (key.includes('sign')) return { isTree: false, sprite: props.signpost[0] };
     if (key.includes('banner')) return { isTree: false, sprite: props.banner_pole[0] };

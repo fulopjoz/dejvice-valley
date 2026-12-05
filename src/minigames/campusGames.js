@@ -1073,11 +1073,11 @@ function createSoccerGame(audio, fx) {
           const hitKeeper = Math.abs(state.ball.targetX - state.goalie.x) < 26 && !state.ball.isOverPower;
           if (state.ball.isOverPower) {
             fx.shake(2.5, 0.12);
-            fx.popup(W / 2, 108, 'CLANG! OFF THE CROSSBAR!', '#ffb4a2');
+            fx.popup(W / 2, 108, t('mg.soccer.clang'), '#ffb4a2');
             audio?.playBlip?.(220);
           } else if (hitKeeper) {
             fx.spawnBurst(state.goalie.x, 102, 10, ['#ffffff', '#ff9e9e'], 85);
-            fx.popup(W / 2, 112, 'KEEPER SAVED IT!', '#ff9494');
+            fx.popup(W / 2, 112, t('mg.soccer.saved'), '#ff9494');
             audio?.playBlip?.(280);
           } else {
             state.goals++;
@@ -1492,7 +1492,7 @@ function createFinalsWeekGame(audio, fx) {
       state.energy = Math.max(0, state.energy - 4.8 * dt);
       if (state.energy < 22 && state.yawnCooldown <= 0) {
         state.yawnCooldown = 4.5;
-        fx.popup(state.player.x, state.player.y - 26, 'Zzz... GRAB BOBA/COFFEE!', '#a5d8ff');
+        fx.popup(state.player.x, state.player.y - 26, t('mg.finals.zzz'), '#a5d8ff');
         audio?.playYawn?.() || audio?.playBlip?.(220);
       }
 
@@ -1796,14 +1796,14 @@ function createFinalsWeekGame(audio, fx) {
       ctx.font = 'bold 8px monospace';
       ctx.fillStyle = '#ffffff';
       ctx.textAlign = 'center';
-      ctx.fillText(`CRAM ENERGY ${Math.round(state.energy)}%`, 77, H - 26);
+      ctx.fillText(t('mg.finals.energy').replace('{n}', Math.round(state.energy)), 77, H - 26);
       ctx.restore();
 
       drawHudBar(
         ctx,
         t('mg.finals.seats').replace('{c}', state.seatsClaimed).replace('{n}', TARGET_SEATS),
         t('mg.finals.hud').replace('{m}', Math.round(state.mastery)),
-        `TIME: ${Math.ceil(state.timeLeft)}s`
+        t('mg.finals.time').replace('{n}', Math.ceil(state.timeLeft))
       );
       drawBottomHint(ctx, t('mg.finals.hint'));
     },
@@ -2025,9 +2025,9 @@ function createBigGame(audio, fx) {
               d.juked = true;
               if (d.kind === 'tree') {
                 state.treesJuked++;
-                fx.popup(d.x, d.y - 22, '🌲 TREE ANKLES BROKEN!!', PAL.calGoldBright);
+                fx.popup(d.x, d.y - 22, t('mg.biggame.ankles'), PAL.calGoldBright);
               } else {
-                fx.popup(d.x, d.y - 18, 'JUKE!!', '#8ef5ff');
+                fx.popup(d.x, d.y - 18, t('mg.biggame.juke'), '#8ef5ff');
               }
               fx.spawnBurst(d.x, d.y, 10, [PAL.calGold, '#ffffff'], 85);
             }
@@ -2206,7 +2206,7 @@ function createBigGame(audio, fx) {
         ctx,
         `ČVUT ${state.calScore} — ${state.stanfordScore} MATFYZ`,
         t('mg.biggame.drive').replace('{d}', state.drive).replace('{n}', TOTAL_DRIVES),
-        `DOWNS: ${state.downsLeft}`
+        t('mg.biggame.downs').replace('{n}', state.downsLeft)
       );
       drawBottomHint(ctx, t('mg.biggame.hint'));
     },

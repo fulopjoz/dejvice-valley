@@ -350,6 +350,20 @@ export const REFINEMENT_TIERS = {
   boxed: { id: 'boxed', mult: 3.4, station: 'packaging' },
 };
 
+// T9 N2: blueprint display resolution. Locale keys only exist for golden_carillon
+// today — every other blueprint falls back to the raw record field (the stored raw
+// name/shortName in saved product records stays for save compat; display resolves here).
+export function blueprintString(bp, part, fallback = '') {
+  if (!bp || !bp.id) return fallback;
+  const key = `blueprint.${bp.id}.${part}`;
+  const v = t(key);
+  return v === key ? (fallback || '') : v;
+}
+export function blueprintName(bp) { return blueprintString(bp, 'name', bp?.name || ''); }
+export function blueprintShortName(bp) {
+  return blueprintString(bp, 'shortName', bp?.shortName || bp?.name || '');
+}
+
 // R7: enum values resolve via t() — never interpolate the raw English label.
 export function qualityLabel(qInfo) {
   if (!qInfo) return '';
@@ -1628,7 +1642,7 @@ export function startWorkbenchProject(state, slotIdx, blueprintId, audio = null)
   if (!bp) return { ok: false, reason: t('lifecycle.unknown-blueprint') };
 
   if (!st.unlockedBlueprints.includes(blueprintId) && state.mode !== 'free') {
-    return { ok: false, reason: t('lifecycle.blueprint-locked').replace('{name}', bp.name) };
+    return { ok: false, reason: t('lifecycle.blueprint-locked').replace('{name}', blueprintName(bp)) };
   }
 
   if (state.mode !== 'free' && (state.bucks || 0) < bp.cost) {
@@ -1664,7 +1678,7 @@ export function startWorkbenchProject(state, slotIdx, blueprintId, audio = null)
     slotIndex: idx,
     blueprint: bp,
     bench: { ...slot },
-    toast: t('lifecycle.start').replace('{name}', bp.name).replace('{bench}', String(idx + 1)).replace('{days}', String(effectiveDays)),
+    toast: t('lifecycle.start').replace('{name}', blueprintName(bp)).replace('{bench}', String(idx + 1)).replace('{days}', String(effectiveDays)),
   };
 }
 
@@ -1718,8 +1732,8 @@ export function tinkerWorkbenchSlot(state, slotIdx, audio = null) {
     energySpent: energyCost,
     xpResult,
     toast: bench.ready
-      ? t('lifecycle.tinker.complete-toast').replace('{name}', bp.shortName).replace('{label}', qualityLabel(qInfo)).replace('{shortLabel}', qInfo.shortLabel)
-      : t('lifecycle.tinker.progress').replace('{name}', bp.shortName).replace('{done}', String(bench.daysDone)).replace('{req}', String(bench.daysRequired)).replace('{shortLabel}', qInfo.shortLabel),
+      ? t('lifecycle.tinker.complete-toast').replace('{name}', blueprintShortName(bp)).replace('{label}', qualityLabel(qInfo)).replace('{shortLabel}', qInfo.shortLabel)
+      : t('lifecycle.tinker.progress').replace('{name}', blueprintShortName(bp)).replace('{done}', String(bench.daysDone)).replace('{req}', String(bench.daysRequired)).replace('{shortLabel}', qInfo.shortLabel),
   };
 }
 
@@ -1763,7 +1777,7 @@ export function harvestWorkbenchSlot(state, slotIdx, audio = null) {
     product,
     estimatedPrice: estPrice,
     xpResult,
-    toast: t('lifecycle.harvest').replace('{label}', qualityLabel(qInfo)).replace('{name}', bp.shortName).replace('{price}', formatKoruny(estPrice)),
+    toast: t('lifecycle.harvest').replace('{label}', qualityLabel(qInfo)).replace('{name}', blueprintShortName(bp)).replace('{price}', formatKoruny(estPrice)),
   };
 }
 
@@ -1898,8 +1912,8 @@ export function startRefining(state, stationKind, productIdx, audio = null) {
     beforePrice,
     afterPrice,
     toast: kind === 'printer'
-      ? t('lifecycle.refined.printer').replace('{name}', refinedSlot.shortName).replace('{out}', refineLabel(stationDef.outputStage)).replace('{tag}', batchTag).replace('{before}', formatKoruny(beforePrice)).replace('{after}', formatKoruny(afterPrice))
-      : t('lifecycle.refined.packaging').replace('{name}', refinedSlot.shortName).replace('{out}', refineLabel(stationDef.outputStage)).replace('{tag}', batchTag).replace('{before}', formatKoruny(beforePrice)).replace('{after}', formatKoruny(afterPrice)),
+      ? t('lifecycle.refined.printer').replace('{name}', blueprintShortName(BLUEPRINTS[refinedSlot.blueprintId])).replace('{out}', refineLabel(stationDef.outputStage)).replace('{tag}', batchTag).replace('{before}', formatKoruny(beforePrice)).replace('{after}', formatKoruny(afterPrice))
+      : t('lifecycle.refined.packaging').replace('{name}', blueprintShortName(BLUEPRINTS[refinedSlot.blueprintId])).replace('{out}', refineLabel(stationDef.outputStage)).replace('{tag}', batchTag).replace('{before}', formatKoruny(beforePrice)).replace('{after}', formatKoruny(afterPrice)),
   };
 }
 
@@ -1951,8 +1965,8 @@ export function collectRefined(state, stationKind, audio = null) {
     xpResult,
     milestoneRes,
     toast: batchQty > 1
-      ? t('lifecycle.collect.batch').replace('{n}', String(batchQty)).replace('{badge}', refineBadge(primary.refinedStage)).replace('{name}', primary.shortName).replace('{price}', formatKoruny(estPrice))
-      : t('lifecycle.collect.single').replace('{badge}', refineBadge(primary.refinedStage)).replace('{name}', primary.shortName).replace('{price}', formatKoruny(estPrice)).replace('{suffix}', t('startup.collect.suffix')),
+      ? t('lifecycle.collect.batch').replace('{n}', String(batchQty)).replace('{badge}', refineBadge(primary.refinedStage)).replace('{name}', blueprintShortName(BLUEPRINTS[primary.blueprintId])).replace('{price}', formatKoruny(estPrice))
+      : t('lifecycle.collect.single').replace('{badge}', refineBadge(primary.refinedStage)).replace('{name}', blueprintShortName(BLUEPRINTS[primary.blueprintId])).replace('{price}', formatKoruny(estPrice)).replace('{suffix}', t('startup.collect.suffix')),
   };
 }
 
@@ -2023,7 +2037,7 @@ export function sellAtLaunchBooth(state, productIdx, nearbyNpcs = [], audio = nu
     newlySignedPartners,
     xpResult,
     milestoneRes,
-    toast: t('startup.sale.toast').replace('{product}', product.shortName),
+    toast: t('startup.sale.toast').replace('{product}', blueprintShortName(BLUEPRINTS[product.blueprintId])),
   };
 }
 

@@ -50,6 +50,7 @@ import {
 import {
   MAJORS,
   BLUEPRINTS,
+  blueprintShortName,
   PITCH_CHALLENGES,
   createStartupState,
   startWorkbenchProject,
@@ -693,7 +694,7 @@ function bootDejviceValley() {
       const res = startWorkbenchProject(gameState, slotIdx, blueprintId, audio);
       if (res.ok) {
         hud.showToast(res.toast, '🔧');
-        spawnFloatingWorldText(player.x, player.y - 20, t('lifecycle.float.started').replace('{name}', res.blueprint.shortName), '#ffe570');
+        spawnFloatingWorldText(player.x, player.y - 20, t('lifecycle.float.started').replace('{name}', blueprintShortName(res.blueprint)), '#ffe570');
         saveGameState(gameState);
       }
       return res;
@@ -711,7 +712,7 @@ function bootDejviceValley() {
       const res = harvestWorkbenchSlot(gameState, slotIdx, audio);
       if (res.ok) {
         hud.showToast(res.toast, '📦');
-        spawnFloatingWorldText(player.x, player.y - 22, t('lifecycle.float.harvested').replace('{name}', res.product.shortName), '#fdb515');
+        spawnFloatingWorldText(player.x, player.y - 22, t('lifecycle.float.harvested').replace('{name}', blueprintShortName(BLUEPRINTS[res.product.blueprintId])), '#fdb515');
         saveGameState(gameState);
       }
       return res;
@@ -770,7 +771,7 @@ function bootDejviceValley() {
       );
       const res = sellAtLaunchBooth(gameState, productIdx, nearbyNpcs, audio);
       if (res.ok) {
-        npcSystem.triggerBoothBuzz?.(bx, by, res.product?.shortName || 'prototype');
+        npcSystem.triggerBoothBuzz?.(bx, by, blueprintShortName(BLUEPRINTS[res.product?.blueprintId]) || 'prototype');
         camera.shake(2.0, 0.22);
         hud.showToast(res.toast, '💰');
         spawnFloatingWorldText(bx, by - 18, `+${formatKoruny(res.price)} ${t('session.float.sold')}`, '#ffd954');

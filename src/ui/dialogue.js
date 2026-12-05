@@ -18,6 +18,8 @@ import {
   computeProductPrice,
   qualityLabel,
   refineBadge,
+  blueprintString,
+  blueprintName,
 } from '../gameplay/startup.js';
 import { drawItemIconToCanvas, renderHeartsHTML } from './hud.js';
 
@@ -50,16 +52,8 @@ function transitAddress(dest) { return localized(dest, 'addressKey', 'address', 
 function transitFareLabel(dest) { return localized(dest, 'fareLabelKey', 'fareLabel', 'Free w/ Cal Pass'); }
 function transitDescription(dest) { return localized(dest, 'descriptionKey', 'description', ''); }
 
-// Resolve a blueprint field through its locale key when one exists.
-// Keys only exist for golden_carillon — t() returns the key itself when missing,
-// so the key-match is the absence idiom; fall back to the raw record field.
-function blueprintString(bp, part, fallback = '') {
-  if (!bp || !bp.id) return fallback;
-  const key = `blueprint.${bp.id}.${part}`;
-  const v = t(key);
-  return v === key ? (fallback || '') : v;
-}
-function blueprintName(bp) { return blueprintString(bp, 'name', bp?.name); }
+// blueprintString/blueprintName come from gameplay/startup.js
+// (the single resolver; locale keys only exist for golden_carillon today).
 function blueprintTagline(bp) { return blueprintString(bp, 'tagline', bp?.tagline || bp?.description || ''); }
 
 function getHeldGiftItem(gameState) {
@@ -1441,7 +1435,7 @@ export function createDialogueUI(container, callbacks = {}) {
         info.style.flexDirection = 'column';
         info.style.gap = '6px';
         info.innerHTML = `
-          <div style="font-family:var(--font-pixel);font-size:13px;color:var(--cal-blue);">✨ ${escapeHtml(prod.name || bp.name || t('refiner.ready.fallback'))}</div>
+          <div style="font-family:var(--font-pixel);font-size:13px;color:var(--cal-blue);">✨ ${escapeHtml(blueprintName(bp) || t('refiner.ready.fallback'))}</div>
           <div class="sv-buff-tags">
             ${renderStarBadgeHTML(prodQuality)}
             ${renderRefineBadgeHTML(prodStage)}
@@ -1516,7 +1510,7 @@ export function createDialogueUI(container, callbacks = {}) {
 
           const infoCol = document.createElement('div');
           infoCol.innerHTML = `
-            <div class="sv-shop-item-name">${escapeHtml(prod.name || bp.name || prod.blueprintId)}</div>
+            <div class="sv-shop-item-name">${escapeHtml(blueprintName(bp) || prod.blueprintId)}</div>
             <div class="sv-buff-tags">
               ${renderStarBadgeHTML(prodQuality)}
               ${renderRefineBadgeHTML(prodStage)}
@@ -1688,7 +1682,7 @@ export function createDialogueUI(container, callbacks = {}) {
           const prodStage = prod.refinedStage || prod.refinement || 'raw';
           const infoCol = document.createElement('div');
           infoCol.innerHTML = `
-            <div class="sv-shop-item-name">${escapeHtml(prod.name || bp.name || prod.blueprintId)}</div>
+            <div class="sv-shop-item-name">${escapeHtml(blueprintName(bp) || prod.blueprintId)}</div>
             <div class="sv-buff-tags">
               ${renderStarBadgeHTML(prodQuality)}
               ${renderRefineBadgeHTML(prodStage)}

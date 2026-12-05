@@ -74,6 +74,7 @@ export function createWorldMap() {
     doorSide: b.doorSide,
     doorTile: { x: b.doorTile[0], y: b.doorTile[1] },
     description: b.art_notes,
+    descKey: `map.desc.${b.id}`,
     walkable: false,
   }));
 
@@ -95,6 +96,7 @@ export function createWorldMap() {
     solid: Boolean(l.solid),
     interaction: l.interaction ?? null,
     description: l.notes,
+    descKey: `map.desc.${l.id}`,
   }));
 
   // ---------------------------------------------------------------------------

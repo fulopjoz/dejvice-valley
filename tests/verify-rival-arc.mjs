@@ -34,6 +34,7 @@ function check(name, ok, detail = '') {
 }
 
 function findChromium() {
+  if (process.env.CHROME_PATH) return process.env.CHROME_PATH;
   if (process.env.DV_CHROMIUM) return process.env.DV_CHROMIUM;
   const cacheDir = join(homedir(), '.cache', 'ms-playwright');
   try {

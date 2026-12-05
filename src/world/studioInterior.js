@@ -3,6 +3,8 @@
 //   Tier 1: Studentský pokoj (Student Bed + 3 benches + printer/packaging/sweep bell)
 //   Tier 2: Polytechnická dílna (+3 more benches)
 //   Tier 3: Vector Space HQ (+3 more benches)
+// Tier themes (floor/wall palettes, signage) live in src/art/studioRenderer.js:
+//   tier 2 = makerspace (Polytechnická dílna NTK), tier 3 = startup HQ (Vector Space NTK ground floor).
 // The contract is the single source of truth for station coordinates/solidity.
 
 import { TILE_SIZE } from '../config.js';
@@ -27,28 +29,16 @@ export function tierNameEn(tier) {
 
 const INTERIOR_STATIONS = contract.interiors.stations;
 
-const STATION_COPY = {
-  studio_exit: { name_cs: 'Výstup ven', name_en: 'Exit', desc_cs: 'Přejděte zpět na ulici Dejvické.', desc_en: 'Walk back out into Dejvická Valley.' },
-  studio_bed: { name_cs: 'Studentská postel', name_en: 'Student Bed', desc_cs: 'Odpočiňte si a regenerujte 100 % Energie.', desc_en: 'Restore 100% Energy until morning.' },
-  station_milestone_board: { name_cs: 'Nástěnka milníků', name_en: 'Milestone Board', desc_cs: 'Sledujte své milníky a postup myšlenek.', desc_en: 'Track your milestones and ideas.' },
-  station_3d_printer: { name_cs: '3D tiskárna', name_en: '3D Printer', desc_cs: 'Přeměňte surové zeď na leštěné železo (2,4× hodnota).', desc_en: 'Refine Raw Builds into Polished Hardware (2.4× value).' },
-  station_packaging: { name_cs: 'Balicí stůl', name_en: 'Packaging Desk', desc_cs: 'Převeďte zeď na balené edice (3,4× hodnota).', desc_en: 'Transform builds into Boxed Editions (3.4× value).' },
-  station_sweep_bell: { name_cs: 'Ranní zvon', name_en: 'Sweep Bell', desc_cs: 'Ranní zvon sklíze všech stolků najednou.', desc_en: 'Ring the brass bell to harvest every Workbench in one chime.' },
-};
-
-function stationCopy(record) {
-  const base = STATION_COPY[record.id];
-  if (base) return base;
-  if (record.id.startsWith('bench_')) {
-    const n = Number(record.slotIndex ?? record.id.slice(6)) + 1;
-    return {
-      name_cs: `Pracovní stůl #${n}`,
-      name_en: `Workbench #${n}`,
-      desc_cs: `Vyrobte prototyp na stolu #${n}.`,
-      desc_en: `Craft a prototype at workbench #${n}.`,
-    };
-  }
-  return { name_cs: record.id, name_en: record.id, desc_cs: record.id, desc_en: record.id };
+// Station copy is i18n-keyed: every user-facing string lives in
+// locales/cs.js and locales/en.js under `interior.station.<id>.name/.desc` —
+// never inline in JS (check-i18n scans this file).
+function stationKeys(record) {
+  const base = `interior.station.${record.id}`;
+  return {
+    nameKey: `${base}.name`,
+    shortNameKey: `${base}.name`,
+    descKey: `${base}.desc`,
+  };
 }
 
 /**
@@ -74,7 +64,7 @@ export function contractStationToStudio(record, tier = 1) {
     throw new Error(`contractStationToStudio: ${record.id} missing unlockTier`);
   }
   const unlocked = tier >= unlockTier;
-  const copy = stationCopy(record);
+  const keys = stationKeys(record);
   return {
     id: record.id,
     kind: record.kind,
@@ -85,12 +75,7 @@ export function contractStationToStudio(record, tier = 1) {
     solid: Boolean(record.solid) && unlocked,
     unlocked,
     unlockTier,
-    name_cs: copy.name_cs,
-    name_en: copy.name_en,
-    shortName_cs: copy.name_cs,
-    shortName_en: copy.name_en,
-    description: copy.desc_cs,
-    description_en: copy.desc_en,
+    ...keys,
   };
 }
 

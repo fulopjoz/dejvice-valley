@@ -8,15 +8,16 @@
 //   landmarks: { id, kind, name_cs, name_en, zone, ... }
 //   buildings: { id, category, name_cs, name_en, zone, ... }
 //   interiors tiers: { id, unlock, name_cs, name_en, ... }
-import { getLang } from './i18n.js';
+import { getLang, t } from './i18n.js';
 import { MAJORS } from './gameplay/startup.js';
 import contract from '../docs/contract/world-contract.json' with { type: 'json' };
 
 const isEn = () => getLang() === 'en';
 
-/** Display name of a building/landmark (loc.name_cs/name_en preferred). */
+/** Display name of a building/landmark (loc.nameKey preferred, then loc.name_cs/name_en). */
 export function locName(loc) {
   if (!loc) return '';
+  if (loc.nameKey) return t(loc.nameKey);
   if (isEn()) return loc.name_en || loc.shortName || loc.name || loc.id || '';
   return loc.name_cs || loc.shortName || loc.name || loc.id || '';
 }
@@ -24,6 +25,8 @@ export function locName(loc) {
 /** Short display name of a location (fall back to full name). */
 export function locShortName(loc) {
   if (!loc) return '';
+  if (loc.shortNameKey) return t(loc.shortNameKey);
+  if (loc.nameKey) return t(loc.nameKey);
   if (isEn()) return loc.shortName_en || loc.shortName || locName(loc);
   return loc.shortName_cs || loc.shortName || locName(loc);
 }
@@ -31,6 +34,7 @@ export function locShortName(loc) {
 /** Description of a location (from art_notes / notes), in the current language. */
 export function locDescription(loc) {
   if (!loc) return '';
+  if (loc.descKey) return t(loc.descKey);
   if (isEn()) return loc.description_en || loc.notes_en || loc.description || loc.notes || '';
   return loc.description_cs || loc.notes_cs || loc.description || loc.notes || '';
 }

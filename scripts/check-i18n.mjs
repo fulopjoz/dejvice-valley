@@ -30,6 +30,7 @@ const SCAN_LIST = [
   'src/ui/dialogue.js',
   'src/gameplay/quests.js',
   'src/ui/journalAndDiploma.js',
+  'src/world/studioInterior.js',
 ];
 
 import { readFile } from 'node:fs/promises';

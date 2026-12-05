@@ -128,7 +128,7 @@ export const SHOP_MENUS = {
     id: 'hotel_international',
     name: 'Hotel International',
     nameKey: 'shop.hotel_international.name',
-    subtitle: 'Štvanice · Lobby restaurace',
+    subtitle: 'Koulova · Lobby restaurace',
     subtitleKey: 'shop.hotel_international.subtitle',
     greeting: 'Hotel International — lobby s kaviárnou se nalévá v původním šedesátkém stylu.',
     greetingKey: 'shop.hotel_international.greeting',
@@ -785,11 +785,11 @@ export function executeGiftNpc(gameState, npc, slotIndex, audio) {
 
   const npcName = localNpcName(npc) || 'Friend';
   let reactionLine;
+  const itemName = item?.nameKey ? t(item.nameKey) : item.name;
   if (isLegendary) {
-    const itemName = item?.nameKey ? t(item.nameKey) : item.name;
     reactionLine = L(`Počkej — je to ${itemName}?! Tohle je víc než jen dárek — jsi můj nejoblíbenější student!`, `Wait — is that ${itemName}?! This is more than a gift — you are my favorite student!`);
   } else if (isNpcFav) {
-    reactionLine = L(`OMG!! Jak jsi tušil, že mi ${itemName} je nejoblíbenější v Dejvicích?! Učinil jsi mi tento den skvělým!`, `OMG!! How did you know ${itemName} is my absolute favorite in Dejvice?! You totally made my whole week!`);
+    reactionLine = L(`Páni — ${itemName}! To je moje nejoblíbenější v Dejvicích! Fantastický dárek!`, `OMG!! How did you know ${itemName} is my absolute favorite in Dejvice?! You totally made my whole week!`);
   } else if (isBeloved) {
     reactionLine = L(`Koblihy z naší kavárny?! To je radost — děkuji mockrát!!`, `Coffee from our campus cafe?! This is joy — thank you so much!!`);
   } else {
@@ -806,8 +806,8 @@ export function executeGiftNpc(gameState, npc, slotIndex, audio) {
     leveledUp: friendRes.leveledUp,
     reactionLine,
     toast: friendRes.leveledUp
-      ? L(`❤️ ${npcName} miloval: ${item.shortNameKey ? t(item.shortNameKey) : item.shortName}! Přátelství: ${friendRes.hearts}`, `❤️ ${npcName} loved: ${item.shortNameKey ? t(item.shortNameKey) : item.shortName}! Friendship: ${friendRes.hearts}`)
-      : L(`💛 Získal ${item.shortNameKey ? t(item.shortNameKey) : item.shortName} od ${npcName} (+${friendRes.delta} přátelství)!`, `💛 ${item.shortNameKey ? t(item.shortNameKey) : item.shortName} given to ${npcName} (+${friendRes.delta} Friendship)!`),
+      ? L(`❤️ ${npcName}: +1 srdíčko za ${item.shortNameKey ? t(item.shortNameKey) : item.shortName}! Přátelství: ${friendRes.hearts}`, `❤️ ${npcName} loved: ${item.shortNameKey ? t(item.shortNameKey) : item.shortName}! Friendship: ${friendRes.hearts}`)
+      : L(`💛 Darováno: ${item.shortNameKey ? t(item.shortNameKey) : item.shortName} → ${npcName} (+${friendRes.delta} přátelství)!`, `💛 ${item.shortNameKey ? t(item.shortNameKey) : item.shortName} given to ${npcName} (+${friendRes.delta} Friendship)!`),
     questResult,
   };
 }

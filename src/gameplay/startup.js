@@ -241,7 +241,7 @@ export const BLUEPRINTS = {
     tier: 3,
     unlockMilestone: 'm4_berkeley_soul',
     tagline: 'Brass-accented flagship speaker with gentle hourly chimes',
-    description: 'Your signature SkyDeck flagship creation — chimes softly on the hour with authentic CTU Dejvice campus harmonics!',
+    description: 'Your signature Vector Space flagship creation — chimes softly on the hour with authentic CTU Dejvice campus harmonics!',
   },
   // --- Skill Tree & Secret Lecture 3D-Printed Blueprints ---
   oski_figurine: {
@@ -714,7 +714,7 @@ export const PARTNER_SHOPS = {
     id: 'hotel_international',
     name: 'partner.hotel_international.name',
     title: 'Hotel International',
-    neighborhood: 'Štvanice',
+    neighborhood: 'Koulova',
     dailyRevenue: 20,
     icon: 'cheese_board',
     badgeColor: '#b85a3a',

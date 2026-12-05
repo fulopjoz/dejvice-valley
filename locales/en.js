@@ -1312,7 +1312,7 @@ export default {
   'blueprint.golden_carillon.name': "Tram Bell",
   'blueprint.golden_carillon.shortName': "Tram Bell",
   'blueprint.golden_carillon.tagline': "Brass-accented flagship speaker with gentle hourly chimes",
-  'blueprint.golden_carillon.description': "Your signature SkyDeck flagship creation — chimes softly on the hour with authentic CTU Dejvice campus harmonics!",
+  'blueprint.golden_carillon.description': "Your signature Vector Space flagship creation — chimes softly on the hour with authentic CTU Dejvice campus harmonics!",
   'dialogue.blueprint.started': "Started {name}!",
 
   // HUD tooltip snippets

@@ -1313,7 +1313,7 @@ export default {
   'blueprint.golden_carillon.name': "Tramvajní zvonek",
   'blueprint.golden_carillon.shortName': "Tramvajní zvonek",
   'blueprint.golden_carillon.tagline': "Vynikající zvonek se mosaznými akcenty — jemně zvoní každou hodinu.",
-  'blueprint.golden_carillon.description': "Vaše podpisová věc SkyDeck — jemně zvoní každou hodinu s autentickými zvuky kampusu ČVUT Dejvice!",
+  'blueprint.golden_carillon.description': "Váš podpisový kousek z Vector Space — jemně zvoní každou hodinu s autentickými zvuky kampusu ČVUT Dejvice!",
   'dialogue.blueprint.started': "Stavba {name} započata!",
 
   // HUD tooltip snippets

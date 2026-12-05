@@ -5,7 +5,7 @@
 
 import { ITEM_CATALOG, getTimeOfDayInfo } from '../gameplay/state.js';
 import { getActiveQuests, QUEST_DEFINITIONS } from '../gameplay/quests.js';
-import { t, onChange, formatDayLabel, formatTagBanner, formatKoruny } from '../i18n.js';
+import { t, onChange, formatDayLabel, formatTagBanner, formatKoruny, formatGameClock } from '../i18n.js';
 import { majorShortName, tierName } from '../nameAdapters.js';
 import { npcName } from '../entities/roster.js';
 
@@ -1397,7 +1397,7 @@ export function createHud(container, callbacks = {}) {
     const timeInfo = getTimeOfDayInfo(gameState);
     lastPlaqueInfo = timeInfo;
     dayTextEl.textContent = formatDayLabel(timeInfo);
-    timeReadoutEl.textContent = timeInfo.formatted;
+    timeReadoutEl.textContent = formatGameClock(timeInfo);
     phaseTagEl.textContent = t(PHASE_KEYS[timeInfo.phase] || 'hud.phase.fallback');
 
     const wKey = `${gameState.weather || 'sunny'}:${timeInfo.isNight ? 'n' : 'd'}`;
@@ -1522,7 +1522,7 @@ export function createHud(container, callbacks = {}) {
   function applyStaticLabels() {
     if (lastPlaqueInfo) {
       dayTextEl.textContent = formatDayLabel(lastPlaqueInfo);
-      timeReadoutEl.textContent = lastPlaqueInfo.formatted;
+      timeReadoutEl.textContent = formatGameClock(lastPlaqueInfo);
     }
     weatherCanvas.title = t('hud.weather.tooltip');
     startupRowEl.title = t('hud.startup.title');

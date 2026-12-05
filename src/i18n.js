@@ -36,6 +36,14 @@ export function formatWeekday(weekday) {
   return typeof weekday === 'string' && weekday ? weekday : t('calendar.weekday.mon');
 }
 
+// 24h clock helper — Czech renders 24h; English renders 12h AM/PM.
+// {hour24, hour12, minute, ampm} — pass the getTimeOfDayInfo() result.
+export function formatGameClock(info = {}) {
+  const mm = String(info?.minute ?? 0).padStart(2, '0');
+  if (getLang() === 'cs') return `${info?.hour24 ?? 0}:${mm}`;
+  return `${info?.hour12 ?? 0}:${mm} ${info?.ampm ?? ''}`.trim();
+}
+
 export function formatDayLabel({ season, day, weekday } = {}) {
   const dayNum = Number.isFinite(Number(day)) ? Math.max(1, Math.floor(Number(day))) : 1;
   return t('calendar.dayLabel')

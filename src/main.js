@@ -77,7 +77,7 @@ import { createHud } from './ui/hud.js';
 import { createDialogueUI } from './ui/dialogue.js';
 import { createWorldMapUI } from './ui/worldMap.js';
 import { createJournalAndDiplomaUI } from './ui/journalAndDiploma.js';
-import { formatDayLabel, L, t, setLang as i18nSetLang, onChange as i18nOnChange, formatKoruny, formatNumber } from './i18n.js';
+import { formatDayLabel, L, t, setLang as i18nSetLang, onChange as i18nOnChange, formatKoruny, formatNumber, formatGameClock } from './i18n.js';
 import { zoneName, zoneSubtitle, locName, locShortName, tierName, tierLabel, majorName } from './nameAdapters.js';
 import { npcName, npcGreeting } from './entities/roster.js';
 
@@ -1663,7 +1663,7 @@ function bootBerkeleyValley() {
 
     if (!onTitle && clockRes.hourChanged) {
       audio.playTramBell(clockRes.newHour);
-      hud.showToast(t('session.tram-bell-chime').replace('{hour}', `${timeOfDayInfo.hour12}:00 ${timeOfDayInfo.ampm}`), '🔔');
+      hud.showToast(t('session.tram-bell-chime').replace('{hour}', formatGameClock({ ...timeOfDayInfo, minute: 0 })), '🔔');
     }
 
     if (!onTitle && !modalOpen && !isTransitioning && clockRes.passedOut && gameState.mode !== 'free') {

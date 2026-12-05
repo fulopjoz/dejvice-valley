@@ -38,12 +38,14 @@ const ROOM_W = 22 * T; // 352
 const ROOM_H = 16 * T; // 256
 
 const PARTNER_BADGES = [
-  { id: 'top_dog', label: 'TD', bg: PAL.awningRedMid, fg: PAL.calGoldHi },
-  { id: 'asha_tea', label: 'AS', bg: PAL.matchaDark, fg: PAL.creamHi },
-  { id: 'chicha_san_chen', label: 'CC', bg: PAL.woodDark, fg: PAL.calGoldHi },
-  { id: 'jupiter', label: 'JP', bg: PAL.brickDark, fg: '#66d9ff' },
-  { id: 'caffe_strada', label: 'CS', bg: PAL.calBlue, fg: PAL.creamHi },
-  { id: 'berkeley_bowl', label: 'BB', bg: PAL.oakDeep, fg: PAL.poppyHi },
+  { id: 'menza_studentsky_dum', label: 'SD', bg: PAL.calBlue, fg: PAL.creamHi },
+  { id: 'technicka_menza', label: 'TM', bg: PAL.brickDark, fg: '#66d9ff' },
+  { id: 'bistro_muvs', label: 'MV', bg: PAL.matchaDark, fg: PAL.creamHi },
+  { id: 'cafe_prostoru', label: 'CP', bg: PAL.woodDark, fg: PAL.calGoldHi },
+  { id: 'hotel_international', label: 'HI', bg: PAL.awningRedMid, fg: PAL.calGoldHi },
+  { id: 'letensky_zamecek', label: 'LZ', bg: PAL.oakDeep, fg: PAL.poppyHi },
+  { id: 'slechtovka', label: 'ŠL', bg: PAL.calBlueDark, fg: PAL.calGoldHi },
+  { id: 'vozovna_stromovka', label: 'VS', bg: PAL.charcoalMid, fg: '#66f0ff' },
 ];
 
 const MILESTONE_IDS = ['m1_proof', 'm2_partners', 'm3_lab_stacks', 'm4_berkeley_soul', 'm5_demo_day'];
@@ -576,7 +578,7 @@ function drawPartnerWall(ctx, nctx, partners, time) {
   const unlocked = new Set(Array.isArray(partners) ? partners : []);
   const startX = 4 * T + 2;
   const y = 34;
-  box(ctx, startX - 2, y - 1, 86, 12, '#1c2636', PAL.calGoldDark);
+  box(ctx, startX - 2, y - 1, 114, 12, '#1c2636', PAL.calGoldDark);
   for (let i = 0; i < PARTNER_BADGES.length; i++) {
     const p = PARTNER_BADGES[i];
     const bx = startX + i * 14;

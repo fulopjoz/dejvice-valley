@@ -912,7 +912,7 @@ export default {
   'startup.tier-upgrade.tier3': 'T3 · HQ Vector Space (9 stolů!)',
   'dorm.tier-desc.1': 'T1 · Studentský pokoj (3 stolky + Starter 3D tiskárna a balení)',
   'dorm.tier-desc.2': 'T2 · Polytechnická dílna (6 stolů + solární auto-bot!)',
-  'dorm.tier-desc.3': 'T3 · HQ Vector Space (9 stolů + výhled + ranní úklid!)',
+  'dorm.tier-desc.3': 'T3 · HQ Vector Space (9 stolů + Letná panorama + ranní úklid!)',
   'dialogue.lobby.skill-desc': 'Investuj Founder Skill Points do CAD/Multi-Printer vylepšení nebo si zajisti seed od Dejvických angel investorů!',
   'lifecycle.no-state': 'Žádný stav hry',
   'lifecycle.bench-locked': 'Vylepšete Studio HQ a odemkněte pracovní stůl #{n}!',

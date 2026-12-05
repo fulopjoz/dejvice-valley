@@ -911,7 +911,7 @@ export default {
   'startup.tier-upgrade.tier3': 'Tier 3 · Vector Space HQ (9 Benches!)',
   'dorm.tier-desc.1': 'Tier 1 · Cozy Dorm Desk (3 Workbenches + Starter 3D Printer & Packaging)',
   'dorm.tier-desc.2': 'Tier 2 · Polytechnic Makerspace Studio (6 Workbenches + Solar Auto-Bot!)',
-  'dorm.tier-desc.3': 'Tier 3 · Vector Space HQ (9 Workbenches + Bay View + Morning Sweep!)',
+  'dorm.tier-desc.3': 'Tier 3 · Vector Space HQ (9 Workbenches + Letná Skyline View + Morning Sweep!)',
   'dialogue.lobby.skill-desc': 'Spend Founder Skill Points on CAD/Multi-Printer upgrades or pitch Dejvice angels for seed checks!',
   'lifecycle.no-state': 'No game state',
   'lifecycle.bench-locked': 'Upgrade your Studio HQ to unlock Workbench #{n}!',

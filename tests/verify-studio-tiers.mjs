@@ -175,6 +175,74 @@ try {
     check(`${lang}: no console errors`, errs.length === 0, errs.slice(0, 3).join(' | '));
     await ctx.close();
   }
+    // ---------- P1 entrance path: dorm = tier 1 entrance, NTK = tier 2/3 entrance ----------
+    {
+      const ctx = await browser.newContext();
+      const page = await ctx.newPage();
+      page.setDefaultTimeout(20000);
+      const p1Errors = [];
+      page.on('console', (msg) => { if (msg.type() === 'error') p1Errors.push(msg.text()); });
+      page.on('pageerror', (err) => p1Errors.push(String(err)));
+      await page.goto(URL, { waitUntil: 'load' });
+      await page.waitForFunction(`Boolean(window.__DEJVICE_VALLEY__)`);
+      const bootP1 = await page.evaluate(() => window.__DEJVICE_VALLEY__.startGame('story', 'Student', 'hybrid', 'Dejvice Labs', { showIntro: false }));
+      check('P1: booted', bootP1 === true);
+      await page.waitForTimeout(400);
+
+      // Dorm — the tier-1 entrance
+      await page.evaluate(() => {
+        window.__DEJVICE_VALLEY__.setHqTier(1);
+        window.__DEJVICE_VALLEY__.teleport('dejvicka_kolej');
+        window.__DEJVICE_VALLEY__.interact();
+      });
+      await page.waitForTimeout(700);
+      const dormT1 = await page.evaluate(() => window.__DEJVICE_VALLEY__.getState());
+      check('P1: dorm is the tier-1 entrance', dormT1.activeScene === 'studio', `scene=${dormT1.activeScene}`);
+
+      // Dorm — NOT the entrance at tier 2 (contract §tiers: tier 2/3 entrance = NTK)
+      await page.evaluate(() => {
+        window.__DEJVICE_VALLEY__.setHqTier(2);
+        window.__DEJVICE_VALLEY__.teleport('dejvicka_kolej');
+        window.__DEJVICE_VALLEY__.interact();
+      });
+      await page.waitForTimeout(700);
+      const dormT2 = await page.evaluate(() => window.__DEJVICE_VALLEY__.getState());
+      check('P1: dorm is NOT the tier-2 entrance', dormT2.activeScene === 'overworld', `scene=${dormT2.activeScene}`);
+
+      // NTK — NOT the entrance at tier 1 (study-session event instead)
+      await page.evaluate(() => {
+        window.__DEJVICE_VALLEY__.setHqTier(1);
+        window.__DEJVICE_VALLEY__.teleport('ntk');
+        window.__DEJVICE_VALLEY__.interact();
+      });
+      await page.waitForTimeout(700);
+      const ntkT1 = await page.evaluate(() => window.__DEJVICE_VALLEY__.getState());
+      check('P1: NTK is NOT the tier-1 entrance', ntkT1.activeScene === 'overworld', `scene=${ntkT1.activeScene}`);
+
+      // NTK — the tier-2 entrance
+      await page.evaluate(() => {
+        window.__DEJVICE_VALLEY__.setHqTier(2);
+        window.__DEJVICE_VALLEY__.teleport('ntk');
+        window.__DEJVICE_VALLEY__.interact();
+      });
+      await page.waitForTimeout(700);
+      const ntkT2 = await page.evaluate(() => window.__DEJVICE_VALLEY__.getState());
+      check('P1: NTK is the tier-2 entrance', ntkT2.activeScene === 'studio', `scene=${ntkT2.activeScene}`);
+
+      // NTK — the tier-3 entrance
+      await page.evaluate(() => {
+        window.__DEJVICE_VALLEY__.setHqTier(3);
+        window.__DEJVICE_VALLEY__.teleport('ntk');
+        window.__DEJVICE_VALLEY__.interact();
+      });
+      await page.waitForTimeout(700);
+      const ntkT3 = await page.evaluate(() => window.__DEJVICE_VALLEY__.getState());
+      check('P1: NTK is the tier-3 entrance', ntkT3.activeScene === 'studio', `scene=${ntkT3.activeScene}`);
+
+      const p1Errs = p1Errors.filter((e) => !/favicon|manifest/i.test(e));
+      check('P1: no console errors', p1Errs.length === 0, p1Errs.slice(0, 3).join(' | '));
+      await ctx.close();
+    }
 } catch (err) {
   console.error('smoke harness error:', err);
   failures.push('smoke harness error');

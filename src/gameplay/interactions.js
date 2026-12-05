@@ -299,6 +299,7 @@ export function handleWorldInteraction(target, gameState, player, audio) {
     return handleStudioInteraction(target, gameState, audio);
   }
 
+  const hqTier = gameState.startup?.hqTier || 1;
   const firstVisit = discoverLandmark(gameState, id);
   const visits = gameState.visitCounts?.[id] || 1;
   const timeInfo = getTimeOfDayInfo(gameState);
@@ -366,6 +367,11 @@ export function handleWorldInteraction(target, gameState, player, audio) {
       };
     }
     if (contractCategory === 'library') {
+      // Contract §tiers: tier 1 = dorm entrance, tier 2/3 = NTK entrance. At
+      // tier >=2 the NTK is the studio entrance — skip the study-session event.
+      if (hqTier >= 2) {
+        return { type: 'enter_studio', id, discovered: firstVisit, questResult };
+      }
       // NTK — study spot (contract §3 / design §5.4). Mirrors the study-session
       // analog: fire 'study' (zapoctovy_tyzden → study_ntk) with the finals_week
       // option at the door (Zápočtový týden → win_seat_hunt).
@@ -503,7 +509,7 @@ export function handleWorldInteraction(target, gameState, player, audio) {
         questResult,
       };
     }
-    if (contractCategory === 'dorm') {
+    if (contractCategory === 'dorm' && hqTier <= 1) {
       return { type: 'enter_studio', id, discovered: firstVisit, questResult };
     }
     return {

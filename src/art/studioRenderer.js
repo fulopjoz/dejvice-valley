@@ -464,33 +464,29 @@ function drawInteriorWindow(ctx, x, y, w, h, style, time, nightFactor, goldenFac
   // Horizon landmarks seen through window!
   const horY = iy + ih - 6;
   if (style === 'hq') {
-    // Panoramic Bay view + suspension bridge + campus-tower silhouette!
-    // Sparkling Bay water strip
+    // Prague horizon: Vltava water + Letná pitched rooftops + the NTK library block!
     rect(ctx, ix, horY + 1, iw, 5, nightFactor > 0.5 ? '#15294d' : goldenFactor > 0.3 ? '#d9885b' : '#3d8bc2');
-    // Shimmering water reflection line
+    // Shimmering reflection line
     const glintX = ix + Math.floor((time * 4) % Math.max(6, iw - 6));
     rect(ctx, glintX, horY + 3, 4, 1, nightFactor > 0.5 ? PAL.calGoldHi : '#fff5c4');
-    // Distant hills & campus skyline silhouette
-    rect(ctx, ix, horY - 1, Math.floor(iw * 0.35), 2, '#3a4a63');
-    // Twin-tower suspension bridge silhouette + cable!
-    const ggX = ix + Math.floor(iw * 0.30);
-    const ggCol = nightFactor > 0.5 ? '#d95b43' : '#e05334';
-    rect(ctx, ggX, horY - 8, 2, 10, ggCol);
-    rect(ctx, ggX + 14, horY - 8, 2, 10, ggCol);
-    rect(ctx, ggX - 5, horY - 2, 26, 1, ggCol);
-    // Suspension catenary pixels
-    px(ctx, ggX + 3, horY - 6, ggCol);
-    px(ctx, ggX + 7, horY - 4, ggCol);
-    px(ctx, ggX + 11, horY - 6, ggCol);
-    if (nightFactor > 0.5) {
-      px(ctx, ggX, horY - 8, PAL.winNightCore);
-      px(ctx, ggX + 14, horY - 8, PAL.winNightCore);
+    // Letná pitched rooftops on the left
+    const roofCol = nightFactor > 0.5 ? '#2e3a52' : '#55617a';
+    const roofX = ix + 2;
+    const roofW = Math.max(10, Math.floor(iw * 0.30));
+    rect(ctx, roofX, horY - 3, roofW, 4, roofCol);
+    const roofPeak = roofX + Math.floor(roofW / 2);
+    px(ctx, roofPeak, horY - 4, roofCol);
+    px(ctx, roofPeak - 2, horY - 3, roofCol);
+    px(ctx, roofPeak + 2, horY - 3, roofCol);
+    // NTK library block (flat-top mid-rise) on the east side
+    const cX = ix + iw - 15;
+    const ntkCol = nightFactor > 0.5 ? '#6d7891' : '#f0ece1';
+    rect(ctx, cX, horY - 9, 6, 10, ntkCol);
+    rect(ctx, cX, horY - 11, 6, 2, nightFactor > 0.5 ? '#54617a' : '#d6e0d5');
+    if (nightFactor > 0.4) {
+      px(ctx, cX + 1, horY - 7, PAL.winNightCore);
+      px(ctx, cX + 3, horY - 5, PAL.winNightCore);
     }
-    // Campus tower silhouette rising on east side of panorama!
-    const cX = ix + iw - 14;
-    rect(ctx, cX, horY - 11, 4, 12, nightFactor > 0.5 ? '#6d7891' : '#f0ece1');
-    rect(ctx, cX + 1, horY - 14, 2, 3, nightFactor > 0.5 ? '#90a3b0' : '#d6e0d5');
-    if (nightFactor > 0.4) px(ctx, cX + 1, horY - 10, PAL.winNightCore);
   } else {
     // Classic Dorm / Makerspace view: Hills, Eucalyptus trees & a tower silhouette!
     rect(ctx, ix, horY, iw, 6, nightFactor > 0.5 ? '#1b332c' : '#4e8a3b');
@@ -939,20 +935,22 @@ function drawTrophyShowcase(ctx, nctx, trophies, tier, time) {
     rect(ctx, baseX + 1, shelfY + 1, 18, 1, PAL.woodHi);
   }
 
-  // 2a. GOLDEN SLIDE-RULE TROPHY (Matfyz showcase!)
+  // 2a. GOLDEN SLIDE-RULE TROPHY (CTU–Matfyz showcase!)
   if (hasAxe) {
     const ax = baseX + 2;
     const ay = shelfY - 15;
-    // Cal Blue oak mounting shield plaque + gleaming Golden Axe blade!
-    box(ctx, ax, ay, 14, 14, PAL.calBlueDark, PAL.calGoldDark);
+    // Mounting plaque + brass slide-rule body (scale line + vernier ticks + sight window)
+    box(ctx, ax, ay, 14, 12, PAL.calBlueDark, PAL.calGoldDark);
     rect(ctx, ax + 1, ay + 1, 12, 1, PAL.calGold);
-    // Axe handle & gleaming broad gold axe blade!
-    rect(ctx, ax + 6, ay + 2, 2, 10, PAL.woodHi);
-    rect(ctx, ax + 3, ay + 3, 8, 5, PAL.calGold);
-    rect(ctx, ax + 4, ay + 3, 6, 2, PAL.calGoldHi);
-    if (shimmer) px(ctx, ax + 5, ay + 3, '#ffffff');
+    rect(ctx, ax + 2, ay + 3, 10, 6, '#c98a3a');
+    rect(ctx, ax + 2, ay + 4, 10, 1, PAL.calGoldHi);
+    rect(ctx, ax + 3, ay + 5, 1, 2, '#7a4a12');
+    rect(ctx, ax + 5, ay + 5, 1, 2, '#7a4a12');
+    rect(ctx, ax + 7, ay + 5, 1, 2, '#7a4a12');
+    rect(ctx, ax + 10, ay + 2, 2, 2, '#e8e8e8');
+    if (shimmer) px(ctx, ax + 4, ay + 3, '#ffffff');
     if (nctx) {
-      rect(nctx, ax + 3, ay + 3, 8, 5, PAL.winNightHi);
+      rect(nctx, ax + 2, ay + 3, 10, 6, PAL.winNightHi);
     }
   }
 

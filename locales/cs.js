@@ -530,7 +530,7 @@ export default {
   'dialogue.raw-arrow': 'Surový →',
   'dialogue.boxed-label': "V krabici",
   'dialogue.harvest': "✨ Sklízet",
-  'dialogue.sweep-all': "🔔Jeden klepnutí na všechno",
+  'dialogue.sweep-all': "🔔 Jedním klepnutím vše",
   'dialogue.blueprints-unlocked': "Odemčené blueprinty ({n})",
   'dialogue.build-days': "d",
   'dialogue.cost-label': 'Náklady',

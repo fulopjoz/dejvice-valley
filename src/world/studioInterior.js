@@ -13,20 +13,6 @@ import contract from '../../docs/contract/world-contract.json' with { type: 'jso
 export const STUDIO_W = contract.interiors.grid.w;
 export const STUDIO_H = contract.interiors.grid.h;
 
-export const HQ_TIER_NAMES = Object.fromEntries(
-  contract.interiors.tiers.map((t) => [t.unlock, t.name_cs]),
-);
-
-// Render-ready helpers — route through nameAdapters.js where possible.
-export function tierNameCs(tier) {
-  const t = contract.interiors.tiers.find((x) => x.unlock === Number(tier));
-  return t ? t.name_cs : '';
-}
-export function tierNameEn(tier) {
-  const t = contract.interiors.tiers.find((x) => x.unlock === Number(tier));
-  return t ? t.name_en : '';
-}
-
 const INTERIOR_STATIONS = contract.interiors.stations;
 
 // Station copy is i18n-keyed: every user-facing string lives in

@@ -858,7 +858,7 @@ function createTennisGame(audio, fx) {
       ctx.font = 'bold 8px monospace';
       ctx.fillStyle = PAL.calGoldBright;
       ctx.textAlign = 'center';
-      ctx.fillText('SMASH TIMING', 53, 243);
+      ctx.fillText(t('mg.tennis.timing'), 53, 243);
       ctx.fillStyle = '#1b2b3d';
       ctx.fillRect(18, 250, 70, 9);
       ctx.fillStyle = '#38bdf8';
@@ -1319,7 +1319,7 @@ function createSoccerGame(audio, fx) {
         ctx.font = 'bold 9px monospace';
         ctx.fillStyle = PAL.calGoldBright;
         ctx.textAlign = 'center';
-        ctx.fillText('HIT GOLD ZONE FOR TOP-BINS CURVE!', W / 2, by - 8);
+        ctx.fillText(t('mg.soccer.goldZone'), W / 2, by - 8);
         ctx.restore();
       }
 
@@ -2002,7 +2002,7 @@ function createBigGame(audio, fx) {
           p.jukeTimer = Math.max(p.jukeTimer, 0.55);
           p.jukeCooldown = 0;
           fx.spawnBurst(pad.x, pad.y, 12, [PAL.calGoldBright, '#ffffff'], 100);
-          fx.popup(pad.x, pad.y - 16, '⚡ ČVUT TURBO!', PAL.calGoldBright);
+          fx.popup(pad.x, pad.y - 16, t('mg.biggame.turbo'), PAL.calGoldBright);
           audio?.playPickup?.();
         }
       }

@@ -712,6 +712,9 @@ export default {
   "mg.soccer.heroic": "🧤 HEROIC SAVE! (+5 Kč BONUS)",
   "mg.finals.squirrel": "🐿️ SQUIRREL DISTRACTION!",
   "mg.biggame.touchdown": "🏈 TOUCHDOWN ČVUT!! +7",
+  "mg.tennis.timing": "SMASH TIMING",
+  "mg.soccer.goldZone": "HIT GOLD ZONE FOR TOP-BINS CURVE!",
+  "mg.biggame.turbo": "⚡ ČVUT TURBO!",
   "lobby.btn.tennis": "🎾 Tennis",
   "lobby.btn.soccer": "⚽ Soccer",
   // --- T7: Athletics/venue launch subtitles (bilingual) ---

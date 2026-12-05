@@ -1199,8 +1199,8 @@ export function createHud(container, callbacks = {}) {
     if (item.energy) buffs.push(`+${item.energy}E`);
     if (item.vibe) buffs.push(`+${item.vibe}V`);
     if (item.gpa) buffs.push(`+${item.gpa.toFixed(2)} GPA`);
-    if (item.id === 'scooter_pass') buffs.push('[B] Toggle Scooter');
-    else if (item.consumable) buffs.push('Click again to enjoy');
+    if (item.id === 'scooter_pass') buffs.push(t('hud.tooltip.scooterPass'));
+    else if (item.consumable) buffs.push(t('hud.tooltip.enjoy'));
 
     hotbarTooltip.innerHTML = `${item.nameKey ? t(item.nameKey) : item.name}${
       buffs.length ? `<span class="sv-tip-sub">${buffs.join(' · ')}</span>` : ''

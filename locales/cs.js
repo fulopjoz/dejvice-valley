@@ -1309,4 +1309,14 @@ export default {
   'map.desc.vn_laborator': "Třípatrová modrá CTU vysokonapěťová laboratoř s plochou střechou krytou solárními panely, vedle Rektorátu. Hra: kompaktní modrá technická hala s izolátory, varovaně žlutou vysokou napěťovou tabulí a kabelovým gantry; malý 1×1 kampusový zvláštní objekt, který okamžitě působí jako 'nebezpečí, věda'.",
   'map.desc.vozovna_stromovka': "Restaurace v historické budově vozovny na západní straně Stromovky: administrativní budova bývalé elektrické vozovny (vozovna, vystavěná 1898–99 pro 12 tramvají, odstavená 1930, zbouraná 1937) byla v 2007–08 přestavěna a rozšířena o sálu s odkazem na starou vozovnu. Veřejné toalety a 'Tramvaj' dětské hřiště vedle ní. GPS dle praha.eu: 50°6'18.280\"N, 14°25'19.815\"E.",
   'map.desc.vscht': "Kampus tří budov: budova A (Technická 5, hlavní vchod proti NTK, nejdál od metra), budova B (Technická 3, blíž k metru; plus Zikova 4 a Kloknerův ústav na Zikově 2) a budova C (Studentská 6). OSM way/26477014 je budova C s adresním tagem Studentská 2031/6 na 50.10096, 14.38934.",
+  // Blueprint craft UI strings (golden_carillon / SkyDeck)
+  'blueprint.golden_carillon.name': "Tramvajní zvonek",
+  'blueprint.golden_carillon.shortName': "Tramvajní zvonek",
+  'blueprint.golden_carillon.tagline': "Vynikající zvonek se mosaznými akcenty — jemně zvoní každou hodinu.",
+  'blueprint.golden_carillon.description': "Vaše podpisová věc SkyDeck — jemně zvoní každou hodinu s autentickými zvuky kampusu ČVUT Dejvice!",
+  'dialogue.blueprint.started': "Stavba {name} započata!",
+
+  // HUD tooltip snippets
+  'hud.tooltip.scooterPass': "[B] Přepnout skutr",
+  'hud.tooltip.enjoy': "Klikni znovu, abys ho zkonzumoval",
 };

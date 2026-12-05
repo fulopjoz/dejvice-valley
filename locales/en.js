@@ -1308,4 +1308,14 @@ export default {
   'map.desc.vn_laborator': "Three-storey blue CTU high-voltage laboratory with a flat roof covered in solar panels, next to the Rectorate. Game art: compact blue technical shed with insulator stacks, warning-yellow high-voltage signage and a cable gantry; a tiny 1×1 campus oddity that reads instantly as “danger, science”.",
   'map.desc.vozovna_stromovka': "Restaurant in a historic tram-depot building on Stromovka's west side: the 1910 administrative building of the former electric tram depot (vozovna, built 1898-99 for 12 trams, decommissioned 1930, demolished 1937) was rebuilt in 2007-08 and extended with a hall evoking the old depot. Public WC and the 'Tramvaj' children's playground next to it. GPS per praha.eu: 50°6'18.280\"N, 14°25'19.815\"E.",
   'map.desc.vscht': "Campus of three buildings: budova A (Technická 5, main entrance opposite NTK, furthest from the metro), budova B (Technická 3, closer to the metro; plus Zikova 4 and the Kloknerův ústav at Zikova 2) and budova C (Studentská 6). OSM way/26477014 is budova C with its Studentská 2031/6 address tag at 50.10096, 14.38934.",
+  // Blueprint craft UI strings (golden_carillon / SkyDeck)
+  'blueprint.golden_carillon.name': "Tram Bell",
+  'blueprint.golden_carillon.shortName': "Tram Bell",
+  'blueprint.golden_carillon.tagline': "Brass-accented flagship speaker with gentle hourly chimes",
+  'blueprint.golden_carillon.description': "Your signature SkyDeck flagship creation — chimes softly on the hour with authentic CTU Dejvice campus harmonics!",
+  'dialogue.blueprint.started': "Started {name}!",
+
+  // HUD tooltip snippets
+  'hud.tooltip.scooterPass': "[B] Toggle Scooter",
+  'hud.tooltip.enjoy': "Click again to enjoy",
 };

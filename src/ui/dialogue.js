@@ -50,6 +50,18 @@ function transitAddress(dest) { return localized(dest, 'addressKey', 'address', 
 function transitFareLabel(dest) { return localized(dest, 'fareLabelKey', 'fareLabel', 'Free w/ Cal Pass'); }
 function transitDescription(dest) { return localized(dest, 'descriptionKey', 'description', ''); }
 
+// Resolve a blueprint field through its locale key when one exists.
+// Keys only exist for golden_carillon — t() returns the key itself when missing,
+// so the key-match is the absence idiom; fall back to the raw record field.
+function blueprintString(bp, part, fallback = '') {
+  if (!bp || !bp.id) return fallback;
+  const key = `blueprint.${bp.id}.${part}`;
+  const v = t(key);
+  return v === key ? (fallback || '') : v;
+}
+function blueprintName(bp) { return blueprintString(bp, 'name', bp?.name); }
+function blueprintTagline(bp) { return blueprintString(bp, 'tagline', bp?.tagline || bp?.description || ''); }
+
 function getHeldGiftItem(gameState) {
   if (!gameState || !Array.isArray(gameState.hotbar)) return null;
   const slot = gameState.hotbar[gameState.selectedSlot || 0];
@@ -1145,10 +1157,10 @@ export function createDialogueUI(container, callbacks = {}) {
         info.style.gap = '6px';
         info.innerHTML = `
           <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;">
-            <strong style="font-family:var(--font-pixel);font-size:13px;color:var(--cal-blue);">${escapeHtml(bp.name)}</strong>
+            <strong style="font-family:var(--font-pixel);font-size:13px;color:var(--cal-blue);">${escapeHtml(blueprintName(bp))}</strong>
             ${renderStarBadgeHTML(stars)}
           </div>
-          <div style="font-size:12.5px;color:var(--sv-ink-muted);">${escapeHtml(bp.tagline || bp.description)}</div>
+          <div style="font-size:12.5px;color:var(--sv-ink-muted);">${escapeHtml(blueprintTagline(bp))}</div>
           <div class="sv-progress-bar"><div class="sv-progress-fill" style="width:${pct}%"></div></div>
           <div style="display:flex;justify-content:space-between;font-family:var(--font-pixel);font-size:9.5px;color:var(--sv-ink);">
             <span>${isReady ? t('dialogue.workbench-ready') : t('dialogue.workbench.build-progress').replace('{done}', String(done)).replace('{req}', String(req))}</span>
@@ -1280,8 +1292,8 @@ export function createDialogueUI(container, callbacks = {}) {
 
           const titleWrap = document.createElement('div');
           titleWrap.innerHTML = `
-            <div class="sv-shop-item-name" style="font-size:13.5px;">${escapeHtml(bp.name)}</div>
-            <div style="font-size:11px;color:var(--sv-ink-muted);margin-top:2px;">${escapeHtml(bp.tagline || '')}</div>
+            <div class="sv-shop-item-name" style="font-size:13.5px;">${escapeHtml(blueprintName(bp))}</div>
+            <div style="font-size:11px;color:var(--sv-ink-muted);margin-top:2px;">${escapeHtml(blueprintTagline(bp))}</div>
           `;
           top.appendChild(iBox);
           top.appendChild(titleWrap);
@@ -1304,7 +1316,7 @@ export function createDialogueUI(container, callbacks = {}) {
             const res = cb.onStartProject?.(slotIdx, bp.id);
             if (res && typeof res === 'object') {
               statusIsError = !res.ok;
-              statusMessage = res.toast || res.reason || `Started ${bp.name}!`;
+              statusMessage = res.toast || res.reason || t('dialogue.blueprint.started').replace('{name}', blueprintName(bp));
             }
             render();
           });

@@ -246,22 +246,52 @@ const CALL_FUNCTIONS = Object.keys(TEXT_ARG_POSITION);
 // each with the absolute index of its first non-whitespace character.
 // Skips over string/template literals — their interior (including commas)
 // does not affect argument boundaries.
+function skipTemplate(text, openIndex) {
+  // Return the index just past the closing backtick of the template that
+  // starts at openIndex — a ${...} interior counts as nested depth, and a
+  // nested backtick inside a substitution does not close the outer template.
+  let i = openIndex + 1;
+  let depth = 0;
+  while (i < text.length) {
+    const ch = text[i];
+    if (ch === '\\') { i += 2; continue; }
+    if (ch === '`' && depth === 0) return i + 1;
+    if (ch === '$' && text[i + 1] === '{') { depth++; i += 2; continue; }
+    if (depth > 0 && ch === '{') { depth++; i++; continue; }
+    if (depth > 0 && ch === '}') { depth--; i++; continue; }
+    i++;
+  }
+  return text.length;
+}
+
+function skipStringLike(text, openIndex) {
+  // Return the index just past the closing quote of a '...'/"..." literal
+  // starting at openIndex.
+  let i = openIndex + 1;
+  const quote = text[openIndex];
+  while (i < text.length) {
+    const ch = text[i];
+    if (ch === '\\') { i += 2; continue; }
+    if (ch === quote) return i + 1;
+    i++;
+  }
+  return text.length;
+}
+
 function parseTopLevelArgs(text, openIndex) {
   const n = text.length;
   let i = openIndex + 1;
-  let depth = 0;
+  let depth = 1; // the outer '(' itself — the outer ')' must bring us back to 0
   let argLastIndex = i; // start of the current argument (absolute)
   const args = [];
   while (i < n) {
     const ch = text[i];
-    if (ch === '"' || ch === "'" || ch === '`') {
-      let j = i + 1;
-      while (j < n) {
-        if (text[j] === '\\') { j += 2; continue; }
-        if (text[j] === ch) break;
-        j++;
-      }
-      i = j + 1;
+    if (ch === '"' || ch === "'") {
+      i = skipStringLike(text, i);
+      continue;
+    }
+    if (ch === '`') {
+      i = skipTemplate(text, i);
       continue;
     }
     if (ch === '(' || ch === '[' || ch === '{') depth++;
@@ -269,14 +299,12 @@ function parseTopLevelArgs(text, openIndex) {
       depth--;
       if (depth === 0) {
         // end of the call — push the last arg and return
-        {
-          const argText = text.slice(argLastIndex, i);
-          const trimmed = argText.trim();
-          args.push({ text: trimmed, start: argLastIndex + (argText.length - argText.trimStart().length) });
-        }
+        const argText = text.slice(argLastIndex, i);
+        const trimmed = argText.trim();
+        args.push({ text: trimmed, start: argLastIndex + (argText.length - argText.trimStart().length) });
         return args;
       }
-    } else if (ch === ',' && depth === 0) {
+    } else if (ch === ',' && depth === 1) {
       const argText = text.slice(argLastIndex, i);
       const trimmed = argText.trim();
       args.push({ text: trimmed, start: argLastIndex + (argText.length - argText.trimStart().length) });
@@ -285,6 +313,43 @@ function parseTopLevelArgs(text, openIndex) {
     i++;
   }
   return args;
+}
+
+// Extract the static segments of string literals that appear at the TOP LEVEL
+// of an expression argument — a plain-literal arg and ternary branches like
+// `cond ? 'A' : 'B'` or template segments ``a ${x} b``. Strings nested inside
+// a nested call (`foo('nested')`) — i.e. inside a parenthesized group — are
+// NOT extracted: they are arguments to the nested call, not to the tracked
+// function. A segment-only template (no ${...}) is a single plain segment.
+function extractExpressionSegments(text, argStart, argEnd) {
+  const segments = [];
+  let i = argStart;
+  let depth = 0;
+  while (i < argEnd) {
+    const ch = text[i];
+    if (ch === '"' || ch === "'") {
+      const abs = i;
+      if (depth === 0) {
+        const { segments: segs } = extractLiteral(text, abs);
+        segments.push(...segs);
+      }
+      i = skipStringLike(text, abs);
+      continue;
+    }
+    if (ch === '`') {
+      const abs = i;
+      if (depth === 0) {
+        const { segments: segs } = extractLiteral(text, abs);
+        segments.push(...segs);
+      }
+      i = skipTemplate(text, abs);
+      continue;
+    }
+    if (ch === '(' || ch === '[' || ch === '{') depth++;
+    else if (ch === ')' || ch === ']' || ch === '}') depth--;
+    i++;
+  }
+  return segments;
 }
 
 for (const rel of filesToScan) {
@@ -303,8 +368,17 @@ for (const rel of filesToScan) {
     const textArg = args[TEXT_ARG_POSITION[name]];
     if (!textArg) continue;
     const q = textArg.text[0];
-    if (q !== '"' && q !== "'" && q !== '`') continue; // not a string literal
-    const { segments } = extractLiteral(text, textArg.start);
+    let segments;
+    if (q === '"' || q === "'" || q === '`') {
+      // Plain string literal — the whole call argument is the literal.
+      ({ segments } = extractLiteral(text, textArg.start));
+    } else {
+      // Expression argument (conditional / literal-chain fallback like
+      // `res.title || 'English fallback'`) — extract literals at the top
+      // level of the expression; nested-call literals are NOT matched.
+      segments = extractExpressionSegments(text, textArg.start, textArg.start + textArg.text.length);
+    }
+    if (!segments.length) continue;
     for (const seg of segments) {
       for (const attrVal of extractTagAttrValues(seg.text)) {
         if (/[A-Za-z]/.test(classifyResidual(attrVal))) {
@@ -335,14 +409,22 @@ function walkSrc(dir) {
   }
   return out;
 }
-for (const file of walkSrc(resolve(ROOT, 'src'))) {
+const partCFiles = scanArgs.length
+  ? scanArgs.map((rel) => resolve(ROOT, rel))
+  : walkSrc(resolve(ROOT, 'src'));
+for (const file of partCFiles) {
   const rel = file.slice(ROOT.length + 1);
   const text = await readFile(file, 'utf8');
   const tRe = /\bt\(\s*(['"`])/g;
   for (const m of text.matchAll(tRe)) {
     const openAt = m.index + m[0].length - 1;
     const quote = text[openAt];
-    if (quote === '`') { dynamicTemplates++; continue; }
+    if (quote === '`') {
+      // Skip backtick literals ONLY when they interpolate — a static
+      // backtick literal (t(`some.key`)) is just as provable as a plain one.
+      const body = text.slice(openAt, skipTemplate(text, openAt));
+      if (body.includes('${')) { dynamicTemplates++; continue; }
+    }
     const { segments, end } = extractLiteral(text, openAt);
     if (segments.length !== 1) { dynamicTemplates++; continue; }
     let next = end;

@@ -587,7 +587,7 @@ function bootBerkeleyValley() {
     if (res.xpResult?.toast) hud.showToast(res.xpResult.toast, '🌟');
     spawnFloatingWorldText(player.x, player.y - 24, unlockedSecret ? t('session.float.secret-cad') : t('session.float.xp-credits'), '#8cf57a');
 
-    dialogueUI.openInfoBox(res.title || 'FS 8:00 AM Lecture Survived!', res.body || res.toast || '', {
+    dialogueUI.openInfoBox(res.title || t('session.survived-lecture'), res.body || res.toast || '', {
       subtitle: res.subtitle || 'The FS 8:00 Amenity',
     });
     return res;
@@ -1059,7 +1059,7 @@ function bootBerkeleyValley() {
               : mg === 'finals_week'
                 ? t('interact.option.finals-week')
                 : t('interact.option.default'));
-          dialogueUI.openInfoBox(res.title || 'Dejvická Valley', res.body || '', {
+          dialogueUI.openInfoBox(res.title || t('game.title'), res.body || '', {
             subtitle: res.subtitle || '',
             choices: [
               { label: mgLabel, variant: 'gold', onSelect: () => launchCampusMinigame(mg, res.id || 'ntk') },
@@ -1067,7 +1067,7 @@ function bootBerkeleyValley() {
             ],
           });
         } else {
-          dialogueUI.openInfoBox(res.title || 'Dejvická Valley', res.body || '', {
+          dialogueUI.openInfoBox(res.title || t('game.title'), res.body || '', {
             subtitle: res.subtitle || '',
             icon: res.icon,
           });

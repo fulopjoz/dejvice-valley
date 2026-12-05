@@ -7,7 +7,7 @@
 import { TILE_TYPES, TILE_SIZE, ZONES } from '../config.js';
 import { getActiveQuests } from '../gameplay/quests.js';
 import { zoneName, locName, locDescription } from '../nameAdapters.js';
-import { t } from '../i18n.js';
+import { t, onChange } from '../i18n.js';
 
 const { GROUND, PATH, WATER } = TILE_TYPES;
 const SCALE = 4; // 200*4 = 800, 140*4 = 560 crisp illustrated cartography canvas
@@ -464,6 +464,9 @@ export function createWorldMapUI(container, worldMap, callbacks = {}) {
   }
 
   let staticBaseCanvas = null;
+  // The static base bakes localized text (compass letter) — rebuild on
+  // language change, matching the hud.js/titleScreen.js onChange idiom.
+  onChange(() => { staticBaseCanvas = null; });
   let openState = false;
   let rafId = null;
   let curState = null;

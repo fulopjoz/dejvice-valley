@@ -1,6 +1,6 @@
 // Berkeley Valley — Main Entry Point, Game Loop & Full Mega-Expansion Integration
 // Wires 200x140 Overworld (73 buildings + True-to-Life Memorial Glade) + 3-Tier Walkable Studio HQ,
-// 6 Mobility Toys (Walk/Scooter/Bike/Pogo/Glider/Spider-Bear), 3D Printer Skill Tree + Pitches +
+// 6 Mobility Toys (Walk/Scooter/Bike/Pogo/Glider/Web-Swing), 3D Printer Skill Tree + Pitches +
 // FS Boring Lecture, 4 Playable Arcade Minigames (Tennis, Soccer, Finals Week, Big Game),
 // Online Multiplayer Tag & 5v5 Capture the Flag, and Authentic Stardew UI!
 
@@ -150,13 +150,17 @@ function bootBerkeleyValley() {
       surfaceMilestoneFeedback(evaluateMilestones(gameState, audio));
       saveGameState(gameState);
 
-      const title = summary.mode === 'ctf'
-        ? (summary.won ? '🚩 CTF Victory — Blue Team Wins!' : '🚩 Capture the Flag Complete!')
-        : (summary.won ? '🏷️ Campus Tag Champion!' : '🏷️ Online Tag Match Complete!');
+      const isCtf = summary.mode === 'ctf';
+      const kind = isCtf ? 'ctf' : 'tag';
+      const titleKey = `arena.${kind}.${summary.won ? 'won' : 'complete'}`;
+      const title = t(titleKey);
+      const fallback = summary.headline || summary.summary || t('arena.match.fallback')
+        .replace('{bucks}', formatKoruny(summary.bucksEarned || 0))
+        .replace('{xp}', summary.xpEarned || 0);
       dialogueUI.openInfoBox(
         title,
-        summary.headline || summary.summary || `Great match! Earned +$${summary.bucksEarned || 0} Bear Bucks and +${summary.xpEarned || 0} Founder XP!`,
-        { subtitle: `Room ${onlineArena.getRoomCode()} · Dejvická Valley!` }
+        fallback,
+        { subtitle: t('arena.match.subtitle').replace('{code}', String(onlineArena.getRoomCode() || '')) }
       );
     },
   });
@@ -336,7 +340,7 @@ function bootBerkeleyValley() {
   }
 
   // ---------------------------------------------------------------------------
-  // Mobility Toys (Walk / Scooter / Bike / Pogo / Glider / Spider-Bear!)
+  // Mobility Toys (Walk / Scooter / Bike / Pogo / Glider / Web-Swing!)
   // ---------------------------------------------------------------------------
   const MOBILITY_LABELS = {
     walk: [t('session.mobility.walk'), '🚶'],
@@ -397,16 +401,26 @@ function bootBerkeleyValley() {
   // ---------------------------------------------------------------------------
   function launchCampusMinigame(gameType = 'tennis') {
     const typeKey = typeof gameType === 'string' ? gameType : (gameType?.game || 'tennis');
-    const meta = MINIGAME_META?.[typeKey] || {
-      title: 'Berkeley Campus Minigame',
-      subtitle: 'UC Berkeley Arcade',
+    const raw = MINIGAME_META?.[typeKey] || {
+      title: 'ČVUT Campus Minigame',
+      subtitle: 'Dejvická Valley Arcade',
       controlsHint: 'WASD / Arrows / Drag + Space / Tap',
+    };
+    // Bilingual modal chrome — keyed via t() (falls back to raw Dejvice text).
+    const titleKey = `minigame.${typeKey}.title`;
+    const subtitleKey = `minigame.${typeKey}.subtitle`;
+    const hintKey = `minigame.${typeKey}.hint`;
+    const meta = {
+      ...raw,
+      title: t(titleKey) !== titleKey ? t(titleKey) : raw.title,
+      subtitle: t(subtitleKey) !== subtitleKey ? t(subtitleKey) : raw.subtitle,
+      controlsHint: t(hintKey) !== hintKey ? t(hintKey) : raw.controlsHint,
     };
 
     closeAllModals();
     audio.unlock();
 
-    // Sync ambient campus event vibe while playing Finals Week or Big Game!
+    // Sync ambient campus event vibe while playing Zápočtový týden or Big Game!
     if (typeKey === 'finals_week' || typeKey === 'big_game') {
       gameState.activeEvent = typeKey;
       if (gameState.startup) gameState.startup.activeEvent = typeKey;
@@ -1036,16 +1050,16 @@ function bootBerkeleyValley() {
             );
           }
         }
-        // Offer optional playable minigame button at Memorial Stadium (Big Game!) & Doe/Moffitt (Finals Week!)
+        // Offer optional playable minigame button (Zápočtový týden at the NTK door, Big Game at the Stromovka lawn)
         if (res.minigameOption) {
           const mg = typeof res.minigameOption === 'string' ? res.minigameOption : res.minigameOption?.game;
           const mgLabel =
             (typeof res.minigameOption === 'object' && res.minigameOption?.label) ||
             (mg === 'big_game'
-              ? '🏈 Play Big Game vs. Stanford!'
+              ? t('interact.option.big-game')
               : mg === 'finals_week'
-                ? '📚 Play Finals Week: Seat Hunt!'
-                : '🎮 Play Minigame!');
+                ? t('interact.option.finals-week')
+                : t('interact.option.default'));
           dialogueUI.openInfoBox(res.title || 'Dejvická Valley', res.body || '', {
             subtitle: res.subtitle || '',
             choices: [
@@ -1626,7 +1640,7 @@ function bootBerkeleyValley() {
           triggerPrimaryInteract();
         }
 
-        // [Space] triggers Pogo / Glider / Spider-Bear stunts when active, else convenient Interact!
+        // [Space] triggers Pogo / Glider / Web-Swing stunts when active, else convenient Interact!
         if (input.wasMobilityActionPressed()) {
           audio.unlock();
           const m = player.mobility || 'walk';
@@ -1643,7 +1657,7 @@ function bootBerkeleyValley() {
           camera.setZoom(camera.targetZoom - wheel * 0.5);
         }
 
-        // Canvas click: Spider-Bear web-swing toward clicked rooftop, OR interact if clicking nearby!
+        // Canvas click: Web-Swing toward clicked rooftop, OR interact if clicking nearby!
         const click = input.consumeClick();
         if (click) {
           audio.unlock();
@@ -1664,8 +1678,8 @@ function bootBerkeleyValley() {
     const timeOfDayInfo = clockRes.timeInfo || getTimeOfDayInfo(gameState);
 
     if (!onTitle && clockRes.hourChanged) {
-      audio.playCarillonChime(clockRes.newHour);
-      hud.showToast(`🔔 ${timeOfDayInfo.hour12}:00 ${timeOfDayInfo.ampm}!`, '🔔');
+      audio.playTramBell(clockRes.newHour);
+      hud.showToast(t('session.tram-bell-chime').replace('{hour}', `${timeOfDayInfo.hour12}:00 ${timeOfDayInfo.ampm}`), '🔔');
     }
 
     if (!onTitle && !modalOpen && !isTransitioning && clockRes.passedOut && gameState.mode !== 'free') {
@@ -1860,6 +1874,11 @@ function bootBerkeleyValley() {
     },
     launchMinigame(type = 'tennis') {
       return launchCampusMinigame(type);
+    },
+    forceMinigameFinish(won = true) {
+      // Deterministic QA seam — drives the REAL completion path (rewards,
+      // trophy, quest progression, result banner) without playing the game.
+      return campusMinigames.forceFinish ? campusMinigames.forceFinish(Boolean(won)) : false;
     },
     startOnlineTag() {
       return startOnlineTag();

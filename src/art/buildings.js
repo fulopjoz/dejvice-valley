@@ -1,12 +1,14 @@
 /**
- * Berkeley Valley — Master Building Sprite Dispatcher (`src/art/buildings.js`)
+ * Dejvická Valley — Master Building Sprite Dispatcher (`src/art/buildings.js`)
  *
- * Combines all 36 photo-accurate Stardew-grade handcrafted UC Berkeley & Downtown
- * pixel-art buildings across 4 modular architectural packs:
- *   - `buildings/campusCore.js`        (8 Tier-1 Campus Core landmarks)
- *   - `buildings/campusOuter.js`       (10 Outer Campus, Athletics & East Hills landmarks)
- *   - `buildings/downtownShops.js`     (6 Highlighted Downtown Berkeley & BART shops)
- *   - `buildings/southsideAndDorms.js` (12 Southside/Northside food icons & Residence Halls)
+ * Live bakes — the contract 40-building map (T2 contract walkthrough):
+ *   - `buildings/dejviceSlice.js`  (the 4 slice buildings)
+ *   - `buildings/dejviceWaveA.js`  (the 13 wave-A + extras)
+ *   - `bakeFallbackBuilding`       (neutral fallback for the rest)
+ *
+ * The dead Berkeley-era art modules (campusCore/campusOuter/downtownShops/
+ * southsideAndDorms) were deleted in T7 — no contract building id dispatches
+ * to them (verified zero dispatches), so they never render.
  */
 
 import {
@@ -20,10 +22,6 @@ import {
   drawSignboard,
 } from './buildings/helpers.js';
 
-import { CAMPUS_CORE_BUILDERS } from './buildings/campusCore.js';
-import { CAMPUS_OUTER_BUILDERS } from './buildings/campusOuter.js';
-import { DOWNTOWN_BUILDERS } from './buildings/downtownShops.js';
-import { SOUTHSIDE_DORM_BUILDERS } from './buildings/southsideAndDorms.js';
 import { DEJVICE_SLICE_BUILDERS } from './buildings/dejviceSlice.js';
 import { DEJVICE_WAVE_A_BUILDERS } from './buildings/dejviceWaveA.js';
 import { locShortName } from '../nameAdapters.js';
@@ -42,10 +40,6 @@ function bakeFallbackBuilding(b) {
 }
 
 export const BUILDING_BUILDERS = {
-  ...CAMPUS_CORE_BUILDERS,
-  ...CAMPUS_OUTER_BUILDERS,
-  ...DOWNTOWN_BUILDERS,
-  ...SOUTHSIDE_DORM_BUILDERS,
   ...DEJVICE_SLICE_BUILDERS,
   ...DEJVICE_WAVE_A_BUILDERS,
 };

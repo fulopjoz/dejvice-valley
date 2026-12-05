@@ -1,14 +1,14 @@
 import { formatKoruny } from '../i18n.js';
 
 // ============================================================================
-// Berkeley Valley — 4 Playable Cozy Stardew Arcade Minigames
-// 1. tennis      — Cal Tennis Match at Hellman Courts (First to 5, Sweet-Spot Smash)
-// 2. soccer      — Berkeley Soccer Showdown at Witter Pitch (6 Rounds + Goalie Saves)
-// 3. finals_week — "Finals Week: The Great Seat Hunt!" (45s Doe/Moffitt Library Arena)
-// 4. big_game    — "Big Game vs. Stanford — Defend the Stanford Axe!" (3 Drives)
+// Dejvická Valley — 4 Playable Cozy Stardew Arcade Minigames
+// 1. tennis      — Tenis na ÚTVS Kotlářce (First to 5 Points, Sweet-Spot Smash)
+// 2. soccer      — Fotbal na ÚTVS Pod Juliskou (6 Rounds + Goalie Saves)
+// 3. finals_week — "Zápočtový týden: The Great Seat Hunt!" (45s NTK Library Arena)
+// 4. big_game    — "Big Game ČVUT vs Matfyz — Defend the Slide Rule!" (3 Drives)
 //
 // Renders crisp 480×300 pixel art onto any modal <canvas>, supports Keyboard +
-// Mouse/Touch pointer input, plays cozy procedural SFX, and awards Bear Bucks,
+// Mouse/Touch pointer input, plays cozy procedural SFX, and awards Koruny,
 // GPA/Skill XP, Vibe, and Studio HQ Trophies!
 // ============================================================================
 
@@ -19,35 +19,35 @@ const HUD_H = 26;
 export const MINIGAME_META = {
   tennis: {
     id: 'tennis',
-    title: 'Cal Tennis Match',
-    subtitle: 'Hellman Tennis Complex · First to 5 Points',
+    title: 'Tennis at Kotlářka',
+    subtitle: 'ÚTVS Kotlářka · First to 5 Points',
     controlsHint: 'A/D or Drag to Move · Space/Tap at Gold Ring for Power Smash!',
     trophyId: 'tennis_cup',
-    trophyName: 'Hellman Tennis Trophy',
+    trophyName: 'Kotlářka Cup',
   },
   soccer: {
     id: 'soccer',
-    title: 'Berkeley Soccer Showdown',
-    subtitle: 'Witter Pitch · Score 4+ Goals in 6 Rounds',
+    title: 'Soccer at Pod Juliskou',
+    subtitle: 'ÚTVS Pod Juliskou · Score 4+ Goals in 6 Rounds',
     controlsHint: 'Space/Tap to Aim & Shoot (Hit Gold Zone!) · A/D or Tap to Save!',
     trophyId: 'golden_boot',
-    trophyName: 'Golden Boot Trophy',
+    trophyName: 'Pod Juliskou Golden Boot',
   },
   finals_week: {
     id: 'finals_week',
-    title: 'Finals Week: The Great Seat Hunt!',
-    subtitle: 'Doe & Moffitt Libraries · Claim 6 Open Seats in 45s',
+    title: 'Zápočtový týden: The Great Seat Hunt!',
+    subtitle: 'NTK · Claim 6 Open Seats in 45s',
     controlsHint: 'WASD / Drag to Race for Open Seats · Grab Boba/Coffee · Dodge Squirrels & Zzz!',
     trophyId: 'finals_survivor',
-    trophyName: 'Finals Survivor Plaque',
+    trophyName: 'Credit Week Survivor',
   },
   big_game: {
     id: 'big_game',
-    title: 'Big Game vs. Stanford!',
-    subtitle: 'California Memorial Stadium · Defend the Stanford Axe',
-    controlsHint: 'WASD / Drag to Run · Space / Tap to Juke-Spin Past the Stanford Tree!',
+    title: 'Big Game ČVUT vs Matfyz!',
+    subtitle: 'Stromovka Lawn · Defend the Slide Rule',
+    controlsHint: 'WASD / Drag to Run · Space / Tap to Juke-Spin Past the Evading Defender!',
     trophyId: 'stanford_axe',
-    trophyName: 'Golden Stanford Axe',
+    trophyName: 'Logaritmické pravítko',
   },
 };
 
@@ -230,7 +230,7 @@ function drawResultOverlay(ctx, result, elapsed) {
   ctx.textBaseline = 'middle';
   ctx.font = 'bold 15px monospace';
   ctx.fillStyle = result.won ? PAL.calGoldBright : '#ffd5b8';
-  ctx.fillText(result.won ? '★ VICTORY! GO BEARS! ★' : 'GOOD MATCH! TRY AGAIN!', W / 2, by + 28);
+  ctx.fillText(result.won ? '★ VICTORY! ČVUT! ★' : 'GOOD MATCH! TRY AGAIN!', W / 2, by + 28);
 
   ctx.font = 'bold 12px monospace';
   ctx.fillStyle = PAL.ink;
@@ -436,7 +436,7 @@ function applyMinigameRewards(gameState, result) {
 }
 
 // ============================================================================
-// MINIGAME 1: CAL TENNIS MATCH AT HELLMAN COURTS
+// MINIGAME 1: TENIS NA ÚTVS KOTLÁŘCE
 // ============================================================================
 
 function createTennisGame(audio, fx) {
@@ -515,12 +515,12 @@ function createTennisGame(audio, fx) {
   function awardPoint(winner, reasonText) {
     if (winner === 'player') {
       state.playerScore++;
-      fx.popup(W / 2, 130, reasonText || 'POINT CAL!!', PAL.calGoldBright);
+      fx.popup(W / 2, 130, reasonText || 'POINT ČVUT!!', PAL.calGoldBright);
       fx.spawnBurst(state.ball.x, state.ball.y, 14, [PAL.calGold, '#ffffff', PAL.calBlueLight], 100);
       audio?.playPickup?.();
     } else {
       state.rivalScore++;
-      fx.popup(W / 2, 130, reasonText || 'CHADWICK POINT', '#ff9494');
+      fx.popup(W / 2, 130, reasonText || 'MATFYZ POINT', '#ff9494');
       audio?.playBlip?.(240);
     }
 
@@ -533,17 +533,17 @@ function createTennisGame(audio, fx) {
         score: state.playerScore,
         rivalScore: state.rivalScore,
         title: MINIGAME_META.tennis.title,
-        headline: `Final Score: YOU ${state.playerScore} — ${state.rivalScore} CHADWICK`,
+        headline: `Final Score: YOU ${state.playerScore} — ${state.rivalScore} MATFYZ`,
         summary: won
-          ? `Game, Set, Match at Hellman Courts!\nPower Smashes: ${state.smashes} · Longest Rally: ${state.bestRally}`
-          : `Chadwick took this set — time the Gold Sweet-Spot ring!\nPower Smashes: ${state.smashes} · Longest Rally: ${state.bestRally}`,
+          ? `Game, Set, Match at Kotlářka!\nPower Smashes: ${state.smashes} · Longest Rally: ${state.bestRally}`
+          : `Matfyz took this set — time the Gold Sweet-Spot ring!\nPower Smashes: ${state.smashes} · Longest Rally: ${state.bestRally}`,
         rewards: won
           ? {
               bucks: 45,
               vibe: 30,
               skillXp: 25,
               trophyId: 'tennis_cup',
-              trophyName: 'Hellman Tennis Trophy',
+              trophyName: 'Kotlářka Cup',
             }
           : { bucks: 12, vibe: 10, skillXp: 10 },
       };
@@ -673,7 +673,7 @@ function createTennisGame(audio, fx) {
         b.vx = -Math.abs(b.vx) * 0.85;
       }
 
-      // Rival AI (Chadwick Vance — readable, competitive, beatable with smashes!)
+      // Rival AI (Matfyz Challenger — readable, competitive, beatable with smashes!)
       const rivalTargetX =
         b.vy < 0
           ? clamp(b.x + Math.sin(state.elapsed * 2.1) * 8, COURT.left + 16, COURT.right - 16)
@@ -709,7 +709,7 @@ function createTennisGame(audio, fx) {
 
       // Scoring out-of-bounds checks
       if (b.y < COURT.top - 10) {
-        awardPoint('player', b.power ? '⚡ SMASH WINNER!' : 'ACE! POINT CAL!');
+        awardPoint('player', b.power ? '⚡ SMASH WINNER!' : 'ACE! POINT ČVUT!');
       } else if (b.y > COURT.bottom + 14) {
         awardPoint('rival', 'OUT OF REACH!');
       }
@@ -717,11 +717,11 @@ function createTennisGame(audio, fx) {
       return state.result;
     },
     draw(ctx) {
-      // Sunlit green Hellman outer surround
+      // Sunlit green Kotlářka outer surround
       ctx.fillStyle = '#2d6b45';
       ctx.fillRect(0, HUD_H, W, H - HUD_H);
 
-      // Decorative eucalyptus canopy blobs & Hellman bleachers along sides
+      // Decorative canopy blobs & Kotlářka bleachers along sides
       for (let i = 0; i < 6; i++) {
         const ty = 48 + i * 40;
         ctx.fillStyle = '#1f5233';
@@ -734,17 +734,17 @@ function createTennisGame(audio, fx) {
         ctx.fillRect(W - 36, ty + 2, 22, 18);
       }
 
-      // Back Cal Windscreen Banner
+      // Back ČVUT Windscreen Banner
       drawPixelRect(ctx, COURT.left - 18, 30, COURT.right - COURT.left + 36, 18, PAL.calBlue, PAL.calGold);
       ctx.save();
       ctx.font = 'bold 9px monospace';
       ctx.fillStyle = PAL.calGoldBright;
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
-      ctx.fillText('HELLMAN TENNIS COMPLEX  ·  CAL GOLDEN BEARS', W / 2, 39);
+      ctx.fillText('ÚTVS KOTLÁŘKA  ·  ČVUT TENIS', W / 2, 39);
       ctx.restore();
 
-      // Inner Hardcourt (Iconic Cal Blue!)
+      // Inner Hardcourt (Iconic ČVUT Blue!)
       drawPixelRect(
         ctx,
         COURT.left,
@@ -795,7 +795,7 @@ function createTennisGame(audio, fx) {
         ctx.restore();
       }
 
-      // Rival (Chadwick Vance)
+      // Rival (Matfyz Challenger)
       const rDive = state.rival.diveTimer > 0 ? 5 : 0;
       drawPixelPerson(ctx, state.rival.x, state.rival.y + rDive, {
         shirt: '#f4f4f0',
@@ -829,7 +829,7 @@ function createTennisGame(audio, fx) {
       const bz = Math.round(b.y - b.z * 0.38);
       drawPixelRect(ctx, b.x - 3, bz - 3, 6, 6, b.power ? '#fff176' : '#d9ff3b', PAL.ink);
 
-      // Player (Cal Golden Bear Athlete)
+      // Player (ČVUT Tennis Athlete)
       drawPixelPerson(ctx, state.player.x, state.player.y, {
         shirt: PAL.calBlue,
         trim: PAL.calGold,
@@ -864,8 +864,8 @@ function createTennisGame(audio, fx) {
       drawHudBar(
         ctx,
         `YOU: ${state.playerScore}/${WIN_SCORE}`,
-        `HELLMAN TENNIS · RALLY ${state.rally}`,
-        `CHADWICK: ${state.rivalScore}/${WIN_SCORE}`
+        `KOTLÁŘKA TENIS · ALLY ${state.rally}`,
+        `MATFYZ: ${state.rivalScore}/${WIN_SCORE}`
       );
       drawBottomHint(
         ctx,
@@ -879,7 +879,7 @@ function createTennisGame(audio, fx) {
 }
 
 // ============================================================================
-// MINIGAME 2: BERKELEY SOCCER SHOWDOWN AT WITTER PITCH
+// MINIGAME 2: FOTBAL NA ÚTVS POD JULISKOU
 // ============================================================================
 
 function createSoccerGame(audio, fx) {
@@ -991,7 +991,7 @@ function createSoccerGame(audio, fx) {
         title: MINIGAME_META.soccer.title,
         headline: `Final Tally: ${state.goals} / ${TOTAL_ROUNDS} Goals · ${state.saves} Saves`,
         summary: won
-          ? `Witter Pitch erupts in Blue & Gold!\nTop-Bins Strikes: ${state.topBins} · Keeper Saves: ${state.saves}`
+          ? `Pod Juliskou erupts in Blue & Gold!\nTop-Bins Strikes: ${state.topBins} · Keeper Saves: ${state.saves}`
           : `So close! Lock onto a corner & hit the Gold Power Zone.\nGoals: ${state.goals}/${WIN_GOALS} needed · Saves: ${state.saves}`,
         rewards: won
           ? {
@@ -999,7 +999,7 @@ function createSoccerGame(audio, fx) {
               vibe: 30,
               skillXp: 25,
               trophyId: 'golden_boot',
-              trophyName: 'Golden Boot Trophy',
+              trophyName: 'Pod Juliskou Golden Boot',
             }
           : { bucks: 15, vibe: 10, skillXp: 10 },
       };
@@ -1088,7 +1088,7 @@ function createSoccerGame(audio, fx) {
               state.topBins++;
               fx.popup(W / 2, 106, '⚽ TOP BINS GOLAZO!!', PAL.calGoldBright);
             } else {
-              fx.popup(W / 2, 106, '⚽ GOAL!! GO BEARS!', PAL.calGoldBright);
+              fx.popup(W / 2, 106, '⚽ GOAL!! ČVUT!', PAL.calGoldBright);
             }
             fx.shake(3.5, 0.16);
             fx.spawnBurst(state.ball.targetX, state.ball.targetY, 20, [PAL.calGold, '#ffffff', PAL.calBlueLight], 125);
@@ -1098,7 +1098,7 @@ function createSoccerGame(audio, fx) {
           state.phaseTimer = 1.0;
         }
       } else if (state.phase === 'defendPrep' || state.phase === 'defendFly') {
-        // Player moves Cal goalkeeper left/center/right
+        // Player moves the goalkeeper left/center/right
         if (input.left) state.playerKeeperX = clamp(state.playerKeeperX - 270 * dt, W / 2 - 96, W / 2 + 96);
         if (input.right) state.playerKeeperX = clamp(state.playerKeeperX + 270 * dt, W / 2 - 96, W / 2 + 96);
         if (input.pointerActive) {
@@ -1149,7 +1149,7 @@ function createSoccerGame(audio, fx) {
       return state.result;
     },
     draw(ctx) {
-      // Sky & Berkeley hillside backdrop behind Witter Pitch
+      // Sky & Pod Juliskou hillside backdrop behind the pitch
       ctx.fillStyle = '#73b3e6';
       ctx.fillRect(0, HUD_H, W, 56);
       // Golden hillside trees
@@ -1158,7 +1158,7 @@ function createSoccerGame(audio, fx) {
         ctx.fillRect(i * 44, 52 + (i % 2) * 5, 48, 32);
       }
 
-      // Lush mowed emerald stripes on Witter Pitch
+      // Lush mowed emerald stripes on the pitch
       for (let row = 0; row < 11; row++) {
         ctx.fillStyle = row % 2 === 0 ? PAL.turfLight : PAL.turfDark;
         ctx.fillRect(0, 82 + row * 20, W, 20);
@@ -1178,8 +1178,8 @@ function createSoccerGame(audio, fx) {
       ctx.font = 'bold 8px monospace';
       ctx.fillStyle = PAL.calGoldBright;
       ctx.textAlign = 'center';
-      ctx.fillText('WITTER PITCH', 60, 125);
-      ctx.fillText('GO BEARS!', W - 60, 125);
+      ctx.fillText('POD JULISKOU', 60, 125);
+      ctx.fillText('ČVUT!', W - 60, 125);
       ctx.restore();
 
       // Goal net mesh (ripples on goal!)
@@ -1225,7 +1225,7 @@ function createSoccerGame(audio, fx) {
           drawPixelRect(ctx, tx - 14, 84, 28, 28, 'rgba(255, 90, 90, 0.32)', '#ff6b6b');
           ctx.restore();
         }
-        // Player is the Cal Blue/Gold Goalkeeper!
+        // Player is the Blue/Gold Goalkeeper!
         drawPixelPerson(ctx, state.playerKeeperX, 126, {
           shirt: PAL.calGold,
           trim: PAL.calBlue,
@@ -1271,7 +1271,7 @@ function createSoccerGame(audio, fx) {
           ctx.restore();
         }
 
-        // Player Cal striker
+        // Player ČVUT striker
         drawPixelPerson(ctx, W / 2 - 16, 266, {
           shirt: PAL.calBlue,
           trim: PAL.calGold,
@@ -1317,7 +1317,7 @@ function createSoccerGame(audio, fx) {
       drawHudBar(
         ctx,
         `GOALS: ${state.goals}/${WIN_GOALS}`,
-        `WITTER SOCCER · ROUND ${state.round}/${TOTAL_ROUNDS}`,
+        `POD JULISKOU FOTBAL · KOLO ${state.round}/${TOTAL_ROUNDS}`,
         `SAVES: ${state.saves}`
       );
       drawBottomHint(
@@ -1334,14 +1334,14 @@ function createSoccerGame(audio, fx) {
 }
 
 // ============================================================================
-// MINIGAME 3: "FINALS WEEK: THE GREAT SEAT HUNT!" (DOE & MOFFITT LIBRARY)
+// MINIGAME 3: "ZÁPOČTOVÝ TÝDEN — HON NA ŽIDLE" (NTK READING ROOM)
 // ============================================================================
 
 function createFinalsWeekGame(audio, fx) {
   const DURATION = 45;
   const TARGET_SEATS = 6;
 
-  // 6 Cozy Doe/Moffitt Oak Study Tables (with aisles between them!)
+  // 6 Cozy NTK Oak Study Tables (with aisles between them!)
   const TABLES = [
     { x: 64, y: 74, w: 92, h: 32 },
     { x: 194, y: 74, w: 92, h: 32 },
@@ -1445,7 +1445,7 @@ function createFinalsWeekGame(audio, fx) {
         ? `ACED FINALS! ${state.seatsClaimed} Seats · ${Math.round(state.mastery)}% Mastery!`
         : `Time's Up! ${state.seatsClaimed}/${TARGET_SEATS} Seats (${Math.round(state.mastery)}% Mastery)`,
       summary: won
-        ? `You conquered Doe & Moffitt during RRR & Finals Week!\nEarned Dean's List GPA boost & Finals Survivor Plaque!`
+        ? `You conquered NTK during Zápočtový týden!\nEarned GPA boost & Credit Week Survivor plaque!`
         : `Tip: Grab Iced Boba & Strada Coffee for Cram Energy bursts!`,
       rewards: won
         ? {
@@ -1454,7 +1454,7 @@ function createFinalsWeekGame(audio, fx) {
             gpa: 0.35,
             skillXp: 35,
             trophyId: 'finals_survivor',
-            trophyName: 'Finals Survivor Plaque',
+            trophyName: 'Credit Week Survivor',
           }
         : { bucks: 18, vibe: 8, gpa: 0.1, skillXp: 15 },
     };
@@ -1659,7 +1659,7 @@ function createFinalsWeekGame(audio, fx) {
       return state.result;
     },
     draw(ctx) {
-      // Warm Doe Library hardwood & woven runner floor
+      // Warm NTK Reading Room hardwood & woven runner floor
       ctx.fillStyle = '#c49a6c';
       ctx.fillRect(0, HUD_H, W, H - HUD_H);
       // Warm wood floorboards
@@ -1667,7 +1667,7 @@ function createFinalsWeekGame(audio, fx) {
       for (let y = HUD_H; y < H; y += 12) {
         ctx.fillRect(0, y, W, 1);
       }
-      // Cal Blue & Gold reading room aisle carpet
+      // ČVUT Blue reading room aisle carpet
       ctx.fillStyle = '#244b73';
       ctx.fillRect(14, 130, W - 28, 28);
       ctx.fillStyle = '#c9972e';
@@ -1679,7 +1679,7 @@ function createFinalsWeekGame(audio, fx) {
       ctx.fillRect(0, HUD_H, W, 24);
       for (let bx = 12; bx < W - 20; bx += 46) {
         drawPixelRect(ctx, bx, HUD_H + 4, 34, 16, '#1f3654', '#8f5a30');
-        // Little twinkling night stars outside Doe windows
+        // Little twinkling night stars outside NTK windows
         ctx.fillStyle = '#fff5b8';
         ctx.fillRect(bx + 8, HUD_H + 8, 2, 2);
         ctx.fillRect(bx + 22, HUD_H + 12, 2, 2);
@@ -1812,7 +1812,7 @@ function createFinalsWeekGame(audio, fx) {
 }
 
 // ============================================================================
-// MINIGAME 4: "BIG GAME VS. STANFORD — DEFEND THE STANFORD AXE!"
+// MINIGAME 4: "BIG GAME ČVUT VS MATFYZ — DEFEND THE SLIDE RULE!"
 // ============================================================================
 
 function createBigGame(audio, fx) {
@@ -1855,7 +1855,7 @@ function createBigGame(audio, fx) {
     state.player.afterimages = [];
     state.defenders = [];
 
-    // Spawn Cardinal defenders + iconic Stanford Tree(s)!
+    // Spawn defenders on the lawn!
     const numCardinal = 3 + driveNum;
     const numTrees = driveNum === 1 ? 1 : 2;
 
@@ -1901,17 +1901,17 @@ function createBigGame(audio, fx) {
       score: state.calScore,
       rivalScore: state.stanfordScore,
       title: MINIGAME_META.big_game.title,
-      headline: `BIG GAME FINAL: CAL ${state.calScore} — ${state.stanfordScore} STANFORD`,
+      headline: `BIG GAME FINAL: ČVUT ${state.calScore} — ${state.stanfordScore} MATFYZ`,
       summary: won
-        ? `THE AXE STAYS IN BERKELEY!! Cal Band blasts "Fight for California"!\nTouchdowns: ${state.touchdowns}/3 · Stanford Trees Juked: ${state.treesJuked}`
-        : `Stanford escaped this time — use [SPACE] Juke-Spin right past defenders!\nTouchdowns: ${state.touchdowns}/3 · Trees Juked: ${state.treesJuked}`,
+        ? `THE SLIDE RULE STAYS AT ČVUT!!\nTouchdowns: ${state.touchdowns}/3 · Defenders Evaded: ${state.treesJuked}`
+        : `Matfyz escaped this time — use [SPACE] Juke-Spin right past defenders!\nTouchdowns: ${state.touchdowns}/3 · Defenders Evaded: ${state.treesJuked}`,
       rewards: won
         ? {
             bucks: 75,
             vibe: 40,
             skillXp: 30,
             trophyId: 'stanford_axe',
-            trophyName: 'Golden Stanford Axe',
+            trophyName: 'Logaritmické pravítko',
           }
         : { bucks: 20, vibe: 15, skillXp: 12 },
     };
@@ -1993,12 +1993,12 @@ function createBigGame(audio, fx) {
           p.jukeTimer = Math.max(p.jukeTimer, 0.55);
           p.jukeCooldown = 0;
           fx.spawnBurst(pad.x, pad.y, 12, [PAL.calGoldBright, '#ffffff'], 100);
-          fx.popup(pad.x, pad.y - 16, '⚡ CAL TURBO!', PAL.calGoldBright);
+          fx.popup(pad.x, pad.y - 16, '⚡ ČVUT TURBO!', PAL.calGoldBright);
           audio?.playPickup?.();
         }
       }
 
-      // Defenders & Stanford Tree AI
+      // Defenders AI
       for (const d of state.defenders) {
         d.step += dt;
         // Track horizontally toward ball-carrier with realistic reaction lag
@@ -2042,7 +2042,7 @@ function createBigGame(audio, fx) {
               audio?.playBlip?.(200);
             } else {
               state.stanfordScore += 3;
-              fx.popup(W / 2, 138, 'TURNOVER ON DOWNS! STANFORD +3', '#ff8c8c');
+              fx.popup(W / 2, 138, 'TURNOVER ON DOWNS! MATFYZ +3', '#ff8c8c');
               audio?.playWhistle?.();
               state.phase = 'drivePause';
               state.phaseTimer = 1.1;
@@ -2058,7 +2058,7 @@ function createBigGame(audio, fx) {
         state.calScore += 7;
         fx.spawnConfetti(42);
         fx.shake(3.5, 0.18);
-        fx.popup(W / 2, 118, '🏈 TOUCHDOWN CAL!! +7', PAL.calGoldBright);
+        fx.popup(W / 2, 118, '🏈 TOUCHDOWN ČVUT!! +7', PAL.calGoldBright);
         audio?.playFightSongChord?.() || audio?.playOskiFanfare?.();
         state.phase = 'drivePause';
         state.phaseTimer = 1.25;
@@ -2088,7 +2088,7 @@ function createBigGame(audio, fx) {
         ctx.fillRect(FIELD.left, y, FIELD.right - FIELD.left, 22);
       }
 
-      // Cal Blue Endzone at Top!
+      // ČVUT Blue Endzone at Top!
       drawPixelRect(ctx, FIELD.left, HUD_H + 2, FIELD.right - FIELD.left, FIELD.endzoneBottom - HUD_H - 2, PAL.calBlue);
       ctx.save();
       ctx.font = 'bold 18px monospace';
@@ -2098,13 +2098,13 @@ function createBigGame(audio, fx) {
       ctx.fillText('★  C A L   E N D Z O N E  ★', W / 2, (HUD_H + FIELD.endzoneBottom) / 2 + 2);
       ctx.restore();
 
-      // Yard lines + hash marks + Midfield Golden Cal Logo
+      // Yard lines + hash marks + Midfield ČVUT Logo
       ctx.fillStyle = 'rgba(255,255,255,0.75)';
       ctx.fillRect(FIELD.left, FIELD.endzoneBottom - 2, FIELD.right - FIELD.left, 3);
       for (let ly = FIELD.endzoneBottom + 40; ly < H - 18; ly += 42) {
         ctx.fillRect(FIELD.left, ly, FIELD.right - FIELD.left, 2);
       }
-      // Midfield Cal Script medallion
+      // Midfield ČVUT Script medallion
       ctx.save();
       ctx.fillStyle = 'rgba(0, 50, 98, 0.45)';
       ctx.beginPath();
@@ -2128,7 +2128,7 @@ function createBigGame(audio, fx) {
         ctx.fillRect(Math.round(pad.x - 2), Math.round(pad.y - 3), 4, 6);
       }
 
-      // Defenders & Hilarious Pixel Stanford Tree!
+      // Defenders on the lawn!
       for (const d of state.defenders) {
         if (d.kind === 'tree') {
           const waddle = Math.sin(d.step * 12) * 2;
@@ -2174,7 +2174,7 @@ function createBigGame(audio, fx) {
       }
       ctx.globalAlpha = 1;
 
-      // Player Cal Golden Bear Running Back
+      // Player ČVUT Running Back
       const p = state.player;
       const blink = p.invulnTimer > 0 && Math.floor(state.elapsed * 18) % 2 === 0;
       if (!blink) {
@@ -2203,11 +2203,11 @@ function createBigGame(audio, fx) {
 
       drawHudBar(
         ctx,
-        `CAL ${state.calScore} — ${state.stanfordScore} STAN`,
+        `ČVUT ${state.calScore} — ${state.stanfordScore} MATFYZ`,
         `🪓 BIG GAME · DRIVE ${state.drive}/${TOTAL_DRIVES}`,
         `DOWNS: ${state.downsLeft}`
       );
-      drawBottomHint(ctx, 'WASD / Drag: Sprint to CAL Endzone · SPACE / Tap: JUKE SPIN past Stanford Tree!');
+      drawBottomHint(ctx, 'WASD / Drag: Sprint to ČVUT Endzone · SPACE / Tap: JUKE SPIN past defenders!');
     },
     getState: () => state,
   };
@@ -2405,6 +2405,33 @@ export function createCampusMinigames() {
     return MINIGAME_META[activeType];
   }
 
+  // Deterministic QA/testing seam — force the active game to finish as if the
+  // game loop returned a result, then run the REAL completion path (rewards,
+  // trophy, quest progression, result banner) exactly as a real game end does.
+  function forceFinish(won = true) {
+    if (!running || !activeGame || !activeType) return false;
+    const meta = MINIGAME_META[activeType] || MINIGAME_META.tennis;
+    const victory = Boolean(won);
+    finalResult = {
+      gameType: activeType,
+      won: victory,
+      headline: victory
+        ? `${meta.title} — victory!`
+        : `${meta.title} — defeat!`,
+      summary: victory
+        ? `QA forced win · ${meta.title}`
+        : `QA forced loss · ${meta.title}`,
+      rewards: victory
+        ? { bucks: 45, vibe: 30, skillXp: 25, trophyId: meta.trophyId, trophyName: meta.trophyName }
+        : { bucks: 12, vibe: 10, skillXp: 10 },
+    };
+    resultTimer = 0;
+    finishedNotified = false;
+    applyMinigameRewards(activeStateRef, finalResult);
+    render();
+    return true;
+  }
+
   function stop() {
     running = false;
     if (rafId !== null && typeof cancelAnimationFrame === 'function') {
@@ -2468,5 +2495,6 @@ export function createCampusMinigames() {
     step,
     getActiveType: () => activeType,
     getMeta: (type) => MINIGAME_META[type || activeType] || null,
+    forceFinish,
   };
 }

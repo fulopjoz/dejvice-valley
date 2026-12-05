@@ -368,6 +368,67 @@ export const SHOP_MENUS = {
     itemIds: ['menza_technicka_obed', 'menza_technicka_soup'],
     items: hydrateMenuItems(['menza_technicka_obed', 'menza_technicka_soup']),
   },
+  // --- T7: Contract partner venues — Bistro MÚVS, Café Prostoru_, Letenský zámeček, Šlechtovka, Vozovna Stromovka ---
+  bistro_muvs: {
+    id: 'bistro_muvs',
+    name: 'Bistro MÚVS',
+    nameKey: 'shop.bistro_muvs.name',
+    subtitle: 'Thákurova · MÚVS Bistro',
+    subtitleKey: 'shop.bistro_muvs.subtitle',
+    greeting: 'Vítej v Bistro MÚVS! Lunch a káva pro badatele, kteří studují víc než jedí.',
+    greetingKey: 'shop.bistro_muvs.greeting',
+    themeColor: '#4c7399',
+    itemIds: ['bistro_muvs_lunch', 'bistro_muvs_coffee'],
+    items: hydrateMenuItems(['bistro_muvs_lunch', 'bistro_muvs_coffee']),
+  },
+  cafe_prostoru: {
+    id: 'cafe_prostoru',
+    name: 'Café Prostoru_',
+    nameKey: 'shop.cafe_prostoru.name',
+    subtitle: 'Technická · Kaffee pod výlohou',
+    subtitleKey: 'shop.cafe_prostoru.subtitle',
+    greeting: 'Vítej v Café Prostoru_ u výlohy! Latte a koláč pro studenty Technické čtvrti.',
+    greetingKey: 'shop.cafe_prostoru.greeting',
+    themeColor: '#7a4b2b',
+    itemIds: ['cafe_prostoru_latte', 'cafe_prostoru_cake'],
+    items: hydrateMenuItems(['cafe_prostoru_latte', 'cafe_prostoru_cake']),
+  },
+  letensky_zamecek: {
+    id: 'letensky_zamecek',
+    name: 'Letenský zámeček',
+    nameKey: 'shop.letensky_zamecek.name',
+    subtitle: 'Letná · Letenický zámeček',
+    subtitleKey: 'shop.letensky_zamecek.subtitle',
+    greeting: 'Vítej v Letenském zámečku! Menu a čaj na terase nad Letnou.',
+    greetingKey: 'shop.letensky_zamecek.greeting',
+    themeColor: '#6d4c3d',
+    itemIds: ['letensky_zamecek_terrace', 'letensky_zamecek_tea'],
+    items: hydrateMenuItems(['letensky_zamecek_terrace', 'letensky_zamecek_tea']),
+  },
+  slechtovka: {
+    id: 'slechtovka',
+    name: 'Šlechtová restaurace',
+    nameKey: 'shop.slechtovka.name',
+    subtitle: 'Letná · Zahrádka pod kaštanem',
+    subtitleKey: 'shop.slechtovka.subtitle',
+    greeting: 'Vítej v Šlechtové restauraci! Kuřecí oběd a dort pod kaštany.',
+    greetingKey: 'shop.slechtovka.greeting',
+    themeColor: '#d99126',
+    itemIds: ['slechtovka_chicken', 'slechtovka_cake'],
+    items: hydrateMenuItems(['slechtovka_chicken', 'slechtovka_cake']),
+  },
+  vozovna_stromovka: {
+    id: 'vozovna_stromovka',
+    name: 'Restaurace Vozovna',
+    nameKey: 'shop.vozovna_stromovka.name',
+    subtitle: 'Stromovka · Vozovna',
+    subtitleKey: 'shop.vozovna_stromovka.subtitle',
+    greeting: 'Vítej v Restauraci Vozovna! Oběd a kakao z bývalé vozovny na Stromovce.',
+    greetingKey: 'shop.vozovna_stromovka.greeting',
+    themeColor: '#5a9a6e',
+    itemIds: ['vozovna_stromovka_lunch', 'vozovna_stromovka_cocoa'],
+    items: hydrateMenuItems(['vozovna_stromovka_lunch', 'vozovna_stromovka_cocoa']),
+  },
   // Hotel International — contract-partner lobby menu (concierge deals)
   hotel_international: {
     id: 'hotel_international',
@@ -846,6 +907,7 @@ export function handleWorldInteraction(target, gameState, player, audio) {
       // NTK — study spot (contract §3 / design §5.4). Mirrors the study-session
       // analog: fire 'study' (zapoctovy_tyzden → study_ntk) with the finals_week
       // option at the door (Zápočtový týden → win_seat_hunt).
+      audio?.playNtkAmbience?.();
       const energyCost = 10;
       if (gameState.mode !== 'free' && (gameState.energy || 0) < energyCost) {
         audio?.playClick?.();
@@ -891,15 +953,15 @@ export function handleWorldInteraction(target, gameState, player, audio) {
         subtitle: t('interactions.study.subtitle').replace('{credits}', '12').replace('{gpa}', '0.18').replace('{xp}', '18'),
         icon: 'notebook',
         body: t('interactions.study.body'),
-        minigameOption: { game: 'finals_week', label: '📚 Play Zápočtový týden: seat hunt!' },
+        minigameOption: { game: 'finals_week', label: t('interact.finals-option') },
         xpResult,
         discovered: firstVisit,
         questResult: mergedStudy,
       };
     }
-    // Athletics — minimal completable path for the Q5 steps (T7 owns the
-    // minigames; this wiring exists so Kotlářka/Pod Juliskou launch them via
-    // the contract dispatch — do NOT treat this as the final T7 minigame flow).
+    // Athletics — real launches at the contract venues (bible §3 Q5):
+    // Kotlářka → tennis, Pod Juliskou → soccer. The minigame completes
+    // Q5's play_tennis/play_soccer steps through the real launch + win path.
     if (contractCategory === 'athletics') {
       const gameType = id === 'utvs_pod_juliskou' ? 'soccer' : 'tennis';
       const questResult = checkQuestProgress(gameState, 'visit', { id });
@@ -910,7 +972,24 @@ export function handleWorldInteraction(target, gameState, player, audio) {
         game: gameType,
         id,
         title: locName(data) || id,
-        subtitle: gameType === 'tennis' ? 'Tenis na Kotlářce · Win 45 Kč & Studio Tennis Trophy!' : 'Fotbal Pod Juliskou · Win 50 Kč & Golden Boot Trophy!',
+        subtitle: t(gameType === 'tennis' ? 'interact.athletics.tennis' : 'interact.athletics.soccer'),
+        discovered: firstVisit,
+        questResult,
+      };
+    }
+
+    // Big Game at the Stromovka lawn (contract §10: big_game = park_stromovka).
+    // Real launch — inter-faculty Big Game at the campus lawn.
+    if (contractKind === 'park_marker' && id === 'park_stromovka') {
+      const questResult = checkQuestProgress(gameState, 'visit', { id });
+      finalizeQuestFeedback(questResult, audio);
+      saveGameState(gameState);
+      return {
+        type: 'minigame',
+        game: 'big_game',
+        id,
+        title: locName(data) || id,
+        subtitle: t('interact.big-game'),
         discovered: firstVisit,
         questResult,
       };
@@ -1302,7 +1381,7 @@ export function handleWorldInteraction(target, gameState, player, audio) {
     addVibe(gameState, 25);
     gameState.spirit = (gameState.spirit || 0) + 10;
     if (firstVisit) addCredits(gameState, 4);
-    audio?.playCarillonChime?.(timeInfo.hour24);
+    audio?.playTramBell?.(timeInfo.hour24);
     const questResult = checkQuestProgress(gameState, 'interact', { id });
     finalizeQuestFeedback(questResult, audio);
     saveGameState(gameState);

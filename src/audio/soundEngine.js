@@ -1,11 +1,11 @@
-// Berkeley Valley — Cozy Procedural Web Audio Synthesizer & Campanile Carillon
+// Dejvická Valley — Cozy Procedural Web Audio Synthesizer & Tram Bell
 // 100% self-contained Web Audio API (zero external audio file dependencies).
 // Features:
 // - Warm Stardew-inspired acoustic folk-marimba / harp daytime BGM, sunset golden Rhodes,
 //   and dreamy nocturnal music-box lullaby (smoothly crossfaded by time of day)
-// - Authentic UC Berkeley Sather Tower (Campanile) multi-partial bronze carillon chimes
-// - Strawberry Creek babbling water, Bay Area drizzle, and night cricket ambiance
-// - Iconic BART chime, Oski fanfare, 4.0 Ball blessing, UC Seal curse, footsteps & dialogue blips
+// - CTU Dejvice tram bell (the hourly carillon analog) — bronze bell partials, Prague tram warmth
+// - NTK study-hall hum ambience, Prague morning fog & night cricket ambiance
+// - Metro & tram chime, footsteps & dialogue blips
 // - Automatic BGM sidechain ducking and bulletproof autoplay/headless safety
 
 // Authentic bronze carillon bell partials: [freqRatio, relGain, decaySec]
@@ -21,7 +21,7 @@ const CHIME_PARTIALS = [
 ];
 
 const HOUR_BELL_PARTIALS = [
-  [0.500, 0.55, 5.2], // Deep resonant Great Bear Bell Hum
+  [0.500, 0.55, 5.2], // Deep resonant Great Tram Bell Hum
   [1.000, 1.00, 4.4], // Prime
   [1.189, 0.58, 3.5], // Tierce
   [1.498, 0.36, 2.8], // Quint
@@ -30,7 +30,7 @@ const HOUR_BELL_PARTIALS = [
   [2.996, 0.22, 1.4], // Superquint
 ];
 
-// Westminster / Berkeley Campanile quarters notes (E major)
+// Tram bell quarters notes (E major)
 const BELL_NOTE = {
   E3: 164.81,
   B3: 246.94,
@@ -39,7 +39,7 @@ const BELL_NOTE = {
   Gs4: 415.30,
 };
 
-// Recognizable 2-quarter Campanile signature phrase (compact & iconic for gameplay)
+// Recognizable 2-quarter tram signature phrase (compact & iconic for gameplay)
 const CAMPANILE_PHRASE = [
   [BELL_NOTE.Gs4, 0.00, 0.78],
   [BELL_NOTE.Fs4, 0.46, 0.74],
@@ -541,7 +541,7 @@ export function createSoundEngine() {
     }, 90);
   }
 
-  // ---- Bronze Campanile Carillon Strike ----
+  // ---- Tram Bell Strike ----
   function scheduleBellStrike(audioCtx, freqHz, startTime, velocity = 0.8, isHourBell = false) {
     if (!audioCtx || !sfxGain) return;
     const partials = isHourBell ? HOUR_BELL_PARTIALS : CHIME_PARTIALS;
@@ -893,12 +893,12 @@ export function createSoundEngine() {
     scheduleBellStrike(c, 698.46, now + 0.44, 0.55, false);
   }
 
-  function playCarillonChime(hour = 12) {
+  function playTramBell(hour = 12) {
     const c = readyCtx();
     if (!c || !sfxGain) return;
     const h24 = ((Math.floor(Number(hour) || 12) % 24) + 24) % 24;
     const h12 = h24 % 12 === 0 ? 12 : h24 % 12;
-    // Play iconic Westminster phrase + stately Great Bear Bell strikes (capped at 4 tolls for breezy cozy pacing)
+    // Play iconic tram phrase + stately Great Tram Bell strikes (capped at 4 tolls for breezy cozy pacing)
     const strikes = Math.max(1, Math.min(h12, 4));
     const strikeStart = 4.55;
     const strikeSpacing = 1.18;
@@ -913,7 +913,7 @@ export function createSoundEngine() {
     }
   }
 
-  function playOskiFanfare() {
+  function playOskiFanfare() {  // (rename → playBoarFanfare? keep save-compat)
     const c = readyCtx();
     if (!c || !sfxGain) return;
     duckBgm(2.2, 0.28);
@@ -1168,7 +1168,7 @@ export function createSoundEngine() {
     if (!c || !sfxGain) return;
     duckBgm(4.5, 0.15);
     const now = c.currentTime;
-    // Grand Campanile Graduation Fanfare!
+    // Grand Tram Bell Graduation Fanfare!
     scheduleBellStrike(c, 261.63, now + 0.00, 0.72, false); // C4
     scheduleBellStrike(c, 329.63, now + 0.26, 0.74, false); // E4
     scheduleBellStrike(c, 392.00, now + 0.52, 0.78, false); // G4
@@ -1218,6 +1218,67 @@ export function createSoundEngine() {
       osc.start(now + tap.t);
       osc.stop(now + tap.t + tap.d + 0.02);
     }
+  }
+
+  function playNtkAmbience() {
+    // NTK study-hall hum — cozy study-room atmosphere: filtered wind hush
+    // + low warm drone + gentle reading-room page turn, fading out softly.
+    const c = readyCtx();
+    if (!c || !sfxGain) return;
+    const now = c.currentTime;
+
+    // Warm drone — low triangle, lowpassed — like the NTK atrium air conditioner / HVAC.
+    const drone = c.createOscillator();
+    const droneLp = c.createBiquadFilter();
+    droneLp.type = 'lowpass';
+    droneLp.frequency.value = 240;
+    drone.type = 'triangle';
+    drone.frequency.setValueAtTime(98, now);
+    drone.frequency.linearRampToValueAtTime(110, now + 0.8);
+    drone.frequency.linearRampToValueAtTime(130, now + 2.2);
+    const dg = c.createGain();
+    dg.gain.setValueAtTime(0.0001, now);
+    dg.gain.linearRampToValueAtTime(0.06, now + 0.35);
+    dg.gain.linearRampToValueAtTime(0.0001, now + 2.6);
+    drone.connect(droneLp);
+    droneLp.connect(dg);
+    dg.connect(sfxGain);
+    if (reverbSend) dg.connect(reverbSend);
+    drone.start(now);
+    drone.stop(now + 2.7);
+
+    // Gentle air-hush bed — filtered noise, very quiet, almost imperceptible.
+    if (pinkNoiseBuf) {
+      const src = c.createBufferSource();
+      src.buffer = pinkNoiseBuf;
+      src.loop = true;
+      const bp = c.createBiquadFilter();
+      bp.type = 'bandpass';
+      bp.frequency.value = 720;
+      bp.Q.value = 0.6;
+      const ng = c.createGain();
+      ng.gain.setValueAtTime(0.0001, now);
+      ng.gain.linearRampToValueAtTime(0.018, now + 0.5);
+      ng.gain.exponentialRampToValueAtTime(0.0001, now + 2.3);
+      src.connect(bp);
+      bp.connect(ng);
+      ng.connect(sfxGain);
+      src.start(now);
+      src.stop(now + 2.4);
+    }
+
+    // Soft reading-room page turn tick — sparse, polite.
+    const tick = c.createOscillator();
+    const tickG = c.createGain();
+    tick.type = 'sine';
+    tick.frequency.setValueAtTime(1320, now + 0.6);
+    tickG.gain.setValueAtTime(0.0001, now + 0.6);
+    tickG.gain.linearRampToValueAtTime(0.045, now + 0.62);
+    tickG.gain.exponentialRampToValueAtTime(0.0001, now + 0.72);
+    tick.connect(tickG);
+    tickG.connect(sfxGain);
+    tick.start(now + 0.6);
+    tick.stop(now + 0.74);
   }
 
   function playPrinterHum() {
@@ -1373,7 +1434,7 @@ export function createSoundEngine() {
     if (!c || !sfxGain) return;
     duckBgm(3.2, 0.2);
     const now = c.currentTime;
-    // Warm Stardew Community-Center bundle unlock arpeggio + golden Campanile bell
+    // Warm Stardew Community-Center bundle unlock arpeggio + golden tram bell
     const notes = [
       { m: 62, t: 0.00, d: 0.30 }, // D4
       { m: 66, t: 0.09, d: 0.30 }, // F#4
@@ -1493,7 +1554,7 @@ export function createSoundEngine() {
     const c = readyCtx();
     if (!c || !sfxGain) return;
     const now = c.currentTime;
-    // Airy Campanile Hang-Glider hilltop wind whoosh + soft breeze harmonic
+    // Airy CIIRC rooftop Glider wind whoosh + soft breeze harmonic
     if (pinkNoiseBuf) {
       const src = c.createBufferSource();
       src.buffer = pinkNoiseBuf;
@@ -1531,7 +1592,7 @@ export function createSoundEngine() {
     const c = readyCtx();
     if (!c || !sfxGain) return;
     const now = c.currentTime;
-    // Snappy Spider-Bear web-shooter "THWIP!"
+    // Snappy web-shooter "THWIP!"
     if (pinkNoiseBuf) {
       const src = c.createBufferSource();
       src.buffer = pinkNoiseBuf;
@@ -1721,7 +1782,7 @@ export function createSoundEngine() {
     playPickup,
     playPurchase,
     playQuestComplete,
-    playCarillonChime,
+    playTramBell,
     playOskiFanfare,
     playCurseChime,
     playBlessingChime,
@@ -1735,6 +1796,7 @@ export function createSoundEngine() {
     playDiplomaFanfare,
     // Startup Craft & Founder Storyline audio triggers
     playTinker,
+    playNtkAmbience,
     playPrinterHum,
     playPackagePop,
     playCashRegister,

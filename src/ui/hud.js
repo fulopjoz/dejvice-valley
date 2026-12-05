@@ -415,11 +415,11 @@ function buildItemIconBuffer(iconKey) {
     }
 
     case 'golden_carillon': {
-      // Mini Campanile Carillon Speaker (golden bell tower + soundwaves)
+      // Mini Tram Bell Speaker (golden tram bell + soundwaves)
       px(ctx, 6, 1, 4, 3, OUT);
       px(ctx, 7, 2, 2, 1, '#ffe87a'); // spire
       px(ctx, 4, 4, 8, 10, OUT);
-      px(ctx, 5, 5, 6, 8, '#fdb515'); // golden carillon body
+      px(ctx, 5, 5, 6, 8, '#fdb515'); // golden tram bell
       px(ctx, 6, 5, 2, 8, '#ffe680');
       px(ctx, 6, 7, 4, 3, '#003262'); // speaker belfry grill
       px(ctx, 7, 8, 2, 1, '#fff6cc');

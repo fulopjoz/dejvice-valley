@@ -1,10 +1,9 @@
 /**
- * Berkeley Valley — Shared Architectural Pixel-Art Helpers (`src/art/buildings/helpers.js`)
+ * Dejvická Valley — Shared Architectural Pixel-Art Helpers (`src/art/buildings/helpers.js`)
  *
- * Used by all 4 building artist modules (`campusCore.js`, `campusOuter.js`,
- * `downtownShops.js`, `southsideAndDorms.js`) so all 36 buildings share cohesive
- * Stardew-grade pixel discipline, warm colored outlines, crisp depth shadows,
- * and glowing night overlays.
+ * Used by the 2 live building artist modules (`dejviceSlice.js`, `dejviceWaveA.js`)
+ * so live buildings share cohesive Stardew-grade pixel discipline, warm colored
+ * outlines, crisp depth shadows, and glowing night overlays.
  */
 
 import { TILE_SIZE } from '../../config.js';

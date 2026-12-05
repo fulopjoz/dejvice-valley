@@ -19,7 +19,7 @@ export function createWorldMap() {
   const water = new Uint8Array(size);
   const decor = new Uint8Array(size);
   const collision = new Uint8Array(size);
-  const buildingMask = new Uint8Array(size); // 1 = solid building footprint (Spider-Bear rooftops!)
+  const buildingMask = new Uint8Array(size); // 1 = solid building footprint (Web-Swing rooftops!)
   const elevation = new Uint8Array(size);
 
   const idx = (x, y) => y * MAP_W + x;
@@ -204,7 +204,7 @@ export function createWorldMap() {
   const gladeOval = null; // v1: no emerald-oval lawn; plaza is flat brick ground
 
   // ---------------------------------------------------------------------------
-  // 8. ROOF ANCHORS (Spider-Bear web-sling), pre-computed
+  // 8. ROOF ANCHORS (Web-Swing), pre-computed
   // ---------------------------------------------------------------------------
   const roofAnchors = buildings.map((b) => ({
     x: (b.tx + b.w * 0.5) * TILE_SIZE,

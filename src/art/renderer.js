@@ -556,7 +556,7 @@ export function createRenderer(canvas, worldMap) {
           draw: () => r.draw(ctx, time, nightFactor),
         });
       } else if (r.elevated || (playerElevated && (r.isPlayer || r.altitude > 8 || r.onRoof))) {
-        // Airborne / Rooftop entities (Glider, Spider-Bear on roofs, high Pogo leaps) ALWAYS draw above buildings!
+        // Airborne / Rooftop entities (Glider, Web-Swing on roofs, high Pogo leaps) ALWAYS draw above buildings!
         elevatedDrawList.push(r);
       } else {
         drawQueue.push({
@@ -572,7 +572,7 @@ export function createRenderer(canvas, worldMap) {
       drawQueue[i].draw();
     }
 
-    // 5d. Spider-Bear Silk Web-Line & Rooftop Anchor Web-Splat Star + Elevated Airborne/Rooftop Entities!
+    // 5d. Web-Swing Silk Web-Line & Rooftop Anchor Web-Splat Star + Elevated Airborne/Rooftop Entities!
     const wl = player?.webLine;
     if (wl && (wl.timer === undefined || wl.timer > 0)) {
       const x1 = Math.round(wl.fromX ?? wl.x1 ?? player.x);

@@ -1,12 +1,12 @@
 // ============================================================================
-// Berkeley Valley — Player Controller & 6-Mode Sandbox Mobility Engine
+// Dejvická Valley — Player Controller & 6-Mode Sandbox Mobility Engine
 // Supports:
 //   1. walk   — Smooth Stardew walk + Shift sprint (forgiving corner sliding)
-//   2. scooter — Hill-aware Campus Scooter (faster downhill west!)
-//   3. bike   — Berkeley Road Bike (smooth momentum, downhill coast, bell)
-//   4. pogo   — Springy Pogo Stick (hops over bushes, benches & Strawberry Creek!)
-//   5. glider — Campanile Delta Hang-Glider (flies smoothly right over buildings!)
-//   6. spider — Spider-Bear Web-Swinging (shoots web-lines onto building roofs &
+//   2. scooter — Scooter-share near metro Dejvická (faster downhill west!)
+//   3. bike   — Dorm-rack Road Bike (smooth momentum, downhill coast, bell)
+//   4. pogo   — Springy Pogo Stick (hops over bushes, benches & streets!)
+//   5. glider — CIIRC Rooftop Glider (flies smoothly right over buildings!)
+//   6. spider — Web-Swinging (shoots web-lines onto building roofs &
 //               parkours freely across rooftops!)
 // Seamless indoors safety for walkable 22×16 Studio Interior + UC Seal trigger.
 // ============================================================================

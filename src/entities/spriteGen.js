@@ -936,7 +936,7 @@ function drawScooterFrame(rawApp, dir, frame) {
   return canvas;
 }
 
-// Berkeley Road Bike composite sprite (26×32 logical pixels)
+// Dejvice Dorm-rack Road Bike composite sprite (26×32 logical pixels)
 function drawBikeFrame(rawApp, dir, frame) {
   const rider = drawCharacterFrame(rawApp, dir, frame % 2 === 0 ? 1 : 3, 'walk');
   const canvas = makeCanvas(26, 32);
@@ -1059,7 +1059,7 @@ function drawPogoFrame(rawApp, dir, frame) {
   return canvas;
 }
 
-// Campanile Delta Hang-Glider composite sprite (36×34 logical pixels)
+// CIIRC Rooftop Glider composite sprite (36×34 logical pixels)
 function drawGliderFrame(rawApp, dir, frame) {
   const rider = drawCharacterFrame(rawApp, dir, 0, 'walk');
   const canvas = makeCanvas(36, 34);
@@ -1108,7 +1108,7 @@ function drawGliderFrame(rawApp, dir, frame) {
   return canvas;
 }
 
-// Spider-Bear Hero stance sprite (16×32 logical pixels) — preserves chosen face/hair + adds crimson/gold web-shooters & hero vest accent!
+// Web-Swing Hero stance sprite (16×32 logical pixels) — preserves chosen face/hair + adds crimson/gold web-shooters & hero vest accent!
 function drawSpiderFrame(rawApp, dir, frame) {
   const base = drawCharacterFrame(rawApp, dir, frame % 4, 'walk');
   const canvas = makeCanvas(16, 32);
@@ -1119,7 +1119,7 @@ function drawSpiderFrame(rawApp, dir, frame) {
   const bob = frame === 1 || frame === 3 ? -1 : 0;
   const tY = 15 + bob;
 
-  // Crimson & Gold Spider-Bear chest crest + web-shooter wrist gauntlets!
+  // Crimson & Gold web-shooter crest + web-shooter wrist gauntlets!
   if (dir === 'down') {
     rect(ctx, 6, tY + 2, 4, 4, '#b8252a');
     px(ctx, 7, tY + 3, CAL_GOLD);

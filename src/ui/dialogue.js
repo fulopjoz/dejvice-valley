@@ -1940,7 +1940,7 @@ export function createDialogueUI(container, callbacks = {}) {
         resBox.className = 'sv-inset-box sv-story-narrative';
         resBox.innerHTML = `
           <div style="font-family:var(--font-pixel);font-size:13px;color:${finishedResult.won ? '#24662c' : 'var(--cal-blue)'};margin-bottom:8px;">
-            ${finishedResult.won ? '🎉 PITCH FUNDED! GO BEARS!' : '💡 GREAT PRACTICE ROUND!'}
+            ${finishedResult.won ? t('dialogue.pitch-final.won') : t('dialogue.pitch-final.practice')}
           </div>
           <div style="font-size:14px;line-height:1.45;">${escapeHtml(finishedResult.summary || '')}</div>
           <div class="sv-buff-tags" style="margin-top:10px;">
@@ -2279,14 +2279,14 @@ export function createDialogueUI(container, callbacks = {}) {
     const modal = document.createElement('div');
     modal.className = 'sv-panel sv-arcade-modal';
     modal.setAttribute('role', 'dialog');
-    modal.setAttribute('aria-label', title || 'Berkeley Arcade Minigame');
+    modal.setAttribute('aria-label', title || t('dialogue.minigame-fallback-aria'));
 
     const header = document.createElement('div');
     header.className = 'sv-modal-header';
     header.innerHTML = `
       <div>
         <h2 class="sv-modal-title">🕹️ ${escapeHtml(title || 'Campus Minigame')}</h2>
-        <div class="sv-modal-sub">${escapeHtml(subtitle || 'UC Berkeley Arcade')}</div>
+        <div class="sv-modal-sub">${escapeHtml(subtitle || t('dialogue.minigame-fallback-sub'))}</div>
       </div>
     `;
     const closeBtn = document.createElement('button');
@@ -2435,7 +2435,7 @@ export function createDialogueUI(container, callbacks = {}) {
       resultBanner.classList.remove('hidden');
       resultBanner.style.color = res.won ? '#1f5c23' : 'var(--cal-blue)';
       resultBanner.innerHTML = `
-        <strong>${res.won ? '🏆 VICTORY! GO BEARS!' : '👏 NICE MATCH!'}</strong>
+        <strong>${res.won ? t('dialogue.minigame-result.win') : t('dialogue.minigame-result.loss')}</strong>
         ${res.summary ? ` — ${escapeHtml(res.summary)}` : ''}
       `;
     }

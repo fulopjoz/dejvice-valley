@@ -321,44 +321,48 @@ export const BLUEPRINT_ORDER = [
 // 3. QUALITY STARS & "MILK-TO-CHEESE" REFINERY STATIONS
 // ---------------------------------------------------------------------------
 export const QUALITY_TIERS = {
-  1: { quality: 1, stars: 1, id: 'regular', label: 'Regular', shortLabel: '★', mult: 1.0, color: '#e5d4b3' },
-  2: { quality: 2, stars: 2, id: 'silver', label: 'Silver', shortLabel: '★★', mult: 1.25, color: '#b9d6eb' },
-  3: { quality: 3, stars: 3, id: 'gold', label: 'Gold', shortLabel: '★★★', mult: 1.5, color: '#fdb515' },
-  4: { quality: 4, stars: 4, id: 'four_oh', label: '4.0 Quality', shortLabel: '4.0★', mult: 2.0, color: '#d08aff' },
+  1: { quality: 1, stars: 1, id: 'regular', shortLabel: '★', mult: 1.0, color: '#e5d4b3' },
+  2: { quality: 2, stars: 2, id: 'silver', shortLabel: '★★', mult: 1.25, color: '#b9d6eb' },
+  3: { quality: 3, stars: 3, id: 'gold', shortLabel: '★★★', mult: 1.5, color: '#fdb515' },
+  4: { quality: 4, stars: 4, id: 'four_oh', shortLabel: '4.0★', mult: 2.0, color: '#d08aff' },
 };
 
 export const REFINERY_STATIONS = {
   printer: {
     kind: 'printer',
     stationId: 'station_3d_printer',
-    name: 'FEL 3D Printer & Laser',
-    shortName: 'FEL 3D Printer',
     outputStage: 'polished',
-    outputLabel: 'Polished Hardware',
-    badge: '3D Polished',
     mult: 2.4,
     accepts: ['raw'],
-    description: 'Refines Raw Prototypes into precision-milled Polished Hardware (2.4× value — doubles output with Multi-Printer Rack!).',
   },
   packaging: {
     kind: 'packaging',
     stationId: 'station_packaging',
-    name: 'FIT Design & Packaging Desk',
-    shortName: 'FIT Packaging Desk',
     outputStage: 'boxed',
-    outputLabel: 'Boxed Launch Edition',
-    badge: 'Launch Box',
     mult: 3.4,
     accepts: ['raw', 'polished'],
-    description: 'Wraps Raw or 3D-Polished builds in custom Cal-blue poppy-paper retail boxes (3.4× Launch Edition value!).',
   },
 };
 
 export const REFINEMENT_TIERS = {
-  raw: { id: 'raw', label: 'Raw Prototype', badge: 'Proto', mult: 1.0, station: null },
-  polished: { id: 'polished', label: 'Polished Hardware', badge: '3D Polished', mult: 2.4, station: 'printer' },
-  boxed: { id: 'boxed', label: 'Boxed Launch Edition', badge: 'Launch Box', mult: 3.4, station: 'packaging' },
+  raw: { id: 'raw', mult: 1.0, station: null },
+  polished: { id: 'polished', mult: 2.4, station: 'printer' },
+  boxed: { id: 'boxed', mult: 3.4, station: 'packaging' },
 };
+
+// R7: enum values resolve via t() — never interpolate the raw English label.
+export function qualityLabel(qInfo) {
+  if (!qInfo) return '';
+  return t(`lifecycle.quality.${qInfo.id}`);
+}
+
+export function refineLabel(stage) {
+  return t(`lifecycle.refine.${stage}.label`);
+}
+
+export function refineBadge(stage) {
+  return t(`lifecycle.refine.${stage}.badge`);
+}
 
 // ---------------------------------------------------------------------------
 // 4. DEEPENED 3D PRINTER & FOUNDER SKILL TREE (9 SKILLS ACROSS 3 BRANCHES)
@@ -1682,7 +1686,7 @@ export function tinkerWorkbenchSlot(state, slotIdx, audio = null) {
   const energyCost = Math.round(rawCost * getEnergyDrainMultiplier(state));
   if (energyCost > 0 && (state.energy || 0) < energyCost) {
     audio?.playClick?.();
-    return { ok: false, reason: 'Low Energy! Grab a Top Dog, Boba, or nap in your bed to recharge.' };
+    return { ok: false, reason: t('lifecycle.tinker.low-energy') };
   }
 
   if (energyCost > 0) adjustEnergy(state, -energyCost);
@@ -1705,13 +1709,13 @@ export function tinkerWorkbenchSlot(state, slotIdx, audio = null) {
     slotIndex: idx,
     ready: bench.ready,
     quality: bench.quality,
-    qualityLabel: qInfo.label,
+    qualityLabel: qualityLabel(qInfo),
     blueprint: bp,
     bench: { ...bench },
     energySpent: energyCost,
     xpResult,
     toast: bench.ready
-      ? t('lifecycle.tinker.complete-toast').replace('{name}', bp.shortName).replace('{label}', qInfo.label).replace('{shortLabel}', qInfo.shortLabel)
+      ? t('lifecycle.tinker.complete-toast').replace('{name}', bp.shortName).replace('{label}', qualityLabel(qInfo)).replace('{shortLabel}', qInfo.shortLabel)
       : t('lifecycle.tinker.progress').replace('{name}', bp.shortName).replace('{done}', String(bench.daysDone)).replace('{req}', String(bench.daysRequired)).replace('{shortLabel}', qInfo.shortLabel),
   };
 }
@@ -1756,7 +1760,7 @@ export function harvestWorkbenchSlot(state, slotIdx, audio = null) {
     product,
     estimatedPrice: estPrice,
     xpResult,
-    toast: t('lifecycle.harvest').replace('{label}', qInfo.label).replace('{name}', bp.shortName).replace('{price}', formatKoruny(estPrice)),
+    toast: t('lifecycle.harvest').replace('{label}', qualityLabel(qInfo)).replace('{name}', bp.shortName).replace('{price}', formatKoruny(estPrice)),
   };
 }
 
@@ -1891,8 +1895,8 @@ export function startRefining(state, stationKind, productIdx, audio = null) {
     beforePrice,
     afterPrice,
     toast: kind === 'printer'
-      ? t('lifecycle.refined.printer').replace('{name}', refinedSlot.shortName).replace('{out}', stationDef.outputLabel).replace('{tag}', batchTag).replace('{before}', formatKoruny(beforePrice)).replace('{after}', formatKoruny(afterPrice))
-      : t('lifecycle.refined.packaging').replace('{name}', refinedSlot.shortName).replace('{out}', stationDef.outputLabel).replace('{tag}', batchTag).replace('{before}', formatKoruny(beforePrice)).replace('{after}', formatKoruny(afterPrice)),
+      ? t('lifecycle.refined.printer').replace('{name}', refinedSlot.shortName).replace('{out}', refineLabel(stationDef.outputStage)).replace('{tag}', batchTag).replace('{before}', formatKoruny(beforePrice)).replace('{after}', formatKoruny(afterPrice))
+      : t('lifecycle.refined.packaging').replace('{name}', refinedSlot.shortName).replace('{out}', refineLabel(stationDef.outputStage)).replace('{tag}', batchTag).replace('{before}', formatKoruny(beforePrice)).replace('{after}', formatKoruny(afterPrice)),
   };
 }
 
@@ -1944,8 +1948,8 @@ export function collectRefined(state, stationKind, audio = null) {
     xpResult,
     milestoneRes,
     toast: batchQty > 1
-      ? t('lifecycle.collect.batch').replace('{n}', String(batchQty)).replace('{badge}', REFINEMENT_TIERS[primary.refinedStage].badge).replace('{name}', primary.shortName).replace('{price}', formatKoruny(estPrice))
-      : t('lifecycle.collect.single').replace('{badge}', REFINEMENT_TIERS[primary.refinedStage].badge).replace('{name}', primary.shortName).replace('{price}', formatKoruny(estPrice)).replace('{suffix}', t('startup.collect.suffix')),
+      ? t('lifecycle.collect.batch').replace('{n}', String(batchQty)).replace('{badge}', refineBadge(primary.refinedStage)).replace('{name}', primary.shortName).replace('{price}', formatKoruny(estPrice))
+      : t('lifecycle.collect.single').replace('{badge}', refineBadge(primary.refinedStage)).replace('{name}', primary.shortName).replace('{price}', formatKoruny(estPrice)).replace('{suffix}', t('startup.collect.suffix')),
   };
 }
 

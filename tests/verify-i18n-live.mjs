@@ -599,16 +599,22 @@ async function main() {
       check('F workbench: no leftover English brands', !NO_LEFTOVER.test(bench.modalHtml), '');
       await page.evaluate(() => __DEJVICE_VALLEY__.closeModals());
 
-      // ---- Pass F2: real craft/refine lifecycle — both refiners + invalid repeat ----
-      // Drives start → tinker → harvest → refine → collect for BOTH refiners (printer
-      // flow A, packaging flow B) and the invalid repeated-refinement reason. Asserts
-      // every toast/status is Czech with no English lifecycle words (Haas/Bench/Tinker/
-      // Harvest/Collect).
-      const LIFECYCLE_NO_EN = /Haas|Bench|Tinker|Harvest|Collect/i;
+      // ---- Pass F2: real craft/refine lifecycle — both refiners, quality 2 + 4,
+      // floating text, zero-energy path, complete Czech strings ----
+      // Flow A: printer (Silver). Flow B: packaging (4.0). Invalid repeated
+      // refinement for both kinds. Asserts every toast/status/float is Czech
+      // with no English lifecycle words (Haas/Bench/Tinker/Harvest/Collect/raw/
+      // refine/Regular/Polished/Boxed/COLLECTED/Low Energy).
+      const LIFECYCLE_NO_EN = /Haas|Bench|Tinker|Harvest|Collect|raw|refine|Regular|Polished|Boxed|COLLECTED|Low Energy/i;
+      const lifecycleChecks = [];
       const lifecycleToasts = [];
 
       async function readToasts() {
         return page.evaluate(() => [...document.querySelectorAll('.sv-toast')].map((t) => t.textContent || '').join(' | '));
+      }
+
+      async function readFloats() {
+        return page.evaluate(() => [...document.querySelectorAll('.sv-floating-text')].map((t) => t.textContent || '').join(' | '));
       }
 
       async function clickButton(re) {
@@ -642,13 +648,15 @@ async function main() {
         });
       }
 
-      async function driveLifecycle(slotIdx, refinerKind, refineButtonRe, refinerName) {
-        // Open the workbench modal via the real interact path at the bench door (pick riso_zine, 1-day)
+      async function readModalHtml() {
+        return page.evaluate(() => document.querySelector('.sv-modal-backdrop')?.innerHTML || '');
+      }
+
+      async function driveLifecycle(slotIdx, refinerKind, refineButtonRe, refinerName, quality, qualityExpect, refinedOutExpect, boxedExpect) {
         const door = stationDoor[`bench_${slotIdx}`];
         await page.evaluate(({ x, y }) => __DEJVICE_VALLEY__.moveInStudio(x, y), door);
         await page.evaluate(() => __DEJVICE_VALLEY__.interact());
         await page.waitForTimeout(250);
-        // Start riso_zine (1-day blueprint) via its card's Start button
         const started = await page.evaluate(() => {
           const card = [...document.querySelectorAll('.sv-blueprint-card')].find((c) => /Indie Zine/.test(c.textContent || ''));
           if (!card) return false;
@@ -659,7 +667,9 @@ async function main() {
         const startToast = await readToasts();
         lifecycleToasts.push(startToast);
         check(`L ${refinerName}: start resolved`, started === true, startToast.slice(0, 160));
-        // Tinker once (1-day blueprint → ready immediately)
+        // Pin quality + deterministic quality roll (the game's own logic, controlled)
+        await page.evaluate(() => { Math.random = () => 0.7; });
+        await page.evaluate(({ i, q }) => __DEJVICE_VALLEY__.setBenchQuality(i, q), { i: slotIdx, q: quality });
         await page.waitForFunction(() => [...document.querySelectorAll('.sv-modal-backdrop button')].some((b) => /Doladit/.test(b.textContent || '') && !b.disabled), { timeout: 6000 }).catch(() => {});
         const clicked = await clickButton('Doladit');
         await page.waitForFunction((i) => {
@@ -668,14 +678,19 @@ async function main() {
         }, slotIdx, { timeout: 8000 }).catch(() => {});
         const tinkerToast = await readToasts();
         lifecycleToasts.push(tinkerToast);
-        check(`L ${refinerName}: tinker resolved`, clicked === true && await benchReady(slotIdx), tinkerToast.slice(0, 160));
+        check(`L ${refinerName}: tinker resolved (quality ${quality})`, clicked === true && await benchReady(slotIdx), tinkerToast.slice(0, 160));
         // Harvest
         await waitForButton('Sklízet', 6000);
         const harvested = await clickButton('Sklízet');
         await page.waitForTimeout(400);
         const harvestToast = await readToasts();
         lifecycleToasts.push(harvestToast);
-        check(`L ${refinerName}: harvest resolved`, harvested === true, harvestToast.slice(0, 160));
+        check(`L ${refinerName}: harvest resolved — complete string`,
+          harvested === true && /Sklizeno/.test(harvestToast) && new RegExp(qualityExpect).test(harvestToast) && /surový výrobek · zvýší hodnotu až 3,4× 3D tiskem!/.test(harvestToast),
+          harvestToast.slice(0, 200));
+        const harvestFloat = await readFloats();
+        lifecycleToasts.push(harvestFloat);
+        check(`L ${refinerName}: harvest float present`, /SKLIZENO/.test(harvestFloat), harvestFloat.slice(0, 160));
         await page.evaluate(() => __DEJVICE_VALLEY__.closeModals());
         await page.waitForTimeout(200);
         // Refine via the real refiner door
@@ -688,22 +703,59 @@ async function main() {
         const refineClicked = await clickButton(refineButtonRe);
         const refinedToast = await readToasts();
         lifecycleToasts.push(refinedToast);
-        check(`L ${refinerName}: refine resolved`, refineClicked === true, refinedToast.slice(0, 160));
+        check(`L ${refinerName}: refine resolved — complete string`,
+          refineClicked === true && refinedOutExpect.test(refinedToast),
+          refinedToast.slice(0, 200));
         await waitForButton('Nasbírat', 6000);
         const collected = await clickButton('Nasbírat');
-        await page.waitForTimeout(400);
+        await page.waitForTimeout(500);
         const collectToast = await readToasts();
         lifecycleToasts.push(collectToast);
-        check(`L ${refinerName}: collect resolved`, collected === true, collectToast.slice(0, 200));
+        check(`L ${refinerName}: collect resolved — complete string`,
+          collected === true && /Nasbíráno/.test(collectToast) && boxedExpect.test(collectToast) && /hodnota \d+ Kč na Kulaťáku/.test(collectToast),
+          collectToast.slice(0, 200));
+        const collectFloat = await readFloats();
+        lifecycleToasts.push(collectFloat);
+        check(`L ${refinerName}: collected float present`, /NASBÍRÁNO \(/.test(collectFloat), collectFloat.slice(0, 160));
         await page.evaluate(() => __DEJVICE_VALLEY__.closeModals());
         await page.waitForTimeout(150);
       }
 
-      // Flow A: printer (bench_0)
-      await driveLifecycle(0, 'printer', 'Vyleštit', 'printer');
+      // Flow A: printer — quality 2 (Silver)
+      await driveLifecycle(0, 'printer', 'Vyleštit', 'printer', 2,
+        /Stříbrný Indie Zine/, /3D tiskárna vyleštila Indie Zine → Vyleštěný hardware/,
+        /3D vyleštěný Indie Zine/);
 
-      // Flow B: packaging (bench_1)
-      await driveLifecycle(1, 'packaging', 'Zabalit', 'packaging');
+      // Flow B: packaging — quality 4 (4.0)
+      await page.evaluate(() => { Math.random = () => 0.05; });
+      await driveLifecycle(1, 'packaging', 'Zabalit', 'packaging', 4,
+        /4.0 Kvalita Indie Zine/, /Balicí stůl zabalil Indie Zine → Zabalená edice/,
+        /Zabalený Indie Zine/);
+
+      // Zero-energy path — tinker must return the Czech low-energy reason
+      const zerodoor = stationDoor['bench_0'];
+      await page.evaluate(({ x, y }) => __DEJVICE_VALLEY__.moveInStudio(x, y), zerodoor);
+      await page.evaluate(() => __DEJVICE_VALLEY__.interact());
+      await page.waitForTimeout(250);
+      // Re-start a fresh project on bench_0
+      await page.evaluate(() => {
+        const card = [...document.querySelectorAll('.sv-blueprint-card')].find((c) => /Indie Zine/.test(c.textContent || ''));
+        if (card) card.querySelector('button').click();
+      });
+      await page.waitForTimeout(300);
+      await page.evaluate(() => __DEJVICE_VALLEY__.setEnergy(0));
+      const zeroClicked = await clickButton('Doladit');
+      await page.waitForTimeout(400);
+      const zeroModalHtml = await readModalHtml();
+      const zeroFloat = await readFloats();
+      lifecycleToasts.push(zeroModalHtml || '');
+      lifecycleToasts.push(zeroFloat || '');
+      check('L zero-energy: Czech low-energy reason, no English words',
+        zeroClicked === true && /Nízká energie/.test(zeroModalHtml) && !/Low Energy/i.test(zeroModalHtml) && !/Haas|Bench|Tinker|Harvest|Collect|raw|refine|Regular|Polished|Boxed|COLLECTED|Low Energy/i.test(zeroModalHtml),
+        zeroModalHtml.slice(0, 180));
+      await page.evaluate(() => __DEJVICE_VALLEY__.setEnergy(90));
+      await page.evaluate(() => __DEJVICE_VALLEY__.closeModals());
+      await page.waitForTimeout(150);
 
       // Invalid repeated refinement — polished/boxed product cannot be refined again
       const productIdx = await lastProductIndex();
@@ -716,7 +768,7 @@ async function main() {
         lifecycleToasts.push(res?.reason || '');
       }
 
-      // Union assertion — every toast/status Czech, no leftover lifecycle words
+      // Union assertion — every toast/status/float Czech, no leftover lifecycle words
       for (const text of lifecycleToasts) {
         if (!text) continue;
         check(`L lifecycle: no lifecycle words`, !LIFECYCLE_NO_EN.test(text), text.slice(0, 180));

@@ -728,7 +728,7 @@ function bootBerkeleyValley() {
       const res = collectRefined(gameState, stationKind, audio);
       if (res.ok) {
         hud.showToast(res.toast, '✨');
-        spawnFloatingWorldText(player.x, player.y - 22, `COLLECTED (${formatKoruny(res.estimatedPrice)})!`, '#fdb515');
+        spawnFloatingWorldText(player.x, player.y - 22, t('lifecycle.float.collected').replace('{price}', formatKoruny(res.estimatedPrice)), '#fdb515');
         surfaceMilestoneFeedback(res.milestoneRes);
         saveGameState(gameState);
       }
@@ -1960,6 +1960,18 @@ function bootBerkeleyValley() {
         gameState.lastChimedHour = Math.floor(((minutes % 1440) + 1440) % 1440 / 60);
       }
       return getTimeOfDayInfo(gameState);
+    },
+    setEnergy(v) {
+      gameState.energy = Math.max(0, Math.min(100, Number(v) || 0));
+      return gameState.energy;
+    },
+    setBenchQuality(slotIndex = 0, quality = 1) {
+      const st = gameState?.startup;
+      if (!st) return null;
+      const bench = st.workbenches?.[Math.floor(Number(slotIndex) || 0)];
+      if (!bench) return null;
+      bench.quality = Math.max(1, Math.min(4, Math.floor(Number(quality) || 1)));
+      return bench.quality;
     },
     setWeather(weather) {
       if (WEATHER_TYPES.includes(weather)) {

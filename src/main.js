@@ -702,7 +702,7 @@ function bootBerkeleyValley() {
       const res = sweepAllWorkbenches(gameState, audio);
       if (res.ok) {
         hud.showToast(res.toast, '🔔');
-        spawnFloatingWorldText(player.x, player.y - 22, `SWEEP +${res.harvestedCount}!`, '#fdb515');
+        spawnFloatingWorldText(player.x, player.y - 22, t('studio.sweep.float').replace('{n}', String(res.harvestedCount)), '#fdb515');
         saveGameState(gameState);
       }
       return res;
@@ -994,7 +994,7 @@ function bootBerkeleyValley() {
         dialogueUI.openInfoBox(res.title, res.body, {
           subtitle: res.subtitle,
           isSleepPrompt: true,
-          confirmLabel: '🌙 Sleep Until Morning',
+          confirmLabel: t('dialogue.sleep-until-morning'),
           onConfirm: () => performSleepTransition(activeSleepDorm),
         });
         break;
@@ -1005,7 +1005,7 @@ function bootBerkeleyValley() {
       case 'toast':
         hud.showToast(res.text || res.body, res.icon === 'warning' ? '⚠️' : '✨');
         if (res.sweepResult?.ok) {
-          spawnFloatingWorldText(player.x, player.y - 22, `SWEEP +${res.sweepResult.harvestedCount}!`, '#fdb515');
+          spawnFloatingWorldText(player.x, player.y - 22, t('studio.sweep.float').replace('{n}', String(res.sweepResult.harvestedCount)), '#fdb515');
         }
         break;
       case 'transit_station':

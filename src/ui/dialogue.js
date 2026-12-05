@@ -1,6 +1,6 @@
 // Berkeley Valley — Stardew Dialogue Box, General-Store Shops, BART Transit & Founder Craft Modals
 // Includes NPC dialogue (Chadwick Vance portrait path), Pierre-style shops, BART transit board,
-// Story Cutscene Chapter Cards, Studio Workbench Crafting, Jacobs 3D Printer & Haas Packaging
+// Story Cutscene Chapter Cards, Studio Workbench Crafting, 3D Printer & Packaging
 // Refiners, Sproul Plaza Launch Booth, and Dorm / Studio HQ Entry Modal.
 
 import {
@@ -1055,7 +1055,7 @@ export function createDialogueUI(container, callbacks = {}) {
     const modal = document.createElement('div');
     modal.className = 'sv-panel sv-craft-modal';
     modal.setAttribute('role', 'dialog');
-    modal.setAttribute('aria-label', `Studio Workbench #${slotIdx + 1}`);
+    modal.setAttribute('aria-label', t('dialogue.workbench-aria').replace('{n}', String(slotIdx + 1)));
     backdrop.appendChild(modal);
     root.appendChild(backdrop);
 
@@ -1149,7 +1149,7 @@ export function createDialogueUI(container, callbacks = {}) {
           <div style="font-size:12.5px;color:var(--sv-ink-muted);">${escapeHtml(bp.tagline || bp.description)}</div>
           <div class="sv-progress-bar"><div class="sv-progress-fill" style="width:${pct}%"></div></div>
           <div style="display:flex;justify-content:space-between;font-family:var(--font-pixel);font-size:9.5px;color:var(--sv-ink);">
-            <span>${isReady ? '✨ READY TO HARVEST!' : `Build Progress: ${done} / ${req} Days`}</span>
+            <span>${isReady ? t('dialogue.workbench-ready') : t('dialogue.workbench.build-progress').replace('{done}', String(done)).replace('{req}', String(req))}</span>
             <span>${t('dialogue.price-est')}${escapeHtml(formatKoruny(estRaw))} ${t('dialogue.raw-arrow')} ${escapeHtml(formatKoruny(estBoxed))} ${t('dialogue.boxed-label')}</span>
           </div>
         `;
@@ -1175,7 +1175,7 @@ export function createDialogueUI(container, callbacks = {}) {
             const res = cb.onHarvest?.(slotIdx);
             if (res && typeof res === 'object') {
               statusIsError = !res.ok;
-              statusMessage = res.toast || res.reason || 'Harvested into Studio Inventory!';
+              statusMessage = res.toast || res.reason || t('dialogue.workbench.harvest-fallback');
             }
             render();
           });
@@ -1186,14 +1186,14 @@ export function createDialogueUI(container, callbacks = {}) {
           tinkerBtn.className = 'sv-btn sv-btn-gold';
           tinkerBtn.disabled = Boolean(bench.tinkeredToday);
           tinkerBtn.textContent = bench.tinkeredToday
-            ? '✓ Tinkered Today (Sleep for Tomorrow!)'
-            : '🔧 Tinker Today (+1 Day & Star Roll)';
+            ? t('dialogue.workbench.tinkered-today')
+            : t('dialogue.workbench.tinker-today');
           tinkerBtn.addEventListener('click', (e) => {
             e.stopPropagation();
             const res = cb.onTinker?.(slotIdx);
             if (res && typeof res === 'object') {
               statusIsError = !res.ok;
-              statusMessage = res.toast || res.reason || 'Tinkered prototype!';
+              statusMessage = res.toast || res.reason || t('dialogue.workbench.tinker-fallback');
             }
             render();
           });
@@ -1210,7 +1210,7 @@ export function createDialogueUI(container, callbacks = {}) {
             const res = cb.onSweepAll?.();
             if (res && typeof res === 'object') {
               statusIsError = !res.ok;
-              statusMessage = res.toast || res.reason || 'Swept all Studio Workbenches!';
+              statusMessage = res.toast || res.reason || t('dialogue.workbench.sweep-fallback');
             }
             render();
           });
@@ -1244,7 +1244,7 @@ export function createDialogueUI(container, callbacks = {}) {
             const res = cb.onSweepAll?.();
             if (res && typeof res === 'object') {
               statusIsError = !res.ok;
-              statusMessage = res.toast || res.reason || 'Swept all benches!';
+              statusMessage = res.toast || res.reason || t('dialogue.workbench.sweep-fallback-again');
             }
             render();
           });
@@ -1296,7 +1296,7 @@ export function createDialogueUI(container, callbacks = {}) {
           startBtn.type = 'button';
           startBtn.className = 'sv-btn sv-btn-gold sv-btn-sm';
           startBtn.disabled = !canAfford;
-          startBtn.textContent = canAfford ? `🔧 Start Build (${formatKoruny(bp.cost)})` : `Need ${formatKoruny(bp.cost)}`;
+          startBtn.textContent = canAfford ? t('dialogue.workbench.start-build').replace('{cost}', formatKoruny(bp.cost)) : t('dialogue.workbench.need').replace('{cost}', formatKoruny(bp.cost));
           startBtn.addEventListener('click', (e) => {
             e.stopPropagation();
             const res = cb.onStartProject?.(slotIdx, bp.id);
@@ -1321,7 +1321,7 @@ export function createDialogueUI(container, callbacks = {}) {
   }
 
   // --------------------------------------------------------------------------
-  // 7. Refiner Modal — Jacobs 3D Printer (×2.4) & Haas Packaging Desk (×3.4)
+  // 7. Refiner Modal — 3D Printer (×2.4) & Packaging Desk (×3.4)
   // --------------------------------------------------------------------------
   function openRefinerModal(stationKind, gameState, modalCallbacks = {}) {
     stopTypewriter();
@@ -1356,7 +1356,7 @@ export function createDialogueUI(container, callbacks = {}) {
     const modal = document.createElement('div');
     modal.className = 'sv-panel sv-refiner-modal';
     modal.setAttribute('role', 'dialog');
-    modal.setAttribute('aria-label', isPrinter ? 'Jacobs 3D Printer' : 'Haas Packaging Desk');
+    modal.setAttribute('aria-label', t(isPrinter ? 'interior.station.station_3d_printer.name' : 'interior.station.station_packaging.name'));
     backdrop.appendChild(modal);
     root.appendChild(backdrop);
 
@@ -1369,14 +1369,13 @@ export function createDialogueUI(container, callbacks = {}) {
 
       const header = document.createElement('div');
       header.className = 'sv-modal-header';
+      const stationNameKey = isPrinter ? 'interior.station.station_3d_printer.name' : 'interior.station.station_packaging.name';
+      const stationDescKey = isPrinter ? 'interior.station.station_3d_printer.desc' : 'interior.station.station_packaging.desc';
+      const titleKey = isPrinter ? 'refiner.printer.title' : 'refiner.packaging.title';
       header.innerHTML = `
         <div>
-          <h2 class="sv-modal-title">${isPrinter ? '🖨️ Jacobs 3D Printer / Laser (×2.4)' : '🎁 Haas Design & Packaging Desk (×3.4)'}</h2>
-          <div class="sv-modal-sub">${
-            isPrinter
-              ? 'Upgrade Raw Prototypes into Polished Hardware (2.4× Kulaťák value, keeps Star Quality!)'
-              : 'Wrap Prototypes or Polished Hardware into Boxed Launch Editions (3.4× max value!)'
-          }</div>
+          <h2 class="sv-modal-title">${t(titleKey).replace('{name}', t(stationNameKey))}</h2>
+          <div class="sv-modal-sub">${t(stationDescKey)}</div>
         </div>
       `;
 
@@ -1428,7 +1427,7 @@ export function createDialogueUI(container, callbacks = {}) {
         info.style.flexDirection = 'column';
         info.style.gap = '6px';
         info.innerHTML = `
-          <div style="font-family:var(--font-pixel);font-size:13px;color:var(--cal-blue);">✨ ${escapeHtml(prod.name || bp.name || 'Refined Creation')}</div>
+          <div style="font-family:var(--font-pixel);font-size:13px;color:var(--cal-blue);">✨ ${escapeHtml(prod.name || bp.name || t('refiner.ready.fallback'))}</div>
           <div class="sv-buff-tags">
             ${renderStarBadgeHTML(prodQuality)}
             ${renderRefineBadgeHTML(prodStage)}
@@ -1445,7 +1444,7 @@ export function createDialogueUI(container, callbacks = {}) {
           const res = cb.onCollect?.(kind);
           if (res && typeof res === 'object') {
             statusIsError = !res.ok;
-            statusMessage = res.toast || res.reason || 'Collected into Studio Inventory!';
+            statusMessage = res.toast || res.reason || t('refiner.collect.fallback');
           }
           render();
         });
@@ -1477,9 +1476,7 @@ export function createDialogueUI(container, callbacks = {}) {
         empty.innerHTML = `
           <div style="font-family:var(--font-pixel);font-size:11px;color:var(--cal-blue);margin-bottom:6px;">${t('dialogue.no-inventory')}</div>
           <div style="font-size:13px;color:var(--sv-ink-muted);">${
-            isPrinter
-              ? 'Craft & harvest a Raw Prototype at your Workbenches first, then bring it here for a 2.4× Jacobs 3D-Printed finish!'
-              : 'Craft a prototype (or polish one on the 3D Printer) first, then wrap it here into a 3.4× Boxed Launch Edition!'
+            t(isPrinter ? 'refiner.printer.empty' : 'refiner.packaging.empty')
           }</div>
         `;
         listEl.appendChild(empty);
@@ -1518,13 +1515,13 @@ export function createDialogueUI(container, callbacks = {}) {
           const refBtn = document.createElement('button');
           refBtn.type = 'button';
           refBtn.className = 'sv-btn sv-btn-gold sv-btn-sm';
-          refBtn.textContent = isPrinter ? '🖨️ Polish (×2.4)' : '🎁 Box (×3.4)';
+          refBtn.textContent = t(isPrinter ? 'refiner.button.polish' : 'refiner.button.box');
           refBtn.addEventListener('click', (e) => {
             e.stopPropagation();
             const res = cb.onStartRefine?.(kind, idx);
             if (res && typeof res === 'object') {
               statusIsError = !res.ok;
-              statusMessage = res.toast || res.reason || 'Refined creation ready to collect!';
+              statusMessage = res.toast || res.reason || t('refiner.start.fallback');
             }
             render();
           });
@@ -1721,7 +1718,7 @@ export function createDialogueUI(container, callbacks = {}) {
   }
 
   // --------------------------------------------------------------------------
-  // 9. Dorm / SkyDeck HQ Door Entry Modal (Step Inside Studio vs. Sleep)
+  // 9. Dorm / Studio HQ Door Entry Modal (Step Inside Studio vs. Sleep)
   // --------------------------------------------------------------------------
   function openDormEntryModal(dormName, gameState, modalCallbacks = {}) {
     stopTypewriter();
@@ -1734,9 +1731,9 @@ export function createDialogueUI(container, callbacks = {}) {
     const startup = activeGameState?.startup || {};
     const tier = startup.hqTier || 1;
     const tierDescriptions = {
-      1: 'Tier 1 · Cozy Dorm Desk (3 Workbenches + Starter 3D Printer & Packaging)',
-      2: 'Tier 2 · Jacobs Makerspace Studio (6 Workbenches + Maya\'s Solar Auto-Bot!)',
-      3: 'Tier 3 · Downtown SkyDeck Penthouse HQ (9 Workbenches + Bay View + Sweep!)',
+      1: t('dorm.tier-desc.1'),
+      2: t('dorm.tier-desc.2'),
+      3: t('dorm.tier-desc.3'),
     };
 
     root.innerHTML = '';
@@ -1822,7 +1819,7 @@ export function createDialogueUI(container, callbacks = {}) {
   }
 
   // --------------------------------------------------------------------------
-  // 10. Interactive 3-Question Startup Pitch Modal (Haas / Shop / SkyDeck)
+  // 10. Interactive 3-Question Startup Pitch Modal (Angels / Shop / Demo Day)
   // --------------------------------------------------------------------------
   function openPitchModal(pitchData, gameState, modalCallbacks = {}) {
     if (!pitchData) return;
@@ -2188,7 +2185,7 @@ export function createDialogueUI(container, callbacks = {}) {
       {
         icon: '⚡',
         title: '3D Printer Skills & Pitch',
-        desc: 'Spend Founder Skill Points on CAD/Multi-Printer upgrades or pitch Haas Angels for seed checks!',
+        desc: t('dialogue.lobby.skill-desc'),
         dual: [
           { label: '⚡ Skill Tree', style: 'gold', onClick: () => cb.onOpenSkillTree?.() },
           { label: '🎤 Pitch!', style: 'blue', onClick: () => cb.onOpenPitch?.() },

@@ -710,16 +710,15 @@ export function handleStudioInteraction(target, gameState, audio) {
   if (id === 'studio_bed') {
     audio?.playSleepLullaby?.();
     const canCook = Boolean(gameState.hasBerkeleyBowlGroceries);
-    const cookNote = canCook
-      ? '\n\n🍓 You also have fresh Berkeley Bowl produce ready for a cozy late-night dorm snack (+15 Vibe)!'
-      : '';
+    const tier = tierNames[hqTier] || t('interior.station.studio_bed.name');
+    const cookNote = canCook ? `\n\n${t('studio.bed.cook-note')}` : '';
     return {
       type: 'sleep',
       id,
-      dormName: tierNames[hqTier] || 'Studio HQ',
-      title: `Rest at ${tierNames[hqTier] || 'Your Dorm Bed'}`,
-      subtitle: `End ${formatDayLabel(timeInfo)} · Restore 100% Energy`,
-      body: `Wind down for the night? Your daily Startup Ledger, Shop Partner income, and Auto-Builder progress will tally at sunrise!${cookNote}`,
+      dormName: tier,
+      title: t('studio.bed.title').replace('{tier}', tier),
+      subtitle: t('studio.bed.subtitle').replace('{day}', formatDayLabel(timeInfo)),
+      body: `${t('studio.bed.body')}${cookNote}`,
       canCookGroceries: canCook,
     };
   }

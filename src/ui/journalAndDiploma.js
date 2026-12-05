@@ -18,6 +18,8 @@ import {
   SKILL_BRANCHES,
   SKILL_TREE,
   SKILL_ORDER,
+  skillLabel,
+  skillSummary,
   TROPHY_CATALOG,
   unlockSkill,
   getMilestoneStatuses,
@@ -603,12 +605,12 @@ export function createJournalAndDiplomaUI(container, worldMap, callbacks = {}) {
         node.className = `sv-skill-node ${isUnlocked ? 'unlocked' : prereqMet ? '' : 'locked'}`;
         node.innerHTML = `
           <div style="display:flex;justify-content:space-between;align-items:center;gap:4px;">
-            <span class="sv-skill-name">${sk.icon} ${escapeHtml(sk.name)}</span>
+            <span class="sv-skill-name">${sk.icon} ${escapeHtml(skillLabel(sk))}</span>
             <span class="sv-buff-tag ${isUnlocked ? 'energy' : 'vibe'}">${
               isUnlocked ? '✓' : `T${sk.tier}`
             }</span>
           </div>
-          <div class="sv-skill-desc">${escapeHtml(sk.summary)}</div>
+          <div class="sv-skill-desc">${escapeHtml(skillSummary(sk))}</div>
         `;
 
         if (!isUnlocked) {
@@ -620,7 +622,7 @@ export function createJournalAndDiplomaUI(container, worldMap, callbacks = {}) {
           btn.style.width = '100%';
           btn.disabled = !canBuy;
           btn.textContent = !prereqMet
-            ? t('journal.skills.requires').replace('{name}', SKILL_TREE[sk.requires]?.name || sk.requires)
+            ? t('journal.skills.requires').replace('{name}', skillLabel(SKILL_TREE[sk.requires]) || sk.requires)
             : t('journal.skills.unlock').replace('{bits}', costBits.join(' + '));
           btn.addEventListener('click', (e) => {
             e.stopPropagation();

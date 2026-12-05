@@ -458,23 +458,23 @@ export const SKILL_TREE = {
     id: 'dorm_upgrade_1',
     branch: 'office',
     tier: 2,
-    name: 'Jacobs Studio Lease',
+    nameKey: 'skill.dorm_upgrade_1.name',
     icon: '🔧',
     spCost: 1,
     bucksCost: 50,
     requires: 'caffeine_mastery',
-    summary: 'Immediately upgrades Studio HQ → Tier 2 Jacobs Makerspace (6 Benches + Solar Auto-Bot)!',
+    summaryKey: 'skill.dorm_upgrade_1.summary',
   },
   dorm_upgrade_2: {
     id: 'dorm_upgrade_2',
     branch: 'office',
     tier: 3,
-    name: 'Downtown SkyDeck Office',
-    icon: '🏙️',
+    nameKey: 'skill.dorm_upgrade_2.name',
+    icon: '☀️',
     spCost: 1,
     bucksCost: 110,
     requires: 'dorm_upgrade_1',
-    summary: 'Immediately upgrades Studio HQ → Tier 3 SkyDeck Penthouse (9 Benches + Morning Sweep)!',
+    summaryKey: 'skill.dorm_upgrade_2.summary',
   },
 };
 
@@ -1268,22 +1268,26 @@ export function unlockSkill(state, skillId, audio = null) {
   const skill = SKILL_TREE[skillId];
   if (!st || !skill) return { ok: false, reason: 'Unknown skill' };
 
+  const skillName = skillLabel(skill);
   if (st.skills.includes(skillId)) {
-    return { ok: false, reason: `${skill.name} is already unlocked!` };
+    return { ok: false, reason: t('skill.reason.already-unlocked').replace('{name}', skillName) };
   }
   if (skill.requires && !st.skills.includes(skill.requires)) {
-    const reqName = SKILL_TREE[skill.requires]?.name || skill.requires;
-    return { ok: false, reason: `Unlock "${reqName}" first!` };
+    const reqName = skillLabel(SKILL_TREE[skill.requires]);
+    return { ok: false, reason: t('skill.reason.requires-first').replace('{name}', reqName) };
   }
   const spCost = skill.spCost || 1;
   if (state.mode !== 'free' && (st.skillPoints || 0) < spCost) {
     audio?.playClick?.();
-    return { ok: false, reason: `Need ${spCost} Skill Point (earn Founder XP from classes, 3D printing, Kulaťák Booth sales & minigames)!` };
+    return { ok: false, reason: t('skill.reason.not-enough-sp').replace('{n}', String(spCost)) };
   }
   const bucksCost = skill.bucksCost || 0;
   if (state.mode !== 'free' && bucksCost > 0 && (state.bucks || 0) < bucksCost) {
     audio?.playClick?.();
-    return { ok: false, reason: `Need ${formatKoruny(bucksCost)} to fund ${skill.name} (you have ${formatKoruny(state.bucks || 0)})!` };
+    return { ok: false, reason: t('skill.reason.not-enough-bucks')
+      .replace('{cost}', formatKoruny(bucksCost))
+      .replace('{name}', skillName)
+      .replace('{have}', formatKoruny(state.bucks || 0)) };
   }
 
   if ((st.skillPoints || 0) >= spCost) st.skillPoints -= spCost;
@@ -1322,13 +1326,17 @@ export function unlockSkill(state, skillId, audio = null) {
   }
 
   audio?.playMilestoneFanfare?.();
+  const summary = skillSummary(skill);
   return {
     ok: true,
     skill,
     hqUpgraded,
     hqTier: st.hqTier,
     skillPointsRemaining: st.skillPoints,
-    toast: `✨ Unlocked Skill: ${skill.icon} ${skill.name}! ${skill.summary}`,
+    toast: t('skill.unlocked.toast')
+      .replace('{icon}', skill.icon)
+      .replace('{name}', skillName)
+      .replace('{summary}', summary),
   };
 }
 
@@ -1745,9 +1753,9 @@ export function harvestWorkbenchSlot(state, slotIdx, audio = null) {
 
 export function sweepAllWorkbenches(state, audio = null) {
   const st = ensureStartup(state);
-  if (!st) return { ok: false, reason: 'No game state' };
+  if (!st) return { ok: false, reason: t('studio.sweep.no-state') };
   if (!st.sweepUnlocked && state.mode !== 'free') {
-    return { ok: false, reason: 'Complete Milestone 4 or unlock Downtown SkyDeck Office skill for One-Tap Harvest Sweep!' };
+    return { ok: false, reason: t('studio.sweep.reason-locked') };
   }
 
   const unlockedCount = getUnlockedBenchCount(state);
@@ -1790,7 +1798,7 @@ export function sweepAllWorkbenches(state, audio = null) {
       ok: false,
       harvestedCount: 0,
       tinkeredCount: 0,
-      reason: 'All active benches are already tended or empty! Start new blueprints to sweep!',
+      reason: t('studio.sweep.reason-empty'),
     };
   }
 
@@ -1799,7 +1807,7 @@ export function sweepAllWorkbenches(state, audio = null) {
     harvestedCount,
     tinkeredCount,
     harvestedProducts,
-    toast: `🔔 Morning Sweep! Tinkered ${tinkeredCount} & harvested ${harvestedCount} creations!`,
+    toast: t('studio.sweep.toast').replace('{tinkered}', String(tinkeredCount)).replace('{harvested}', String(harvestedCount)),
   };
 }
 
@@ -2165,11 +2173,22 @@ export function upgradeHqIfReady(state, audio = null) {
       upgraded: true,
       hqTier: st.hqTier,
       title: st.hqTier === 3
-        ? 'Tier 3 · Downtown SkyDeck Penthouse HQ (9 Benches!)'
-        : 'Tier 2 · Jacobs Makerspace Studio (6 Benches!)',
+        ? t('startup.tier-upgrade.tier3')
+        : t('startup.tier-upgrade.tier2'),
     };
   }
   return { upgraded: false, hqTier: st.hqTier };
+}
+
+// Skill display helpers — keys resolve via t(); legacy raw strings pass through.
+export function skillLabel(skill) {
+  if (!skill) return '';
+  return skill.nameKey ? t(skill.nameKey) : (skill.name || '');
+}
+
+export function skillSummary(skill) {
+  if (!skill) return '';
+  return skill.summaryKey ? t(skill.summaryKey) : (skill.summary || '');
 }
 
 export function evaluateMilestones(state, audio = null) {

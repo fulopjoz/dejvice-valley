@@ -1341,6 +1341,17 @@ export default {
   'blueprint.carbon_drone.shortName': "Drone",
   'blueprint.daydream_cad.name': "FS 3D Alarm Clock",
   'blueprint.daydream_cad.shortName': "Clock",
+  'blueprint.riso_zine.tagline': "Hand-printed campus art, food maps & coffee-house poetry",
+  'blueprint.boba_coaster.tagline': "Keeps matcha chilled & glows gold when study break starts",
+  'blueprint.solar_lamp.tagline': "Mini atrium-tower lamp that charges on your sill",
+  'blueprint.bearmap_app.tagline': "Live cafés, open study desks & Kulaťák sightings!",
+  'blueprint.matcha_kit.tagline': "Bamboo whisk, ceramic bowl & ceremonial Uji matcha tin",
+  'blueprint.squirrel_box.tagline': "Smart clasp tested against Kulaťák pigeons",
+  'blueprint.lofi_synth.tagline': "Palm-sized warm tape synthesizer built in the NTK atrium",
+  'blueprint.oski_figurine.tagline': "Print-in-place poseable Borek boar in a ČVUT gold cardigan!",
+  'blueprint.cal_keycaps.tagline': "Resin-printed ČVUT-escape key & Student Blue artisan set",
+  'blueprint.carbon_drone.tagline': "Ultralight carbon-fiber quadcopter chassis printed in the NTK atrium",
+  'blueprint.daydream_cad.tagline': "Secret CAD blueprint doodled during an 8:00 AM FS lecture!",
   'dialogue.blueprint.started': "Started {name}!",
 
   // HUD tooltip snippets

@@ -1342,6 +1342,17 @@ export default {
   'blueprint.carbon_drone.shortName': "Dron",
   'blueprint.daydream_cad.name': "3D budík FS",
   'blueprint.daydream_cad.shortName': "Budík",
+  'blueprint.riso_zine.tagline': "Ručně tištěný kampusový art, food mapy a kavárenská poezie",
+  'blueprint.boba_coaster.tagline': "Udrží matchu vychlazenou a zlatě se rozzáří, když začne studijní pauza",
+  'blueprint.solar_lamp.tagline': "Miniaturní lampa jako věž atria — dobíjí se na parapetu",
+  'blueprint.bearmap_app.tagline': "Živé kavárny, volná studijní místa a pozorování Kulaťáku!",
+  'blueprint.matcha_kit.tagline': "Bambusová metlička, keramická miska a ceremoniální matcha z Uji",
+  'blueprint.squirrel_box.tagline': "Chytrý zámek testovaný na kulaťáckých holubech",
+  'blueprint.lofi_synth.tagline': "Teplý páskový syntezátor do dlaně z atria NTK",
+  'blueprint.oski_figurine.tagline': "Borek ve zlatém svetru ČVUT — vytištěný rovnou v póze!",
+  'blueprint.cal_keycaps.tagline': "Pryskyřicový kláves Escape z ČVUT a řemeslná sada ve studentské modři",
+  'blueprint.carbon_drone.tagline': "Ultralehký karbonový rám kvadrokoptéry tištěný v atriu NTK",
+  'blueprint.daydream_cad.tagline': "Tajné CAD schéma načmárané na přednášce FS v osm ráno!",
   'dialogue.blueprint.started': "Stavba {name} započata!",
 
   // HUD tooltip snippets

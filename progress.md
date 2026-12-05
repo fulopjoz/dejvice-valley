@@ -10,3 +10,13 @@
 **Flake watch:** verify-finale-smoke 'demoDayReady armed' failed once in fix wave 1, passed twice on rerun, no file change — timing race in the suite's arm flow; not papered over. Recurred: no.
 
 **Battery on 6636077:** build, check:i18n (parity + 10 fixtures + Part C), contract 17/17, slice-teleport 5/5+40/40, quest-chain, i18n-live, rival-arc, save-migration, studio-tiers (entrance matrix), finale-smoke — all green.
+
+## T10 — ship (CLOSED 2026-12-05, #12) — PROJECT COMPLETE
+
+**Shipped:** https://fulopjoz.github.io/dejvice-valley/ — deploy 47517836886 success (first run failed on Pages-not-enabled; enabled via API build_type=workflow, rerun green in 48s).
+
+**Landed:** 866c14d deploy.yml (official Pages pattern) + README (attribution/screenshot/how-to-run) + 5 curated screenshots from the clean-checkout dist; 4d3ebac T9-residue N3 commit (stray from the round-2 batch, reviewer-verified in-tree); merge to main 88a1f02.
+
+**Acceptance:** clean clone 17/17 suites (battery.log), dist-preview parity, LIVE-URL browser verification — boot (hook, lang=cs, 16 canvases), EN toggle flips lang+HUD, zero console errors.
+
+**Ledger complete: T0-T10 all closed.**

@@ -913,7 +913,7 @@ export function createSoundEngine() {
     }
   }
 
-  function playFanfare() {  // (rename → playBoarFanfare? keep save-compat)
+  function playFanfare() {
     const c = readyCtx();
     if (!c || !sfxGain) return;
     duckBgm(2.2, 0.28);

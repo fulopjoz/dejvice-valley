@@ -749,7 +749,7 @@ function createTennisGame(audio, fx) {
       ctx.fillStyle = PAL.calGoldBright;
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
-      ctx.fillText('ÚTVS KOTLÁŘKA  ·  ČVUT TENIS', W / 2, 39);
+      ctx.fillText(t('mg.tennis.sign'), W / 2, 39);
       ctx.restore();
 
       // Inner Hardcourt (Iconic ČVUT Blue!)
@@ -1187,8 +1187,8 @@ function createSoccerGame(audio, fx) {
       ctx.font = 'bold 8px monospace';
       ctx.fillStyle = PAL.calGoldBright;
       ctx.textAlign = 'center';
-      ctx.fillText('POD JULISKOU', 60, 125);
-      ctx.fillText('ČVUT!', W - 60, 125);
+      ctx.fillText(t('mg.biggame.podJuliskou'), 60, 125);
+      ctx.fillText(t('mg.biggame.ctu'), W - 60, 125);
       ctx.restore();
 
       // Goal net mesh (ripples on goal!)

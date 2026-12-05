@@ -241,7 +241,16 @@ for (const rel of filesToScan) {
 // spawnFloatingWorldText's text argument is its third positional (the third
 // `${...}` in the template call site); numeric wx/wy args are skipped since
 // they start with a digit, not a quote.
-const TEXT_ARG_POSITION = { showToast: 0, showZoneBanner: 0, openInfoBox: 0, spawnFloatingWorldText: 2 };
+const TEXT_ARG_POSITION = {
+  showToast: 0,
+  showZoneBanner: 0,
+  openInfoBox: 0,
+  spawnFloatingWorldText: 2,
+  emitToast: 0,
+  addWorldPopup: 2,
+  drawCompassArrow: 6,
+  fillText: 0,
+};
 const CALL_FUNCTIONS = Object.keys(TEXT_ARG_POSITION);
 
 // Split the text inside a call into top-level comma-separated arguments,

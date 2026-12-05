@@ -436,7 +436,7 @@ function buildStaticIllustratedMap(worldMap) {
   ctx.fill();
   ctx.fillStyle = '#3b1e0e';
   ctx.font = 'bold 8.5px "Silkscreen", monospace';
-  ctx.fillText('N', rx, ry - 16.5);
+  ctx.fillText(t('map.compass.north'), rx, ry - 16.5);
 
   return canvas;
 }
@@ -791,7 +791,7 @@ export function createWorldMapUI(container, worldMap, callbacks = {}) {
       ctx.font = 'bold 8px "Silkscreen", monospace';
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
-      ctx.fillText('YOU', px, tagY + tagH / 2 + 0.5);
+      ctx.fillText(t('map.you'), px, tagY + tagH / 2 + 0.5);
     }
 
     rafId = requestAnimationFrame(renderFrame);

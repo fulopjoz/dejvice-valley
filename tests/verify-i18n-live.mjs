@@ -355,7 +355,7 @@ async function main() {
       check('D m1 beat queued', sale.pending.includes('m1_proof'), sale.pending.join(','));
 
       // Close the booth path → m1_proof beat surfaces in Czech (no raw Berkeley content)
-      await page.evaluate(() => __DEJVICE_VALLEY__.openSproulBooth());
+      await page.evaluate(() => __DEJVICE_VALLEY__.openLaunchBooth());
       await page.waitForSelector('.sv-modal-backdrop', { timeout: 10000 });
       // click the corner of the backdrop (hits the backdrop itself, not the modal)
       await page.mouse.click(10, 10);

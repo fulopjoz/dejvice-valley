@@ -45,6 +45,7 @@ import {
   executeShopPurchase,
   executeTransitTrip,
   executeGiftNpc,
+  runNtkStudySession,
 } from './gameplay/interactions.js';
 import {
   MAJORS,
@@ -971,6 +972,27 @@ function bootDejviceValley() {
         break;
       case 'enter_studio':
         enterStudio();
+        // NTK dual-use venue (contract §tiers): the tier>=2 entrance must ALSO
+        // keep the study/Zápočtový týden flow reachable, or Q4
+        // (study_ntk + win_seat_hunt at venue ntk) soft-locks on legal
+        // progressions. Offer the study flow alongside the entrance.
+        if (res.studyOption) {
+          const so = res.studyOption;
+          dialogueUI.openInfoBox(so.title, so.body, {
+            subtitle: so.subtitle || '',
+            choices: [
+              {
+                label: so.choiceLabel,
+                variant: 'gold',
+                onSelect: () => {
+                  const study = runNtkStudySession(gameState, so.id || 'ntk', { audio, shortName: so.subtitle });
+                  processInteractionResult(study);
+                },
+              },
+              { label: so.dismissLabel, variant: 'wood', onSelect: () => audio.playClick() },
+            ],
+          });
+        }
         break;
       case 'milestone_board':
         openMilestoneBoard();
@@ -1910,7 +1932,7 @@ function bootDejviceValley() {
       saveGameState(gameState);
       return res;
     },
-    openSproulBooth() {
+    openLaunchBooth() {
       closeAllModals();
       dialogueUI.openLaunchBoothModal(gameState, boothCallbacks);
       return true;

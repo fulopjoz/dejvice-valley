@@ -1013,7 +1013,7 @@ export function createNpcSystem(worldMap, gameState) {
             ctx.font = 'bold 6px monospace';
             ctx.fillStyle = '#2a3c59';
             ctx.textAlign = 'center';
-            ctx.fillText('zZz', Math.round(npc.x + 2), Math.round(floatY));
+            ctx.fillText(t('npc.sleep.zzz'), Math.round(npc.x + 2), Math.round(floatY));
           }
         }
 

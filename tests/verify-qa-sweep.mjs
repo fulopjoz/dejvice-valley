@@ -72,11 +72,17 @@ async function waitForHttp(url, ms) {
   throw new Error(`preview server did not come up at ${url}`);
 }
 
-const isInternalError = (text) => {
-  const t = String(text || '');
-  // benign 404s for fonts/favicons that the page requests even in headless
-  return !/favicon|fonts\.g?oogleapis|fonts\.g?oogle\.|Failed to load resource/i.test(t);
-};
+// Resource failures: only the documented exceptions are allowed to fail
+// silently — the favicon request the page may issue even in headless, and
+// the Google Fonts the page loads from index.html (Fredoka/Silkscreen/VT323,
+// from fonts.googleapis.com with the files on fonts.gstatic.com). ANY other
+// non-2xx local asset in the built dist counts and fails the building.
+const DOCUMENTED_EXCEPTIONS = [
+  /favicon/i,
+  /fonts\.googleapis\.com/i,
+  /fonts\.gstatic\.com/i,
+];
+const isDocumentedException = (url) => DOCUMENTED_EXCEPTIONS.some((re) => re.test(url || ''));
 
 if (!SKIP_BUILD) {
   const b = spawnSync('npm', ['run', 'build'], { cwd: ROOT, stdio: 'inherit' });
@@ -107,8 +113,21 @@ try {
     const ctx = await browser.newContext();
     const page = await ctx.newPage();
     const errors = [];
-    page.on('console', (msg) => { if (msg.type() === 'error' && isInternalError(msg.text())) errors.push(msg.text()); });
+    page.on('console', (msg) => {
+      if (msg.type() !== 'error') return;
+      const text = String(msg.text() || '');
+      // "Failed to load resource" console messages duplicate the response
+      // listener below (which carries the failing URL and status) — skip
+      // them here so a resource 404 is reported once, with its URL.
+      if (/Failed to load resource/i.test(text)) return;
+      errors.push(text);
+    });
     page.on('pageerror', (err) => errors.push(String(err)));
+    page.on('response', (res) => {
+      if (res.status() >= 400 && !isDocumentedException(res.url())) {
+        errors.push(`resource ${res.status()}: ${res.url()}`);
+      }
+    });
     const dayPath = join(SHOT_DIR, `${id}-day.png`);
     const nightPath = join(SHOT_DIR, `${id}-night.png`);
     try {
@@ -142,11 +161,12 @@ try {
         const a = readFileSync(dayPath); const n = readFileSync(nightPath);
         if (a.equals(n)) { shotErr.push('day and night images identical'); shotOk = false; }
       }
-      check(`${id}: ${teleported ? 'teleport ok' : 'teleport FAILED'} + day/night screenshots + 0 console errors`,
+      check(`${id}: ${teleported ? 'teleport ok' : 'teleport FAILED'} + day/night screenshots + 0 console/resource errors`,
         teleported && shotOk && errors.length === 0 && shotErr.length === 0,
-        shotErr.length ? shotErr.join('; ') + `; errors=${errors.length}` : (teleported ? `${errors.length} console errors filtered` : ''));
+        shotErr.length ? shotErr.join('; ') + (errors.length ? `; errors=${errors.length}` : '')
+          : (errors.length ? `${errors.length} console/resource error(s)` : ''));
       if (errors.length) {
-        for (const e of errors.slice(0, 5)) console.log(`   console: ${e.slice(0, 240)}`);
+        for (const e of errors.slice(0, 5)) console.log(`   error: ${e.slice(0, 240)}`);
       }
     } catch (err) {
       check(`${id}: sweep error`, false, String(err).slice(0, 240));

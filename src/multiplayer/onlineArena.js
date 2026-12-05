@@ -13,7 +13,7 @@
 // ============================================================================
 
 import { drawRemotePlayer, PLAYER_PRESETS, CAL_BLUE, CAL_GOLD } from '../entities/spriteGen.js';
-import { t } from '../i18n.js';
+import { t, formatKoruny } from '../i18n.js';
 
 const SYNC_INTERVAL_MS = 100; // 10 Hz throttled peer sync
 const POLL_FALLBACK_MS = 400;
@@ -1071,9 +1071,10 @@ export function createOnlineArena(worldMap, initialGameState = null, callbacks =
       vibeDelta,
       trophyId,
       rewardsApplied: true,
-      headline: won
-        ? `🏆 TAG CHAMPION (#${rank})! ${localTagsMade} Tags · +$${bucksEarned}`
-        : `🏃 TAG COMPLETE (#${rank})! ${localTagsMade} Tags · +$${bucksEarned}`,
+      headline: (won ? t('arena.tag.won.headline') : t('arena.tag.complete.headline'))
+        .replace('{rank}', String(rank))
+        .replace('{tags}', String(localTagsMade))
+        .replace('{bucks}', formatKoruny(bucksEarned)),
     };
     lastSummary = summary;
     stopMatch(true);
@@ -1102,9 +1103,10 @@ export function createOnlineArena(worldMap, initialGameState = null, callbacks =
       vibeDelta,
       trophyId,
       rewardsApplied: true,
-      headline: won
-        ? `🏆 BLUE TEAM WINS CTF (${blueScore}—${goldScore})! +$${bucksEarned} + CTF Champion Badge!`
-        : `🚩 CTF FINAL: BLUE ${blueScore} — ${goldScore} GOLD (+$${bucksEarned} Hustle Bonus)`,
+      headline: (won ? t('arena.ctf.won.headline') : t('arena.ctf.complete.headline'))
+        .replace('{blueScore}', String(blueScore))
+        .replace('{goldScore}', String(goldScore))
+        .replace('{bucks}', formatKoruny(bucksEarned)),
     };
     lastSummary = summary;
     stopMatch(true);

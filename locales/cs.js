@@ -695,6 +695,10 @@ export default {
   "arena.tag.complete": "🏷️ Online tag — konec zápasu!",
   "arena.match.fallback": "Skvělý zápas! Získáno +{bucks} a +{xp} zakladatelského XP!",
   "arena.match.subtitle": "Místnost {code} · Dejvická Valley!",
+  "arena.tag.won.headline": "🏆 ŠAMPION TAG (#{rank})! {tags} chycení · +{bucks}",
+  "arena.tag.complete.headline": "🏃 TAG DOKONČEN (#{rank})! {tags} chycení · +{bucks}",
+  "arena.ctf.won.headline": "🏆 MODRÁ SKUPINA VÍTĚZÍ CTF ({blueScore}—{goldScore})! +{bucks} + odznak CTF šampiona!",
+  "arena.ctf.complete.headline": "🚩 CTF KONEC: MODŘÍ {blueScore} — {goldScore} ZLUTÍ (+{bucks} bonus Hustle)",
   // --- T7: pitch + minigame modal chrome ---
   "dialogue.pitch-final.won": "🎉 PREZENTACE VYPLATILA! ČVUT!",
   "dialogue.pitch-final.practice": "💡 SKVĚLÝ TRIOVAČNÍ KOLO!",

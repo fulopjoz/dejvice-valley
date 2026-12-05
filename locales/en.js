@@ -695,6 +695,10 @@ export default {
   "arena.tag.complete": "🏷️ Online Tag Match Complete!",
   "arena.match.fallback": "Great match! Earned +{bucks} and +{xp} Founder XP!",
   "arena.match.subtitle": "Room {code} · Dejvická Valley!",
+  "arena.tag.won.headline": "🏆 TAG CHAMPION (#{rank})! {tags} Tags · +{bucks}",
+  "arena.tag.complete.headline": "🏃 TAG COMPLETE (#{rank})! {tags} Tags · +{bucks}",
+  "arena.ctf.won.headline": "🏆 BLUE TEAM WINS CTF ({blueScore}—{goldScore})! +{bucks} + CTF Champion Badge!",
+  "arena.ctf.complete.headline": "🚩 CTF FINAL: BLUE {blueScore} — {goldScore} GOLD (+{bucks} Hustle Bonus)",
   // --- T7: pitch + minigame modal chrome ---
   "dialogue.pitch-final.won": "🎉 PITCH FUNDED! ČVUT!",
   "dialogue.pitch-final.practice": "💡 GREAT PRACTICE ROUND!",

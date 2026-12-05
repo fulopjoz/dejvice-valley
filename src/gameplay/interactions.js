@@ -1677,7 +1677,7 @@ export function executeGiftNpc(gameState, npc, slotIndex, audio) {
     audio?.playClick?.();
     return {
       ok: false,
-      reason: `You can't gift your ${item?.name || 'tool'}! Pick up a food or snack from the partner shops to share!`,
+      reason: `You can't gift your ${item?.nameKey ? t(item.nameKey) : (item?.name || 'tool')}! Pick up a food or snack from the partner shops to share!`,
     };
   }
 

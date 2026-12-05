@@ -1446,7 +1446,7 @@ function createFinalsWeekGame(audio, fx) {
         : `Time's Up! ${state.seatsClaimed}/${TARGET_SEATS} Seats (${Math.round(state.mastery)}% Mastery)`,
       summary: won
         ? `You conquered NTK during Zápočtový týden!\nEarned GPA boost & Credit Week Survivor plaque!`
-        : `Tip: Grab Iced Boba & Strada Coffee for Cram Energy bursts!`,
+        : `Tip: Grab Iced Boba & Café Prostoru Latte for Cram Energy bursts!`,
       rewards: won
         ? {
             bucks: 60,
@@ -1537,7 +1537,7 @@ function createFinalsWeekGame(audio, fx) {
         state.powerupTimer = 4.6;
       }
 
-      // Check Powerup pickup (Boba / Strada Coffee)
+      // Check Powerup pickup (Boba / Café Prostoru Latte)
       for (let i = state.powerups.length - 1; i >= 0; i--) {
         const pu = state.powerups[i];
         pu.life -= dt;
@@ -1724,7 +1724,7 @@ function createFinalsWeekGame(audio, fx) {
         }
       }
 
-      // Powerups (Iced Boba & Strada Coffee)
+      // Powerups (Iced Boba & Café Prostoru Latte)
       for (const pu of state.powerups) {
         const bob = Math.sin(state.elapsed * 6 + pu.x) * 2;
         if (pu.kind === 'boba') {

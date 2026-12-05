@@ -21,6 +21,8 @@ export const ITEM_CATALOG = {
     id: 'cal_notebook',
     name: 'Cal Study Notes',
     shortName: 'Study Notes',
+    nameKey: 'item.cal_notebook.name',
+    shortNameKey: 'item.cal_notebook.shortName',
     icon: 'notebook',
     category: 'tool',
     shopId: null,

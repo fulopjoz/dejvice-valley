@@ -498,7 +498,7 @@ export function createWorldMapUI(container, worldMap, callbacks = {}) {
   const closeBtn = document.createElement('button');
   closeBtn.type = 'button';
   closeBtn.className = 'sv-close-btn';
-  closeBtn.setAttribute('aria-label', 'Close map');
+  closeBtn.setAttribute('aria-label', t('worldMap.close-aria'));
   closeBtn.textContent = '✕';
   closeBtn.addEventListener('click', () => close());
 
@@ -524,12 +524,12 @@ export function createWorldMapUI(container, worldMap, callbacks = {}) {
   footer.className = 'sv-map-footer';
   footer.innerHTML = `
     <div class="sv-map-legend">
-      <span class="sv-legend-item"><span class="sv-legend-dot" style="background:#1c75ff;"></span>You</span>
-      <span class="sv-legend-item"><span class="sv-legend-dot" style="background:#ff5c38;"></span>Quest (!)</span>
-      <span class="sv-legend-item"><span class="sv-legend-dot" style="background:#56c449;"></span>Visited</span>
-      <span class="sv-legend-item"><span class="sv-legend-dot" style="background:#a35cff;"></span>Online Peers / Flags</span>
+      <span class="sv-legend-item"><span class="sv-legend-dot" style="background:#1c75ff;"></span>${t('worldMap.legend.you')}</span>
+      <span class="sv-legend-item"><span class="sv-legend-dot" style="background:#ff5c38;"></span>${t('worldMap.legend.quest')}</span>
+      <span class="sv-legend-item"><span class="sv-legend-dot" style="background:#56c449;"></span>${t('worldMap.legend.visited')}</span>
+      <span class="sv-legend-item"><span class="sv-legend-dot" style="background:#a35cff;"></span>${t('worldMap.legend.online')}</span>
     </div>
-    <div>Press <strong>[M]</strong> or <strong>[Esc]</strong> to close</div>
+    <div>${t('worldMap.footer-close-hint')}</div>
   `;
 
   modal.appendChild(header);

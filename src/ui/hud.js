@@ -1086,9 +1086,9 @@ export function createHud(container, callbacks = {}) {
     if (lastArenaShareUrl) {
       try {
         await navigator.clipboard.writeText(lastArenaShareUrl);
-        showToast('📋 Copied Online Room Invite Link!', '🔗');
+        showToast(t('hud.invite-link-copied'), '🔗');
       } catch {
-        showToast(`Room URL: ${lastArenaShareUrl}`, '🔗');
+        showToast(t('hud.room-url').replace('{url}', lastArenaShareUrl), '🔗');
       }
     }
   });

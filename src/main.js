@@ -390,9 +390,9 @@ function bootBerkeleyValley() {
         const roofLabel = res?.anchor ? `THWIP → ${locName(res.anchor)}!` : '🕷️ THWIP!';
         spawnFloatingWorldText(player.x, player.y - 28, roofLabel, '#ffffff');
       } else if (m === 'pogo') {
-        spawnFloatingWorldText(player.x, player.y - 24, '🦘 BOING!', '#fdb515');
+        spawnFloatingWorldText(player.x, player.y - 24, t('session.float.pogo'), '#fdb515');
       } else if (m === 'glider') {
-        spawnFloatingWorldText(player.x, player.y - 30, '🪂 THERMAL BOOST!', '#9ce2f7');
+        spawnFloatingWorldText(player.x, player.y - 30, t('session.float.glider'), '#9ce2f7');
       }
       return true;
     }
@@ -547,7 +547,7 @@ function bootBerkeleyValley() {
         saveGameState(gameState);
         if (res?.won && res.bucksEarned > 0) {
           hud.showToast(t('session.pitch-funded').replace('{bucks}', res.bucksEarned).replace('{valuation}', res.valuationGain), '💰');
-          spawnFloatingWorldText(player.x, player.y - 24, `+${formatKoruny(res.bucksEarned)} FUNDED!`, '#ffd954');
+          spawnFloatingWorldText(player.x, player.y - 24, `+${formatKoruny(res.bucksEarned)} ${t('session.float.funded')}`, '#ffd954');
         }
         // The CIIRC demo pitch is the only door to the finale — a passing
         // pitch calls the finale; the CIIRC interact never does. The finale
@@ -585,7 +585,7 @@ function bootBerkeleyValley() {
       '🖨️'
     );
     if (res.xpResult?.toast) hud.showToast(res.xpResult.toast, '🌟');
-    spawnFloatingWorldText(player.x, player.y - 24, unlockedSecret ? 'SECRET CAD UNLOCKED!' : '+XP & CREDITS!', '#8cf57a');
+    spawnFloatingWorldText(player.x, player.y - 24, unlockedSecret ? t('session.float.secret-cad') : t('session.float.xp-credits'), '#8cf57a');
 
     dialogueUI.openInfoBox(res.title || 'FS 8:00 AM Lecture Survived!', res.body || res.toast || '', {
       subtitle: res.subtitle || 'The FS 8:00 Amenity',
@@ -650,7 +650,7 @@ function bootBerkeleyValley() {
         if (cq.rewards?.bucks) rewardBits.push(`+${formatKoruny(cq.rewards.bucks)}`);
         if (cq.rewards?.gpa) rewardBits.push(`+${cq.rewards.gpa.toFixed(2)} GPA`);
         hud.showToast(
-          `Quest Complete: ${cq.title}! ${rewardBits.length ? `(${rewardBits.join(', ')})` : ''}`,
+          t('session.quest-complete-toast').replace('{title}', cq.title).replace('{rewards}', rewardBits.length ? `(${rewardBits.join(', ')})` : ''),
           '⭐'
         );
         spawnFloatingWorldText(player.x, player.y - 26, `★ ${cq.title}!`, '#ffd954');
@@ -773,7 +773,7 @@ function bootBerkeleyValley() {
         npcSystem.triggerSproulBoothBuzz?.(bx, by, res.product?.shortName || 'prototype');
         camera.shake(2.0, 0.22);
         hud.showToast(res.toast, '💰');
-        spawnFloatingWorldText(bx, by - 18, `+${formatKoruny(res.price)} SOLD!`, '#ffd954');
+        spawnFloatingWorldText(bx, by - 18, `+${formatKoruny(res.price)} ${t('session.float.sold')}`, '#ffd954');
 
         if (Array.isArray(res.newlySignedPartners)) {
           for (const p of res.newlySignedPartners) {
@@ -933,7 +933,7 @@ function bootBerkeleyValley() {
     audio.playClick();
     const wKey = `session.weather.${gameState.weather}`;
     const wLabel = t(wKey);
-    hud.showToast(`Weather: ${wLabel === wKey ? gameState.weather : wLabel}`, '🌤️');
+    hud.showToast(t('session.weather-toast').replace('{weather}', wLabel === wKey ? gameState.weather : wLabel), '🌤️');
     saveGameState(gameState);
   }
 
@@ -1389,7 +1389,7 @@ function bootBerkeleyValley() {
       if (res.ok) {
         syncStudioTier();
         hud.showToast(res.toast || t('session.unlocked-skill'), '⚡');
-        spawnFloatingWorldText(player.x, player.y - 24, `SKILL UNLOCKED!`, '#fdb515');
+        spawnFloatingWorldText(player.x, player.y - 24, t('session.float.skill-unlocked'), '#fdb515');
         saveGameState(gameState);
       }
       return res;
@@ -1413,7 +1413,7 @@ function bootBerkeleyValley() {
         if (res.npc?.id) addFriendship(gameState, res.npc.id, res.friendshipDelta || 60);
         gameState.tagWins = (gameState.tagWins || 0) + 1;
         hud.showToast(t('session.tag-won').replace('{name}', npcName(res.npc) || t('hud.tag.student')).replace('{bucks}', res.rewardBucks || 15).replace('{bucksLabel}', t('hud.bucks')), '🏆');
-        spawnFloatingWorldText(player.x, player.y - 24, `+${formatKoruny(res.rewardBucks || 15)} TAG WIN!`, '#ffd954');
+        spawnFloatingWorldText(player.x, player.y - 24, `+${formatKoruny(res.rewardBucks || 15)} ${t('session.float.tag-win')}`, '#ffd954');
       } else {
         hud.showToast(t('session.tag-lost').replace('{name}', npcName(res.npc) || t('hud.tag.student')), '🏃');
       }

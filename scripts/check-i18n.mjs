@@ -2,15 +2,24 @@
 // check:i18n — bilingual parity gate for Dejvická Valley.
 //
 // Part A: locale key-set parity (locales/cs.js vs locales/en.js).
-// Part B detects unkeyed user-facing literals in PROPERTY ASSIGNMENTS only
-// (`.textContent =`, `.innerHTML =`, `.title =`, ...). String literals passed as
-// CALL ARGUMENTS (first-arg literals to showToast / openInfoBox / showZoneBanner /
-// spawnFloatingWorldText) are NOT caught by this scanner — they are covered by
-// tests/verify-i18n-live.mjs and the T8 QA sweep instead.
+// Part B: unkeyed user-facing literals in PROPERTY ASSIGNMENTS
+// (`.textContent =`, `.innerHTML =`, `.title =`, ...) and in
+// setAttribute('aria-label|title|label|placeholder', ...) calls, plus
+// Part B2: unkeyed literals passed as the first string argument of
+// user-facing call sites — showToast / openInfoBox / showZoneBanner /
+// spawnFloatingWorldText (e.g. `showToast('...', '🔗')`). Template literals
+// are split into static segments; `${...}` substitutions are skipped.
+// Part C: every static t('...') key used anywhere under src/ must exist in
+// BOTH locale dicts. Dynamic t(`prefix.${id}`) calls are counted and skipped
+// (their keys resolve at runtime).
 //
-// Scan list — later tickets extend this array with more src/ files as they
-// convert their strings (T1+). Only these files are checked today. No per-file
-// exemptions: a file in this list is fully scanned.
+// Scan list — T1–T7 convert user-facing strings file by file; each was
+// verified to exist and to pass this gate at the time it was added (T3:
+// titleScreen/hud/roster/npcSystem/startup/main/interactions/dialogue/quests,
+// T6: studioInterior). worldMap.js was added in the T8 scanner-hardening pass
+// after its own literals were keyed; the list is intentionally SHORTER than
+// src/: files not in it are not gated.
+// No per-file exemptions: a file in this list is fully scanned.
 //
 // Usage:
 //   node scripts/check-i18n.mjs              → scan the configured SCAN_LIST
@@ -30,12 +39,14 @@ const SCAN_LIST = [
   'src/ui/dialogue.js',
   'src/gameplay/quests.js',
   'src/ui/journalAndDiploma.js',
+  'src/ui/worldMap.js',
   'src/world/studioInterior.js',
 ];
 
 import { readFile } from 'node:fs/promises';
 import { resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { readdirSync, statSync } from 'node:fs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const failures = [];
@@ -216,10 +227,148 @@ for (const rel of filesToScan) {
   }
 }
 
+// ---- Part B2: unkeyed first-string literals at user-facing call sites -----
+//
+// Calls like `showToast('...', '🔗')` pass the user-facing string as the
+// first string argument. We find every call of the known user-facing
+// functions, parse its top-level arguments (string-aware, depth-tracked),
+// and check the FIRST argument whose text starts with a quote — plain or
+// backtick — for unkeyed static text, exactly like Part B. Calls whose first
+// argument is a keyed t() call or an expression (e.g. an interpolated
+// template) are outside this pass's scope — t() is covered by Part C.
+// spawnFloatingWorldText's text argument is its third positional (the third
+// `${...}` in the template call site); numeric wx/wy args are skipped since
+// they start with a digit, not a quote.
+const TEXT_ARG_POSITION = { showToast: 0, showZoneBanner: 0, openInfoBox: 0, spawnFloatingWorldText: 2 };
+const CALL_FUNCTIONS = Object.keys(TEXT_ARG_POSITION);
+
+// Split the text inside a call into top-level comma-separated arguments,
+// each with the absolute index of its first non-whitespace character.
+// Skips over string/template literals — their interior (including commas)
+// does not affect argument boundaries.
+function parseTopLevelArgs(text, openIndex) {
+  const n = text.length;
+  let i = openIndex + 1;
+  let depth = 0;
+  let argLastIndex = i; // start of the current argument (absolute)
+  const args = [];
+  while (i < n) {
+    const ch = text[i];
+    if (ch === '"' || ch === "'" || ch === '`') {
+      let j = i + 1;
+      while (j < n) {
+        if (text[j] === '\\') { j += 2; continue; }
+        if (text[j] === ch) break;
+        j++;
+      }
+      i = j + 1;
+      continue;
+    }
+    if (ch === '(' || ch === '[' || ch === '{') depth++;
+    else if (ch === ')' || ch === ']' || ch === '}') {
+      depth--;
+      if (depth === 0) {
+        // end of the call — push the last arg and return
+        {
+          const argText = text.slice(argLastIndex, i);
+          const trimmed = argText.trim();
+          args.push({ text: trimmed, start: argLastIndex + (argText.length - argText.trimStart().length) });
+        }
+        return args;
+      }
+    } else if (ch === ',' && depth === 0) {
+      const argText = text.slice(argLastIndex, i);
+      const trimmed = argText.trim();
+      args.push({ text: trimmed, start: argLastIndex + (argText.length - argText.trimStart().length) });
+      argLastIndex = i + 1;
+    }
+    i++;
+  }
+  return args;
+}
+
+for (const rel of filesToScan) {
+  const full = resolve(ROOT, rel);
+  let text;
+  try {
+    text = await readFile(full, 'utf8');
+  } catch {
+    continue; // already reported by Part B
+  }
+  const callRe = new RegExp(`(?:^|[^\\w$])(${CALL_FUNCTIONS.join('|')})\\s*\\(`, 'g');
+  for (const m of text.matchAll(callRe)) {
+    const name = m[1];
+    const openIndex = m.index + m[0].length - 1; // the opening '('
+    const args = parseTopLevelArgs(text, openIndex);
+    const textArg = args[TEXT_ARG_POSITION[name]];
+    if (!textArg) continue;
+    const q = textArg.text[0];
+    if (q !== '"' && q !== "'" && q !== '`') continue; // not a string literal
+    const { segments } = extractLiteral(text, textArg.start);
+    for (const seg of segments) {
+      for (const attrVal of extractTagAttrValues(seg.text)) {
+        if (/[A-Za-z]/.test(classifyResidual(attrVal))) {
+          failures.push(`${rel}:${seg.line}: unkeyed literal inside ${name}(...) argument: ${JSON.stringify(attrVal.slice(0, 80))}`);
+        }
+      }
+      const residual = classifyResidual(seg.text);
+      if (/[A-Za-z]/.test(residual)) {
+        failures.push(`${rel}:${seg.line}: unkeyed literal passed to ${name}(...): ${JSON.stringify(residual.slice(0, 80))}`);
+      }
+    }
+  }
+}
+
+// ---- Part C: static t() keys used anywhere under src/ exist in BOTH locales -----
+// Dynamic template calls (t(`prefix.${id}`)) are counted and skipped; their keys
+// resolve at runtime and cannot be proven statically.
+let staticKeysSeen = 0;
+let dynamicTemplates = 0;
+const staticKeyFailures = [];
+const seenKeys = new Set();
+function walkSrc(dir) {
+  const out = [];
+  for (const ent of readdirSync(dir, { withFileTypes: true })) {
+    const p = resolve(dir, ent.name);
+    if (ent.isDirectory()) out.push(...walkSrc(p));
+    else if (ent.name.endsWith('.js')) out.push(p);
+  }
+  return out;
+}
+for (const file of walkSrc(resolve(ROOT, 'src'))) {
+  const rel = file.slice(ROOT.length + 1);
+  const text = await readFile(file, 'utf8');
+  const tRe = /\bt\(\s*(['"`])/g;
+  for (const m of text.matchAll(tRe)) {
+    const openAt = m.index + m[0].length - 1;
+    const quote = text[openAt];
+    if (quote === '`') { dynamicTemplates++; continue; }
+    const { segments, end } = extractLiteral(text, openAt);
+    if (segments.length !== 1) { dynamicTemplates++; continue; }
+    let next = end;
+    while (next < text.length && /\s/.test(text[next])) next++;
+    if (text[next] === '+') { dynamicTemplates++; continue; } // concatenated key — dynamic, skipped
+    if (text[next] !== ',' && text[next] !== ')') { dynamicTemplates++; continue; } // unknown shape — skip
+    // gated: plain t('key') or t('key', extraArg)
+    const key = segments[0].text;
+    if (!key || seenKeys.has(key)) continue;
+    seenKeys.add(key);
+    staticKeysSeen++;
+    if (!csSet.has(key) || !enSet.has(key)) {
+      staticKeyFailures.push({ rel, line: lineOf(text, openAt), key, missing: !csSet.has(key) ? 'cs' : '', missing2: !enSet.has(key) ? 'en' : '' });
+    }
+  }
+}
+for (const f of staticKeyFailures) {
+  const miss = [f.missing, f.missing2].filter(Boolean).join('/');
+  failures.push(`${f.rel}:${f.line}: t() key not in locale(s): '${f.key}' (missing from ${miss})`);
+}
+
 if (failures.length) {
   console.error('check-i18n: FAILED');
   for (const f of failures) console.error(`  - ${f}`);
   process.exit(1);
 }
 console.log(`check-i18n: OK — ${filesToScan.length} file(s) scanned, no unkeyed literals`);
+console.log(`check-i18n: Part C — ${staticKeysSeen} static t() keys checked, ${dynamicTemplates} dynamic template call(s) skipped, all present in cs.js + en.js`);
 process.exit(0);

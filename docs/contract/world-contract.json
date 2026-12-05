@@ -5288,8 +5288,8 @@
       {
         "area": "Module interfaces",
         "upstream": "§5 — src/art/renderer.js, src/entities/*, src/gameplay/*, src/audio/*, src/ui/*",
-        "status": "unchanged",
-        "note": "renderer/player/npcSystem/wildlife/state/interactions/quests/soundEngine/UI unchanged; BERKELEY_ROSTER → DEJVICE_ROSTER (roster content T4, interface unchanged)"
+        "status": "amended",
+        "note": "renderer/player/wildlife/state/quests/soundEngine/UI unchanged; npcSystem amended per ADR-0001 boundary amendments (Dejvice schedule constants, time-driven retargeting pass, triggerBoothBuzz rename, getAllNpcs export); BERKELEY_ROSTER → DEJVICE_ROSTER (roster content T4, interface unchanged); dead Berkeley surface in interactions/state deleted after zero-dispatch verification"
       },
       {
         "area": "Startup engine",

@@ -19,6 +19,23 @@ multiplayer) as-is. Rebuild only the world content layer: `config.js` map/zones,
 Execution is slice-first (see the design doc §7): one complete playable corridor
 first, then additive expansion waves — never a "rebuild everything" blob ticket.
 
+## Boundary amendments (recorded 2026-12-05, T9 review)
+
+The engine layer is not bit-identical to upstream. Recorded deviations, all
+content-driven, none touching physics/render/input semantics:
+
+- `src/entities/npcSystem.js` — the Berkeley schedule constants were re-pointed
+  to Dejvice venues (T4) and a time-driven retargeting pass was added for
+  arena/vendor NPCs (T7); `triggerSproulBoothBuzz` renamed `triggerBoothBuzz`
+  and `getAllNpcs` exported for the QA hook (T8). The public scheduling/state
+  interfaces are shape-compatible with upstream consumers.
+- Dead Berkeley content inside engine files was deleted rather than preserved
+  (T7/T8: landmark dispatches, lecture/library rosters, commerce chains) after
+  zero-dispatch verification — the deletion rule from the fork standard.
+
+Anything beyond content re-pointing, deletion of dead surface, and additive
+exports still requires a new ADR.
+
 ## Consequences
 
 - Upstream `CONTRACT.md` §1 is stale (160×112 vs the actual 200×140 config) —

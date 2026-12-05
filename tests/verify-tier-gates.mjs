@@ -12,6 +12,7 @@ import {
   createStartupState,
   unlockSkill,
   upgradeHqIfReady,
+  normalizeStartupState,
 } from '../src/gameplay/startup.js';
 
 const failures = [];
@@ -67,6 +68,25 @@ console.log('\n--- F2: skill-tree tier bypass stays locked ---');
   check('F2 m4 → escalate to tier 3', up4.upgraded === true && state.startup.hqTier === 3, `hqTier=${state.startup.hqTier}`);
 }
 
+
+console.log('\n--- F3: legacy save tier reconciliation at load ---');
+
+{
+  const s = normalizeStartupState({ major: 'hybrid', startupName: 'X', milestonesCompleted: ['m3_lab_stacks', 'm4_berkeley_soul'] });
+  check('F3 m3+m4 save (no hqTier) → tier 3', s.hqTier === 3, `hqTier=${s.hqTier}`);
+}
+{
+  const s = normalizeStartupState({ major: 'hybrid', startupName: 'X', milestonesCompleted: ['m3_lab_stacks'] });
+  check('F3 m3-only save → tier 2', s.hqTier === 2, `hqTier=${s.hqTier}`);
+}
+{
+  const s = normalizeStartupState({ major: 'hybrid', startupName: 'X', milestonesCompleted: ['m1_proof'], hqTier: 1 });
+  check('F3 m1-only save → tier 1', s.hqTier === 1, `hqTier=${s.hqTier}`);
+}
+{
+  const s = normalizeStartupState({ major: 'hybrid', startupName: 'X', milestonesCompleted: ['m3_lab_stacks'], hqTier: 3 });
+  check('F3 explicit hqTier=3 preserved (monotonic)', s.hqTier === 3, `hqTier=${s.hqTier}`);
+}
 
 console.log(failures.length ? `\nverify-tier-gates: ${failures.length} check(s) FAILED` : '\nverify-tier-gates: all checks passed');
 process.exit(failures.length ? 1 : 0);

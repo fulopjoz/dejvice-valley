@@ -1182,6 +1182,20 @@ export function normalizeStartupState(existing, fallbackMajor = 'hybrid', fallba
     activeEvent: existing.activeEvent || null,
   };
 
+
+  // F3: legacy-save tier reconciliation — milestones completed before this
+  // port must not leave the HQ stuck at tier 1. Derive the max tier from
+  // completed milestones (monotonic: explicit hqTier is never lowered).
+  const completed = Array.isArray(reconciled.milestonesCompleted) ? reconciled.milestonesCompleted : [];
+  const milestoneTier = completed.includes('m4_berkeley_soul')
+    ? 3
+    : completed.includes('m3_lab_stacks')
+      ? 2
+      : 1;
+  if (milestoneTier > (reconciled.hqTier || 1)) {
+    reconciled.hqTier = milestoneTier;
+  }
+
   return reconciled;
 }
 

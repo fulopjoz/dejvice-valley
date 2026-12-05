@@ -299,15 +299,15 @@ export function checkQuestProgress(gameState, eventType, payload = {}) {
   if (ev === 'study' && id === 'ntk') {
     markStep(gameState, 'zapoctovy_tyzden', 'study_ntk', out);
   }
-  if (ev === 'minigame_win' && (id === 'finals_week' || payload?.gameType === 'finals_week')) {
+  if (ev === 'minigame_win' && (id === 'finals_week' || payload?.gameType === 'finals_week') && payload?.venue === 'ntk') {
     markStep(gameState, 'zapoctovy_tyzden', 'win_seat_hunt', out);
   }
 
   // 5. ÚTVS Match Day (tennis at Kotlářka → soccer at Pod Juliskou)
-  if (ev === 'minigame_win' && (id === 'tennis' || payload?.gameType === 'tennis')) {
+  if (ev === 'minigame_win' && (id === 'tennis' || payload?.gameType === 'tennis') && payload?.venue === 'kotlarka') {
     markStep(gameState, 'utvs_match_day', 'play_tennis', out);
   }
-  if (ev === 'minigame_win' && (id === 'soccer' || payload?.gameType === 'soccer')) {
+  if (ev === 'minigame_win' && (id === 'soccer' || payload?.gameType === 'soccer') && payload?.venue === 'utvs_pod_juliskou') {
     markStep(gameState, 'utvs_match_day', 'play_soccer', out);
   }
 

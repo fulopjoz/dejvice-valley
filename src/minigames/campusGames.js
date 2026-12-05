@@ -1,4 +1,4 @@
-import { formatKoruny } from '../i18n.js';
+import { t, formatKoruny } from '../i18n.js';
 
 // ============================================================================
 // Dejvická Valley — 4 Playable Cozy Stardew Arcade Minigames
@@ -230,7 +230,7 @@ function drawResultOverlay(ctx, result, elapsed) {
   ctx.textBaseline = 'middle';
   ctx.font = 'bold 15px monospace';
   ctx.fillStyle = result.won ? PAL.calGoldBright : '#ffd5b8';
-  ctx.fillText(result.won ? '★ VICTORY! ČVUT! ★' : 'GOOD MATCH! TRY AGAIN!', W / 2, by + 28);
+  ctx.fillText(result.won ? t('minigame.results.victory') : t('minigame.results.goodMatch'), W / 2, by + 28);
 
   ctx.font = 'bold 12px monospace';
   ctx.fillStyle = PAL.ink;
@@ -254,19 +254,19 @@ function drawResultOverlay(ctx, result, elapsed) {
   drawPixelRect(ctx, bx + 18, by + bh - 68, bw - 36, 26, '#f6e7c5', PAL.woodLight);
   ctx.font = 'bold 11px monospace';
   ctx.fillStyle = PAL.calBlue;
-  ctx.fillText(parts.join('  ·  ') || 'Great hustle!', W / 2, by + bh - 55);
+  ctx.fillText(parts.join('  ·  ') || t('minigame.results.greatHustle'), W / 2, by + bh - 55);
 
   if (result.won && r.trophyName) {
     ctx.font = 'bold 10px monospace';
     ctx.fillStyle = '#995c00';
-    ctx.fillText(`🏆 UNLOCKED IN STUDIO HQ: ${r.trophyName}!`, W / 2, by + bh - 31);
+    ctx.fillText(t('minigame.results.trophyUnlocked').replace('{name}', r.trophyName), W / 2, by + bh - 31);
   }
 
   const pulse = Math.sin(elapsed * 6) > -0.2;
   if (pulse) {
     ctx.font = 'bold 10px monospace';
     ctx.fillStyle = '#5e3c24';
-    ctx.fillText('[ Press Space or Click to Collect Rewards ]', W / 2, by + bh - 14);
+    ctx.fillText(t('minigame.results.pressSpace'), W / 2, by + bh - 14);
   }
   ctx.restore();
 }
@@ -515,12 +515,12 @@ function createTennisGame(audio, fx) {
   function awardPoint(winner, reasonText) {
     if (winner === 'player') {
       state.playerScore++;
-      fx.popup(W / 2, 130, reasonText || 'POINT ČVUT!!', PAL.calGoldBright);
+      fx.popup(W / 2, 130, reasonText || t('minigame.tennis.popupPointPlayer'), PAL.calGoldBright);
       fx.spawnBurst(state.ball.x, state.ball.y, 14, [PAL.calGold, '#ffffff', PAL.calBlueLight], 100);
       audio?.playPickup?.();
     } else {
       state.rivalScore++;
-      fx.popup(W / 2, 130, reasonText || 'MATFYZ POINT', '#ff9494');
+      fx.popup(W / 2, 130, reasonText || t('minigame.tennis.popupPointRival'), '#ff9494');
       audio?.playBlip?.(240);
     }
 
@@ -533,10 +533,10 @@ function createTennisGame(audio, fx) {
         score: state.playerScore,
         rivalScore: state.rivalScore,
         title: MINIGAME_META.tennis.title,
-        headline: `Final Score: YOU ${state.playerScore} — ${state.rivalScore} MATFYZ`,
-        summary: won
-          ? `Game, Set, Match at Kotlářka!\nPower Smashes: ${state.smashes} · Longest Rally: ${state.bestRally}`
-          : `Matfyz took this set — time the Gold Sweet-Spot ring!\nPower Smashes: ${state.smashes} · Longest Rally: ${state.bestRally}`,
+        headline: t('minigame.tennis.headline').replace('{p}', state.playerScore).replace('{r}', state.rivalScore),
+        summary: (won ? t('minigame.tennis.summaryWon') : t('minigame.tennis.summaryLost'))
+          .replace('{smashes}', state.smashes)
+          .replace('{bestRally}', state.bestRally),
         rewards: won
           ? {
               bucks: 45,
@@ -709,9 +709,9 @@ function createTennisGame(audio, fx) {
 
       // Scoring out-of-bounds checks
       if (b.y < COURT.top - 10) {
-        awardPoint('player', b.power ? '⚡ SMASH WINNER!' : 'ACE! POINT ČVUT!');
+        awardPoint('player', b.power ? t('minigame.tennis.popupSmash') : t('minigame.tennis.popupAce'));
       } else if (b.y > COURT.bottom + 14) {
-        awardPoint('rival', 'OUT OF REACH!');
+        awardPoint('rival', t('minigame.tennis.popupOutOfReach'));
       }
 
       return state.result;
@@ -864,7 +864,7 @@ function createTennisGame(audio, fx) {
       drawHudBar(
         ctx,
         `YOU: ${state.playerScore}/${WIN_SCORE}`,
-        `KOTLÁŘKA TENIS · ALLY ${state.rally}`,
+        `KOTLÁŘKA TENIS · RALLY ${state.rally}`,
         `MATFYZ: ${state.rivalScore}/${WIN_SCORE}`
       );
       drawBottomHint(
@@ -976,7 +976,7 @@ function createSoccerGame(audio, fx) {
       scale: 1,
     };
     playWhistle();
-    fx.popup(W / 2, 148, '🧤 COUNTER-KICK! MAKE THE SAVE!', '#7ce0ff');
+    fx.popup(W / 2, 148, t('minigame.soccer.popupCounterKick'), '#7ce0ff');
   }
 
   function finishOrNextRound() {
@@ -989,10 +989,11 @@ function createSoccerGame(audio, fx) {
         score: state.goals,
         rivalScore: TOTAL_ROUNDS - state.goals,
         title: MINIGAME_META.soccer.title,
-        headline: `Final Tally: ${state.goals} / ${TOTAL_ROUNDS} Goals · ${state.saves} Saves`,
-        summary: won
-          ? `Pod Juliskou erupts in Blue & Gold!\nTop-Bins Strikes: ${state.topBins} · Keeper Saves: ${state.saves}`
-          : `So close! Lock onto a corner & hit the Gold Power Zone.\nGoals: ${state.goals}/${WIN_GOALS} needed · Saves: ${state.saves}`,
+        headline: t('minigame.soccer.headline')
+          .replace('{goals}', state.goals).replace('{rounds}', TOTAL_ROUNDS).replace('{saves}', state.saves),
+        summary: (won ? t('minigame.soccer.summaryWon') : t('minigame.soccer.summaryLost'))
+          .replace('{topBins}', state.topBins).replace('{saves}', state.saves)
+          .replace('{goals}', state.goals).replace('{winGoals}', WIN_GOALS),
         rewards: won
           ? {
               bucks: 50 + state.saves * 5,
@@ -1441,12 +1442,11 @@ function createFinalsWeekGame(audio, fx) {
       score: state.seatsClaimed,
       rivalScore: TARGET_SEATS,
       title: MINIGAME_META.finals_week.title,
-      headline: won
-        ? `ACED FINALS! ${state.seatsClaimed} Seats · ${Math.round(state.mastery)}% Mastery!`
-        : `Time's Up! ${state.seatsClaimed}/${TARGET_SEATS} Seats (${Math.round(state.mastery)}% Mastery)`,
-      summary: won
-        ? `You conquered NTK during Zápočtový týden!\nEarned GPA boost & Credit Week Survivor plaque!`
-        : `Tip: Grab Iced Boba & Café Prostoru Latte for Cram Energy bursts!`,
+      headline: (won ? t('minigame.finals.headlineWon') : t('minigame.finals.headlineLost'))
+        .replace('{seats}', state.seatsClaimed)
+        .replace('{target}', TARGET_SEATS)
+        .replace('{mastery}', Math.round(state.mastery)),
+      summary: won ? t('minigame.finals.summaryWon') : t('minigame.finals.summaryLost'),
       rewards: won
         ? {
             bucks: 60,
@@ -1575,7 +1575,7 @@ function createFinalsWeekGame(audio, fx) {
             state.seatsClaimed++;
             state.mastery = Math.min(100, Math.round((state.seatsClaimed / TARGET_SEATS) * 100));
             fx.spawnBurst(seat.x, seat.y, 16, [PAL.calGoldBright, PAL.calGold, '#ffffff'], 115);
-            fx.popup(seat.x, seat.y - 16, `📚 SEAT CLAIMED! (${state.seatsClaimed}/${TARGET_SEATS})`, PAL.calGoldBright);
+            fx.popup(seat.x, seat.y - 16, t('minigame.finals.seatClaimed').replace('{seats}', state.seatsClaimed).replace('{target}', TARGET_SEATS), PAL.calGoldBright);
             audio?.playBlessingChime?.() || audio?.playPickup?.();
             state.openSeats.splice(i, 1);
             if (state.seatsClaimed >= TARGET_SEATS) {
@@ -1901,10 +1901,11 @@ function createBigGame(audio, fx) {
       score: state.calScore,
       rivalScore: state.stanfordScore,
       title: MINIGAME_META.big_game.title,
-      headline: `BIG GAME FINAL: ČVUT ${state.calScore} — ${state.stanfordScore} MATFYZ`,
-      summary: won
-        ? `THE SLIDE RULE STAYS AT ČVUT!!\nTouchdowns: ${state.touchdowns}/3 · Defenders Evaded: ${state.treesJuked}`
-        : `Matfyz escaped this time — use [SPACE] Juke-Spin right past defenders!\nTouchdowns: ${state.touchdowns}/3 · Defenders Evaded: ${state.treesJuked}`,
+      headline: t('minigame.bigGame.headline')
+        .replace('{p}', state.calScore).replace('{r}', state.stanfordScore),
+      summary: (won ? t('minigame.bigGame.summaryWon') : t('minigame.bigGame.summaryLost'))
+        .replace('{td}', `${state.touchdowns}/3`)
+        .replace('{juked}', state.treesJuked),
       rewards: won
         ? {
             bucks: 75,
@@ -1930,7 +1931,7 @@ function createBigGame(audio, fx) {
         state.player.jukeTimer = 0.42;
         state.player.jukeCooldown = 1.25;
         fx.spawnBurst(state.player.x, state.player.y, 10, [PAL.calGoldBright, '#ffffff'], 90);
-        fx.popup(state.player.x, state.player.y - 24, '🌀 JUKE SPIN!', PAL.calGoldBright);
+        fx.popup(state.player.x, state.player.y - 24, t('minigame.bigGame.popupJuke'), PAL.calGoldBright);
         audio?.playBlip?.(720);
       }
     },

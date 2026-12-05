@@ -403,7 +403,7 @@ function bootBerkeleyValley() {
   // ---------------------------------------------------------------------------
   // Minigames, Online Tag/CTF, Skill Tree, Pitches & FS Boring Lecture
   // ---------------------------------------------------------------------------
-  function launchCampusMinigame(gameType = 'tennis') {
+  function launchCampusMinigame(gameType = 'tennis', venueId = 'arena') {
     const typeKey = typeof gameType === 'string' ? gameType : (gameType?.game || 'tennis');
     const raw = MINIGAME_META?.[typeKey] || {
       title: 'ČVUT Campus Minigame',
@@ -439,7 +439,7 @@ function bootBerkeleyValley() {
           modalCtrl?.showResult?.(res);
           if (res?.won) {
             if (res.trophyId) awardTrophy(gameState, res.trophyId, audio);
-            const qRes = checkQuestProgress(gameState, 'minigame_win', { gameType: typeKey, id: typeKey });
+            const qRes = checkQuestProgress(gameState, 'minigame_win', { gameType: typeKey, id: typeKey, venue: venueId });
             surfaceQuestFeedback(qRes);
             surfaceMilestoneFeedback(evaluateMilestones(gameState, audio));
             hud.showToast(
@@ -974,7 +974,7 @@ function bootBerkeleyValley() {
         dialogueUI.openSproulBoothModal(gameState, sproulBoothCallbacks);
         break;
       case 'minigame':
-        launchCampusMinigame(res.game || 'tennis');
+        launchCampusMinigame(res.game || 'tennis', res.id || 'arena');
         break;
       case 'boring_lecture':
         dialogueUI.openInfoBox(res.title, res.body, {
@@ -1063,7 +1063,7 @@ function bootBerkeleyValley() {
           dialogueUI.openInfoBox(res.title || 'Dejvická Valley', res.body || '', {
             subtitle: res.subtitle || '',
             choices: [
-              { label: mgLabel, variant: 'gold', onSelect: () => launchCampusMinigame(mg) },
+              { label: mgLabel, variant: 'gold', onSelect: () => launchCampusMinigame(mg, res.id || 'ntk') },
               { label: 'Chválím!', variant: 'wood', onSelect: () => {} },
             ],
           });

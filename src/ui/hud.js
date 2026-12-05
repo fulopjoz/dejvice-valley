@@ -1523,6 +1523,10 @@ export function createHud(container, callbacks = {}) {
     if (lastPlaqueInfo) {
       dayTextEl.textContent = formatDayLabel(lastPlaqueInfo);
       timeReadoutEl.textContent = formatGameClock(lastPlaqueInfo);
+      phaseTagEl.textContent = t(PHASE_KEYS[lastPlaqueInfo.phase] || 'hud.phase.fallback');
+    } else {
+      // Pre-start (title screen): the boot template rendered the CS default.
+      phaseTagEl.textContent = t('hud.phase.morning');
     }
     weatherCanvas.title = t('hud.weather.tooltip');
     startupRowEl.title = t('hud.startup.title');

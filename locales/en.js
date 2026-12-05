@@ -709,6 +709,9 @@ export default {
   "mg.biggame.downs": "DOWNS: {n}",
   "mg.biggame.juke": "JUKE!!",
   "mg.biggame.ankles": "🌲 TREE ANKLES BROKEN!!",
+  "mg.soccer.heroic": "🧤 HEROIC SAVE! (+5 Kč BONUS)",
+  "mg.finals.squirrel": "🐿️ SQUIRREL DISTRACTION!",
+  "mg.biggame.touchdown": "🏈 TOUCHDOWN ČVUT!! +7",
   "lobby.btn.tennis": "🎾 Tennis",
   "lobby.btn.soccer": "⚽ Soccer",
   // --- T7: Athletics/venue launch subtitles (bilingual) ---

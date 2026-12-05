@@ -1,5 +1,13 @@
 import { t, formatKoruny } from '../i18n.js';
 
+// Trophy display: prefer the keyed dictionary (trophy.<id>.name), fall back to raw.
+function trophyLabel(r) {
+  if (!r || !r.trophyId) return r?.trophyName || '';
+  const key = `trophy.${r.trophyId}.name`;
+  const keyed = t(key);
+  return keyed !== key ? keyed : (r.trophyName || key);
+}
+
 // ============================================================================
 // Dejvická Valley — 4 Playable Cozy Stardew Arcade Minigames
 // 1. tennis      — Tenis na ÚTVS Kotlářce (First to 5 Points, Sweet-Spot Smash)
@@ -259,7 +267,7 @@ function drawResultOverlay(ctx, result, elapsed) {
   if (result.won && r.trophyName) {
     ctx.font = 'bold 10px monospace';
     ctx.fillStyle = '#995c00';
-    ctx.fillText(t('minigame.results.trophyUnlocked').replace('{name}', r.trophyName), W / 2, by + bh - 31);
+    ctx.fillText(t('minigame.results.trophyUnlocked').replace('{name}', trophyLabel(r)), W / 2, by + bh - 31);
   }
 
   const pulse = Math.sin(elapsed * 6) > -0.2;
@@ -391,7 +399,7 @@ function applyMinigameRewards(gameState, result) {
   result.gpaDelta = Number(r.gpa) || 0;
   result.vibeDelta = Number(r.vibe) || 0;
   result.trophyId = result.won && r.trophyId ? r.trophyId : null;
-  result.trophyName = result.won && r.trophyName ? r.trophyName : null;
+  result.trophyName = result.won && r.trophyId ? trophyLabel(r) : null;
 
   if (!gameState || result.rewardsApplied) return;
 
@@ -543,7 +551,7 @@ function createTennisGame(audio, fx) {
               vibe: 30,
               skillXp: 25,
               trophyId: 'tennis_cup',
-              trophyName: 'Kotlářka Cup',
+              trophyName: trophyLabel({ trophyId: 'tennis_cup' }),
             }
           : { bucks: 12, vibe: 10, skillXp: 10 },
       };
@@ -1123,7 +1131,7 @@ function createSoccerGame(audio, fx) {
             if (saved) {
               state.saves++;
               fx.spawnBurst(state.playerKeeperX, 106, 16, [PAL.calGoldBright, '#7ee8fa', '#ffffff'], 110);
-              fx.popup(W / 2, 118, '🧤 HEROIC SAVE! (+5 Kč BONUS)', '#7ee8fa');
+              fx.popup(W / 2, 118, t('mg.soccer.heroic'), '#7ee8fa');
               audio?.playPickup?.();
             } else {
               state.netRipple = 0.8;
@@ -1629,7 +1637,7 @@ function createFinalsWeekGame(audio, fx) {
           state.stumbleTimer = 0.65;
           state.energy = Math.max(0, state.energy - 8);
           fx.shake(2.5, 0.12);
-          fx.popup(state.player.x, state.player.y - 20, '🐿️ SQUIRREL DISTRACTION!', '#ffd18c');
+          fx.popup(state.player.x, state.player.y - 20, t('mg.finals.squirrel'), '#ffd18c');
           audio?.playBlip?.(340);
         }
       }
@@ -2059,7 +2067,7 @@ function createBigGame(audio, fx) {
         state.calScore += 7;
         fx.spawnConfetti(42);
         fx.shake(3.5, 0.18);
-        fx.popup(W / 2, 118, '🏈 TOUCHDOWN ČVUT!! +7', PAL.calGoldBright);
+        fx.popup(W / 2, 118, t('mg.biggame.touchdown'), PAL.calGoldBright);
         audio?.playFightSongChord?.() || audio?.playOskiFanfare?.();
         state.phase = 'drivePause';
         state.phaseTimer = 1.25;

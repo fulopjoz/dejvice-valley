@@ -31,7 +31,7 @@ const CTF_SCORE_DIST = 28;       // px base score radius
 const CTF_TAG_CARRIER_DIST = 21; // px tag carrier radius
 
 const LOW_ENERGY_THRESHOLD = 20;
-const LOW_ENERGY_PROMPT = t('arena.lowEnergyPrompt');
+// Low-energy prompt resolved at use time (F9) — boot-time snapshot would stay in the boot language after a toggle.
 
 const AI_RUNNER_PROFILES = [
   {
@@ -1237,8 +1237,8 @@ export function createOnlineArena(worldMap, initialGameState = null, callbacks =
 
         if (tiredSlow && !prevWasTired && lowEnergyToastCooldown <= 0) {
           lowEnergyToastCooldown = 12;
-          emitToast(`⚡ ${LOW_ENERGY_PROMPT}`, '🧋');
-          addWorldPopup(player.x, player.y - 28, '⚡ LOW ENERGY! EAT FOOD!', '#ff6b6b');
+          emitToast(`⚡ ${t('arena.lowEnergyPrompt')}`, '🧋');
+          addWorldPopup(player.x, player.y - 28, t('hud.lowEnergy'), '#ff6b6b');
           audio?.playYawn?.() || audio?.playBlip?.(220);
         } else if (!tiredSlow && prevWasTired) {
           emitToast(t('arena.refueled'), '⚡');
@@ -1888,7 +1888,7 @@ export function createOnlineArena(worldMap, initialGameState = null, callbacks =
       // Energy Refuel Loop
       tiredSlow,
       lowEnergyWarning,
-      lowEnergyPrompt: lowEnergyWarning ? LOW_ENERGY_PROMPT : '',
+      lowEnergyPrompt: lowEnergyWarning ? t('arena.lowEnergyPrompt') : '',
       lastSummary,
     };
   }
@@ -1930,7 +1930,7 @@ export function createOnlineArena(worldMap, initialGameState = null, callbacks =
       localHasFlag: mode === 'ctf' && goldFlag.carrierId === localId,
       tiredSlow,
       lowEnergyWarning,
-      lowEnergyPrompt: lowEnergyWarning ? LOW_ENERGY_PROMPT : '',
+      lowEnergyPrompt: lowEnergyWarning ? t('arena.lowEnergyPrompt') : '',
       flags:
         mode === 'ctf'
           ? {

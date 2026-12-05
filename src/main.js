@@ -342,14 +342,18 @@ function bootBerkeleyValley() {
   // ---------------------------------------------------------------------------
   // Mobility Toys (Walk / Scooter / Bike / Pogo / Glider / Web-Swing!)
   // ---------------------------------------------------------------------------
-  const MOBILITY_LABELS = {
-    walk: [t('session.mobility.walk'), '🚶'],
-    scooter: [t('session.mobility.scooter'), '🛴'],
-    bike: [t('session.mobility.bike'), '🚲'],
-    pogo: [t('session.mobility.pogo'), '🦘'],
-    glider: [t('session.mobility.glider'), '🪂'],
-    spider: [t('session.mobility.spider'), '🕷️'],
-  };
+  // Resolved at use time (F9) — a boot-time snapshot would stay in the boot language after a lang toggle.
+  function mobilityLabel(mode) {
+    const labels = {
+      walk: [t('session.mobility.walk'), '🚶'],
+      scooter: [t('session.mobility.scooter'), '🛴'],
+      bike: [t('session.mobility.bike'), '🚲'],
+      pogo: [t('session.mobility.pogo'), '🦘'],
+      glider: [t('session.mobility.glider'), '🪂'],
+      spider: [t('session.mobility.spider'), '🕷️'],
+    };
+    return labels[mode] || ['Ready!', '✨'];
+  }
 
   function setPlayerMobility(mode) {
     if (activeScene === 'studio' && mode !== 'walk') {
@@ -359,7 +363,7 @@ function bootBerkeleyValley() {
     const target = MOBILITY_MODES.includes(mode) ? mode : 'walk';
     const next = typeof player.setMobility === 'function' ? player.setMobility(target, audio) : target;
     hud.setMobility?.(next);
-    const [msg, icon] = MOBILITY_LABELS[next] || ['Ready!', '✨'];
+    const [msg, icon] = mobilityLabel(next);
     hud.showToast(msg, icon);
     spawnFloatingWorldText(player.x, player.y - 20, `${icon} ${next.toUpperCase()}!`, '#fdb515');
     return next;
@@ -372,7 +376,7 @@ function bootBerkeleyValley() {
     }
     const next = typeof player.cycleMobility === 'function' ? player.cycleMobility(audio) : 'scooter';
     hud.setMobility?.(next);
-    const [msg, icon] = MOBILITY_LABELS[next] || ['Ready!', '✨'];
+    const [msg, icon] = mobilityLabel(next);
     hud.showToast(msg, icon);
     spawnFloatingWorldText(player.x, player.y - 20, `${icon} ${next.toUpperCase()}!`, '#fdb515');
     return next;

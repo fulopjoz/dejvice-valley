@@ -1,0 +1,10840 @@
+{
+  "grid": {
+    "width": 160,
+    "height": 112,
+    "origin_lat": 50.118,
+    "origin_lon": 14.368
+  },
+  "landmarks": [
+    {
+      "id": "ntk",
+      "name": "Národní technická knihovna",
+      "lat": 50.10393,
+      "lon": 14.39065,
+      "tile": [
+        64,
+        63
+      ],
+      "zone": "technicka",
+      "status": "verified"
+    },
+    {
+      "id": "fel",
+      "name": "Fakulta elektrotechnická ČVUT",
+      "lat": 50.10263,
+      "lon": 14.39298,
+      "tile": [
+        70,
+        69
+      ],
+      "zone": "technicka",
+      "status": "verified"
+    },
+    {
+      "id": "fs",
+      "name": "Fakulta strojní ČVUT",
+      "lat": 50.10333,
+      "lon": 14.39168,
+      "tile": [
+        66,
+        66
+      ],
+      "zone": "technicka",
+      "status": "verified"
+    },
+    {
+      "id": "fsv",
+      "name": "Fakulta stavební ČVUT",
+      "lat": 50.10457,
+      "lon": 14.38907,
+      "tile": [
+        59,
+        60
+      ],
+      "zone": "thakurova",
+      "status": "verified"
+    },
+    {
+      "id": "fit",
+      "name": "Fakulta informačních technologií ČVUT",
+      "lat": 50.1051,
+      "lon": 14.38975,
+      "tile": [
+        61,
+        58
+      ],
+      "zone": "thakurova",
+      "status": "verified"
+    },
+    {
+      "id": "vscht",
+      "name": "VŠCHT Praha",
+      "lat": 50.10096,
+      "lon": 14.38934,
+      "tile": [
+        60,
+        76
+      ],
+      "zone": "technicka",
+      "status": "verified"
+    },
+    {
+      "id": "rektorat",
+      "name": "Rektorát ČVUT",
+      "lat": 50.1032952,
+      "lon": 14.3946033,
+      "tile": [
+        75,
+        66
+      ],
+      "zone": "rektorat",
+      "status": "verified"
+    },
+    {
+      "id": "ciirc",
+      "name": "Český institut informatiky, robotiky a kybernetiky",
+      "lat": 50.1037711,
+      "lon": 14.3945119,
+      "tile": [
+        74,
+        64
+      ],
+      "zone": "rektorat",
+      "status": "verified"
+    },
+    {
+      "id": "masarykova_kolej",
+      "name": "Masarykova kolej",
+      "lat": 50.1010659,
+      "lon": 14.3870564,
+      "tile": [
+        53,
+        76
+      ],
+      "zone": "thakurova",
+      "status": "verified"
+    },
+    {
+      "id": "dejvicka_kolej",
+      "name": "Dejvická kolej",
+      "lat": 50.1019166,
+      "lon": 14.3883286,
+      "tile": [
+        57,
+        72
+      ],
+      "zone": "thakurova",
+      "status": "verified"
+    },
+    {
+      "id": "sinkuleho_kolej",
+      "name": "Kolej V. Sinkuleho",
+      "lat": 50.10148,
+      "lon": 14.38993,
+      "tile": [
+        62,
+        74
+      ],
+      "zone": "thakurova",
+      "status": "verified"
+    },
+    {
+      "id": "bubeneska_kolej",
+      "name": "Bubenečská kolej",
+      "lat": 50.10539,
+      "lon": 14.39771,
+      "tile": [
+        83,
+        56
+      ],
+      "zone": "vitezne_namesti",
+      "status": "verified"
+    },
+    {
+      "id": "metro_dejvicka",
+      "name": "Stanice metra Dejvická",
+      "lat": 50.10046,
+      "lon": 14.39306,
+      "tile": [
+        70,
+        79
+      ],
+      "zone": "vitezne_namesti",
+      "status": "verified"
+    },
+    {
+      "id": "vitezne_namesti",
+      "name": "Vítězné náměstí",
+      "lat": 50.09946,
+      "lon": 14.39552,
+      "tile": [
+        77,
+        83
+      ],
+      "zone": "vitezne_namesti",
+      "status": "verified"
+    },
+    {
+      "id": "hotel_international",
+      "name": "Hotel International",
+      "lat": 50.109332,
+      "lon": 14.393571,
+      "tile": [
+        72,
+        39
+      ],
+      "zone": "podbaba",
+      "status": "verified"
+    },
+    {
+      "id": "menza_studentsky_dum",
+      "name": "Menza Studentský dům",
+      "lat": 50.105612,
+      "lon": 14.388666,
+      "tile": [
+        58,
+        55
+      ],
+      "zone": "technicka",
+      "status": "verified"
+    },
+    {
+      "id": "technicka_menza",
+      "name": "Technická menza",
+      "lat": 50.103927,
+      "lon": 14.394534,
+      "tile": [
+        74,
+        63
+      ],
+      "zone": "rektorat",
+      "status": "verified"
+    },
+    {
+      "id": "letna",
+      "name": "Letenské sady (Letná)",
+      "lat": 50.09636,
+      "lon": 14.41514,
+      "tile": [
+        132,
+        97
+      ],
+      "zone": "letna_edge",
+      "status": "verified"
+    },
+    {
+      "id": "stromovka",
+      "name": "Královská obora (Stromovka)",
+      "lat": 50.10677,
+      "lon": 14.41766,
+      "tile": [
+        139,
+        50
+      ],
+      "zone": "letna_edge",
+      "status": "verified"
+    },
+    {
+      "id": "divoka_sarka",
+      "name": "Divoká Šárka",
+      "lat": 50.09932,
+      "lon": 14.32038,
+      "tile": [
+        0,
+        84
+      ],
+      "tile_raw": [
+        -134,
+        84
+      ],
+      "tile_clamped": true,
+      "zone": "sarka_edge",
+      "status": "verified"
+    },
+    {
+      "id": "utvs_pod_juliskou",
+      "name": "Sportoviště Pod Juliskou (ÚTVS ČVUT)",
+      "lat": 50.11062,
+      "lon": 14.39118,
+      "tile": [
+        65,
+        33
+      ],
+      "zone": "podbaba",
+      "status": "verified"
+    },
+    {
+      "id": "kotlarka",
+      "name": "Sportoviště Kotlářka (ÚTVS ČVUT)",
+      "lat": 50.10601,
+      "lon": 14.38374,
+      "tile": [
+        44,
+        54
+      ],
+      "zone": "sarka_edge",
+      "status": "verified"
+    },
+    {
+      "id": "cafe_prostoru",
+      "name": "Café prostoru_",
+      "lat": 50.10393,
+      "lon": 14.39065,
+      "tile": [
+        64,
+        63
+      ],
+      "zone": "technicka",
+      "status": "verified"
+    },
+    {
+      "id": "bistro_muvs",
+      "name": "Bistro MÚVS",
+      "lat": 50.10104,
+      "lon": 14.38601,
+      "tile": [
+        51,
+        76
+      ],
+      "zone": "thakurova",
+      "status": "verified"
+    },
+    {
+      "id": "vozovna_stromovka",
+      "name": "Restaurace Vozovna",
+      "lat": 50.1050778,
+      "lon": 14.4221708,
+      "tile": [
+        152,
+        58
+      ],
+      "zone": "letna_edge",
+      "status": "verified"
+    },
+    {
+      "id": "slechtovka",
+      "name": "Šlechtová restaurace",
+      "lat": 50.1046889,
+      "lon": 14.417615,
+      "tile": [
+        139,
+        60
+      ],
+      "zone": "letna_edge",
+      "status": "verified"
+    },
+    {
+      "id": "letensky_zamecek",
+      "name": "Letenský zámeček",
+      "lat": 50.0963194,
+      "lon": 14.425595,
+      "tile": [
+        159,
+        97
+      ],
+      "tile_raw": [
+        162,
+        97
+      ],
+      "tile_clamped": true,
+      "zone": "letna_edge",
+      "status": "verified"
+    }
+  ],
+  "buildings": [
+    {
+      "id": "vienna_house_diplomat_prague",
+      "name": "Vienna House Diplomat Prague",
+      "lat": 50.0995943,
+      "lon": 14.389852900000001,
+      "tile": [
+        61,
+        82
+      ],
+      "footprint_tiles": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "vos_sosp_a_gymnazium",
+      "name": "VOŠ, SOŠP a Gymnázium",
+      "lat": 50.09977135,
+      "lon": 14.3866388,
+      "tile": [
+        52,
+        82
+      ],
+      "footprint_tiles": [
+        3,
+        2
+      ]
+    },
+    {
+      "id": "masarykova_kolej",
+      "name": "Masarykova kolej",
+      "lat": 50.10099865,
+      "lon": 14.3864909,
+      "tile": [
+        52,
+        76
+      ],
+      "footprint_tiles": [
+        4,
+        6
+      ]
+    },
+    {
+      "id": "hadovka",
+      "name": "Hadovka",
+      "lat": 50.100139549999994,
+      "lon": 14.37706975,
+      "tile": [
+        25,
+        80
+      ],
+      "footprint_tiles": [
+        2,
+        2
+      ]
+    },
+    {
+      "id": "ustav_leteckeho_zdravotnictvi_praha",
+      "name": "Ústav leteckého zdravotnictví Praha",
+      "lat": 50.09801485,
+      "lon": 14.39416,
+      "tile": [
+        73,
+        90
+      ],
+      "footprint_tiles": [
+        3,
+        1
+      ]
+    },
+    {
+      "id": "tesco_expres",
+      "name": "Tesco Expres",
+      "lat": 50.1041647,
+      "lon": 14.37245435,
+      "tile": [
+        13,
+        62
+      ],
+      "footprint_tiles": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "ustav_experimentalni_botaniky_avcr",
+      "name": "Ústav experimentální botaniky AVČR",
+      "lat": 50.1018043,
+      "lon": 14.3824176,
+      "tile": [
+        40,
+        73
+      ],
+      "footprint_tiles": [
+        1,
+        1
+      ]
+    },
+    {
+      "id": "vlcovka",
+      "name": "Vlčovka",
+      "lat": 50.10067935,
+      "lon": 14.38158665,
+      "tile": [
+        38,
+        78
+      ],
+      "footprint_tiles": [
+        1,
+        1
+      ]
+    },
+    {
+      "id": "generalni_stab_armady_ceske_republiky",
+      "name": "Generální štáb armády České republiky",
+      "lat": 50.0998682,
+      "lon": 14.3937283,
+      "tile": [
+        72,
+        81
+      ],
+      "footprint_tiles": [
+        3,
+        4
+      ]
+    },
+    {
+      "id": "cvut_budova_t2",
+      "name": "ČVUT budova T2",
+      "lat": 50.10293555,
+      "lon": 14.3922179,
+      "tile": [
+        68,
+        67
+      ],
+      "footprint_tiles": [
+        7,
+        7
+      ]
+    },
+    {
+      "id": "ministerstvo_kultury",
+      "name": "Ministerstvo kultury",
+      "lat": 50.0940801,
+      "lon": 14.3929379,
+      "tile": [
+        70,
+        107
+      ],
+      "footprint_tiles": [
+        2,
+        2
+      ]
+    },
+    {
+      "id": "troja",
+      "name": "Troja",
+      "lat": 50.1164014,
+      "lon": 14.412860599999998,
+      "tile": [
+        126,
+        7
+      ],
+      "footprint_tiles": [
+        3,
+        2
+      ]
+    },
+    {
+      "id": "bilkova_vila",
+      "name": "Bílkova vila",
+      "lat": 50.09519985,
+      "lon": 14.40839475,
+      "tile": [
+        113,
+        102
+      ],
+      "footprint_tiles": [
+        1,
+        1
+      ]
+    },
+    {
+      "id": "svaty_matej",
+      "name": "svatý Matěj",
+      "lat": 50.113235599999996,
+      "lon": 14.3774877,
+      "tile": [
+        27,
+        21
+      ],
+      "footprint_tiles": [
+        1,
+        1
+      ]
+    },
+    {
+      "id": "narodni_technicke_muzeum",
+      "name": "Národní technické muzeum",
+      "lat": 50.0975335,
+      "lon": 14.4248197,
+      "tile": [
+        159,
+        92
+      ],
+      "footprint_tiles": [
+        4,
+        3
+      ]
+    },
+    {
+      "id": "studentsky_dum",
+      "name": "Studentský dům",
+      "lat": 50.10554675,
+      "lon": 14.38878475,
+      "tile": [
+        58,
+        56
+      ],
+      "footprint_tiles": [
+        3,
+        4
+      ]
+    },
+    {
+      "id": "residence_velvyslance_iracke_republiky",
+      "name": "Residence velvyslance Irácké republiky",
+      "lat": 50.1047731,
+      "lon": 14.385785,
+      "tile": [
+        50,
+        59
+      ],
+      "footprint_tiles": [
+        1,
+        1
+      ]
+    },
+    {
+      "id": "vila_vlasty_buriana",
+      "name": "vila Vlasty Buriana",
+      "lat": 50.105044500000005,
+      "lon": 14.38544665,
+      "tile": [
+        49,
+        58
+      ],
+      "footprint_tiles": [
+        1,
+        1
+      ]
+    },
+    {
+      "id": "viceucelova_hala",
+      "name": "Víceúčelová hala",
+      "lat": 50.1072485,
+      "lon": 14.38604825,
+      "tile": [
+        51,
+        48
+      ],
+      "footprint_tiles": [
+        2,
+        3
+      ]
+    },
+    {
+      "id": "hotel_international",
+      "name": "Hotel International",
+      "lat": 50.1093457,
+      "lon": 14.3931674,
+      "tile": [
+        71,
+        39
+      ],
+      "footprint_tiles": [
+        4,
+        5
+      ]
+    },
+    {
+      "id": "ustav_telesne_vychovy_a_sportu_ceskeho_vysokeho_uceni_technickeho",
+      "name": "Ústav tělesné výchovy a sportu Českého vysokého učení technického",
+      "lat": 50.11061785,
+      "lon": 14.3911778,
+      "tile": [
+        65,
+        33
+      ],
+      "footprint_tiles": [
+        4,
+        2
+      ]
+    },
+    {
+      "id": "byvale_nadrazi_bubenec",
+      "name": "bývalé nádraží Bubeneč",
+      "lat": 50.107319849999996,
+      "lon": 14.404468099999999,
+      "tile": [
+        102,
+        48
+      ],
+      "footprint_tiles": [
+        1,
+        1
+      ]
+    },
+    {
+      "id": "skautska_klubovna",
+      "name": "skautská klubovna",
+      "lat": 50.1080238,
+      "lon": 14.372921250000001,
+      "tile": [
+        14,
+        45
+      ],
+      "footprint_tiles": [
+        1,
+        1
+      ]
+    },
+    {
+      "id": "nejsvetejsi_trojice",
+      "name": "Nejsvětější Trojice",
+      "lat": 50.1020728,
+      "lon": 14.37621915,
+      "tile": [
+        23,
+        71
+      ],
+      "footprint_tiles": [
+        1,
+        1
+      ]
+    },
+    {
+      "id": "katolicka_teologicka_fakulta_uk",
+      "name": "Katolická teologická fakulta UK",
+      "lat": 50.1024068,
+      "lon": 14.38677535,
+      "tile": [
+        53,
+        70
+      ],
+      "footprint_tiles": [
+        4,
+        5
+      ]
+    },
+    {
+      "id": "ppf_gate",
+      "name": "PPF Gate",
+      "lat": 50.0996687,
+      "lon": 14.388370250000001,
+      "tile": [
+        57,
+        82
+      ],
+      "footprint_tiles": [
+        2,
+        3
+      ]
+    },
+    {
+      "id": "hanspaulka",
+      "name": "Hanspaulka",
+      "lat": 50.10615085,
+      "lon": 14.378352750000001,
+      "tile": [
+        29,
+        53
+      ],
+      "footprint_tiles": [
+        1,
+        1
+      ]
+    },
+    {
+      "id": "tj_sokol_praha_hanspaulka",
+      "name": "TJ Sokol Praha – Hanspaulka",
+      "lat": 50.1050172,
+      "lon": 14.378139999999998,
+      "tile": [
+        28,
+        58
+      ],
+      "footprint_tiles": [
+        1,
+        1
+      ]
+    },
+    {
+      "id": "svycarske_velvyslanectvi",
+      "name": "Švýcarské velvyslanectví",
+      "lat": 50.107033,
+      "lon": 14.3783656,
+      "tile": [
+        29,
+        49
+      ],
+      "footprint_tiles": [
+        1,
+        1
+      ]
+    },
+    {
+      "id": "penzion_patanka",
+      "name": "Penzion Paťanka",
+      "lat": 50.1139321,
+      "lon": 14.3891146,
+      "tile": [
+        59,
+        18
+      ],
+      "footprint_tiles": [
+        1,
+        1
+      ]
+    },
+    {
+      "id": "vokorinka",
+      "name": "Vokorinka",
+      "lat": 50.1112469,
+      "lon": 14.368986799999998,
+      "tile": [
+        3,
+        30
+      ],
+      "footprint_tiles": [
+        1,
+        1
+      ]
+    },
+    {
+      "id": "zuzanka",
+      "name": "Zuzanka",
+      "lat": 50.1156036,
+      "lon": 14.3728119,
+      "tile": [
+        14,
+        11
+      ],
+      "footprint_tiles": [
+        1,
+        1
+      ]
+    },
+    {
+      "id": "zitna",
+      "name": "Žitná",
+      "lat": 50.115155200000004,
+      "lon": 14.37201155,
+      "tile": [
+        11,
+        13
+      ],
+      "footprint_tiles": [
+        1,
+        1
+      ]
+    },
+    {
+      "id": "emilka",
+      "name": "Emilka",
+      "lat": 50.1156432,
+      "lon": 14.376208949999999,
+      "tile": [
+        23,
+        11
+      ],
+      "footprint_tiles": [
+        1,
+        1
+      ]
+    },
+    {
+      "id": "dejvicka_kolej",
+      "name": "Dejvická kolej",
+      "lat": 50.10181605,
+      "lon": 14.388302,
+      "tile": [
+        57,
+        73
+      ],
+      "footprint_tiles": [
+        1,
+        1
+      ]
+    },
+    {
+      "id": "kolej_v_sinkule",
+      "name": "Kolej V. Sinkule",
+      "lat": 50.10147955,
+      "lon": 14.38993155,
+      "tile": [
+        62,
+        74
+      ],
+      "footprint_tiles": [
+        2,
+        1
+      ]
+    },
+    {
+      "id": "vscht_budova_c",
+      "name": "VŠCHT budova C",
+      "lat": 50.1009603,
+      "lon": 14.38933615,
+      "tile": [
+        60,
+        76
+      ],
+      "footprint_tiles": [
+        1,
+        1
+      ]
+    },
+    {
+      "id": "druzina_mladeze_zs",
+      "name": "Družina mládeže ZŠ",
+      "lat": 50.105657449999995,
+      "lon": 14.3856254,
+      "tile": [
+        49,
+        55
+      ],
+      "footprint_tiles": [
+        1,
+        1
+      ]
+    },
+    {
+      "id": "husuv_sbor",
+      "name": "Husův sbor",
+      "lat": 50.0976076,
+      "lon": 14.396959299999999,
+      "tile": [
+        81,
+        91
+      ],
+      "footprint_tiles": [
+        2,
+        2
+      ]
+    },
+    {
+      "id": "bubenecska_kolej",
+      "name": "Bubenečská kolej",
+      "lat": 50.105388899999994,
+      "lon": 14.397713499999998,
+      "tile": [
+        83,
+        56
+      ],
+      "footprint_tiles": [
+        2,
+        4
+      ]
+    },
+    {
+      "id": "narodni_technicka_knihovna",
+      "name": "Národní technická knihovna",
+      "lat": 50.10393085,
+      "lon": 14.3906454,
+      "tile": [
+        64,
+        63
+      ],
+      "footprint_tiles": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "obcanska_plovarna",
+      "name": "Občanská plovárna",
+      "lat": 50.0930794,
+      "lon": 14.41491295,
+      "tile": [
+        132,
+        112
+      ],
+      "footprint_tiles": [
+        3,
+        2
+      ]
+    },
+    {
+      "id": "velvyslanectvi_afghanske_islamske_republiky",
+      "name": "Velvyslanectví Afghánské islámské republiky",
+      "lat": 50.1032299,
+      "lon": 14.3817843,
+      "tile": [
+        39,
+        66
+      ],
+      "footprint_tiles": [
+        1,
+        1
+      ]
+    },
+    {
+      "id": "atg_czech_republic_s_r_o",
+      "name": "ATG Czech Republic s.r.o.",
+      "lat": 50.09522895,
+      "lon": 14.38337385,
+      "tile": [
+        43,
+        102
+      ],
+      "footprint_tiles": [
+        1,
+        1
+      ]
+    },
+    {
+      "id": "mistodrzitelsky_letohradek",
+      "name": "Místodržitelský letohrádek",
+      "lat": 50.104624799999996,
+      "lon": 14.414176300000001,
+      "tile": [
+        130,
+        60
+      ],
+      "footprint_tiles": [
+        2,
+        1
+      ]
+    },
+    {
+      "id": "svaty_vojtech",
+      "name": "svatý Vojtěch",
+      "lat": 50.102386100000004,
+      "lon": 14.3866526,
+      "tile": [
+        52,
+        70
+      ],
+      "footprint_tiles": [
+        2,
+        1
+      ]
+    },
+    {
+      "id": "svata_klara",
+      "name": "svatá Klára",
+      "lat": 50.1179888,
+      "lon": 14.4141811,
+      "tile": [
+        130,
+        0
+      ],
+      "footprint_tiles": [
+        1,
+        1
+      ]
+    },
+    {
+      "id": "hanavsky_pavilon",
+      "name": "Hanavský pavilon",
+      "lat": 50.09365855,
+      "lon": 14.41262325,
+      "tile": [
+        125,
+        109
+      ],
+      "footprint_tiles": [
+        1,
+        1
+      ]
+    },
+    {
+      "id": "stockarova_vila",
+      "name": "Stockarova vila",
+      "lat": 50.095251149999996,
+      "lon": 14.410393899999999,
+      "tile": [
+        119,
+        102
+      ],
+      "footprint_tiles": [
+        1,
+        1
+      ]
+    },
+    {
+      "id": "obec_krestanu",
+      "name": "Obec křesťanů",
+      "lat": 50.09700545,
+      "lon": 14.4089371,
+      "tile": [
+        115,
+        94
+      ],
+      "footprint_tiles": [
+        1,
+        1
+      ]
+    },
+    {
+      "id": "velvyslanectvi_bulharske_republiky_rezidence",
+      "name": "Velvyslanectví Bulharské republiky, rezidence",
+      "lat": 50.1105522,
+      "lon": 14.3851924,
+      "tile": [
+        48,
+        33
+      ],
+      "footprint_tiles": [
+        1,
+        1
+      ]
+    },
+    {
+      "id": "spitalka",
+      "name": "Špitálka",
+      "lat": 50.111015699999996,
+      "lon": 14.38158665,
+      "tile": [
+        38,
+        31
+      ],
+      "footprint_tiles": [
+        1,
+        1
+      ]
+    },
+    {
+      "id": "klinika_na_hanspaulce",
+      "name": "Klinika na Hanspaulce",
+      "lat": 50.10986125,
+      "lon": 14.379573950000001,
+      "tile": [
+        32,
+        36
+      ],
+      "footprint_tiles": [
+        1,
+        1
+      ]
+    },
+    {
+      "id": "pavilon_velkych_zelv",
+      "name": "Pavilon velkých želv",
+      "lat": 50.116493649999995,
+      "lon": 14.4052567,
+      "tile": [
+        105,
+        7
+      ],
+      "footprint_tiles": [
+        1,
+        1
+      ]
+    },
+    {
+      "id": "pomahame_gorilam",
+      "name": "Pomáhame gorilám",
+      "lat": 50.11603175,
+      "lon": 14.4050832,
+      "tile": [
+        104,
+        9
+      ],
+      "footprint_tiles": [
+        1,
+        1
+      ]
+    },
+    {
+      "id": "pavilon_goril",
+      "name": "Pavilon goril",
+      "lat": 50.1154073,
+      "lon": 14.4048831,
+      "tile": [
+        104,
+        12
+      ],
+      "footprint_tiles": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "pavilon_selem_a_plazu",
+      "name": "Pavilon šelem a plazů",
+      "lat": 50.11618865,
+      "lon": 14.4035993,
+      "tile": [
+        100,
+        8
+      ],
+      "footprint_tiles": [
+        4,
+        2
+      ]
+    },
+    {
+      "id": "cernohouska",
+      "name": "Černohouska",
+      "lat": 50.117430049999996,
+      "lon": 14.40648055,
+      "tile": [
+        108,
+        3
+      ],
+      "footprint_tiles": [
+        1,
+        1
+      ]
+    },
+    {
+      "id": "cambal",
+      "name": "Čambal",
+      "lat": 50.1161552,
+      "lon": 14.4078163,
+      "tile": [
+        112,
+        8
+      ],
+      "footprint_tiles": [
+        1,
+        1
+      ]
+    },
+    {
+      "id": "majorka",
+      "name": "Majorka",
+      "lat": 50.11608695,
+      "lon": 14.3910638,
+      "tile": [
+        65,
+        9
+      ],
+      "footprint_tiles": [
+        1,
+        1
+      ]
+    },
+    {
+      "id": "maly_mlyn",
+      "name": "Malý mlýn",
+      "lat": 50.11732715,
+      "lon": 14.376891950000001,
+      "tile": [
+        25,
+        3
+      ],
+      "footprint_tiles": [
+        1,
+        1
+      ]
+    },
+    {
+      "id": "kalinuv_mlyn",
+      "name": "Kalinův mlýn",
+      "lat": 50.11121545,
+      "lon": 14.368193,
+      "tile": [
+        1,
+        30
+      ],
+      "footprint_tiles": [
+        1,
+        1
+      ]
+    },
+    {
+      "id": "slechtova_restaurace",
+      "name": "Šlechtova restaurace",
+      "lat": 50.104705550000006,
+      "lon": 14.4174127,
+      "tile": [
+        139,
+        60
+      ],
+      "footprint_tiles": [
+        2,
+        1
+      ]
+    },
+    {
+      "id": "nadrazi_praha_dejvice",
+      "name": "Nádraží Praha-Dejvice",
+      "lat": 50.09713185,
+      "lon": 14.399523850000001,
+      "tile": [
+        88,
+        93
+      ],
+      "footprint_tiles": [
+        3,
+        1
+      ]
+    },
+    {
+      "id": "svaty_vaclav",
+      "name": "svatý Václav",
+      "lat": 50.09798815,
+      "lon": 14.37495745,
+      "tile": [
+        20,
+        90
+      ],
+      "footprint_tiles": [
+        2,
+        1
+      ]
+    },
+    {
+      "id": "svaty_michael",
+      "name": "svatý Michael",
+      "lat": 50.101675799999995,
+      "lon": 14.36938775,
+      "tile": [
+        4,
+        73
+      ],
+      "footprint_tiles": [
+        1,
+        1
+      ]
+    },
+    {
+      "id": "rezidence_velvyslanectvi_malajsie",
+      "name": "Rezidence velvyslanectví Malajsie",
+      "lat": 50.10112885,
+      "lon": 14.414027,
+      "tile": [
+        129,
+        76
+      ],
+      "footprint_tiles": [
+        1,
+        1
+      ]
+    },
+    {
+      "id": "arnsteinova_vila",
+      "name": "Arnsteinova vila",
+      "lat": 50.1008256,
+      "lon": 14.4137402,
+      "tile": [
+        128,
+        77
+      ],
+      "footprint_tiles": [
+        1,
+        1
+      ]
+    },
+    {
+      "id": "kapsova_vila",
+      "name": "Kapsova vila",
+      "lat": 50.1002905,
+      "lon": 14.412917,
+      "tile": [
+        126,
+        79
+      ],
+      "footprint_tiles": [
+        1,
+        1
+      ]
+    },
+    {
+      "id": "ruske_stredisko_vedy_a_kultury_v_praze",
+      "name": "Ruské středisko vědy a kultury v Praze",
+      "lat": 50.10008405,
+      "lon": 14.4124176,
+      "tile": [
+        125,
+        80
+      ],
+      "footprint_tiles": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "basis_international_prague_s_r_o",
+      "name": "BASIS International Prague, s.r.o.",
+      "lat": 50.0993227,
+      "lon": 14.4114745,
+      "tile": [
+        122,
+        84
+      ],
+      "footprint_tiles": [
+        1,
+        1
+      ]
+    },
+    {
+      "id": "muchova_vila",
+      "name": "Muchova vila",
+      "lat": 50.1012736,
+      "lon": 14.4128326,
+      "tile": [
+        126,
+        75
+      ],
+      "footprint_tiles": [
+        1,
+        1
+      ]
+    },
+    {
+      "id": "svaty_gothard",
+      "name": "svatý Gothard",
+      "lat": 50.104076199999994,
+      "lon": 14.40817895,
+      "tile": [
+        113,
+        62
+      ],
+      "footprint_tiles": [
+        1,
+        1
+      ]
+    },
+    {
+      "id": "pamatnik_narodniho_pisemnictvi",
+      "name": "Památník národního písemnictví",
+      "lat": 50.1017525,
+      "lon": 14.407384650000001,
+      "tile": [
+        111,
+        73
+      ],
+      "footprint_tiles": [
+        1,
+        1
+      ]
+    },
+    {
+      "id": "ministerstvo_vnitra",
+      "name": "Ministerstvo vnitra",
+      "lat": 50.0984967,
+      "lon": 14.4217722,
+      "tile": [
+        151,
+        87
+      ],
+      "footprint_tiles": [
+        2,
+        4
+      ]
+    },
+    {
+      "id": "stanice_techniku_dum_hlavniho_mesta_prahy",
+      "name": "Stanice techniků dům hlavního města Prahy",
+      "lat": 50.11057375,
+      "lon": 14.3926283,
+      "tile": [
+        69,
+        33
+      ],
+      "footprint_tiles": [
+        2,
+        1
+      ]
+    },
+    {
+      "id": "veolia",
+      "name": "Veolia",
+      "lat": 50.09587605,
+      "lon": 14.39487175,
+      "tile": [
+        75,
+        99
+      ],
+      "footprint_tiles": [
+        2,
+        1
+      ]
+    },
+    {
+      "id": "skleneny_palac",
+      "name": "Skleněný palác",
+      "lat": 50.101236799999995,
+      "lon": 14.399013499999999,
+      "tile": [
+        87,
+        75
+      ],
+      "footprint_tiles": [
+        2,
+        3
+      ]
+    },
+    {
+      "id": "mestsky_urad_prahy_6",
+      "name": "Městský úřad Prahy 6",
+      "lat": 50.10024225,
+      "lon": 14.401001449999999,
+      "tile": [
+        93,
+        80
+      ],
+      "footprint_tiles": [
+        2,
+        2
+      ]
+    },
+    {
+      "id": "billa",
+      "name": "Billa",
+      "lat": 50.10022075,
+      "lon": 14.423723800000001,
+      "tile": [
+        156,
+        80
+      ],
+      "footprint_tiles": [
+        2,
+        1
+      ]
+    },
+    {
+      "id": "mestska_knihovna_v_praze_pobocka_vzacne_tisky",
+      "name": "Městská knihovna v Praze - pobočka Vzácné tisky",
+      "lat": 50.093993299999994,
+      "lon": 14.39227385,
+      "tile": [
+        68,
+        108
+      ],
+      "footprint_tiles": [
+        1,
+        1
+      ]
+    },
+    {
+      "id": "materska_skola_velvarska_mala",
+      "name": "Mateřská škola Velvarská (malá)",
+      "lat": 50.0989861,
+      "lon": 14.380454,
+      "tile": [
+        35,
+        85
+      ],
+      "footprint_tiles": [
+        1,
+        1
+      ]
+    },
+    {
+      "id": "vila_rudolfa_fisera",
+      "name": "Vila Rudolfa Fišera",
+      "lat": 50.09673855,
+      "lon": 14.3851136,
+      "tile": [
+        48,
+        95
+      ],
+      "footprint_tiles": [
+        1,
+        1
+      ]
+    },
+    {
+      "id": "e",
+      "name": "E",
+      "lat": 50.09475845,
+      "lon": 14.383963399999999,
+      "tile": [
+        45,
+        104
+      ],
+      "footprint_tiles": [
+        1,
+        1
+      ]
+    },
+    {
+      "id": "velvyslanectvi_argentinske_republiky",
+      "name": "Velvyslanectví Argentinské republiky",
+      "lat": 50.0997384,
+      "lon": 14.40944115,
+      "tile": [
+        116,
+        82
+      ],
+      "footprint_tiles": [
+        1,
+        1
+      ]
+    },
+    {
+      "id": "pelleova_vila",
+      "name": "Pelléova vila",
+      "lat": 50.099019600000005,
+      "lon": 14.40779045,
+      "tile": [
+        112,
+        85
+      ],
+      "footprint_tiles": [
+        1,
+        1
+      ]
+    },
+    {
+      "id": "koulova_vila",
+      "name": "Koulova vila",
+      "lat": 50.0986829,
+      "lon": 14.4083711,
+      "tile": [
+        113,
+        87
+      ],
+      "footprint_tiles": [
+        1,
+        1
+      ]
+    },
+    {
+      "id": "vila_doktora_nahlovskeho",
+      "name": "Vila doktora Náhlovského",
+      "lat": 50.09959965,
+      "lon": 14.410128499999999,
+      "tile": [
+        118,
+        82
+      ],
+      "footprint_tiles": [
+        1,
+        1
+      ]
+    },
+    {
+      "id": "vojensky_zemepisny_ustav",
+      "name": "Vojenský zeměpisný ústav",
+      "lat": 50.103647949999996,
+      "lon": 14.400767850000001,
+      "tile": [
+        92,
+        64
+      ],
+      "footprint_tiles": [
+        5,
+        4
+      ]
+    },
+    {
+      "id": "svata_ludmila",
+      "name": "svatá Ludmila",
+      "lat": 50.10504175,
+      "lon": 14.40659365,
+      "tile": [
+        108,
+        58
+      ],
+      "footprint_tiles": [
+        2,
+        2
+      ]
+    },
+    {
+      "id": "svata_mari_magdalena",
+      "name": "svatá Máří Magdalena",
+      "lat": 50.09350175,
+      "lon": 14.4159421,
+      "tile": [
+        135,
+        110
+      ],
+      "footprint_tiles": [
+        1,
+        1
+      ]
+    },
+    {
+      "id": "lannova_vila",
+      "name": "Lannova vila",
+      "lat": 50.102523250000004,
+      "lon": 14.40713485,
+      "tile": [
+        110,
+        69
+      ],
+      "footprint_tiles": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "muzeum_literatury",
+      "name": "Muzeum literatury",
+      "lat": 50.1023136,
+      "lon": 14.40819645,
+      "tile": [
+        113,
+        70
+      ],
+      "footprint_tiles": [
+        2,
+        1
+      ]
+    },
+    {
+      "id": "suchardova_vila_s_atelierem",
+      "name": "Suchardova vila s ateliérem",
+      "lat": 50.099219649999995,
+      "lon": 14.40961495,
+      "tile": [
+        117,
+        84
+      ],
+      "footprint_tiles": [
+        1,
+        1
+      ]
+    },
+    {
+      "id": "fara",
+      "name": "fara",
+      "lat": 50.1041713,
+      "lon": 14.408593799999998,
+      "tile": [
+        114,
+        62
+      ],
+      "footprint_tiles": [
+        1,
+        1
+      ]
+    },
+    {
+      "id": "hotel_schwaiger",
+      "name": "Hotel Schwaiger",
+      "lat": 50.10342045,
+      "lon": 14.4083225,
+      "tile": [
+        113,
+        65
+      ],
+      "footprint_tiles": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "azylovy_dum_pro_muze",
+      "name": "Azylový dům pro muže",
+      "lat": 50.10743435,
+      "lon": 14.39983235,
+      "tile": [
+        89,
+        47
+      ],
+      "footprint_tiles": [
+        1,
+        1
+      ]
+    },
+    {
+      "id": "urad_prumysloveho_vlastnictvi",
+      "name": "Úřad průmyslového vlastnictví",
+      "lat": 50.1078737,
+      "lon": 14.400723549999999,
+      "tile": [
+        92,
+        45
+      ],
+      "footprint_tiles": [
+        2,
+        2
+      ]
+    },
+    {
+      "id": "stara_cistirna_odpadnich_vod_stara_cistirna_odpadnich_vod_v_bubeneci",
+      "name": "Stará čistírna odpadních vod;Stará čistírna odpadních vod v Bubeneči",
+      "lat": 50.1101064,
+      "lon": 14.402172700000001,
+      "tile": [
+        96,
+        35
+      ],
+      "footprint_tiles": [
+        3,
+        2
+      ]
+    },
+    {
+      "id": "indoneska_dzungle",
+      "name": "Indonéská džungle",
+      "lat": 50.1175488,
+      "lon": 14.4101848,
+      "tile": [
+        118,
+        2
+      ],
+      "footprint_tiles": [
+        2,
+        3
+      ]
+    },
+    {
+      "id": "secuan",
+      "name": "Sečuán",
+      "lat": 50.116529850000006,
+      "lon": 14.4062564,
+      "tile": [
+        107,
+        7
+      ],
+      "footprint_tiles": [
+        1,
+        1
+      ]
+    },
+    {
+      "id": "obcerstveni_u_supa",
+      "name": "Občerstvení u Supa",
+      "lat": 50.1150557,
+      "lon": 14.408453999999999,
+      "tile": [
+        114,
+        13
+      ],
+      "footprint_tiles": [
+        1,
+        1
+      ]
+    },
+    {
+      "id": "strakovka",
+      "name": "Strakovka",
+      "lat": 50.10159385,
+      "lon": 14.38455755,
+      "tile": [
+        46,
+        73
+      ],
+      "footprint_tiles": [
+        1,
+        1
+      ]
+    },
+    {
+      "id": "vondrakova_vila",
+      "name": "Vondrákova vila",
+      "lat": 50.09459995,
+      "lon": 14.3799052,
+      "tile": [
+        33,
+        105
+      ],
+      "footprint_tiles": [
+        1,
+        1
+      ]
+    },
+    {
+      "id": "kafkova_vila",
+      "name": "Kafkova vila",
+      "lat": 50.0948631,
+      "lon": 14.378618450000001,
+      "tile": [
+        30,
+        104
+      ],
+      "footprint_tiles": [
+        1,
+        1
+      ]
+    },
+    {
+      "id": "spalova_vila",
+      "name": "Špálova vila",
+      "lat": 50.0935625,
+      "lon": 14.37481335,
+      "tile": [
+        19,
+        109
+      ],
+      "footprint_tiles": [
+        1,
+        1
+      ]
+    },
+    {
+      "id": "letenska_vodarna",
+      "name": "Letenská vodárna",
+      "lat": 50.10022265,
+      "lon": 14.419729749999998,
+      "tile": [
+        145,
+        80
+      ],
+      "footprint_tiles": [
+        1,
+        1
+      ]
+    },
+    {
+      "id": "letenska_vodarenska_vez",
+      "name": "Letenská vodárenská věž",
+      "lat": 50.10015995,
+      "lon": 14.419875650000002,
+      "tile": [
+        146,
+        80
+      ],
+      "footprint_tiles": [
+        1,
+        1
+      ]
+    },
+    {
+      "id": "tvaroh",
+      "name": "Tvaroh",
+      "lat": 50.1017067,
+      "lon": 14.42229235,
+      "tile": [
+        152,
+        73
+      ],
+      "footprint_tiles": [
+        1,
+        1
+      ]
+    },
+    {
+      "id": "akademie_vytvarnych_umeni",
+      "name": "Akademie výtvarných umění",
+      "lat": 50.10275515,
+      "lon": 14.424555550000001,
+      "tile": [
+        159,
+        68
+      ],
+      "footprint_tiles": [
+        5,
+        1
+      ]
+    },
+    {
+      "id": "kazanka",
+      "name": "Kazanka",
+      "lat": 50.1171368,
+      "lon": 14.4219023,
+      "tile": [
+        151,
+        4
+      ],
+      "footprint_tiles": [
+        1,
+        1
+      ]
+    },
+    {
+      "id": "zs_trojska_a_trojske_gymnazium_s_r_o",
+      "name": "ZŠ Trojská a Trojské gymnázium s.r.o.",
+      "lat": 50.117572249999995,
+      "lon": 14.42277515,
+      "tile": [
+        154,
+        2
+      ],
+      "footprint_tiles": [
+        2,
+        3
+      ]
+    },
+    {
+      "id": "vila_evzena_linharta",
+      "name": "vila Evžena Linharta",
+      "lat": 50.1030461,
+      "lon": 14.36881425,
+      "tile": [
+        2,
+        67
+      ],
+      "footprint_tiles": [
+        1,
+        1
+      ]
+    },
+    {
+      "id": "strnadova_vila",
+      "name": "Strnadova vila",
+      "lat": 50.10518595,
+      "lon": 14.400571150000001,
+      "tile": [
+        91,
+        57
+      ],
+      "footprint_tiles": [
+        1,
+        1
+      ]
+    },
+    {
+      "id": "gibianova_vila",
+      "name": "Gibiánova vila",
+      "lat": 50.1056049,
+      "lon": 14.399014300000001,
+      "tile": [
+        87,
+        56
+      ],
+      "footprint_tiles": [
+        1,
+        1
+      ]
+    },
+    {
+      "id": "regulacni_stanice_plynu",
+      "name": "regulační stanice plynu",
+      "lat": 50.113699499999996,
+      "lon": 14.3850355,
+      "tile": [
+        48,
+        19
+      ],
+      "footprint_tiles": [
+        1,
+        1
+      ]
+    },
+    {
+      "id": "vila_luzna",
+      "name": "Vila Lužná",
+      "lat": 50.11453295,
+      "lon": 14.384953450000001,
+      "tile": [
+        48,
+        16
+      ],
+      "footprint_tiles": [
+        1,
+        1
+      ]
+    },
+    {
+      "id": "vila_zadak",
+      "name": "Vila Zadák",
+      "lat": 50.11477345,
+      "lon": 14.384885350000001,
+      "tile": [
+        47,
+        14
+      ],
+      "footprint_tiles": [
+        1,
+        1
+      ]
+    },
+    {
+      "id": "vila_sutnar",
+      "name": "Vila Sutnar",
+      "lat": 50.11406235,
+      "lon": 14.385245600000001,
+      "tile": [
+        48,
+        18
+      ],
+      "footprint_tiles": [
+        1,
+        1
+      ]
+    },
+    {
+      "id": "vila_uhlir",
+      "name": "Vila Uhlíř",
+      "lat": 50.1143318,
+      "lon": 14.38528095,
+      "tile": [
+        49,
+        16
+      ],
+      "footprint_tiles": [
+        1,
+        1
+      ]
+    },
+    {
+      "id": "vila_belohradek",
+      "name": "Vila Bělohrádek",
+      "lat": 50.11423655,
+      "lon": 14.3857424,
+      "tile": [
+        50,
+        17
+      ],
+      "footprint_tiles": [
+        1,
+        1
+      ]
+    },
+    {
+      "id": "vila_spisek",
+      "name": "Vila Špíšek",
+      "lat": 50.1145037,
+      "lon": 14.3857473,
+      "tile": [
+        50,
+        16
+      ],
+      "footprint_tiles": [
+        1,
+        1
+      ]
+    },
+    {
+      "id": "vila_palicka",
+      "name": "Vila Palička",
+      "lat": 50.11481595,
+      "lon": 14.3862667,
+      "tile": [
+        51,
+        14
+      ],
+      "footprint_tiles": [
+        1,
+        1
+      ]
+    },
+    {
+      "id": "vila_rezac",
+      "name": "Vila Řezáč",
+      "lat": 50.11535595,
+      "lon": 14.385303799999999,
+      "tile": [
+        49,
+        12
+      ],
+      "footprint_tiles": [
+        1,
+        1
+      ]
+    },
+    {
+      "id": "vila_perina",
+      "name": "Vila Peřina",
+      "lat": 50.11525825,
+      "lon": 14.38499985,
+      "tile": [
+        48,
+        12
+      ],
+      "footprint_tiles": [
+        1,
+        1
+      ]
+    },
+    {
+      "id": "vila_lindova",
+      "name": "Vila Lindová",
+      "lat": 50.1152274,
+      "lon": 14.386645099999999,
+      "tile": [
+        52,
+        12
+      ],
+      "footprint_tiles": [
+        1,
+        1
+      ]
+    },
+    {
+      "id": "vila_letosnik",
+      "name": "Vila Letošník",
+      "lat": 50.11520745,
+      "lon": 14.3859752,
+      "tile": [
+        50,
+        13
+      ],
+      "footprint_tiles": [
+        1,
+        1
+      ]
+    },
+    {
+      "id": "vila_suk",
+      "name": "Vila Suk",
+      "lat": 50.115035,
+      "lon": 14.38569295,
+      "tile": [
+        50,
+        13
+      ],
+      "footprint_tiles": [
+        1,
+        1
+      ]
+    },
+    {
+      "id": "vila_moravec",
+      "name": "Vila Moravec",
+      "lat": 50.11511125,
+      "lon": 14.3863255,
+      "tile": [
+        51,
+        13
+      ],
+      "footprint_tiles": [
+        1,
+        1
+      ]
+    },
+    {
+      "id": "vila_dovolil",
+      "name": "Vila Dovolil",
+      "lat": 50.115473,
+      "lon": 14.38673585,
+      "tile": [
+        53,
+        11
+      ],
+      "footprint_tiles": [
+        1,
+        1
+      ]
+    },
+    {
+      "id": "vila_bautz",
+      "name": "Vila Bautz",
+      "lat": 50.115350649999996,
+      "lon": 14.386992849999999,
+      "tile": [
+        53,
+        12
+      ],
+      "footprint_tiles": [
+        1,
+        1
+      ]
+    },
+    {
+      "id": "vila_kostal",
+      "name": "Vila Košťál",
+      "lat": 50.11558655,
+      "lon": 14.38710695,
+      "tile": [
+        54,
+        11
+      ],
+      "footprint_tiles": [
+        1,
+        1
+      ]
+    },
+    {
+      "id": "vila_vavacek",
+      "name": "Vila Vaváček",
+      "lat": 50.115549200000004,
+      "lon": 14.385855750000001,
+      "tile": [
+        50,
+        11
+      ],
+      "footprint_tiles": [
+        1,
+        1
+      ]
+    },
+    {
+      "id": "vila_lisy",
+      "name": "Vila Lisý",
+      "lat": 50.11565115,
+      "lon": 14.386145299999999,
+      "tile": [
+        51,
+        11
+      ],
+      "footprint_tiles": [
+        1,
+        1
+      ]
+    },
+    {
+      "id": "vila_cenek",
+      "name": "Vila Čeněk",
+      "lat": 50.1149166,
+      "lon": 14.3852598,
+      "tile": [
+        48,
+        14
+      ],
+      "footprint_tiles": [
+        1,
+        1
+      ]
+    },
+    {
+      "id": "vila_munk",
+      "name": "Vila Munk",
+      "lat": 50.1151337,
+      "lon": 14.38467565,
+      "tile": [
+        47,
+        13
+      ],
+      "footprint_tiles": [
+        1,
+        1
+      ]
+    },
+    {
+      "id": "vila_bouda",
+      "name": "Vila Bouda",
+      "lat": 50.11583295,
+      "lon": 14.386723100000001,
+      "tile": [
+        53,
+        10
+      ],
+      "footprint_tiles": [
+        1,
+        1
+      ]
+    },
+    {
+      "id": "svaty_jan_nepomucky",
+      "name": "svatý Jan Nepomucký",
+      "lat": 50.1136982,
+      "lon": 14.37978825,
+      "tile": [
+        33,
+        19
+      ],
+      "footprint_tiles": [
+        1,
+        1
+      ]
+    },
+    {
+      "id": "vila_balling",
+      "name": "Vila Balling",
+      "lat": 50.11509505,
+      "lon": 14.3869957,
+      "tile": [
+        53,
+        13
+      ],
+      "footprint_tiles": [
+        1,
+        1
+      ]
+    },
+    {
+      "id": "vila_polacek",
+      "name": "Vila Poláček",
+      "lat": 50.1146986,
+      "lon": 14.38537375,
+      "tile": [
+        49,
+        15
+      ],
+      "footprint_tiles": [
+        1,
+        1
+      ]
+    },
+    {
+      "id": "vila_janak",
+      "name": "Vila Janák",
+      "lat": 50.115019700000005,
+      "lon": 14.38738375,
+      "tile": [
+        54,
+        13
+      ],
+      "footprint_tiles": [
+        1,
+        1
+      ]
+    },
+    {
+      "id": "cliniq_dejvice",
+      "name": "CLINIQ Dejvice",
+      "lat": 50.09808525,
+      "lon": 14.37929985,
+      "tile": [
+        32,
+        89
+      ],
+      "footprint_tiles": [
+        1,
+        1
+      ]
+    },
+    {
+      "id": "kramarova_vila",
+      "name": "Kramářova vila",
+      "lat": 50.09336905,
+      "lon": 14.410471600000001,
+      "tile": [
+        119,
+        110
+      ],
+      "footprint_tiles": [
+        1,
+        1
+      ]
+    },
+    {
+      "id": "cisarsky_mlyn",
+      "name": "Císařský mlýn",
+      "lat": 50.10890045,
+      "lon": 14.4050437,
+      "tile": [
+        104,
+        41
+      ],
+      "footprint_tiles": [
+        4,
+        5
+      ]
+    },
+    {
+      "id": "jezdecka_hala",
+      "name": "Jezdecká hala",
+      "lat": 50.112874399999995,
+      "lon": 14.4174956,
+      "tile": [
+        139,
+        23
+      ],
+      "footprint_tiles": [
+        3,
+        2
+      ]
+    },
+    {
+      "id": "cvut_budova_b",
+      "name": "ČVUT budova B",
+      "lat": 50.10373785,
+      "lon": 14.3877598,
+      "tile": [
+        55,
+        64
+      ],
+      "footprint_tiles": [
+        5,
+        5
+      ]
+    },
+    {
+      "id": "cvut_budova_t9",
+      "name": "ČVUT budova T9",
+      "lat": 50.105100050000004,
+      "lon": 14.389746500000001,
+      "tile": [
+        61,
+        58
+      ],
+      "footprint_tiles": [
+        4,
+        3
+      ]
+    },
+    {
+      "id": "statek",
+      "name": "statek",
+      "lat": 50.115215,
+      "lon": 14.406046100000001,
+      "tile": [
+        107,
+        12
+      ],
+      "footprint_tiles": [
+        1,
+        1
+      ]
+    },
+    {
+      "id": "plamenaci",
+      "name": "Plameňáci",
+      "lat": 50.1162644,
+      "lon": 14.40688715,
+      "tile": [
+        109,
+        8
+      ],
+      "footprint_tiles": [
+        1,
+        1
+      ]
+    },
+    {
+      "id": "statek_2",
+      "name": "statek",
+      "lat": 50.1153355,
+      "lon": 14.405924550000002,
+      "tile": [
+        106,
+        12
+      ],
+      "footprint_tiles": [
+        1,
+        1
+      ]
+    },
+    {
+      "id": "pavilon_plysaku",
+      "name": "Pavilon plyšáků",
+      "lat": 50.116034549999995,
+      "lon": 14.411160800000001,
+      "tile": [
+        121,
+        9
+      ],
+      "footprint_tiles": [
+        1,
+        1
+      ]
+    },
+    {
+      "id": "vinicni_domek",
+      "name": "viniční domek",
+      "lat": 50.11772635,
+      "lon": 14.415214599999999,
+      "tile": [
+        133,
+        1
+      ],
+      "footprint_tiles": [
+        1,
+        1
+      ]
+    },
+    {
+      "id": "vila_herain",
+      "name": "Vila Herain",
+      "lat": 50.1152643,
+      "lon": 14.38742345,
+      "tile": [
+        55,
+        12
+      ],
+      "footprint_tiles": [
+        1,
+        1
+      ]
+    },
+    {
+      "id": "vila_joska",
+      "name": "Vila Joska",
+      "lat": 50.1157453,
+      "lon": 14.386436849999999,
+      "tile": [
+        52,
+        10
+      ],
+      "footprint_tiles": [
+        1,
+        1
+      ]
+    },
+    {
+      "id": "vila_maule",
+      "name": "Vila Maule",
+      "lat": 50.11489915,
+      "lon": 14.386958199999999,
+      "tile": [
+        53,
+        14
+      ],
+      "footprint_tiles": [
+        1,
+        1
+      ]
+    },
+    {
+      "id": "vila_zaoralek",
+      "name": "Vila Zaorálek",
+      "lat": 50.1154558,
+      "lon": 14.3855801,
+      "tile": [
+        49,
+        11
+      ],
+      "footprint_tiles": [
+        1,
+        1
+      ]
+    },
+    {
+      "id": "vila_herman",
+      "name": "Vila Heřman",
+      "lat": 50.114969200000004,
+      "lon": 14.38657985,
+      "tile": [
+        52,
+        14
+      ],
+      "footprint_tiles": [
+        1,
+        1
+      ]
+    },
+    {
+      "id": "vila_glucklich",
+      "name": "Vila Glücklich",
+      "lat": 50.115502750000005,
+      "lon": 14.38743985,
+      "tile": [
+        55,
+        11
+      ],
+      "footprint_tiles": [
+        1,
+        1
+      ]
+    },
+    {
+      "id": "vila_mojzis_lom",
+      "name": "Vila Mojžíš-Lom",
+      "lat": 50.11531735,
+      "lon": 14.387733350000001,
+      "tile": [
+        55,
+        12
+      ],
+      "footprint_tiles": [
+        1,
+        1
+      ]
+    },
+    {
+      "id": "vila_jirousek",
+      "name": "Vila Jiroušek",
+      "lat": 50.115340950000004,
+      "lon": 14.386343700000001,
+      "tile": [
+        51,
+        12
+      ],
+      "footprint_tiles": [
+        1,
+        1
+      ]
+    },
+    {
+      "id": "vila_kytlica",
+      "name": "Vila Kytlica",
+      "lat": 50.11455265,
+      "lon": 14.3862364,
+      "tile": [
+        51,
+        15
+      ],
+      "footprint_tiles": [
+        1,
+        1
+      ]
+    },
+    {
+      "id": "pavilon_tucnaku",
+      "name": "Pavilon tučňáků",
+      "lat": 50.115959849999996,
+      "lon": 14.410218100000002,
+      "tile": [
+        119,
+        9
+      ],
+      "footprint_tiles": [
+        1,
+        1
+      ]
+    },
+    {
+      "id": "vzdelavaci_centrum",
+      "name": "Vzdělávací centrum",
+      "lat": 50.116589649999995,
+      "lon": 14.41032105,
+      "tile": [
+        119,
+        6
+      ],
+      "footprint_tiles": [
+        1,
+        1
+      ]
+    },
+    {
+      "id": "satovka",
+      "name": "Šatovka",
+      "lat": 50.1176926,
+      "lon": 14.37474245,
+      "tile": [
+        19,
+        1
+      ],
+      "footprint_tiles": [
+        2,
+        1
+      ]
+    },
+    {
+      "id": "materska_skola_velvarska_velka",
+      "name": "Mateřská škola Velvarská (velká)",
+      "lat": 50.09870815,
+      "lon": 14.37984995,
+      "tile": [
+        33,
+        86
+      ],
+      "footprint_tiles": [
+        2,
+        1
+      ]
+    },
+    {
+      "id": "narodni_archiv",
+      "name": "Národní archiv",
+      "lat": 50.09605165,
+      "lon": 14.401570549999999,
+      "tile": [
+        94,
+        98
+      ],
+      "footprint_tiles": [
+        3,
+        2
+      ]
+    },
+    {
+      "id": "mytnice",
+      "name": "Mýtnice",
+      "lat": 50.09499565,
+      "lon": 14.405695699999999,
+      "tile": [
+        106,
+        103
+      ],
+      "footprint_tiles": [
+        1,
+        1
+      ]
+    },
+    {
+      "id": "byvala_kaple_panny_marie_pomocne",
+      "name": "bývalá kaple Panny Marie Pomocné",
+      "lat": 50.09502045,
+      "lon": 14.40625185,
+      "tile": [
+        107,
+        103
+      ],
+      "footprint_tiles": [
+        1,
+        1
+      ]
+    },
+    {
+      "id": "empirovy_sklenik",
+      "name": "Empírový skleník",
+      "lat": 50.093208950000005,
+      "lon": 14.399485850000001,
+      "tile": [
+        88,
+        111
+      ],
+      "footprint_tiles": [
+        3,
+        1
+      ]
+    },
+    {
+      "id": "letohradek_kralovny_anny",
+      "name": "Letohrádek královny Anny",
+      "lat": 50.0937101,
+      "lon": 14.405338,
+      "tile": [
+        105,
+        109
+      ],
+      "footprint_tiles": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "kaufland",
+      "name": "Kaufland",
+      "lat": 50.11174735,
+      "lon": 14.3926059,
+      "tile": [
+        69,
+        28
+      ],
+      "footprint_tiles": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "vila_otto_petschka",
+      "name": "vila Otto Petschka",
+      "lat": 50.10025675,
+      "lon": 14.40500505,
+      "tile": [
+        104,
+        79
+      ],
+      "footprint_tiles": [
+        2,
+        3
+      ]
+    },
+    {
+      "id": "budova_cerpadel_rudolfovy_stoly",
+      "name": "Budova čerpadel Rudolfovy štoly",
+      "lat": 50.10467115,
+      "lon": 14.4195138,
+      "tile": [
+        145,
+        60
+      ],
+      "footprint_tiles": [
+        1,
+        1
+      ]
+    },
+    {
+      "id": "strazni_domek_bustehradske_drahy",
+      "name": "strážní domek Buštěhradské dráhy",
+      "lat": 50.103592449999994,
+      "lon": 14.418634950000001,
+      "tile": [
+        142,
+        65
+      ],
+      "footprint_tiles": [
+        1,
+        1
+      ]
+    },
+    {
+      "id": "vn_laborator",
+      "name": "VN Laboratoř",
+      "lat": 50.102833000000004,
+      "lon": 14.39410905,
+      "tile": [
+        73,
+        68
+      ],
+      "footprint_tiles": [
+        1,
+        1
+      ]
+    },
+    {
+      "id": "kiosek",
+      "name": "Kiosek",
+      "lat": 50.1006527,
+      "lon": 14.39234505,
+      "tile": [
+        68,
+        78
+      ],
+      "footprint_tiles": [
+        1,
+        1
+      ]
+    },
+    {
+      "id": "velemlokarium",
+      "name": "Velemlokárium",
+      "lat": 50.116417,
+      "lon": 14.4044948,
+      "tile": [
+        102,
+        7
+      ],
+      "footprint_tiles": [
+        1,
+        1
+      ]
+    },
+    {
+      "id": "ustav_organicke_chemie_a_biochemie_av_cr",
+      "name": "Ústav organické chemie a biochemie AV ČR",
+      "lat": 50.10581595,
+      "lon": 14.39132405,
+      "tile": [
+        65,
+        55
+      ],
+      "footprint_tiles": [
+        5,
+        4
+      ]
+    },
+    {
+      "id": "the_blox",
+      "name": "The Blox",
+      "lat": 50.099702449999995,
+      "lon": 14.39090605,
+      "tile": [
+        64,
+        82
+      ],
+      "footprint_tiles": [
+        2,
+        4
+      ]
+    },
+    {
+      "id": "galerie_mineralu_a_fosilii",
+      "name": "Galerie minerálů a fosílií",
+      "lat": 50.117987400000004,
+      "lon": 14.40121895,
+      "tile": [
+        93,
+        0
+      ],
+      "footprint_tiles": [
+        1,
+        1
+      ]
+    },
+    {
+      "id": "pavilon_kozorozcu",
+      "name": "Pavilon kozorožců",
+      "lat": 50.1177535,
+      "lon": 14.40169995,
+      "tile": [
+        95,
+        1
+      ],
+      "footprint_tiles": [
+        1,
+        1
+      ]
+    },
+    {
+      "id": "masarykuv_ustav_vyssich_studii_ceskeho_vysokeho_uceni_technickeho",
+      "name": "Masarykův ústav vyšších studií Českého vysokého učení technického",
+      "lat": 50.1010195,
+      "lon": 14.3860562,
+      "tile": [
+        51,
+        76
+      ],
+      "footprint_tiles": [
+        1,
+        3
+      ]
+    },
+    {
+      "id": "rakosuv_pavilon",
+      "name": "Rákosův pavilon",
+      "lat": 50.117091849999994,
+      "lon": 14.40892655,
+      "tile": [
+        115,
+        4
+      ],
+      "footprint_tiles": [
+        3,
+        1
+      ]
+    },
+    {
+      "id": "cvut_budova_a",
+      "name": "ČVUT budova A",
+      "lat": 50.1045668,
+      "lon": 14.3890691,
+      "tile": [
+        59,
+        60
+      ],
+      "footprint_tiles": [
+        2,
+        2
+      ]
+    },
+    {
+      "id": "cesky_institut_informatiky_robotiky_a_kybernetiky",
+      "name": "Český institut informatiky, robotiky a kybernetiky",
+      "lat": 50.1036651,
+      "lon": 14.39450735,
+      "tile": [
+        74,
+        64
+      ],
+      "footprint_tiles": [
+        2,
+        5
+      ]
+    },
+    {
+      "id": "cng_auto_podbabska",
+      "name": "CNG Auto Podbabská",
+      "lat": 50.1139564,
+      "lon": 14.392198650000001,
+      "tile": [
+        68,
+        18
+      ],
+      "footprint_tiles": [
+        1,
+        1
+      ]
+    },
+    {
+      "id": "informacni_centrum_cvut",
+      "name": "Informační centrum ČVUT",
+      "lat": 50.10361345,
+      "lon": 14.38842115,
+      "tile": [
+        57,
+        64
+      ],
+      "footprint_tiles": [
+        1,
+        1
+      ]
+    },
+    {
+      "id": "papirna",
+      "name": "Papírna",
+      "lat": 50.11794085,
+      "lon": 14.40039595,
+      "tile": [
+        91,
+        0
+      ],
+      "footprint_tiles": [
+        1,
+        1
+      ]
+    },
+    {
+      "id": "velka_voliera",
+      "name": "Velká voliéra",
+      "lat": 50.117041,
+      "lon": 14.407472349999999,
+      "tile": [
+        111,
+        4
+      ],
+      "footprint_tiles": [
+        2,
+        1
+      ]
+    },
+    {
+      "id": "klara_restauracni_lod",
+      "name": "Klára restaurační loď",
+      "lat": 50.09337035,
+      "lon": 14.422441899999999,
+      "tile": [
+        153,
+        110
+      ],
+      "footprint_tiles": [
+        1,
+        1
+      ]
+    },
+    {
+      "id": "detska_tramvaj",
+      "name": "Dětská tramvaj",
+      "lat": 50.115988900000005,
+      "lon": 14.40648695,
+      "tile": [
+        108,
+        9
+      ],
+      "footprint_tiles": [
+        1,
+        1
+      ]
+    },
+    {
+      "id": "terarium",
+      "name": "Terárium",
+      "lat": 50.116417,
+      "lon": 14.408293,
+      "tile": [
+        113,
+        7
+      ],
+      "footprint_tiles": [
+        4,
+        2
+      ]
+    },
+    {
+      "id": "byvala_ledovna",
+      "name": "bývalá ledovna",
+      "lat": 50.10606545,
+      "lon": 14.42381755,
+      "tile": [
+        157,
+        53
+      ],
+      "footprint_tiles": [
+        1,
+        1
+      ]
+    },
+    {
+      "id": "studnicni_domek",
+      "name": "Studniční domek",
+      "lat": 50.10489245,
+      "lon": 14.408298649999999,
+      "tile": [
+        113,
+        59
+      ],
+      "footprint_tiles": [
+        1,
+        1
+      ]
+    },
+    {
+      "id": "suvenyry_u_tapira",
+      "name": "Suvenýry u Tapíra",
+      "lat": 50.1150135,
+      "lon": 14.408104300000002,
+      "tile": [
+        113,
+        13
+      ],
+      "footprint_tiles": [
+        1,
+        1
+      ]
+    },
+    {
+      "id": "mala_vodni_elektrarna_podbaba",
+      "name": "malá vodní elektrárna Podbaba",
+      "lat": 50.1170266,
+      "lon": 14.3937852,
+      "tile": [
+        72,
+        4
+      ],
+      "footprint_tiles": [
+        1,
+        1
+      ]
+    },
+    {
+      "id": "cvut_budova_c",
+      "name": "ČVUT budova C",
+      "lat": 50.104376,
+      "lon": 14.38849205,
+      "tile": [
+        58,
+        61
+      ],
+      "footprint_tiles": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": "victoria_palace",
+      "name": "Victoria Palace",
+      "lat": 50.10166355,
+      "lon": 14.396150200000001,
+      "tile": [
+        79,
+        73
+      ],
+      "footprint_tiles": [
+        3,
+        2
+      ]
+    },
+    {
+      "id": "basta_svateho_vaclava",
+      "name": "bašta svatého Václava",
+      "lat": 50.094063,
+      "lon": 14.3964138,
+      "tile": [
+        80,
+        107
+      ],
+      "footprint_tiles": [
+        2,
+        4
+      ]
+    },
+    {
+      "id": "basta_svateho_benedikta",
+      "name": "bašta svatého Benedikta",
+      "lat": 50.093850599999996,
+      "lon": 14.39401425,
+      "tile": [
+        73,
+        108
+      ],
+      "footprint_tiles": [
+        5,
+        3
+      ]
+    },
+    {
+      "id": "basta_svate_mari_magdaleny",
+      "name": "bašta svaté Maří Magdalény",
+      "lat": 50.0933749,
+      "lon": 14.41152115,
+      "tile": [
+        122,
+        110
+      ],
+      "footprint_tiles": [
+        3,
+        4
+      ]
+    },
+    {
+      "id": "basta_panny_marie",
+      "name": "bašta Panny Marie",
+      "lat": 50.0938493,
+      "lon": 14.3914144,
+      "tile": [
+        66,
+        108
+      ],
+      "footprint_tiles": [
+        3,
+        2
+      ]
+    },
+    {
+      "id": "dzungle_bkao",
+      "name": "Džungle BKAO",
+      "lat": 50.109463899999994,
+      "lon": 14.4243074,
+      "tile": [
+        158,
+        38
+      ],
+      "footprint_tiles": [
+        1,
+        1
+      ]
+    },
+    {
+      "id": "stanek_muzea_mhd",
+      "name": "Stánek muzea MHD",
+      "lat": 50.09390885,
+      "lon": 14.3894488,
+      "tile": [
+        60,
+        108
+      ],
+      "footprint_tiles": [
+        1,
+        1
+      ]
+    },
+    {
+      "id": "pulze_trafika",
+      "name": "Pulze trafika",
+      "lat": 50.109573600000004,
+      "lon": 14.3940758,
+      "tile": [
+        73,
+        38
+      ],
+      "footprint_tiles": [
+        1,
+        1
+      ]
+    },
+    {
+      "id": "vila_chittussi",
+      "name": "Vila Chittussi",
+      "lat": 50.1060121,
+      "lon": 14.40086275,
+      "tile": [
+        92,
+        54
+      ],
+      "footprint_tiles": [
+        1,
+        1
+      ]
+    },
+    {
+      "id": "dum_armady",
+      "name": "Dům armády",
+      "lat": 50.09954435,
+      "lon": 14.39486615,
+      "tile": [
+        75,
+        83
+      ],
+      "footprint_tiles": [
+        3,
+        2
+      ]
+    },
+    {
+      "id": "pisecka_brana",
+      "name": "Písecká brána",
+      "lat": 50.09524505,
+      "lon": 14.4058301,
+      "tile": [
+        106,
+        102
+      ],
+      "footprint_tiles": [
+        1,
+        1
+      ]
+    }
+  ],
+  "roads": [
+    {
+      "id": "evropska",
+      "name": "Evropská",
+      "points": [
+        [
+          75,
+          77
+        ],
+        [
+          75,
+          78
+        ],
+        [
+          74,
+          78
+        ],
+        [
+          73,
+          78
+        ],
+        [
+          6,
+          85
+        ],
+        [
+          5,
+          87
+        ],
+        [
+          6,
+          87
+        ],
+        [
+          6,
+          86
+        ],
+        [
+          7,
+          86
+        ],
+        [
+          8,
+          85
+        ],
+        [
+          69,
+          78
+        ],
+        [
+          68,
+          78
+        ],
+        [
+          65,
+          79
+        ],
+        [
+          67,
+          79
+        ],
+        [
+          68,
+          79
+        ],
+        [
+          71,
+          79
+        ],
+        [
+          73,
+          79
+        ],
+        [
+          6,
+          85
+        ],
+        [
+          5,
+          85
+        ],
+        [
+          4,
+          85
+        ],
+        [
+          3,
+          85
+        ],
+        [
+          2,
+          85
+        ],
+        [
+          1,
+          85
+        ],
+        [
+          -1,
+          86
+        ],
+        [
+          -4,
+          86
+        ],
+        [
+          -5,
+          86
+        ],
+        [
+          6,
+          85
+        ],
+        [
+          9,
+          85
+        ],
+        [
+          10,
+          85
+        ],
+        [
+          68,
+          78
+        ],
+        [
+          67,
+          78
+        ],
+        [
+          66,
+          78
+        ],
+        [
+          63,
+          79
+        ],
+        [
+          49,
+          80
+        ],
+        [
+          50,
+          80
+        ],
+        [
+          49,
+          80
+        ],
+        [
+          73,
+          78
+        ],
+        [
+          71,
+          78
+        ],
+        [
+          54,
+          80
+        ],
+        [
+          53,
+          80
+        ],
+        [
+          54,
+          80
+        ],
+        [
+          55,
+          80
+        ],
+        [
+          59,
+          79
+        ],
+        [
+          56,
+          79
+        ],
+        [
+          55,
+          79
+        ],
+        [
+          54,
+          80
+        ],
+        [
+          71,
+          78
+        ],
+        [
+          69,
+          78
+        ],
+        [
+          -7,
+          87
+        ],
+        [
+          -4,
+          87
+        ],
+        [
+          -1,
+          86
+        ],
+        [
+          2,
+          86
+        ],
+        [
+          73,
+          79
+        ],
+        [
+          74,
+          79
+        ],
+        [
+          75,
+          79
+        ],
+        [
+          11,
+          85
+        ],
+        [
+          12,
+          85
+        ],
+        [
+          12,
+          84
+        ],
+        [
+          16,
+          84
+        ],
+        [
+          18,
+          84
+        ],
+        [
+          10,
+          85
+        ],
+        [
+          11,
+          85
+        ],
+        [
+          12,
+          84
+        ],
+        [
+          11,
+          84
+        ],
+        [
+          14,
+          84
+        ],
+        [
+          12,
+          84
+        ],
+        [
+          9,
+          84
+        ],
+        [
+          7,
+          85
+        ],
+        [
+          6,
+          85
+        ],
+        [
+          2,
+          86
+        ],
+        [
+          3,
+          86
+        ],
+        [
+          5,
+          85
+        ],
+        [
+          6,
+          85
+        ],
+        [
+          49,
+          80
+        ],
+        [
+          48,
+          80
+        ],
+        [
+          52,
+          80
+        ],
+        [
+          50,
+          80
+        ],
+        [
+          30,
+          82
+        ],
+        [
+          31,
+          82
+        ],
+        [
+          34,
+          82
+        ],
+        [
+          36,
+          82
+        ],
+        [
+          42,
+          81
+        ],
+        [
+          46,
+          81
+        ],
+        [
+          28,
+          82
+        ],
+        [
+          30,
+          82
+        ],
+        [
+          33,
+          81
+        ],
+        [
+          32,
+          82
+        ],
+        [
+          31,
+          82
+        ],
+        [
+          30,
+          82
+        ],
+        [
+          26,
+          82
+        ],
+        [
+          25,
+          82
+        ],
+        [
+          24,
+          82
+        ],
+        [
+          49,
+          81
+        ],
+        [
+          50,
+          81
+        ],
+        [
+          46,
+          81
+        ],
+        [
+          48,
+          81
+        ],
+        [
+          21,
+          83
+        ],
+        [
+          20,
+          83
+        ],
+        [
+          18,
+          83
+        ],
+        [
+          16,
+          83
+        ],
+        [
+          14,
+          84
+        ],
+        [
+          24,
+          82
+        ],
+        [
+          22,
+          82
+        ],
+        [
+          21,
+          83
+        ],
+        [
+          22,
+          83
+        ],
+        [
+          23,
+          83
+        ],
+        [
+          24,
+          83
+        ],
+        [
+          26,
+          83
+        ],
+        [
+          26,
+          82
+        ],
+        [
+          28,
+          82
+        ],
+        [
+          18,
+          84
+        ],
+        [
+          20,
+          83
+        ],
+        [
+          21,
+          83
+        ],
+        [
+          11,
+          84
+        ],
+        [
+          63,
+          79
+        ],
+        [
+          62,
+          79
+        ],
+        [
+          59,
+          79
+        ],
+        [
+          52,
+          80
+        ],
+        [
+          53,
+          80
+        ],
+        [
+          54,
+          80
+        ],
+        [
+          11,
+          84
+        ],
+        [
+          9,
+          84
+        ],
+        [
+          50,
+          81
+        ],
+        [
+          52,
+          80
+        ],
+        [
+          48,
+          81
+        ],
+        [
+          49,
+          81
+        ],
+        [
+          54,
+          80
+        ],
+        [
+          53,
+          80
+        ],
+        [
+          52,
+          80
+        ],
+        [
+          48,
+          80
+        ],
+        [
+          47,
+          80
+        ],
+        [
+          41,
+          81
+        ],
+        [
+          33,
+          81
+        ],
+        [
+          58,
+          80
+        ],
+        [
+          59,
+          80
+        ],
+        [
+          61,
+          80
+        ],
+        [
+          63,
+          80
+        ],
+        [
+          65,
+          79
+        ],
+        [
+          55,
+          80
+        ],
+        [
+          56,
+          80
+        ],
+        [
+          58,
+          80
+        ],
+        [
+          50,
+          80
+        ],
+        [
+          56,
+          79
+        ],
+        [
+          55,
+          79
+        ],
+        [
+          54,
+          80
+        ]
+      ]
+    },
+    {
+      "id": "podbabska",
+      "name": "Podbabská",
+      "points": [
+        [
+          72,
+          15
+        ],
+        [
+          73,
+          17
+        ],
+        [
+          74,
+          17
+        ],
+        [
+          73,
+          16
+        ],
+        [
+          72,
+          15
+        ],
+        [
+          74,
+          34
+        ],
+        [
+          74,
+          33
+        ],
+        [
+          74,
+          32
+        ],
+        [
+          69,
+          9
+        ],
+        [
+          70,
+          10
+        ],
+        [
+          73,
+          26
+        ],
+        [
+          73,
+          25
+        ],
+        [
+          73,
+          23
+        ],
+        [
+          73,
+          26
+        ],
+        [
+          74,
+          19
+        ],
+        [
+          74,
+          18
+        ],
+        [
+          73,
+          17
+        ],
+        [
+          73,
+          18
+        ],
+        [
+          73,
+          19
+        ],
+        [
+          71,
+          13
+        ],
+        [
+          72,
+          14
+        ],
+        [
+          72,
+          15
+        ],
+        [
+          73,
+          29
+        ],
+        [
+          73,
+          31
+        ],
+        [
+          73,
+          32
+        ],
+        [
+          73,
+          22
+        ],
+        [
+          73,
+          23
+        ],
+        [
+          73,
+          24
+        ],
+        [
+          73,
+          25
+        ],
+        [
+          73,
+          26
+        ],
+        [
+          73,
+          19
+        ],
+        [
+          73,
+          21
+        ],
+        [
+          73,
+          23
+        ],
+        [
+          73,
+          22
+        ],
+        [
+          73,
+          21
+        ],
+        [
+          71,
+          -12
+        ],
+        [
+          70,
+          -10
+        ],
+        [
+          69,
+          -7
+        ],
+        [
+          69,
+          -5
+        ],
+        [
+          68,
+          -1
+        ],
+        [
+          67,
+          2
+        ],
+        [
+          67,
+          3
+        ],
+        [
+          67,
+          4
+        ],
+        [
+          67,
+          5
+        ],
+        [
+          68,
+          8
+        ],
+        [
+          69,
+          9
+        ],
+        [
+          67,
+          5
+        ],
+        [
+          67,
+          6
+        ],
+        [
+          68,
+          7
+        ],
+        [
+          73,
+          27
+        ],
+        [
+          73,
+          28
+        ],
+        [
+          74,
+          18
+        ],
+        [
+          74,
+          17
+        ],
+        [
+          73,
+          21
+        ],
+        [
+          74,
+          20
+        ],
+        [
+          74,
+          19
+        ],
+        [
+          73,
+          21
+        ],
+        [
+          73,
+          22
+        ],
+        [
+          74,
+          32
+        ],
+        [
+          74,
+          31
+        ],
+        [
+          73,
+          28
+        ],
+        [
+          73,
+          27
+        ],
+        [
+          73,
+          26
+        ],
+        [
+          71,
+          11
+        ],
+        [
+          71,
+          13
+        ],
+        [
+          70,
+          10
+        ],
+        [
+          71,
+          11
+        ],
+        [
+          73,
+          32
+        ],
+        [
+          73,
+          33
+        ],
+        [
+          73,
+          34
+        ],
+        [
+          73,
+          26
+        ],
+        [
+          73,
+          27
+        ],
+        [
+          68,
+          7
+        ],
+        [
+          68,
+          8
+        ],
+        [
+          73,
+          28
+        ],
+        [
+          73,
+          29
+        ],
+        [
+          73,
+          26
+        ]
+      ]
+    },
+    {
+      "id": "svatovitska",
+      "name": "Svatovítská",
+      "points": [
+        [
+          76,
+          80
+        ],
+        [
+          77,
+          80
+        ],
+        [
+          77,
+          81
+        ],
+        [
+          78,
+          94
+        ],
+        [
+          78,
+          93
+        ],
+        [
+          78,
+          92
+        ],
+        [
+          78,
+          91
+        ],
+        [
+          77,
+          87
+        ],
+        [
+          77,
+          88
+        ],
+        [
+          78,
+          82
+        ],
+        [
+          78,
+          81
+        ],
+        [
+          78,
+          80
+        ],
+        [
+          78,
+          99
+        ],
+        [
+          79,
+          100
+        ],
+        [
+          77,
+          84
+        ],
+        [
+          77,
+          86
+        ],
+        [
+          80,
+          101
+        ],
+        [
+          79,
+          100
+        ],
+        [
+          79,
+          99
+        ],
+        [
+          78,
+          98
+        ],
+        [
+          78,
+          99
+        ],
+        [
+          79,
+          99
+        ],
+        [
+          79,
+          98
+        ],
+        [
+          79,
+          100
+        ],
+        [
+          80,
+          102
+        ],
+        [
+          80,
+          103
+        ],
+        [
+          77,
+          81
+        ],
+        [
+          77,
+          83
+        ],
+        [
+          77,
+          84
+        ],
+        [
+          78,
+          91
+        ],
+        [
+          78,
+          93
+        ],
+        [
+          78,
+          95
+        ],
+        [
+          78,
+          96
+        ],
+        [
+          78,
+          89
+        ],
+        [
+          78,
+          88
+        ],
+        [
+          78,
+          87
+        ],
+        [
+          78,
+          86
+        ],
+        [
+          78,
+          85
+        ],
+        [
+          78,
+          91
+        ],
+        [
+          78,
+          89
+        ],
+        [
+          78,
+          91
+        ],
+        [
+          77,
+          88
+        ],
+        [
+          78,
+          89
+        ],
+        [
+          77,
+          86
+        ],
+        [
+          77,
+          87
+        ],
+        [
+          81,
+          103
+        ],
+        [
+          81,
+          102
+        ],
+        [
+          80,
+          102
+        ],
+        [
+          80,
+          101
+        ],
+        [
+          79,
+          96
+        ],
+        [
+          79,
+          94
+        ],
+        [
+          78,
+          94
+        ],
+        [
+          78,
+          85
+        ],
+        [
+          78,
+          84
+        ],
+        [
+          78,
+          83
+        ],
+        [
+          78,
+          82
+        ]
+      ]
+    },
+    {
+      "id": "technicka",
+      "name": "Technická",
+      "points": [
+        [
+          63,
+          67
+        ],
+        [
+          64,
+          67
+        ],
+        [
+          67,
+          69
+        ],
+        [
+          68,
+          71
+        ],
+        [
+          69,
+          72
+        ],
+        [
+          70,
+          72
+        ],
+        [
+          63,
+          67
+        ],
+        [
+          63,
+          66
+        ],
+        [
+          62,
+          65
+        ],
+        [
+          61,
+          64
+        ],
+        [
+          60,
+          64
+        ],
+        [
+          70,
+          72
+        ],
+        [
+          70,
+          71
+        ],
+        [
+          69,
+          70
+        ],
+        [
+          68,
+          70
+        ],
+        [
+          65,
+          67
+        ],
+        [
+          64,
+          66
+        ],
+        [
+          61,
+          64
+        ],
+        [
+          60,
+          63
+        ],
+        [
+          59,
+          62
+        ],
+        [
+          58,
+          62
+        ],
+        [
+          62,
+          65
+        ],
+        [
+          60,
+          62
+        ],
+        [
+          60,
+          63
+        ],
+        [
+          59,
+          63
+        ],
+        [
+          60,
+          64
+        ],
+        [
+          59,
+          63
+        ],
+        [
+          59,
+          62
+        ],
+        [
+          64,
+          66
+        ],
+        [
+          61,
+          63
+        ]
+      ]
+    },
+    {
+      "id": "zelena",
+      "name": "Zelená",
+      "points": [
+        [
+          70,
+          49
+        ],
+        [
+          75,
+          49
+        ],
+        [
+          74,
+          49
+        ],
+        [
+          77,
+          49
+        ],
+        [
+          76,
+          49
+        ],
+        [
+          75,
+          49
+        ],
+        [
+          73,
+          49
+        ],
+        [
+          74,
+          49
+        ],
+        [
+          68,
+          49
+        ],
+        [
+          66,
+          49
+        ],
+        [
+          67,
+          50
+        ],
+        [
+          68,
+          50
+        ],
+        [
+          58,
+          50
+        ],
+        [
+          60,
+          50
+        ],
+        [
+          61,
+          50
+        ],
+        [
+          63,
+          50
+        ],
+        [
+          65,
+          50
+        ],
+        [
+          66,
+          50
+        ],
+        [
+          75,
+          49
+        ],
+        [
+          77,
+          49
+        ],
+        [
+          79,
+          49
+        ],
+        [
+          65,
+          49
+        ],
+        [
+          60,
+          49
+        ],
+        [
+          58,
+          49
+        ],
+        [
+          57,
+          49
+        ],
+        [
+          56,
+          49
+        ],
+        [
+          69,
+          49
+        ],
+        [
+          68,
+          49
+        ],
+        [
+          74,
+          49
+        ],
+        [
+          72,
+          49
+        ],
+        [
+          70,
+          49
+        ],
+        [
+          68,
+          50
+        ],
+        [
+          70,
+          50
+        ],
+        [
+          74,
+          49
+        ],
+        [
+          75,
+          49
+        ],
+        [
+          70,
+          50
+        ],
+        [
+          71,
+          50
+        ],
+        [
+          72,
+          49
+        ],
+        [
+          73,
+          49
+        ],
+        [
+          79,
+          49
+        ],
+        [
+          77,
+          49
+        ],
+        [
+          79,
+          49
+        ],
+        [
+          65,
+          49
+        ],
+        [
+          70,
+          49
+        ],
+        [
+          69,
+          49
+        ],
+        [
+          66,
+          49
+        ],
+        [
+          65,
+          49
+        ],
+        [
+          66,
+          50
+        ],
+        [
+          67,
+          50
+        ],
+        [
+          70,
+          50
+        ],
+        [
+          56,
+          50
+        ],
+        [
+          57,
+          50
+        ],
+        [
+          58,
+          50
+        ]
+      ]
+    },
+    {
+      "id": "jeleni",
+      "name": "Jelení",
+      "points": [
+        [
+          69,
+          112
+        ],
+        [
+          71,
+          112
+        ],
+        [
+          74,
+          111
+        ],
+        [
+          77,
+          111
+        ],
+        [
+          78,
+          110
+        ],
+        [
+          79,
+          110
+        ],
+        [
+          80,
+          110
+        ],
+        [
+          81,
+          110
+        ],
+        [
+          82,
+          110
+        ],
+        [
+          85,
+          111
+        ],
+        [
+          78,
+          110
+        ],
+        [
+          79,
+          110
+        ]
+      ]
+    },
+    {
+      "id": "studentska",
+      "name": "Studentská",
+      "points": [
+        [
+          59,
+          77
+        ],
+        [
+          59,
+          75
+        ],
+        [
+          59,
+          73
+        ],
+        [
+          59,
+          72
+        ],
+        [
+          59,
+          77
+        ],
+        [
+          59,
+          79
+        ],
+        [
+          64,
+          66
+        ],
+        [
+          63,
+          67
+        ],
+        [
+          59,
+          72
+        ],
+        [
+          60,
+          71
+        ],
+        [
+          60,
+          70
+        ],
+        [
+          63,
+          67
+        ],
+        [
+          64,
+          66
+        ],
+        [
+          66,
+          64
+        ],
+        [
+          66,
+          63
+        ],
+        [
+          59,
+          79
+        ],
+        [
+          59,
+          78
+        ],
+        [
+          59,
+          77
+        ],
+        [
+          67,
+          62
+        ],
+        [
+          68,
+          61
+        ],
+        [
+          66,
+          63
+        ],
+        [
+          67,
+          62
+        ]
+      ]
+    },
+    {
+      "id": "milady_horakove",
+      "name": "Milady Horákové",
+      "points": [
+        [
+          110,
+          91
+        ],
+        [
+          108,
+          91
+        ],
+        [
+          107,
+          91
+        ],
+        [
+          106,
+          91
+        ],
+        [
+          105,
+          92
+        ],
+        [
+          141,
+          84
+        ],
+        [
+          139,
+          84
+        ],
+        [
+          138,
+          84
+        ],
+        [
+          139,
+          85
+        ],
+        [
+          140,
+          85
+        ],
+        [
+          82,
+          103
+        ],
+        [
+          83,
+          103
+        ],
+        [
+          83,
+          102
+        ],
+        [
+          84,
+          102
+        ],
+        [
+          119,
+          89
+        ],
+        [
+          117,
+          89
+        ],
+        [
+          116,
+          90
+        ],
+        [
+          115,
+          90
+        ],
+        [
+          114,
+          90
+        ],
+        [
+          123,
+          89
+        ],
+        [
+          124,
+          89
+        ],
+        [
+          128,
+          87
+        ],
+        [
+          129,
+          87
+        ],
+        [
+          130,
+          87
+        ],
+        [
+          111,
+          91
+        ],
+        [
+          87,
+          100
+        ],
+        [
+          85,
+          101
+        ],
+        [
+          84,
+          101
+        ],
+        [
+          83,
+          102
+        ],
+        [
+          105,
+          92
+        ],
+        [
+          104,
+          92
+        ],
+        [
+          103,
+          92
+        ],
+        [
+          115,
+          90
+        ],
+        [
+          116,
+          90
+        ],
+        [
+          118,
+          90
+        ],
+        [
+          123,
+          88
+        ],
+        [
+          122,
+          88
+        ],
+        [
+          114,
+          90
+        ],
+        [
+          113,
+          90
+        ],
+        [
+          112,
+          90
+        ],
+        [
+          111,
+          90
+        ],
+        [
+          138,
+          84
+        ],
+        [
+          137,
+          84
+        ],
+        [
+          104,
+          93
+        ],
+        [
+          105,
+          93
+        ],
+        [
+          107,
+          92
+        ],
+        [
+          134,
+          85
+        ],
+        [
+          133,
+          86
+        ],
+        [
+          132,
+          86
+        ],
+        [
+          131,
+          86
+        ],
+        [
+          92,
+          98
+        ],
+        [
+          96,
+          96
+        ],
+        [
+          107,
+          92
+        ],
+        [
+          108,
+          92
+        ],
+        [
+          110,
+          92
+        ],
+        [
+          110,
+          91
+        ],
+        [
+          111,
+          91
+        ],
+        [
+          96,
+          96
+        ],
+        [
+          97,
+          95
+        ],
+        [
+          98,
+          95
+        ],
+        [
+          99,
+          94
+        ],
+        [
+          100,
+          94
+        ],
+        [
+          101,
+          94
+        ],
+        [
+          103,
+          93
+        ],
+        [
+          104,
+          93
+        ],
+        [
+          74,
+          105
+        ],
+        [
+          75,
+          105
+        ],
+        [
+          103,
+          92
+        ],
+        [
+          101,
+          93
+        ],
+        [
+          100,
+          93
+        ],
+        [
+          91,
+          98
+        ],
+        [
+          89,
+          99
+        ],
+        [
+          87,
+          100
+        ],
+        [
+          100,
+          93
+        ],
+        [
+          99,
+          93
+        ],
+        [
+          151,
+          82
+        ],
+        [
+          152,
+          82
+        ],
+        [
+          152,
+          81
+        ],
+        [
+          153,
+          81
+        ],
+        [
+          148,
+          83
+        ],
+        [
+          149,
+          82
+        ],
+        [
+          150,
+          82
+        ],
+        [
+          151,
+          82
+        ],
+        [
+          135,
+          86
+        ],
+        [
+          136,
+          86
+        ],
+        [
+          138,
+          85
+        ],
+        [
+          139,
+          85
+        ],
+        [
+          140,
+          85
+        ],
+        [
+          141,
+          84
+        ],
+        [
+          142,
+          84
+        ],
+        [
+          143,
+          84
+        ],
+        [
+          144,
+          84
+        ],
+        [
+          146,
+          83
+        ],
+        [
+          147,
+          83
+        ],
+        [
+          76,
+          104
+        ],
+        [
+          75,
+          104
+        ],
+        [
+          73,
+          104
+        ],
+        [
+          72,
+          104
+        ],
+        [
+          71,
+          104
+        ],
+        [
+          83,
+          102
+        ],
+        [
+          82,
+          102
+        ],
+        [
+          81,
+          102
+        ],
+        [
+          81,
+          103
+        ],
+        [
+          80,
+          103
+        ],
+        [
+          119,
+          90
+        ],
+        [
+          120,
+          90
+        ],
+        [
+          121,
+          89
+        ],
+        [
+          120,
+          89
+        ],
+        [
+          119,
+          89
+        ],
+        [
+          120,
+          90
+        ],
+        [
+          122,
+          89
+        ],
+        [
+          123,
+          89
+        ],
+        [
+          153,
+          81
+        ],
+        [
+          152,
+          81
+        ],
+        [
+          151,
+          81
+        ],
+        [
+          150,
+          81
+        ],
+        [
+          128,
+          87
+        ],
+        [
+          126,
+          87
+        ],
+        [
+          125,
+          88
+        ],
+        [
+          124,
+          88
+        ],
+        [
+          75,
+          105
+        ],
+        [
+          76,
+          104
+        ],
+        [
+          77,
+          104
+        ],
+        [
+          79,
+          104
+        ],
+        [
+          80,
+          104
+        ],
+        [
+          71,
+          104
+        ],
+        [
+          68,
+          105
+        ],
+        [
+          67,
+          105
+        ],
+        [
+          80,
+          103
+        ],
+        [
+          79,
+          103
+        ],
+        [
+          78,
+          103
+        ],
+        [
+          99,
+          93
+        ],
+        [
+          98,
+          94
+        ],
+        [
+          97,
+          94
+        ],
+        [
+          123,
+          89
+        ],
+        [
+          122,
+          88
+        ],
+        [
+          121,
+          89
+        ],
+        [
+          97,
+          94
+        ],
+        [
+          96,
+          95
+        ],
+        [
+          95,
+          95
+        ],
+        [
+          94,
+          96
+        ],
+        [
+          93,
+          97
+        ],
+        [
+          92,
+          97
+        ],
+        [
+          124,
+          88
+        ],
+        [
+          123,
+          88
+        ],
+        [
+          84,
+          102
+        ],
+        [
+          85,
+          102
+        ],
+        [
+          87,
+          101
+        ],
+        [
+          88,
+          100
+        ],
+        [
+          91,
+          98
+        ],
+        [
+          92,
+          98
+        ],
+        [
+          78,
+          103
+        ],
+        [
+          77,
+          103
+        ],
+        [
+          76,
+          104
+        ],
+        [
+          72,
+          105
+        ],
+        [
+          73,
+          105
+        ],
+        [
+          74,
+          105
+        ],
+        [
+          68,
+          106
+        ],
+        [
+          68,
+          105
+        ],
+        [
+          69,
+          105
+        ],
+        [
+          70,
+          105
+        ],
+        [
+          72,
+          105
+        ],
+        [
+          81,
+          103
+        ],
+        [
+          80,
+          103
+        ],
+        [
+          80,
+          104
+        ],
+        [
+          81,
+          103
+        ],
+        [
+          82,
+          103
+        ],
+        [
+          92,
+          97
+        ],
+        [
+          91,
+          98
+        ],
+        [
+          112,
+          91
+        ],
+        [
+          114,
+          91
+        ],
+        [
+          115,
+          90
+        ],
+        [
+          137,
+          84
+        ],
+        [
+          135,
+          85
+        ],
+        [
+          134,
+          85
+        ],
+        [
+          131,
+          86
+        ],
+        [
+          128,
+          87
+        ],
+        [
+          132,
+          87
+        ],
+        [
+          135,
+          86
+        ],
+        [
+          130,
+          87
+        ],
+        [
+          131,
+          87
+        ],
+        [
+          132,
+          87
+        ],
+        [
+          111,
+          90
+        ],
+        [
+          110,
+          91
+        ],
+        [
+          143,
+          83
+        ],
+        [
+          141,
+          84
+        ],
+        [
+          150,
+          81
+        ],
+        [
+          149,
+          82
+        ],
+        [
+          147,
+          82
+        ],
+        [
+          145,
+          83
+        ],
+        [
+          144,
+          83
+        ],
+        [
+          143,
+          83
+        ],
+        [
+          92,
+          97
+        ],
+        [
+          111,
+          91
+        ],
+        [
+          112,
+          91
+        ],
+        [
+          147,
+          83
+        ],
+        [
+          148,
+          83
+        ],
+        [
+          154,
+          80
+        ],
+        [
+          153,
+          81
+        ],
+        [
+          118,
+          90
+        ],
+        [
+          119,
+          90
+        ]
+      ]
+    },
+    {
+      "id": "pod_kastany",
+      "name": "Pod Kaštany",
+      "points": [
+        [
+          110,
+          83
+        ],
+        [
+          111,
+          82
+        ],
+        [
+          125,
+          68
+        ],
+        [
+          123,
+          68
+        ],
+        [
+          122,
+          68
+        ],
+        [
+          121,
+          70
+        ],
+        [
+          118,
+          73
+        ],
+        [
+          111,
+          82
+        ],
+        [
+          111,
+          81
+        ],
+        [
+          117,
+          75
+        ],
+        [
+          118,
+          73
+        ],
+        [
+          117,
+          74
+        ],
+        [
+          117,
+          75
+        ],
+        [
+          112,
+          80
+        ],
+        [
+          121,
+          70
+        ],
+        [
+          122,
+          69
+        ],
+        [
+          122,
+          68
+        ],
+        [
+          123,
+          68
+        ],
+        [
+          124,
+          68
+        ],
+        [
+          127,
+          68
+        ],
+        [
+          128,
+          68
+        ],
+        [
+          129,
+          68
+        ],
+        [
+          117,
+          75
+        ],
+        [
+          117,
+          74
+        ],
+        [
+          119,
+          73
+        ],
+        [
+          120,
+          71
+        ],
+        [
+          112,
+          80
+        ],
+        [
+          111,
+          81
+        ],
+        [
+          111,
+          82
+        ],
+        [
+          110,
+          82
+        ],
+        [
+          129,
+          68
+        ],
+        [
+          128,
+          68
+        ],
+        [
+          128,
+          67
+        ],
+        [
+          127,
+          67
+        ],
+        [
+          125,
+          68
+        ],
+        [
+          117,
+          74
+        ],
+        [
+          118,
+          74
+        ],
+        [
+          119,
+          73
+        ],
+        [
+          120,
+          71
+        ],
+        [
+          121,
+          70
+        ]
+      ]
+    },
+    {
+      "id": "letensky_tunel",
+      "name": "Letenský tunel",
+      "points": [
+        [
+          151,
+          83
+        ],
+        [
+          152,
+          84
+        ],
+        [
+          152,
+          86
+        ],
+        [
+          153,
+          89
+        ],
+        [
+          154,
+          90
+        ],
+        [
+          154,
+          91
+        ],
+        [
+          154,
+          92
+        ],
+        [
+          155,
+          92
+        ],
+        [
+          155,
+          93
+        ],
+        [
+          156,
+          93
+        ],
+        [
+          157,
+          94
+        ],
+        [
+          163,
+          96
+        ],
+        [
+          163,
+          97
+        ],
+        [
+          164,
+          97
+        ],
+        [
+          164,
+          98
+        ],
+        [
+          164,
+          99
+        ],
+        [
+          165,
+          100
+        ],
+        [
+          152,
+          86
+        ],
+        [
+          153,
+          89
+        ],
+        [
+          151,
+          82
+        ],
+        [
+          151,
+          83
+        ],
+        [
+          151,
+          82
+        ],
+        [
+          151,
+          83
+        ]
+      ]
+    },
+    {
+      "id": "nabrezi_edvarda_benese",
+      "name": "nábřeží Edvarda Beneše",
+      "points": [
+        [
+          157,
+          103
+        ],
+        [
+          158,
+          103
+        ],
+        [
+          158,
+          102
+        ],
+        [
+          159,
+          102
+        ],
+        [
+          129,
+          111
+        ],
+        [
+          130,
+          111
+        ],
+        [
+          131,
+          111
+        ],
+        [
+          132,
+          111
+        ],
+        [
+          136,
+          109
+        ],
+        [
+          128,
+          111
+        ],
+        [
+          129,
+          111
+        ],
+        [
+          144,
+          106
+        ],
+        [
+          146,
+          106
+        ],
+        [
+          147,
+          105
+        ],
+        [
+          148,
+          105
+        ],
+        [
+          149,
+          105
+        ],
+        [
+          151,
+          105
+        ],
+        [
+          153,
+          104
+        ],
+        [
+          154,
+          104
+        ],
+        [
+          155,
+          104
+        ],
+        [
+          156,
+          104
+        ],
+        [
+          156,
+          103
+        ],
+        [
+          157,
+          103
+        ],
+        [
+          136,
+          109
+        ],
+        [
+          137,
+          108
+        ],
+        [
+          162,
+          102
+        ],
+        [
+          161,
+          102
+        ],
+        [
+          160,
+          102
+        ],
+        [
+          159,
+          102
+        ],
+        [
+          158,
+          102
+        ],
+        [
+          157,
+          102
+        ],
+        [
+          157,
+          103
+        ],
+        [
+          155,
+          104
+        ],
+        [
+          154,
+          104
+        ],
+        [
+          153,
+          104
+        ],
+        [
+          152,
+          104
+        ],
+        [
+          151,
+          104
+        ],
+        [
+          135,
+          108
+        ],
+        [
+          132,
+          110
+        ],
+        [
+          131,
+          110
+        ],
+        [
+          130,
+          110
+        ],
+        [
+          129,
+          111
+        ],
+        [
+          122,
+          116
+        ],
+        [
+          123,
+          115
+        ],
+        [
+          123,
+          114
+        ],
+        [
+          124,
+          114
+        ],
+        [
+          124,
+          113
+        ],
+        [
+          126,
+          112
+        ],
+        [
+          127,
+          112
+        ],
+        [
+          128,
+          111
+        ],
+        [
+          136,
+          108
+        ],
+        [
+          139,
+          107
+        ],
+        [
+          142,
+          107
+        ],
+        [
+          145,
+          106
+        ],
+        [
+          139,
+          107
+        ],
+        [
+          140,
+          107
+        ],
+        [
+          141,
+          107
+        ],
+        [
+          142,
+          107
+        ],
+        [
+          137,
+          108
+        ],
+        [
+          136,
+          108
+        ],
+        [
+          137,
+          108
+        ],
+        [
+          136,
+          108
+        ],
+        [
+          138,
+          108
+        ],
+        [
+          138,
+          107
+        ],
+        [
+          139,
+          107
+        ],
+        [
+          160,
+          102
+        ],
+        [
+          161,
+          102
+        ],
+        [
+          159,
+          102
+        ],
+        [
+          157,
+          103
+        ],
+        [
+          156,
+          103
+        ],
+        [
+          156,
+          104
+        ],
+        [
+          155,
+          104
+        ],
+        [
+          149,
+          105
+        ],
+        [
+          148,
+          105
+        ],
+        [
+          147,
+          105
+        ],
+        [
+          146,
+          105
+        ],
+        [
+          145,
+          106
+        ],
+        [
+          139,
+          107
+        ],
+        [
+          138,
+          107
+        ],
+        [
+          137,
+          107
+        ],
+        [
+          137,
+          108
+        ],
+        [
+          159,
+          102
+        ],
+        [
+          160,
+          102
+        ],
+        [
+          137,
+          108
+        ],
+        [
+          138,
+          108
+        ],
+        [
+          139,
+          107
+        ],
+        [
+          140,
+          107
+        ],
+        [
+          139,
+          107
+        ],
+        [
+          143,
+          106
+        ],
+        [
+          144,
+          106
+        ],
+        [
+          151,
+          104
+        ],
+        [
+          149,
+          105
+        ],
+        [
+          142,
+          107
+        ],
+        [
+          143,
+          106
+        ],
+        [
+          136,
+          108
+        ],
+        [
+          135,
+          108
+        ],
+        [
+          137,
+          108
+        ],
+        [
+          138,
+          108
+        ],
+        [
+          129,
+          111
+        ]
+      ]
+    },
+    {
+      "id": "veletrzni",
+      "name": "Veletržní",
+      "points": [
+        [
+          159,
+          78
+        ],
+        [
+          158,
+          78
+        ],
+        [
+          157,
+          78
+        ],
+        [
+          165,
+          76
+        ],
+        [
+          162,
+          77
+        ],
+        [
+          159,
+          78
+        ]
+      ]
+    },
+    {
+      "id": "thakurova",
+      "name": "Thákurova",
+      "points": [
+        [
+          55,
+          79
+        ],
+        [
+          55,
+          77
+        ],
+        [
+          55,
+          76
+        ],
+        [
+          55,
+          74
+        ],
+        [
+          55,
+          73
+        ],
+        [
+          55,
+          68
+        ],
+        [
+          55,
+          69
+        ],
+        [
+          54,
+          73
+        ],
+        [
+          54,
+          74
+        ],
+        [
+          54,
+          76
+        ],
+        [
+          54,
+          77
+        ],
+        [
+          54,
+          78
+        ],
+        [
+          54,
+          79
+        ],
+        [
+          63,
+          60
+        ],
+        [
+          65,
+          59
+        ],
+        [
+          65,
+          58
+        ],
+        [
+          56,
+          69
+        ],
+        [
+          56,
+          70
+        ],
+        [
+          56,
+          71
+        ],
+        [
+          63,
+          61
+        ],
+        [
+          62,
+          62
+        ],
+        [
+          62,
+          63
+        ],
+        [
+          61,
+          63
+        ],
+        [
+          61,
+          64
+        ],
+        [
+          60,
+          64
+        ],
+        [
+          57,
+          68
+        ],
+        [
+          57,
+          69
+        ],
+        [
+          56,
+          69
+        ],
+        [
+          54,
+          79
+        ],
+        [
+          54,
+          80
+        ],
+        [
+          54,
+          71
+        ],
+        [
+          54,
+          73
+        ],
+        [
+          55,
+          73
+        ],
+        [
+          56,
+          72
+        ],
+        [
+          56,
+          71
+        ],
+        [
+          55,
+          69
+        ],
+        [
+          55,
+          70
+        ],
+        [
+          54,
+          71
+        ],
+        [
+          54,
+          73
+        ],
+        [
+          63,
+          60
+        ],
+        [
+          63,
+          61
+        ]
+      ]
+    },
+    {
+      "id": "na_orechovce",
+      "name": "Na Ořechovce",
+      "points": [
+        [
+          12,
+          98
+        ],
+        [
+          13,
+          98
+        ],
+        [
+          13,
+          99
+        ],
+        [
+          56,
+          103
+        ],
+        [
+          60,
+          104
+        ],
+        [
+          61,
+          104
+        ],
+        [
+          62,
+          105
+        ],
+        [
+          38,
+          103
+        ],
+        [
+          39,
+          103
+        ],
+        [
+          41,
+          103
+        ],
+        [
+          44,
+          103
+        ],
+        [
+          48,
+          103
+        ],
+        [
+          51,
+          103
+        ],
+        [
+          52,
+          103
+        ],
+        [
+          34,
+          103
+        ],
+        [
+          35,
+          103
+        ],
+        [
+          36,
+          103
+        ],
+        [
+          37,
+          103
+        ],
+        [
+          38,
+          103
+        ],
+        [
+          21,
+          102
+        ],
+        [
+          24,
+          102
+        ],
+        [
+          25,
+          102
+        ],
+        [
+          29,
+          103
+        ],
+        [
+          32,
+          103
+        ],
+        [
+          34,
+          103
+        ],
+        [
+          13,
+          99
+        ],
+        [
+          14,
+          100
+        ],
+        [
+          15,
+          100
+        ],
+        [
+          15,
+          101
+        ],
+        [
+          16,
+          101
+        ],
+        [
+          17,
+          102
+        ],
+        [
+          18,
+          102
+        ],
+        [
+          19,
+          102
+        ],
+        [
+          20,
+          102
+        ],
+        [
+          62,
+          105
+        ],
+        [
+          63,
+          105
+        ],
+        [
+          64,
+          105
+        ],
+        [
+          52,
+          103
+        ],
+        [
+          53,
+          103
+        ],
+        [
+          56,
+          103
+        ],
+        [
+          20,
+          102
+        ],
+        [
+          21,
+          102
+        ]
+      ]
+    },
+    {
+      "id": "ceskoslovenske_armady",
+      "name": "Československé armády",
+      "points": [
+        [
+          79,
+          79
+        ],
+        [
+          79,
+          78
+        ],
+        [
+          80,
+          78
+        ],
+        [
+          96,
+          79
+        ],
+        [
+          102,
+          80
+        ],
+        [
+          102,
+          81
+        ],
+        [
+          104,
+          83
+        ],
+        [
+          105,
+          83
+        ],
+        [
+          84,
+          77
+        ],
+        [
+          83,
+          77
+        ],
+        [
+          82,
+          77
+        ],
+        [
+          81,
+          77
+        ],
+        [
+          96,
+          79
+        ],
+        [
+          94,
+          78
+        ],
+        [
+          97,
+          79
+        ],
+        [
+          98,
+          79
+        ],
+        [
+          101,
+          80
+        ],
+        [
+          85,
+          78
+        ],
+        [
+          86,
+          78
+        ],
+        [
+          87,
+          78
+        ],
+        [
+          87,
+          77
+        ],
+        [
+          88,
+          77
+        ],
+        [
+          90,
+          78
+        ],
+        [
+          91,
+          78
+        ],
+        [
+          92,
+          78
+        ],
+        [
+          91,
+          77
+        ],
+        [
+          90,
+          77
+        ],
+        [
+          80,
+          78
+        ],
+        [
+          81,
+          78
+        ],
+        [
+          81,
+          77
+        ],
+        [
+          80,
+          78
+        ],
+        [
+          79,
+          78
+        ],
+        [
+          79,
+          77
+        ],
+        [
+          90,
+          77
+        ],
+        [
+          91,
+          78
+        ],
+        [
+          94,
+          79
+        ],
+        [
+          94,
+          78
+        ],
+        [
+          92,
+          78
+        ],
+        [
+          81,
+          78
+        ],
+        [
+          82,
+          78
+        ],
+        [
+          84,
+          78
+        ],
+        [
+          85,
+          78
+        ],
+        [
+          96,
+          79
+        ],
+        [
+          97,
+          79
+        ],
+        [
+          96,
+          79
+        ],
+        [
+          101,
+          80
+        ],
+        [
+          102,
+          80
+        ],
+        [
+          94,
+          79
+        ],
+        [
+          96,
+          79
+        ],
+        [
+          90,
+          77
+        ],
+        [
+          88,
+          77
+        ],
+        [
+          87,
+          77
+        ],
+        [
+          84,
+          77
+        ]
+      ]
+    },
+    {
+      "id": "sibirske_namesti",
+      "name": "Sibiřské náměstí",
+      "points": [
+        [
+          107,
+          58
+        ],
+        [
+          107,
+          59
+        ],
+        [
+          106,
+          60
+        ],
+        [
+          106,
+          61
+        ],
+        [
+          108,
+          55
+        ],
+        [
+          107,
+          58
+        ],
+        [
+          104,
+          58
+        ],
+        [
+          105,
+          58
+        ],
+        [
+          106,
+          58
+        ],
+        [
+          107,
+          58
+        ]
+      ]
+    },
+    {
+      "id": "wolkerova",
+      "name": "Wolkerova",
+      "points": [
+        [
+          107,
+          58
+        ],
+        [
+          108,
+          59
+        ],
+        [
+          109,
+          59
+        ],
+        [
+          109,
+          60
+        ],
+        [
+          110,
+          60
+        ],
+        [
+          110,
+          61
+        ],
+        [
+          111,
+          61
+        ],
+        [
+          111,
+          62
+        ],
+        [
+          114,
+          65
+        ],
+        [
+          115,
+          66
+        ],
+        [
+          116,
+          66
+        ],
+        [
+          117,
+          66
+        ],
+        [
+          113,
+          64
+        ],
+        [
+          114,
+          65
+        ],
+        [
+          112,
+          63
+        ],
+        [
+          112,
+          64
+        ],
+        [
+          113,
+          64
+        ],
+        [
+          117,
+          66
+        ],
+        [
+          119,
+          65
+        ],
+        [
+          120,
+          65
+        ],
+        [
+          121,
+          64
+        ],
+        [
+          122,
+          64
+        ],
+        [
+          122,
+          63
+        ],
+        [
+          123,
+          63
+        ],
+        [
+          111,
+          62
+        ],
+        [
+          112,
+          63
+        ]
+      ]
+    },
+    {
+      "id": "na_stahlavce",
+      "name": "Na Šťáhlavce",
+      "points": [
+        [
+          51,
+          34
+        ],
+        [
+          50,
+          32
+        ],
+        [
+          50,
+          31
+        ],
+        [
+          50,
+          30
+        ],
+        [
+          50,
+          29
+        ],
+        [
+          50,
+          28
+        ],
+        [
+          50,
+          27
+        ],
+        [
+          50,
+          26
+        ],
+        [
+          50,
+          25
+        ],
+        [
+          50,
+          24
+        ],
+        [
+          49,
+          23
+        ],
+        [
+          48,
+          23
+        ],
+        [
+          48,
+          22
+        ],
+        [
+          47,
+          22
+        ],
+        [
+          40,
+          24
+        ],
+        [
+          39,
+          24
+        ],
+        [
+          38,
+          24
+        ],
+        [
+          51,
+          34
+        ],
+        [
+          51,
+          36
+        ],
+        [
+          52,
+          37
+        ],
+        [
+          53,
+          41
+        ],
+        [
+          54,
+          44
+        ],
+        [
+          54,
+          46
+        ],
+        [
+          55,
+          48
+        ],
+        [
+          38,
+          24
+        ],
+        [
+          37,
+          24
+        ],
+        [
+          36,
+          24
+        ]
+      ]
+    },
+    {
+      "id": "goetheho",
+      "name": "Goetheho",
+      "points": [
+        [
+          108,
+          55
+        ],
+        [
+          106,
+          52
+        ],
+        [
+          106,
+          51
+        ],
+        [
+          105,
+          51
+        ],
+        [
+          104,
+          50
+        ],
+        [
+          103,
+          49
+        ],
+        [
+          102,
+          49
+        ],
+        [
+          102,
+          48
+        ],
+        [
+          99,
+          46
+        ],
+        [
+          99,
+          45
+        ],
+        [
+          98,
+          45
+        ],
+        [
+          99,
+          45
+        ]
+      ]
+    },
+    {
+      "id": "sarecka",
+      "name": "Šárecká",
+      "points": [
+        [
+          29,
+          34
+        ],
+        [
+          29,
+          35
+        ],
+        [
+          29,
+          36
+        ],
+        [
+          29,
+          37
+        ],
+        [
+          29,
+          39
+        ],
+        [
+          33,
+          48
+        ],
+        [
+          33,
+          47
+        ],
+        [
+          32,
+          46
+        ],
+        [
+          32,
+          45
+        ],
+        [
+          32,
+          44
+        ],
+        [
+          31,
+          44
+        ],
+        [
+          30,
+          43
+        ],
+        [
+          30,
+          41
+        ],
+        [
+          29,
+          34
+        ],
+        [
+          30,
+          33
+        ],
+        [
+          30,
+          32
+        ],
+        [
+          30,
+          31
+        ],
+        [
+          31,
+          30
+        ],
+        [
+          31,
+          29
+        ],
+        [
+          32,
+          29
+        ],
+        [
+          32,
+          28
+        ],
+        [
+          33,
+          27
+        ],
+        [
+          48,
+          67
+        ],
+        [
+          48,
+          66
+        ],
+        [
+          47,
+          66
+        ],
+        [
+          46,
+          64
+        ],
+        [
+          46,
+          63
+        ],
+        [
+          45,
+          62
+        ],
+        [
+          44,
+          61
+        ],
+        [
+          43,
+          61
+        ],
+        [
+          42,
+          60
+        ],
+        [
+          41,
+          60
+        ],
+        [
+          40,
+          60
+        ],
+        [
+          38,
+          60
+        ],
+        [
+          37,
+          59
+        ],
+        [
+          36,
+          59
+        ],
+        [
+          34,
+          58
+        ],
+        [
+          34,
+          57
+        ],
+        [
+          34,
+          56
+        ],
+        [
+          33,
+          55
+        ],
+        [
+          33,
+          54
+        ],
+        [
+          33,
+          53
+        ],
+        [
+          33,
+          51
+        ],
+        [
+          33,
+          50
+        ],
+        [
+          33,
+          48
+        ],
+        [
+          36,
+          59
+        ],
+        [
+          35,
+          58
+        ],
+        [
+          34,
+          58
+        ],
+        [
+          49,
+          72
+        ],
+        [
+          49,
+          71
+        ],
+        [
+          49,
+          70
+        ],
+        [
+          49,
+          69
+        ],
+        [
+          48,
+          67
+        ],
+        [
+          48,
+          78
+        ],
+        [
+          48,
+          74
+        ],
+        [
+          29,
+          34
+        ],
+        [
+          29,
+          39
+        ],
+        [
+          29,
+          40
+        ],
+        [
+          29,
+          41
+        ],
+        [
+          30,
+          41
+        ],
+        [
+          49,
+          79
+        ],
+        [
+          49,
+          80
+        ],
+        [
+          36,
+          24
+        ],
+        [
+          35,
+          24
+        ],
+        [
+          35,
+          25
+        ],
+        [
+          48,
+          78
+        ],
+        [
+          48,
+          79
+        ],
+        [
+          49,
+          79
+        ],
+        [
+          34,
+          26
+        ],
+        [
+          33,
+          26
+        ],
+        [
+          33,
+          27
+        ],
+        [
+          48,
+          74
+        ],
+        [
+          48,
+          73
+        ],
+        [
+          49,
+          72
+        ],
+        [
+          49,
+          80
+        ],
+        [
+          49,
+          81
+        ],
+        [
+          35,
+          25
+        ],
+        [
+          34,
+          25
+        ],
+        [
+          34,
+          26
+        ]
+      ]
+    },
+    {
+      "id": "badeniho",
+      "name": "Badeniho",
+      "points": [
+        [
+          111,
+          91
+        ],
+        [
+          111,
+          92
+        ],
+        [
+          111,
+          93
+        ],
+        [
+          112,
+          95
+        ],
+        [
+          115,
+          102
+        ],
+        [
+          115,
+          103
+        ],
+        [
+          115,
+          104
+        ],
+        [
+          116,
+          105
+        ],
+        [
+          116,
+          103
+        ],
+        [
+          115,
+          102
+        ],
+        [
+          115,
+          103
+        ],
+        [
+          114,
+          103
+        ],
+        [
+          115,
+          101
+        ],
+        [
+          115,
+          100
+        ],
+        [
+          113,
+          97
+        ],
+        [
+          113,
+          96
+        ],
+        [
+          112,
+          95
+        ],
+        [
+          112,
+          93
+        ],
+        [
+          112,
+          92
+        ],
+        [
+          111,
+          91
+        ],
+        [
+          113,
+          96
+        ],
+        [
+          112,
+          95
+        ],
+        [
+          113,
+          96
+        ],
+        [
+          114,
+          100
+        ],
+        [
+          115,
+          101
+        ],
+        [
+          115,
+          102
+        ],
+        [
+          116,
+          103
+        ],
+        [
+          115,
+          102
+        ],
+        [
+          115,
+          101
+        ],
+        [
+          116,
+          103
+        ]
+      ]
+    },
+    {
+      "id": "koulova",
+      "name": "Koulova",
+      "points": [
+        [
+          73,
+          39
+        ],
+        [
+          72,
+          39
+        ],
+        [
+          72,
+          40
+        ],
+        [
+          73,
+          34
+        ],
+        [
+          73,
+          35
+        ],
+        [
+          73,
+          36
+        ],
+        [
+          72,
+          42
+        ],
+        [
+          71,
+          45
+        ],
+        [
+          71,
+          46
+        ],
+        [
+          71,
+          47
+        ],
+        [
+          70,
+          48
+        ],
+        [
+          70,
+          49
+        ],
+        [
+          73,
+          37
+        ],
+        [
+          73,
+          38
+        ],
+        [
+          73,
+          39
+        ],
+        [
+          73,
+          38
+        ],
+        [
+          72,
+          40
+        ],
+        [
+          72,
+          42
+        ],
+        [
+          73,
+          36
+        ],
+        [
+          73,
+          37
+        ]
+      ]
+    },
+    {
+      "id": "korunovacni",
+      "name": "Korunovační",
+      "points": [
+        [
+          136,
+          72
+        ],
+        [
+          137,
+          72
+        ],
+        [
+          136,
+          71
+        ],
+        [
+          136,
+          72
+        ],
+        [
+          140,
+          75
+        ],
+        [
+          141,
+          75
+        ],
+        [
+          142,
+          76
+        ],
+        [
+          143,
+          76
+        ],
+        [
+          144,
+          77
+        ],
+        [
+          146,
+          79
+        ],
+        [
+          148,
+          80
+        ],
+        [
+          137,
+          72
+        ],
+        [
+          137,
+          73
+        ],
+        [
+          140,
+          74
+        ],
+        [
+          140,
+          75
+        ],
+        [
+          150,
+          81
+        ],
+        [
+          151,
+          82
+        ],
+        [
+          148,
+          80
+        ],
+        [
+          149,
+          81
+        ],
+        [
+          150,
+          81
+        ],
+        [
+          144,
+          77
+        ],
+        [
+          144,
+          78
+        ],
+        [
+          145,
+          78
+        ],
+        [
+          146,
+          78
+        ],
+        [
+          146,
+          79
+        ]
+      ]
+    },
+    {
+      "id": "ukrajinskych_hrdinu",
+      "name": "Ukrajinských hrdinů",
+      "points": [
+        [
+          134,
+          70
+        ],
+        [
+          135,
+          70
+        ],
+        [
+          135,
+          71
+        ],
+        [
+          129,
+          68
+        ],
+        [
+          130,
+          68
+        ],
+        [
+          135,
+          71
+        ],
+        [
+          131,
+          69
+        ],
+        [
+          134,
+          70
+        ],
+        [
+          130,
+          68
+        ],
+        [
+          131,
+          69
+        ]
+      ]
+    },
+    {
+      "id": "namesti_na_santince",
+      "name": "náměstí Na Santince",
+      "points": [
+        [
+          56,
+          49
+        ],
+        [
+          55,
+          49
+        ],
+        [
+          55,
+          48
+        ],
+        [
+          56,
+          49
+        ],
+        [
+          56,
+          50
+        ],
+        [
+          56,
+          49
+        ]
+      ]
+    },
+    {
+      "id": "terronska",
+      "name": "Terronská",
+      "points": [
+        [
+          76,
+          41
+        ],
+        [
+          76,
+          39
+        ],
+        [
+          75,
+          38
+        ],
+        [
+          80,
+          52
+        ],
+        [
+          81,
+          54
+        ],
+        [
+          81,
+          55
+        ],
+        [
+          79,
+          49
+        ],
+        [
+          75,
+          38
+        ],
+        [
+          75,
+          36
+        ],
+        [
+          74,
+          36
+        ],
+        [
+          74,
+          35
+        ],
+        [
+          74,
+          34
+        ],
+        [
+          85,
+          65
+        ],
+        [
+          85,
+          66
+        ],
+        [
+          79,
+          49
+        ],
+        [
+          80,
+          51
+        ],
+        [
+          80,
+          52
+        ],
+        [
+          76,
+          41
+        ],
+        [
+          77,
+          42
+        ],
+        [
+          78,
+          45
+        ],
+        [
+          79,
+          48
+        ],
+        [
+          83,
+          60
+        ],
+        [
+          84,
+          62
+        ],
+        [
+          81,
+          55
+        ],
+        [
+          83,
+          60
+        ],
+        [
+          79,
+          48
+        ],
+        [
+          79,
+          49
+        ],
+        [
+          85,
+          66
+        ],
+        [
+          86,
+          68
+        ],
+        [
+          85,
+          65
+        ],
+        [
+          87,
+          69
+        ],
+        [
+          87,
+          70
+        ],
+        [
+          89,
+          74
+        ],
+        [
+          87,
+          70
+        ],
+        [
+          75,
+          38
+        ],
+        [
+          89,
+          74
+        ],
+        [
+          89,
+          75
+        ],
+        [
+          85,
+          63
+        ],
+        [
+          85,
+          64
+        ],
+        [
+          85,
+          65
+        ],
+        [
+          84,
+          62
+        ],
+        [
+          84,
+          63
+        ],
+        [
+          85,
+          63
+        ],
+        [
+          79,
+          48
+        ],
+        [
+          86,
+          68
+        ],
+        [
+          87,
+          69
+        ]
+      ]
+    },
+    {
+      "id": "starodejvicka",
+      "name": "Starodejvická",
+      "points": [
+        [
+          12,
+          96
+        ],
+        [
+          12,
+          95
+        ],
+        [
+          12,
+          94
+        ],
+        [
+          12,
+          96
+        ],
+        [
+          12,
+          97
+        ],
+        [
+          12,
+          95
+        ],
+        [
+          12,
+          96
+        ],
+        [
+          12,
+          94
+        ],
+        [
+          12,
+          91
+        ],
+        [
+          12,
+          90
+        ],
+        [
+          12,
+          88
+        ],
+        [
+          12,
+          97
+        ],
+        [
+          12,
+          98
+        ],
+        [
+          12,
+          88
+        ],
+        [
+          12,
+          89
+        ],
+        [
+          12,
+          90
+        ],
+        [
+          12,
+          91
+        ],
+        [
+          12,
+          93
+        ],
+        [
+          11,
+          85
+        ],
+        [
+          12,
+          88
+        ],
+        [
+          12,
+          85
+        ],
+        [
+          12,
+          84
+        ],
+        [
+          11,
+          84
+        ],
+        [
+          12,
+          88
+        ],
+        [
+          12,
+          86
+        ],
+        [
+          12,
+          93
+        ],
+        [
+          12,
+          95
+        ],
+        [
+          12,
+          86
+        ],
+        [
+          12,
+          85
+        ],
+        [
+          12,
+          95
+        ]
+      ]
+    },
+    {
+      "id": "jugoslavskych_partyzanu",
+      "name": "Jugoslávských partyzánů",
+      "points": [
+        [
+          78,
+          76
+        ],
+        [
+          77,
+          76
+        ],
+        [
+          77,
+          74
+        ],
+        [
+          73,
+          39
+        ],
+        [
+          73,
+          40
+        ],
+        [
+          73,
+          41
+        ],
+        [
+          77,
+          74
+        ],
+        [
+          77,
+          73
+        ],
+        [
+          77,
+          72
+        ],
+        [
+          77,
+          71
+        ],
+        [
+          77,
+          69
+        ],
+        [
+          74,
+          42
+        ],
+        [
+          74,
+          43
+        ],
+        [
+          74,
+          44
+        ],
+        [
+          74,
+          46
+        ],
+        [
+          74,
+          47
+        ],
+        [
+          75,
+          49
+        ],
+        [
+          74,
+          49
+        ],
+        [
+          75,
+          49
+        ],
+        [
+          75,
+          46
+        ],
+        [
+          74,
+          42
+        ],
+        [
+          75,
+          52
+        ],
+        [
+          75,
+          50
+        ],
+        [
+          75,
+          49
+        ],
+        [
+          75,
+          46
+        ],
+        [
+          75,
+          45
+        ],
+        [
+          75,
+          44
+        ],
+        [
+          75,
+          43
+        ],
+        [
+          75,
+          42
+        ],
+        [
+          74,
+          47
+        ],
+        [
+          74,
+          48
+        ],
+        [
+          74,
+          49
+        ],
+        [
+          74,
+          50
+        ],
+        [
+          75,
+          54
+        ],
+        [
+          75,
+          55
+        ],
+        [
+          75,
+          56
+        ],
+        [
+          75,
+          60
+        ],
+        [
+          76,
+          69
+        ],
+        [
+          76,
+          70
+        ],
+        [
+          76,
+          71
+        ],
+        [
+          77,
+          69
+        ],
+        [
+          77,
+          67
+        ],
+        [
+          76,
+          65
+        ],
+        [
+          76,
+          62
+        ],
+        [
+          76,
+          61
+        ],
+        [
+          76,
+          71
+        ],
+        [
+          76,
+          72
+        ],
+        [
+          76,
+          73
+        ],
+        [
+          76,
+          75
+        ],
+        [
+          76,
+          76
+        ],
+        [
+          74,
+          49
+        ],
+        [
+          76,
+          74
+        ],
+        [
+          76,
+          75
+        ],
+        [
+          75,
+          39
+        ],
+        [
+          75,
+          38
+        ],
+        [
+          75,
+          42
+        ],
+        [
+          75,
+          41
+        ],
+        [
+          75,
+          40
+        ],
+        [
+          74,
+          49
+        ],
+        [
+          74,
+          50
+        ],
+        [
+          75,
+          60
+        ],
+        [
+          75,
+          62
+        ],
+        [
+          75,
+          65
+        ],
+        [
+          76,
+          67
+        ],
+        [
+          76,
+          69
+        ],
+        [
+          75,
+          60
+        ],
+        [
+          75,
+          53
+        ],
+        [
+          75,
+          52
+        ],
+        [
+          75,
+          40
+        ],
+        [
+          75,
+          39
+        ],
+        [
+          73,
+          41
+        ],
+        [
+          74,
+          42
+        ],
+        [
+          76,
+          60
+        ],
+        [
+          76,
+          56
+        ],
+        [
+          76,
+          55
+        ],
+        [
+          76,
+          54
+        ],
+        [
+          75,
+          53
+        ],
+        [
+          76,
+          61
+        ],
+        [
+          76,
+          60
+        ],
+        [
+          76,
+          73
+        ],
+        [
+          76,
+          74
+        ]
+      ]
+    },
+    {
+      "id": "antonina_cermaka",
+      "name": "Antonína Čermáka",
+      "points": [
+        [
+          81,
+          51
+        ],
+        [
+          82,
+          51
+        ],
+        [
+          84,
+          50
+        ],
+        [
+          86,
+          49
+        ],
+        [
+          87,
+          49
+        ],
+        [
+          91,
+          47
+        ],
+        [
+          93,
+          46
+        ],
+        [
+          98,
+          45
+        ],
+        [
+          97,
+          44
+        ],
+        [
+          94,
+          46
+        ],
+        [
+          93,
+          46
+        ],
+        [
+          94,
+          46
+        ],
+        [
+          80,
+          52
+        ],
+        [
+          81,
+          51
+        ]
+      ]
+    },
+    {
+      "id": "mlynska",
+      "name": "Mlýnská",
+      "points": [
+        [
+          99,
+          45
+        ],
+        [
+          99,
+          44
+        ],
+        [
+          98,
+          45
+        ],
+        [
+          99,
+          44
+        ],
+        [
+          99,
+          43
+        ],
+        [
+          100,
+          43
+        ],
+        [
+          99,
+          44
+        ]
+      ]
+    },
+    {
+      "id": "trojska",
+      "name": "Trojská",
+      "points": [
+        [
+          141,
+          2
+        ],
+        [
+          141,
+          3
+        ],
+        [
+          142,
+          3
+        ],
+        [
+          144,
+          4
+        ],
+        [
+          146,
+          4
+        ],
+        [
+          123,
+          4
+        ],
+        [
+          128,
+          5
+        ],
+        [
+          129,
+          5
+        ],
+        [
+          130,
+          5
+        ],
+        [
+          131,
+          5
+        ],
+        [
+          134,
+          4
+        ],
+        [
+          135,
+          3
+        ],
+        [
+          136,
+          3
+        ],
+        [
+          136,
+          2
+        ],
+        [
+          137,
+          2
+        ],
+        [
+          138,
+          2
+        ],
+        [
+          139,
+          2
+        ],
+        [
+          140,
+          2
+        ],
+        [
+          141,
+          2
+        ],
+        [
+          148,
+          5
+        ],
+        [
+          147,
+          2
+        ],
+        [
+          147,
+          1
+        ],
+        [
+          146,
+          1
+        ],
+        [
+          156,
+          3
+        ],
+        [
+          155,
+          4
+        ],
+        [
+          154,
+          4
+        ],
+        [
+          153,
+          4
+        ],
+        [
+          152,
+          4
+        ],
+        [
+          166,
+          3
+        ],
+        [
+          164,
+          2
+        ],
+        [
+          162,
+          2
+        ],
+        [
+          161,
+          2
+        ],
+        [
+          160,
+          2
+        ],
+        [
+          158,
+          3
+        ],
+        [
+          156,
+          3
+        ],
+        [
+          152,
+          4
+        ],
+        [
+          151,
+          4
+        ],
+        [
+          150,
+          5
+        ],
+        [
+          148,
+          5
+        ],
+        [
+          147,
+          5
+        ],
+        [
+          148,
+          5
+        ],
+        [
+          146,
+          1
+        ],
+        [
+          144,
+          2
+        ],
+        [
+          123,
+          -1
+        ],
+        [
+          122,
+          0
+        ],
+        [
+          122,
+          1
+        ],
+        [
+          123,
+          2
+        ],
+        [
+          123,
+          3
+        ],
+        [
+          123,
+          4
+        ],
+        [
+          146,
+          4
+        ],
+        [
+          146,
+          5
+        ],
+        [
+          147,
+          5
+        ],
+        [
+          142,
+          2
+        ],
+        [
+          141,
+          2
+        ],
+        [
+          144,
+          2
+        ],
+        [
+          142,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "rooseveltova",
+      "name": "Rooseveltova",
+      "points": [
+        [
+          104,
+          58
+        ],
+        [
+          100,
+          60
+        ],
+        [
+          85,
+          65
+        ],
+        [
+          86,
+          65
+        ],
+        [
+          88,
+          64
+        ],
+        [
+          100,
+          60
+        ],
+        [
+          99,
+          60
+        ],
+        [
+          98,
+          60
+        ],
+        [
+          95,
+          61
+        ],
+        [
+          94,
+          62
+        ],
+        [
+          88,
+          64
+        ],
+        [
+          89,
+          64
+        ],
+        [
+          98,
+          60
+        ],
+        [
+          97,
+          61
+        ],
+        [
+          95,
+          61
+        ],
+        [
+          94,
+          62
+        ],
+        [
+          93,
+          62
+        ],
+        [
+          89,
+          64
+        ]
+      ]
+    },
+    {
+      "id": "pevnostni",
+      "name": "Pevnostní",
+      "points": [
+        [
+          56,
+          90
+        ],
+        [
+          56,
+          91
+        ],
+        [
+          55,
+          87
+        ],
+        [
+          55,
+          88
+        ],
+        [
+          56,
+          90
+        ],
+        [
+          66,
+          105
+        ],
+        [
+          67,
+          105
+        ],
+        [
+          56,
+          93
+        ],
+        [
+          56,
+          94
+        ],
+        [
+          57,
+          95
+        ],
+        [
+          57,
+          96
+        ],
+        [
+          58,
+          97
+        ],
+        [
+          58,
+          98
+        ],
+        [
+          59,
+          98
+        ],
+        [
+          59,
+          99
+        ],
+        [
+          62,
+          103
+        ],
+        [
+          63,
+          103
+        ],
+        [
+          63,
+          104
+        ],
+        [
+          64,
+          104
+        ],
+        [
+          64,
+          105
+        ],
+        [
+          67,
+          105
+        ],
+        [
+          66,
+          105
+        ],
+        [
+          64,
+          105
+        ],
+        [
+          65,
+          105
+        ],
+        [
+          66,
+          105
+        ],
+        [
+          56,
+          91
+        ],
+        [
+          56,
+          92
+        ],
+        [
+          56,
+          93
+        ]
+      ]
+    },
+    {
+      "id": "na_piskach",
+      "name": "Na Pískách",
+      "points": [
+        [
+          14,
+          63
+        ],
+        [
+          14,
+          62
+        ],
+        [
+          15,
+          55
+        ],
+        [
+          15,
+          56
+        ],
+        [
+          14,
+          56
+        ],
+        [
+          14,
+          57
+        ],
+        [
+          14,
+          58
+        ],
+        [
+          14,
+          59
+        ],
+        [
+          14,
+          61
+        ],
+        [
+          14,
+          60
+        ],
+        [
+          14,
+          61
+        ],
+        [
+          14,
+          62
+        ],
+        [
+          27,
+          34
+        ],
+        [
+          28,
+          34
+        ],
+        [
+          29,
+          34
+        ],
+        [
+          7,
+          83
+        ],
+        [
+          8,
+          82
+        ],
+        [
+          9,
+          82
+        ],
+        [
+          10,
+          80
+        ],
+        [
+          11,
+          79
+        ],
+        [
+          11,
+          78
+        ],
+        [
+          12,
+          78
+        ],
+        [
+          12,
+          77
+        ],
+        [
+          12,
+          76
+        ],
+        [
+          13,
+          76
+        ],
+        [
+          13,
+          74
+        ],
+        [
+          15,
+          55
+        ],
+        [
+          16,
+          52
+        ],
+        [
+          22,
+          38
+        ],
+        [
+          23,
+          37
+        ],
+        [
+          6,
+          85
+        ],
+        [
+          6,
+          84
+        ],
+        [
+          13,
+          73
+        ],
+        [
+          14,
+          72
+        ],
+        [
+          14,
+          71
+        ],
+        [
+          14,
+          70
+        ],
+        [
+          14,
+          65
+        ],
+        [
+          14,
+          64
+        ],
+        [
+          14,
+          63
+        ],
+        [
+          14,
+          65
+        ],
+        [
+          14,
+          66
+        ],
+        [
+          14,
+          67
+        ],
+        [
+          6,
+          84
+        ],
+        [
+          6,
+          83
+        ],
+        [
+          7,
+          83
+        ],
+        [
+          23,
+          37
+        ],
+        [
+          24,
+          36
+        ],
+        [
+          25,
+          35
+        ],
+        [
+          26,
+          34
+        ],
+        [
+          27,
+          34
+        ],
+        [
+          20,
+          43
+        ],
+        [
+          20,
+          41
+        ],
+        [
+          21,
+          39
+        ],
+        [
+          22,
+          38
+        ],
+        [
+          18,
+          47
+        ],
+        [
+          19,
+          45
+        ],
+        [
+          20,
+          43
+        ],
+        [
+          17,
+          50
+        ],
+        [
+          17,
+          48
+        ],
+        [
+          18,
+          47
+        ],
+        [
+          16,
+          52
+        ],
+        [
+          17,
+          51
+        ],
+        [
+          17,
+          50
+        ],
+        [
+          6,
+          84
+        ],
+        [
+          13,
+          74
+        ],
+        [
+          13,
+          73
+        ],
+        [
+          14,
+          70
+        ],
+        [
+          14,
+          68
+        ],
+        [
+          14,
+          67
+        ],
+        [
+          14,
+          59
+        ],
+        [
+          14,
+          60
+        ],
+        [
+          23,
+          37
+        ]
+      ]
+    },
+    {
+      "id": "marianske_hradby",
+      "name": "Mariánské hradby",
+      "points": [
+        [
+          85,
+          111
+        ],
+        [
+          86,
+          111
+        ],
+        [
+          88,
+          111
+        ],
+        [
+          89,
+          110
+        ],
+        [
+          111,
+          104
+        ],
+        [
+          111,
+          105
+        ],
+        [
+          110,
+          105
+        ],
+        [
+          109,
+          105
+        ],
+        [
+          106,
+          106
+        ],
+        [
+          105,
+          107
+        ],
+        [
+          104,
+          107
+        ],
+        [
+          89,
+          110
+        ],
+        [
+          90,
+          110
+        ],
+        [
+          91,
+          110
+        ],
+        [
+          92,
+          110
+        ],
+        [
+          93,
+          110
+        ],
+        [
+          96,
+          109
+        ],
+        [
+          97,
+          109
+        ],
+        [
+          99,
+          108
+        ],
+        [
+          101,
+          108
+        ],
+        [
+          104,
+          107
+        ]
+      ]
+    },
+    {
+      "id": "skakunuv_most",
+      "name": "Skakunův most",
+      "points": [
+        [
+          135,
+          71
+        ],
+        [
+          136,
+          71
+        ]
+      ]
+    },
+    {
+      "id": "chotkova",
+      "name": "Chotkova",
+      "points": [
+        [
+          116,
+          105
+        ],
+        [
+          116,
+          104
+        ],
+        [
+          109,
+          112
+        ],
+        [
+          112,
+          111
+        ],
+        [
+          114,
+          111
+        ],
+        [
+          115,
+          110
+        ],
+        [
+          116,
+          110
+        ],
+        [
+          116,
+          109
+        ],
+        [
+          114,
+          103
+        ],
+        [
+          113,
+          104
+        ],
+        [
+          112,
+          104
+        ],
+        [
+          111,
+          104
+        ],
+        [
+          115,
+          104
+        ],
+        [
+          115,
+          103
+        ],
+        [
+          114,
+          103
+        ],
+        [
+          108,
+          113
+        ],
+        [
+          107,
+          112
+        ],
+        [
+          108,
+          112
+        ],
+        [
+          109,
+          112
+        ],
+        [
+          114,
+          104
+        ],
+        [
+          115,
+          104
+        ],
+        [
+          116,
+          105
+        ],
+        [
+          116,
+          106
+        ],
+        [
+          116,
+          107
+        ],
+        [
+          116,
+          108
+        ],
+        [
+          116,
+          109
+        ],
+        [
+          115,
+          104
+        ],
+        [
+          116,
+          104
+        ],
+        [
+          116,
+          109
+        ],
+        [
+          117,
+          108
+        ],
+        [
+          117,
+          107
+        ],
+        [
+          117,
+          106
+        ],
+        [
+          116,
+          109
+        ],
+        [
+          115,
+          110
+        ],
+        [
+          114,
+          110
+        ],
+        [
+          113,
+          110
+        ],
+        [
+          109,
+          111
+        ],
+        [
+          108,
+          111
+        ],
+        [
+          107,
+          111
+        ],
+        [
+          107,
+          112
+        ],
+        [
+          107,
+          113
+        ],
+        [
+          108,
+          113
+        ],
+        [
+          109,
+          113
+        ],
+        [
+          113,
+          113
+        ],
+        [
+          114,
+          113
+        ],
+        [
+          115,
+          113
+        ],
+        [
+          111,
+          104
+        ],
+        [
+          112,
+          104
+        ],
+        [
+          113,
+          104
+        ],
+        [
+          114,
+          104
+        ],
+        [
+          115,
+          104
+        ],
+        [
+          116,
+          104
+        ],
+        [
+          116,
+          105
+        ],
+        [
+          117,
+          106
+        ],
+        [
+          117,
+          105
+        ],
+        [
+          116,
+          105
+        ],
+        [
+          116,
+          104
+        ],
+        [
+          116,
+          105
+        ],
+        [
+          116,
+          104
+        ],
+        [
+          115,
+          104
+        ]
+      ]
+    },
+    {
+      "id": "patockova",
+      "name": "Patočkova",
+      "points": [
+        [
+          67,
+          105
+        ],
+        [
+          66,
+          105
+        ],
+        [
+          65,
+          106
+        ],
+        [
+          64,
+          106
+        ],
+        [
+          63,
+          106
+        ],
+        [
+          62,
+          107
+        ],
+        [
+          60,
+          109
+        ],
+        [
+          59,
+          109
+        ],
+        [
+          58,
+          110
+        ],
+        [
+          55,
+          112
+        ],
+        [
+          56,
+          112
+        ],
+        [
+          57,
+          112
+        ],
+        [
+          58,
+          111
+        ],
+        [
+          59,
+          110
+        ],
+        [
+          64,
+          107
+        ],
+        [
+          64,
+          106
+        ],
+        [
+          65,
+          106
+        ],
+        [
+          66,
+          106
+        ],
+        [
+          67,
+          106
+        ],
+        [
+          59,
+          110
+        ],
+        [
+          62,
+          108
+        ],
+        [
+          59,
+          109
+        ],
+        [
+          58,
+          110
+        ],
+        [
+          62,
+          108
+        ],
+        [
+          63,
+          108
+        ],
+        [
+          64,
+          107
+        ],
+        [
+          62,
+          107
+        ],
+        [
+          61,
+          108
+        ],
+        [
+          60,
+          109
+        ]
+      ]
+    },
+    {
+      "id": "v_sareckem_udoli",
+      "name": "V Šáreckém údolí",
+      "points": [
+        [
+          5,
+          33
+        ],
+        [
+          6,
+          33
+        ],
+        [
+          7,
+          33
+        ],
+        [
+          8,
+          33
+        ],
+        [
+          9,
+          33
+        ],
+        [
+          10,
+          32
+        ],
+        [
+          11,
+          31
+        ],
+        [
+          13,
+          29
+        ],
+        [
+          14,
+          28
+        ],
+        [
+          15,
+          27
+        ],
+        [
+          0,
+          31
+        ],
+        [
+          1,
+          31
+        ],
+        [
+          1,
+          30
+        ],
+        [
+          2,
+          30
+        ],
+        [
+          3,
+          30
+        ],
+        [
+          4,
+          31
+        ],
+        [
+          5,
+          32
+        ],
+        [
+          5,
+          33
+        ],
+        [
+          15,
+          27
+        ],
+        [
+          16,
+          26
+        ],
+        [
+          16,
+          25
+        ],
+        [
+          17,
+          25
+        ],
+        [
+          17,
+          24
+        ],
+        [
+          16,
+          22
+        ],
+        [
+          16,
+          21
+        ],
+        [
+          16,
+          20
+        ],
+        [
+          17,
+          19
+        ],
+        [
+          18,
+          18
+        ],
+        [
+          19,
+          16
+        ],
+        [
+          19,
+          15
+        ],
+        [
+          19,
+          14
+        ],
+        [
+          19,
+          13
+        ],
+        [
+          19,
+          12
+        ],
+        [
+          18,
+          11
+        ],
+        [
+          16,
+          10
+        ],
+        [
+          14,
+          8
+        ],
+        [
+          14,
+          7
+        ],
+        [
+          15,
+          5
+        ],
+        [
+          16,
+          3
+        ],
+        [
+          17,
+          3
+        ],
+        [
+          17,
+          2
+        ],
+        [
+          18,
+          2
+        ],
+        [
+          19,
+          2
+        ],
+        [
+          21,
+          2
+        ],
+        [
+          22,
+          2
+        ],
+        [
+          23,
+          2
+        ],
+        [
+          28,
+          -1
+        ]
+      ]
+    },
+    {
+      "id": "kolejni",
+      "name": "Kolejní",
+      "points": [
+        [
+          49,
+          81
+        ],
+        [
+          49,
+          80
+        ],
+        [
+          49,
+          79
+        ]
+      ]
+    },
+    {
+      "id": "papirenska",
+      "name": "Papírenská",
+      "points": [
+        [
+          74,
+          18
+        ],
+        [
+          75,
+          19
+        ],
+        [
+          73,
+          17
+        ],
+        [
+          73,
+          18
+        ],
+        [
+          74,
+          18
+        ],
+        [
+          76,
+          21
+        ],
+        [
+          77,
+          22
+        ],
+        [
+          78,
+          23
+        ],
+        [
+          80,
+          25
+        ],
+        [
+          96,
+          37
+        ],
+        [
+          97,
+          38
+        ],
+        [
+          98,
+          39
+        ],
+        [
+          99,
+          41
+        ],
+        [
+          100,
+          43
+        ],
+        [
+          80,
+          25
+        ],
+        [
+          81,
+          26
+        ],
+        [
+          82,
+          26
+        ],
+        [
+          85,
+          28
+        ],
+        [
+          86,
+          28
+        ],
+        [
+          75,
+          19
+        ],
+        [
+          74,
+          18
+        ],
+        [
+          74,
+          17
+        ],
+        [
+          86,
+          28
+        ],
+        [
+          86,
+          29
+        ],
+        [
+          87,
+          29
+        ],
+        [
+          88,
+          30
+        ],
+        [
+          91,
+          33
+        ],
+        [
+          94,
+          35
+        ],
+        [
+          95,
+          36
+        ],
+        [
+          96,
+          37
+        ],
+        [
+          88,
+          30
+        ],
+        [
+          75,
+          19
+        ],
+        [
+          76,
+          20
+        ],
+        [
+          76,
+          21
+        ]
+      ]
+    },
+    {
+      "id": "madarska",
+      "name": "Maďarská",
+      "points": [
+        [
+          95,
+          47
+        ],
+        [
+          96,
+          46
+        ],
+        [
+          97,
+          45
+        ],
+        [
+          98,
+          45
+        ]
+      ]
+    },
+    {
+      "id": "svatovitsky_most",
+      "name": "Svatovítský most",
+      "points": [
+        [
+          79,
+          98
+        ],
+        [
+          79,
+          96
+        ],
+        [
+          78,
+          96
+        ],
+        [
+          78,
+          98
+        ]
+      ]
+    },
+    {
+      "id": "vitezne_namesti",
+      "name": "Vítězné náměstí",
+      "points": [
+        [
+          75,
+          77
+        ],
+        [
+          75,
+          78
+        ],
+        [
+          75,
+          79
+        ],
+        [
+          76,
+          76
+        ],
+        [
+          76,
+          77
+        ],
+        [
+          75,
+          77
+        ],
+        [
+          78,
+          80
+        ],
+        [
+          78,
+          79
+        ],
+        [
+          79,
+          79
+        ],
+        [
+          76,
+          80
+        ],
+        [
+          77,
+          80
+        ],
+        [
+          78,
+          76
+        ],
+        [
+          77,
+          76
+        ],
+        [
+          79,
+          79
+        ],
+        [
+          79,
+          78
+        ],
+        [
+          79,
+          77
+        ],
+        [
+          75,
+          79
+        ],
+        [
+          76,
+          79
+        ],
+        [
+          76,
+          80
+        ],
+        [
+          77,
+          80
+        ],
+        [
+          78,
+          80
+        ],
+        [
+          79,
+          77
+        ],
+        [
+          78,
+          77
+        ],
+        [
+          78,
+          76
+        ],
+        [
+          77,
+          80
+        ],
+        [
+          77,
+          76
+        ],
+        [
+          76,
+          76
+        ]
+      ]
+    },
+    {
+      "id": "dvorakovo_nabrezi",
+      "name": "Dvořákovo nábřeží",
+      "points": [
+        [
+          158,
+          112
+        ],
+        [
+          159,
+          111
+        ],
+        [
+          160,
+          111
+        ],
+        [
+          157,
+          112
+        ],
+        [
+          155,
+          112
+        ],
+        [
+          154,
+          112
+        ],
+        [
+          152,
+          112
+        ],
+        [
+          162,
+          111
+        ],
+        [
+          161,
+          111
+        ],
+        [
+          160,
+          111
+        ],
+        [
+          157,
+          112
+        ],
+        [
+          158,
+          112
+        ]
+      ]
+    },
+    {
+      "id": "gymnasijni",
+      "name": "Gymnasijní",
+      "points": [
+        [
+          55,
+          86
+        ],
+        [
+          55,
+          87
+        ],
+        [
+          55,
+          86
+        ],
+        [
+          55,
+          85
+        ],
+        [
+          54,
+          81
+        ],
+        [
+          54,
+          80
+        ],
+        [
+          55,
+          86
+        ]
+      ]
+    },
+    {
+      "id": "stresovicka",
+      "name": "Střešovická",
+      "points": [
+        [
+          19,
+          112
+        ],
+        [
+          16,
+          112
+        ],
+        [
+          15,
+          112
+        ],
+        [
+          14,
+          112
+        ],
+        [
+          25,
+          112
+        ],
+        [
+          19,
+          112
+        ]
+      ]
+    },
+    {
+      "id": "cechuv_most",
+      "name": "Čechův most",
+      "points": [
+        [
+          139,
+          115
+        ],
+        [
+          137,
+          109
+        ],
+        [
+          136,
+          109
+        ],
+        [
+          136,
+          108
+        ],
+        [
+          137,
+          108
+        ],
+        [
+          136,
+          108
+        ],
+        [
+          136,
+          109
+        ],
+        [
+          137,
+          109
+        ],
+        [
+          136,
+          109
+        ],
+        [
+          138,
+          113
+        ],
+        [
+          136,
+          109
+        ],
+        [
+          136,
+          108
+        ]
+      ]
+    },
+    {
+      "id": "namesti_borise_nemcova",
+      "name": "náměstí Borise Němcova",
+      "points": [
+        [
+          125,
+          65
+        ],
+        [
+          127,
+          66
+        ],
+        [
+          128,
+          67
+        ],
+        [
+          129,
+          67
+        ],
+        [
+          129,
+          68
+        ],
+        [
+          123,
+          63
+        ],
+        [
+          124,
+          64
+        ],
+        [
+          125,
+          64
+        ],
+        [
+          125,
+          65
+        ],
+        [
+          127,
+          66
+        ],
+        [
+          128,
+          67
+        ]
+      ]
+    },
+    {
+      "id": "jaselska",
+      "name": "Jaselská",
+      "points": [
+        [
+          105,
+          83
+        ],
+        [
+          106,
+          83
+        ],
+        [
+          107,
+          83
+        ],
+        [
+          108,
+          83
+        ],
+        [
+          109,
+          83
+        ],
+        [
+          110,
+          83
+        ],
+        [
+          110,
+          82
+        ],
+        [
+          110,
+          83
+        ],
+        [
+          109,
+          83
+        ],
+        [
+          108,
+          83
+        ]
+      ]
+    },
+    {
+      "id": "bubenecska",
+      "name": "Bubenečská",
+      "points": [
+        [
+          106,
+          61
+        ],
+        [
+          105,
+          66
+        ],
+        [
+          104,
+          71
+        ],
+        [
+          103,
+          75
+        ],
+        [
+          103,
+          76
+        ],
+        [
+          102,
+          80
+        ]
+      ]
+    },
+    {
+      "id": "u_brusnice",
+      "name": "U Brusnice",
+      "points": [
+        [
+          67,
+          106
+        ],
+        [
+          67,
+          107
+        ],
+        [
+          67,
+          109
+        ],
+        [
+          68,
+          110
+        ],
+        [
+          68,
+          111
+        ],
+        [
+          68,
+          112
+        ],
+        [
+          68,
+          111
+        ],
+        [
+          68,
+          108
+        ],
+        [
+          68,
+          107
+        ],
+        [
+          68,
+          106
+        ]
+      ]
+    },
+    {
+      "id": "namesti_svobody",
+      "name": "náměstí Svobody",
+      "points": [
+        [
+          90,
+          77
+        ],
+        [
+          89,
+          76
+        ],
+        [
+          89,
+          75
+        ],
+        [
+          90,
+          77
+        ]
+      ]
+    },
+    {
+      "id": "letenske_namesti",
+      "name": "Letenské náměstí",
+      "points": [
+        [
+          154,
+          80
+        ],
+        [
+          155,
+          80
+        ],
+        [
+          157,
+          79
+        ],
+        [
+          154,
+          80
+        ],
+        [
+          153,
+          81
+        ],
+        [
+          154,
+          80
+        ],
+        [
+          157,
+          79
+        ],
+        [
+          157,
+          78
+        ]
+      ]
+    }
+  ]
+}

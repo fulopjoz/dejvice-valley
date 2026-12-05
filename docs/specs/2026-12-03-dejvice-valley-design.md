@@ -85,14 +85,18 @@ one tool call at a time per agent; DeepSeek bulk calls batched sequentially (scr
   Dejvice scope below without the mega-expansion sprawl). TILE_SIZE 16, zoom 3.
 - ZONES (draft): `vitezne_namesti` (Kulaťák roundabout + metro + Hotel International),
   `technicka` (campus spine: FEL, FS, NTK, VŠCHT), `thakurova` (FIT, FSv,
-  Masarykova kolej), `rektorat` (rectorate + CIIRC), `podbaba` (dorms, north),
-  `evropska` (the big road corridor + tram), `letna_edge`, `sarka_edge` (park flavor).
+  Masarykova kolej), `rektorat` (rectorate + CIIRC), `koleje` (dorms — Dejvická
+  kolej Zikova 538/19 + Sinkuleho; no CTU dorm exists at Podbaba), `evropska` (the
+  big road corridor + tram), `letna_edge`, `sarka_edge` (park flavor).
 - Road corridors (draft, researcher verifies geometry):
   **Evropská třída** (major E–W, Kulaťák at its east end), **Technická** (campus spine),
   **Thákurova**, **Studentská**, **Jugoslávských partyzánů** (to rectorate/CIIRC),
   **Podbabská** (to dorms), tram tracks along Evropská.
-- **Spawn:** Kolej Podbaba (the dorm = the story's origin: dorm room + 3D printer
-  + startup dreams), facing south toward the campus.
+- **Spawn:** Dejvická kolej, Zikova 538/19 (the dorm = the story's origin: dorm
+  room + 3D printer + startup dreams). *Correction 2026-12-03 (T1): no CTU dorm
+  named "Kolej Podbaba" exists — SUZ ČVUT lists eight dorms; Dejvická kolej chosen
+  for the in-campus location ~3 min from metro Dejvická (see
+  docs/research/dejvice-landmarks.json).*
 - **Fast travel** (Bear Transit analog): **Metro A — Dejvická** + tram stops.
 
 **Map provenance — no coordinates from model memory.** Campus geometry is derived
@@ -121,28 +125,28 @@ Národní technická knihovna `≈50.1035 N, 14.3907 E` returned by
 | VŠCHT Praha, Technická 5 | Neighbor university on the same campus — chemistry/food-lab flavor | Distinctive facade (researcher supplies photo refs) |
 | Rektorát ČVUT, Jugoslávských partyzánů 1580/3 | Admin + rector | |
 | CIIRC ČVUT | Makerspace / robotics — **Tier-2 HQ candidate**; campus icon | Wavy dark facade — very recognizable |
-| Kolej Podbaba | **Dorm + spawn + Tier-1 HQ** (dorm-room desk) | |
-| Masarykova kolej, Thákurova 50 | Dorm | |
+| Dejvická kolej, Zikova 538/19 | **Dorm + spawn + Tier-1 HQ** (dorm-room desk) | T1 correction — replaces nonexistent "Kolej Podbaba" |
+| Masarykova kolej, Thákurova 550/1 | Dorm | T1-verified address |
 | Metro A Dejvická + tram stops | Transit / fast travel | |
 | Vítězné náměstí ("Kulaťák") | **The Sproul analog** — hub plaza, NPC crowds, launch booth goes here | Roundabout; pigeon flocks; OSM-confirmed centroid 50.0995 N, 14.3955 E |
 | Hotel International (Koulova 1501/15) | Landmark tower near Kulaťák | **Socialist-realist (Sorela, 1950s)** — "Seven Sisters" silhouette, not brutalist; exact placement vs Kulaťák verified from OSM in T1 |
-| Menza (CTU canteen, Dejvice) | Food shop — the Top-Dog/boba analog: řízek, knedlíky, Kofola, párek v rohlíku | Verify which menza + name |
+| Menza (CTU canteen, Dejvice) | Food shop — the Top-Dog/boba analog: řízek, knedlíky, Kofola, párek v rohlíku | T1: two menzas — Studentský dům (Bílá 2571/6) + Technická (Jugoslávských partyzánů 3, CIIRC budova B) |
 | Letná park / beer garden | Edge zone flavor | |
 | Stromovka | Edge park — **same left bank (Bubeneč), walkable from Kulaťák**: a real edge zone, not distant scenery | |
 | Divoká Šárka | Wild edge — **wild boars** (wildlife analog of Oski/turkeys) | |
 | 3–5 real food spots near campus | Shops (researcher picks verifiable ones) | |
 
-### 5.3 Storyline port ("From dorm room at Podbaba to demo day")
+### 5.3 Storyline port ("From dorm room at Dejvická to demo day")
 
 - Majors: **FIT (informatika)**, **FEL (kybernetika/robotika)**, **hybrid** —
   the Haas/Engineering/MET triple maps onto faculties.
-- HQ tiers: **Tier 1** dorm-room desk (Kolej Podbaba) → **Tier 2** makerspace studio
-  (CIIRC / NTK makerspace — Phase 1 verifies which is real and public) →
-  **Tier 3** startup HQ (Phase 1 verifies the real CTU/Prague incubator analog of
-  SkyDeck — candidates to check: ČVUT inovační ekosystém, Vědeckotechnický park).
+- HQ tiers: **Tier 1** dorm-room desk (Dejvická kolej) → **Tier 2** makerspace
+  studio (**Polytechnická dílna NTK** — T1-verified) →
+  **Tier 3** startup HQ (**Vector Space**, NTK ground floor — T1-verified).
 - Launch booth: **Kulaťák Launch Booth** (analog of Sproul booth).
 - Rival: Czech startup-bro foil (name + personality generated in T5, GLM-curated).
-- Demo day finale: real hall on/near campus (Phase 1 verifies venue).
+- Demo day finale: **CIIRC halls** (Červená posluchárna 120 / Respirium ~100 /
+  Penthouse 60 — T1-verified capacities to be confirmed at contract time).
 - Milestones/quests: zápočet → opravka → semestrálka → obhajoba BP → demo day —
   the Berkeley quest skeletons port 1:1 with Czech student-life content.
 
@@ -151,7 +155,7 @@ Národní technická knihovna `≈50.1035 N, 14.3907 E` returned by
 - All **6 mobility modes** kept: Walk/Sprint, Scooter, Bike, **Pogo**,
   **Glider** ("CIIRC rooftop glide"), **Web-sling** (the Spider-Man homage works
   unchanged in Dejvice).
-- Minigames: tennis/soccer (verify real courts — CTU sport area Podbaba?),
+- Minigames: tennis/soccer at **ÚTVS Kotlářka + Pod Juliskou** (T1-verified),
   "Finals Week" → **"Zápočtový týden"** at NTK, Big Game → inter-faculty /
   ČVUT-vs-Matfyz theme (Phase 1).
 - Multiplayer Tag & CTF: kept as-is (BroadcastChannel local play works offline).
@@ -242,7 +246,7 @@ step.
 | T0 | Fork skeleton: copy repo → `dejvice-valley`, rebrand title/HUD, stub map, boots on `:5220`; **i18n core lands first**: `locales/cs.js` + `locales/en.js`, `t(key)` / `L(cs, en)` helpers, language toggle (Czech default) **persisted in save state**; + `npm run check:i18n` script that fails on unkeyed user-facing literals — lands red against the fork's leftover strings by design; later tickets drive it green | — | GLM task agent | boot screenshot in both languages; `npm run build` exit 0; check:i18n runs and reports findings |
 | T1 | Campus ground truth: `docs/research/dejvice-landmarks.{md,json}` (every §5.2 candidate with source URL, art notes) **+ OSM geometry: Overpass extract committed under `docs/research/osm/` + tile-grid projection script with committed constants** (see §5.1 env notes: headers required, backup endpoints) | — | researcher agent (parallel with T0) | JSON validates; extract parses; ≥90% candidates sourced or dropped-with-note |
 | T2 | `CONTRACT-DEJVICE.md`: zones, building IDs+footprints+doorTiles **derived from the T1 projection**, roads, spawn; **+ writing-plans implementation plan** for T3–T7 | T0, T1 | me (GLM) + **Kimi adversarial review** | contract committed; Kimi findings addressed/parked |
-| T3 | **FIRST PLAYABLE SLICE** — metro Dejvická → Vítězné náměstí → NTK → Technická spine (FEL) → Kolej Podbaba dorm: mapData + procedural sprites + ~8–10 bilingual NPCs + core story strings — end-to-end playable | T2 | GLM task agents (map/sprite files file-disjoint) | QA-hook teleport sweep over slice buildings; day+night screenshots; NPCs talkable; check:i18n green for slice strings |
+| T3 | **FIRST PLAYABLE SLICE** — metro Dejvická → Vítězné náměstí → NTK → Technická spine (FEL) → Dejvická kolej dorm: mapData + procedural sprites + ~8–10 bilingual NPCs + core story strings — end-to-end playable | T2 | GLM task agents (map/sprite files file-disjoint) | QA-hook teleport sweep over slice buildings; day+night screenshots; NPCs talkable; check:i18n green for slice strings |
 | T4 | **Expansion wave A** — remaining campus: VŠCHT, FS, FSv, FIT, Masarykova kolej, rectorate + CIIRC, metro/tram detail; roster toward ~20 NPCs | T3 | GLM task agents | same evidence pattern over wave A |
 | T5 | **Expansion wave B** — edges & flavor: Letná, Divoká Šárka, Stromovka edge, food spots, remaining quests/items to the full §5 list; rival arc | T4 | GLM task agents (+ DeepSeek bulk, GLM-curated) | same evidence pattern over wave B |
 | T6 | Studio interiors: 3 HQ tiers (dorm → makerspace → HQ) | T2 | GLM task agent | enter/exit each tier; stations interactable |

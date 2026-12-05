@@ -1,0 +1,372 @@
+{
+  "wave": "wave-a",
+  "semantics": "N5.1 — wave-a expansion manifest (the ONE mechanism for expansion-wave buildings, fix5.md N5.1). The generator reads every docs/contract/wave-*.json manifest (alphabetical) and appends its records as wave buildings; records bypass dejvice-landmarks.json + tile-coords.landmarks. Each record carries: id, name_cs, name_en, kind/category, art_notes, sources (citing the OSM way id + name), osm_way_id, osm_name, anchor/source_tile from tile-coords buildings data, footprint_tiles (w,h) or w/h, zone, doorSidePref. v1 (23 frozen) buildings are NOT listed here — they are pinned inputs (v1_pins record). v1 placements must stay byte-identical; wave buildings place freely. EMPTY for now — wave A (T4) selects from docs/research/osm/tile-coords.json's 208-building list (campus zones first) AT T4 time.",
+  "buildings": [
+    {
+      "id": "ustav_organicke_chemie_a_biochemie_av_cr",
+      "tile_coords_id": "ustav_organicke_chemie_a_biochemie_av_cr",
+      "name_cs": "Ústav organické chemie a biochemie AV ČR",
+      "name_en": "Institute of Organic Chemistry and Biochemistry, Czech Academy of Sciences",
+      "kind": "research",
+      "category": "research",
+      "art_notes": "Four-storey civic laboratory block with a flat roof, pale concrete façade and horizontal ribbon windows, on Flemingovo náměstí. The institute was founded in 1953 and is known for HIV and hepatitis B drug research; its modern pavilion is nicknamed “Květák” (Cauliflower). Game art: cool grey-blue lab block with rooftop vent stacks and a small ÚOCHB plaque, deliberately cooler in tone than the warm brick of the dorm quarter.",
+      "sources": [
+        "https://www.openstreetmap.org/way/291360483",
+        "https://www.uochb.cz/",
+        "https://cs.wikipedia.org/wiki/%C3%9Astav_organick%C3%A9_chemie_a_biochemie_Akademie_v%C4%9Bd_%C4%8Cesk%C3%A9_republiky"
+      ],
+      "osm_way_id": "291360483",
+      "osm_name": "Ústav organické chemie a biochemie AV ČR",
+      "tile": [
+        65,
+        55
+      ],
+      "footprint_tiles": [
+        5,
+        4
+      ],
+      "zone": "technicka",
+      "doorSidePref": "S",
+      "notes": "OSM way/291360483; building=civic, building:levels=4, amenity=university; Wikipedia: basic research in organic chemistry/biochemistry, HIV and hepatitis B drug development."
+    },
+    {
+      "id": "masarykuv_ustav_vyssich_studii",
+      "tile_coords_id": "masarykuv_ustav_vyssich_studii_ceskeho_vysokeho_uceni_technickeho",
+      "name_cs": "Masarykův ústav vyšších studií ČVUT",
+      "name_en": "Masaryk Institute of Advanced Studies, CTU",
+      "kind": "academic",
+      "category": "academic",
+      "art_notes": "Five-storey CTU institute building in Kolejní street with a deep hipped roof of roof tiles; founded 1992 as the university’s advanced-studies institute. Game art: modest ochre stucco academic block, tall narrow façade for the 1×3 footprint, blue MÚVS plaque and a small roof dormer over the entrance.",
+      "sources": [
+        "https://www.openstreetmap.org/way/316427435",
+        "https://www.muvs.cvut.cz/",
+        "https://cs.wikipedia.org/wiki/Masaryk%C5%AFv_%C3%BAstav_vy%C5%A1%C5%A1%C3%ADch_studi%C3%AD_%C4%8CVUT"
+      ],
+      "osm_way_id": "316427435",
+      "osm_name": "Masarykův ústav vyšších studií Českého vysokého učení technického",
+      "tile": [
+        51,
+        76
+      ],
+      "footprint_tiles": [
+        1,
+        3
+      ],
+      "zone": "thakurova",
+      "doorSidePref": "E",
+      "notes": "OSM way/316427435; amenity=university, building:levels=5, roof:shape=hipped, start_date=2006-10-31; Wikipedia: CTU institute founded 1992, Kolejní street."
+    },
+    {
+      "id": "svaty_vojtech",
+      "tile_coords_id": "svaty_vojtech",
+      "name_cs": "Kostel svatého Vojtěcha",
+      "name_en": "Church of St. Adalbert",
+      "kind": "culture",
+      "category": "culture",
+      "art_notes": "Roman Catholic seminary basilica built 1925–1927 as part of the Archbishop’s Seminary (architect František Havlena), 18 m tall with a copper-green roof and address Thákurova 676/3. Game art: brick basilica front with a rose window and green copper roof; the 2×1 footprint makes it a tall thin landmark wedged between the KTF block and the dorm quarter.",
+      "sources": [
+        "https://www.openstreetmap.org/way/28550114",
+        "https://cs.wikipedia.org/wiki/Kostel_svat%C3%A9ho_Vojt%C4%9Bcha_(Dejvice)"
+      ],
+      "osm_way_id": "28550114",
+      "osm_name": "svatý Vojtěch",
+      "tile": [
+        52,
+        70
+      ],
+      "footprint_tiles": [
+        2,
+        1
+      ],
+      "zone": "thakurova",
+      "doorSidePref": "E",
+      "notes": "OSM way/28550114; building=church, height=18, roof:colour=#bad7d3, denomination=roman_catholic; Wikipedia: built 1925–1927, part of the Archbishop’s Seminary."
+    },
+    {
+      "id": "husuv_sbor",
+      "tile_coords_id": "husuv_sbor",
+      "name_cs": "Husův sbor",
+      "name_en": "Hussite Church and College, Dejvice",
+      "kind": "culture",
+      "category": "culture",
+      "art_notes": "Czechoslovak Hussite church and theological college in neo-Gothic style, built 1925–1927, with the church hall opened in 1928; architect Jiří Stibral, heritage-listed, Wuchterlova 5. Game art: red-brick neo-Gothic front, a tall pointed window and a small bell tower; the two-manual organ inside suggests a music/interaction spot at the door.",
+      "sources": [
+        "https://www.openstreetmap.org/way/26488728",
+        "https://cs.wikipedia.org/wiki/Hus%C5%AFv_sbor_(Dejvice)"
+      ],
+      "osm_way_id": "26488728",
+      "osm_name": "Husův sbor",
+      "tile": [
+        81,
+        91
+      ],
+      "footprint_tiles": [
+        2,
+        2
+      ],
+      "zone": "vitezne_namesti",
+      "doorSidePref": "N",
+      "notes": "OSM way/26488728; amenity=place_of_worship, building:architecture=neo-gothic, heritage=3, start_date=1928, architect=Jiří Stibral, organ:manuals=2."
+    },
+    {
+      "id": "nadrazi_praha_dejvice",
+      "tile_coords_id": "nadrazi_praha_dejvice",
+      "name_cs": "Nádraží Praha-Dejvice",
+      "name_en": "Praha-Dejvice Railway Station",
+      "kind": "transit",
+      "category": "transit",
+      "art_notes": "Two-storey railway station building at Václavkova 169/1, at the head of Bachmačské náměstí on the Praha–Rakovník line; S5, S54, R45 and R24 services stop here. Game art: small ochre station hall with a clock, tiled roof and a short platform canopy — the heavy-rail counterpart to the metro entrance, with a departure board interaction.",
+      "sources": [
+        "https://www.openstreetmap.org/way/30031243",
+        "https://cs.wikipedia.org/wiki/N%C3%A1dra%C5%BE%C3%AD_Praha-Dejvice"
+      ],
+      "osm_way_id": "30031243",
+      "osm_name": "Nádraží Praha-Dejvice",
+      "tile": [
+        88,
+        93
+      ],
+      "footprint_tiles": [
+        3,
+        1
+      ],
+      "zone": "vitezne_namesti",
+      "doorSidePref": "W",
+      "notes": "OSM way/30031243; building=train_station, building:levels=2, addr:street=Václavkova, addr:housenumber=169/1; Wikipedia: line Praha–Rakovník, S5/S54/R45/R24."
+    },
+    {
+      "id": "ustav_leteckeho_zdravotnictvi_praha",
+      "tile_coords_id": "ustav_leteckeho_zdravotnictvi_praha",
+      "name_cs": "Ústav leteckého zdravotnictví Praha",
+      "name_en": "Institute of Aviation Medicine, Prague",
+      "kind": "research",
+      "category": "research",
+      "art_notes": "Three-storey flat-roofed civic institute of aviation medicine — a sober slab south of the plaza. Game art: pale grey block with a rooftop antenna and a small aircraft-roundel sign; reads as a quiet research outpost, with shuttered windows and a clipped hedge.",
+      "sources": [
+        "https://www.openstreetmap.org/way/9421258",
+        "https://www.ulz.cz/"
+      ],
+      "osm_way_id": "9421258",
+      "osm_name": "Ústav leteckého zdravotnictví Praha",
+      "tile": [
+        73,
+        90
+      ],
+      "footprint_tiles": [
+        3,
+        1
+      ],
+      "zone": "vitezne_namesti",
+      "doorSidePref": "N",
+      "notes": "OSM way/9421258; building=civic, building:levels=3, roof:shape=flat; official site ulz.cz."
+    },
+    {
+      "id": "skleneny_palac",
+      "tile_coords_id": "skleneny_palac",
+      "name_cs": "Skleněný palác",
+      "name_en": "Glass Palace (Skleněný palác)",
+      "kind": "landmark",
+      "category": "landmark",
+      "art_notes": "Seven-storey pre-war residential landmark with 61 flats at náměstí Svobody 1, Bubeneč, protected as a cultural monument and counted among Prague’s finest pre-war apartment buildings. Game art: white modernist façade with continuous glass balconies and a prominent corner; the “glass palace” should catch and reflect the day/night light, with warm window glow after dusk.",
+      "sources": [
+        "https://www.openstreetmap.org/way/30279937",
+        "https://cs.wikipedia.org/wiki/Sklen%C4%9Bn%C3%BD_pal%C3%A1c"
+      ],
+      "osm_way_id": "30279937",
+      "osm_name": "Skleněný palác",
+      "tile": [
+        87,
+        75
+      ],
+      "footprint_tiles": [
+        2,
+        3
+      ],
+      "zone": "vitezne_namesti",
+      "doorSidePref": "W",
+      "notes": "OSM way/30279937; building=residential, building:levels=7, building:flats=61; Wikipedia: náměstí Svobody 728/1, cultural monument, praised pre-war housing."
+    },
+    {
+      "id": "stara_cistirna_odpadnich_vod",
+      "tile_coords_id": "stara_cistirna_odpadnich_vod_stara_cistirna_odpadnich_vod_v_bubeneci",
+      "name_cs": "Stará čistírna odpadních vod",
+      "name_en": "Old Wastewater Treatment Plant, Bubeneč",
+      "kind": "culture",
+      "category": "culture",
+      "art_notes": "Former industrial wastewater treatment plant in Bubeneč, a national cultural monument since 2010 and an ERIH anchor point; brick engine hall with settling tanks, now a museum. Game art: long red-brick engine hall with arched windows, a tall chimney and exposed iron pipes; the museum entrance can host a field-trip or heritage interaction.",
+      "sources": [
+        "https://www.openstreetmap.org/way/41779392",
+        "http://stara-cistirna.cz/",
+        "https://cs.wikipedia.org/wiki/Star%C3%A1_%C4%8Dist%C3%ADrna_odpadn%C3%ADch_vod_(Praha-Bubene%C4%8D)"
+      ],
+      "osm_way_id": "41779392",
+      "osm_name": "Stará čistírna odpadních vod;Stará čistírna odpadních vod v Bubeneči",
+      "tile": [
+        96,
+        35
+      ],
+      "footprint_tiles": [
+        3,
+        2
+      ],
+      "zone": "podbaba",
+      "doorSidePref": "S",
+      "notes": "OSM way/41779392; building=industrial, building:material=brick, tourism=museum, heritage=2, operator=TOVÁRNA o.p.s.; Wikipedia: national cultural monument 2010, ERIH anchor point 2016."
+    },
+    {
+      "id": "urad_prumysloveho_vlastnictvi",
+      "tile_coords_id": "urad_prumysloveho_vlastnictvi",
+      "name_cs": "Úřad průmyslového vlastnictví",
+      "name_en": "Industrial Property Office",
+      "kind": "admin",
+      "category": "admin",
+      "art_notes": "Two-storey government office of the Czech Industrial Property Office — the patent, trademark and design authority; OSM name:en is “Industrial Property Office”. Game art: restrained grey office block with a glass entrance and a patent-seal plaque; a natural place for a “register your startup / file a patent” interaction.",
+      "sources": [
+        "https://www.openstreetmap.org/way/41779349",
+        "https://upv.gov.cz/"
+      ],
+      "osm_way_id": "41779349",
+      "osm_name": "Úřad průmyslového vlastnictví",
+      "tile": [
+        92,
+        45
+      ],
+      "footprint_tiles": [
+        2,
+        2
+      ],
+      "zone": "podbaba",
+      "doorSidePref": "S",
+      "notes": "OSM way/41779349; office=government, building:levels=2, contact:website=upv.gov.cz, name:en=Industrial Property Office."
+    },
+    {
+      "id": "vn_laborator",
+      "tile_coords_id": "vn_laborator",
+      "name_cs": "VN Laboratoř",
+      "name_en": "High-Voltage Laboratory (VN Laboratoř)",
+      "kind": "research",
+      "category": "research",
+      "art_notes": "Three-storey blue CTU high-voltage laboratory with a flat roof covered in solar panels, next to the Rectorate. Game art: compact blue technical shed with insulator stacks, warning-yellow high-voltage signage and a cable gantry; a tiny 1×1 campus oddity that reads instantly as “danger, science”.",
+      "sources": [
+        "https://www.openstreetmap.org/way/280345550"
+      ],
+      "osm_way_id": "280345550",
+      "osm_name": "VN Laboratoř",
+      "tile": [
+        73,
+        68
+      ],
+      "footprint_tiles": [
+        1,
+        1
+      ],
+      "zone": "rektorat",
+      "doorSidePref": "S",
+      "notes": "OSM way/280345550; building=university, building:colour=blue, building:levels=3, roof:material=solar_panels, roof:shape=flat."
+    },
+    {
+      "id": "informacni_centrum_cvut",
+      "tile_coords_id": "informacni_centrum_cvut",
+      "name_cs": "Informační centrum ČVUT",
+      "name_en": "CTU Information Centre",
+      "kind": "academic",
+      "category": "academic",
+      "art_notes": "One-storey flat-roofed CTU information pavilion near the Technická street campus core. Game art: small glass-and-concrete info pavilion with a blue ČVUT sign, a notice board and a bike rack; a natural first-stop/wayfinding interaction for new players.",
+      "sources": [
+        "https://www.openstreetmap.org/way/412634214",
+        "https://www.cvut.cz/"
+      ],
+      "osm_way_id": "412634214",
+      "osm_name": "Informační centrum ČVUT",
+      "tile": [
+        57,
+        64
+      ],
+      "footprint_tiles": [
+        1,
+        1
+      ],
+      "zone": "technicka",
+      "doorSidePref": "W",
+      "notes": "OSM way/412634214; building=university, building:levels=1, roof:shape=flat."
+    },
+    {
+      "id": "ppf_gate",
+      "tile_coords_id": "ppf_gate",
+      "name_cs": "PPF Gate",
+      "name_en": "PPF Gate",
+      "kind": "landmark",
+      "category": "landmark",
+      "art_notes": "Five-storey office building completed in 2007 near the Thákurova/Evropská corner. Game art: crisp glass-and-stone office lobby over a dark granite base, with a corporate flag and a bike-share rack; reads as the “money” edge of the campus.",
+      "sources": [
+        "https://www.openstreetmap.org/way/26345928",
+        "https://www.ppf.eu/"
+      ],
+      "osm_way_id": "26345928",
+      "osm_name": "PPF Gate",
+      "tile": [
+        57,
+        82
+      ],
+      "footprint_tiles": [
+        2,
+        3
+      ],
+      "zone": "thakurova",
+      "doorSidePref": "N",
+      "notes": "OSM way/26345928; building=office, building:levels=5, start_date=2007-06-25."
+    },
+    {
+      "id": "victoria_palace",
+      "tile_coords_id": "victoria_palace",
+      "name_cs": "Victoria Palace",
+      "name_en": "Victoria Palace",
+      "kind": "landmark",
+      "category": "landmark",
+      "art_notes": "Nine-storey apartment tower with 93 flats completed in 2024, designed by Jakub Cigler Architekti on the western edge of Vítězné náměstí. Game art: slim white-and-glass tower with stacked balconies; a modern skyline accent behind the plaza.",
+      "sources": [
+        "https://www.openstreetmap.org/way/1132164880",
+        "https://www.victoria-palace.cz/"
+      ],
+      "osm_way_id": "1132164880",
+      "osm_name": "Victoria Palace",
+      "tile": [
+        79,
+        73
+      ],
+      "footprint_tiles": [
+        3,
+        2
+      ],
+      "zone": "technicka",
+      "doorSidePref": "E",
+      "notes": "OSM way/1132164880; building=apartments, building:levels=9, building:flats=93, start_date=2024, architect=Jakub Cigler Architekti."
+    },
+    {
+      "id": "dum_armady",
+      "tile_coords_id": "dum_armady",
+      "name_cs": "Dům armády",
+      "name_en": "Army House (Palác Bajkal)",
+      "kind": "culture",
+      "category": "culture",
+      "art_notes": "1929 neoclassical Palác Bajkal on the outer ring of Vítězné náměstí; its ground floor historically held the Bajkal/Kyjev/Evropa cinema, a restaurant and shops, with offices and flats above. Game art: monumental five-storey neoclassical façade with pilasters, a corner dome and a cinema-style marquee; anchors the plaza’s west edge.",
+      "sources": [
+        "https://www.openstreetmap.org/way/1421547385",
+        "https://cs.wikipedia.org/wiki/Pal%C3%A1c_Bajkal"
+      ],
+      "osm_way_id": "1421547385",
+      "osm_name": "Dům armády",
+      "tile": [
+        75,
+        83
+      ],
+      "footprint_tiles": [
+        3,
+        2
+      ],
+      "zone": "vitezne_namesti",
+      "doorSidePref": "E",
+      "notes": "OSM way/1421547385; building=commercial, building:levels=5, start_date=1929, old_name=Palác Bajkal, short_name=DAP; Wikipedia: neoclassical 1929 palác with cinema/restaurant history."
+    }
+  ]
+}

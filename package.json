@@ -1,0 +1,17 @@
+{
+  "name": "dejvice-valley",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Dejvick\u00e1 Valley \u2014 a cozy Stardew-style pixel-art browser game about the CTU Dejvice campus in Prague",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "check:i18n": "node scripts/check-i18n.mjs && node scripts/check-scanner-fixtures.mjs"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.65.2",
+    "vite": "^6.2.0"
+  }
+}

@@ -1,0 +1,66 @@
+{
+  "wave": "wave-b",
+  "semantics": "N5.1 — wave-b expansion manifest (T5, issue #7): edges & flavor wave. Selection made at T5 dispatch time from docs/research/osm/tile-coords.json's 208-building OSM list (never invented): Letná/Divoká Šárka/Stromovka edge venues that complete the bible's flavor map — the m4 scenic visits (park_letna, park_stromovka) and the Q6 Divoká Šárka boar quest get real edge buildings to walk to. Records follow the wave-a enrichment schema; the generator appends them via the one wave mechanism (fix5.md N5.1). Post-wave total asserted 30–40 by invariant-17 (37 + 3 = 40).",
+  "buildings": [
+    {
+      "id": "letenska_vodarenska_vez",
+      "tile_coords_id": "letenska_vodarenska_vez",
+      "name_cs": "Letenská vodárenská věž",
+      "name_en": "Letná Water Tower",
+      "kind": "landmark",
+      "category": "landmark",
+      "art_notes": "Historic water-tower structure in the Letná orchards above the Vltava (OSM: building=industrial, historic=yes), one of the silhouettes that gives the Letná plateau its skyline. Game art: slender terracotta-brick cylindrical tower with a dark conical cap, three tiny arched window slits and a ladder line, standing in a grass patch off the park_letna trail — a walk-to flavor stop for the m4 scenic visits.",
+      "sources": [
+        "https://www.openstreetmap.org/way/48605769",
+        "https://cs.wikipedia.org/wiki/Letn%C3%A1"
+      ],
+      "osm_way_id": "48605769",
+      "osm_name": "Letenská vodárenská věž",
+      "tile": [146, 80],
+      "footprint_tiles": [1, 1],
+      "zone": "letna_edge",
+      "doorSidePref": "S",
+      "notes": "tile-coords.json buildings entry 'letenska_vodarenska_vez' [146,80] 1x1; OSM way/48605769 'Letenská vodárenská věž', building=industrial, historic=yes. Companion of the listed water-works building 'letenska_vodarna' (way/48605751) — the tower is the recognizable silhouette."
+    },
+    {
+      "id": "mistodrzitelsky_letohradek",
+      "tile_coords_id": "mistodrzitelsky_letohradek",
+      "name_cs": "Místodržitelský letohrádek",
+      "name_en": "Governor's Summer Pavilion",
+      "kind": "landmark",
+      "category": "landmark",
+      "art_notes": "Small neo-Gothic summer pavilion (letohrádek) standing in the royal game preserve of Stromovka, a favorite quiet-corner walk destination east of the campus. Game art: cream-colored miniature chateaulet with stepped gables, two slender pointed turrets with finials and dark wrought-iron trim, ringed by trimmed hedges on the park_stromovka trail — the Stromovka half of the m4 scenic-visit flavor.",
+      "sources": [
+        "https://www.openstreetmap.org/way/28549931",
+        "https://cs.wikipedia.org/wiki/Stromovka_(Praha)"
+      ],
+      "osm_way_id": "28549931",
+      "osm_name": "Místodržitelský letohrádek",
+      "tile": [130, 60],
+      "footprint_tiles": [1, 1],
+      "zone": "letna_edge",
+      "doorSidePref": "S",
+      "notes": "tile-coords.json buildings entry 'mistodrzitelsky_letohradek' [130,60] 1x1; OSM way/28549931 'Místodržitelský letohrádek', building=residential (historic garden pavilion in Stromovka; named on the building). Zone recorded as letna_edge per the contract's first-match zone table (x120..160, y36..104) — the Stromovka royal preserve shares the Letná-edge zone band."
+    },
+    {
+      "id": "skautska_klubovna",
+      "tile_coords_id": "skautska_klubovna",
+      "name_cs": "Skautská klubovna",
+      "name_en": "Scout Clubhouse",
+      "kind": "civic",
+      "category": "civic",
+      "art_notes": "Small scout clubhouse (OSM: building=yes, name 'skautská klubovna') on the quiet north-western approach where Dejvice fade into the Divoká Šárka valley — the last built thing before the wilderness edge. Game art: modest one-storey cabin with wood-plank gable, forest-green shutters, a pennant line of triangular scout flags and a pine backdrop; sits on the route a student walks toward the Q6 boar-watching quest in Šárka.",
+      "sources": [
+        "https://www.openstreetmap.org/way/25715445",
+        "https://www.openstreetmap.org/way/25715445/history"
+      ],
+      "osm_way_id": "25715445",
+      "osm_name": "skautská klubovna",
+      "tile": [14, 45],
+      "footprint_tiles": [1, 1],
+      "zone": "sarka_edge",
+      "doorSidePref": "E",
+      "notes": "tile-coords.json buildings entry 'skautska_klubovna' [14,45] 1x1; OSM way/25715445 'skautská klubovna', building=yes."
+    }
+  ]
+}

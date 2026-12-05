@@ -39,7 +39,8 @@ node tests/verify-qa-sweep.mjs   # the T8 sweep — see the README env doc
 | `CHROME_PATH`   | `/usr/bin/google-chrome`   | Chrome binary for the CDP/playwright suites    |
 | `DV_CHROMIUM`   | —                          | Fallback for the hyphen-named suites (legacy)  |
 | `QA_SCREENSHOT_DIR` | `<repo>/artifacts/qa`  | Screenshot directory for the T8 sweep           |
-| `QA_URL`        | `http://127.0.0.1:<port>/` | Override target URL if you run a custom preview |
+| `QA_URL`        | spawn own preview          | Override target URL if you run a custom preview |
+| `QA_PORT`       | `4183`                     | Port for the sweep's own `vite preview`        |
 
 Every suite either spawns `vite preview` on its own port (or waits for one you
 started) and drives the game via the `window.__DEJVICE_VALLEY__` QA hook. The

@@ -1605,30 +1605,32 @@ function rollQualityStars(state, currentQuality = 1) {
 // ---------------------------------------------------------------------------
 export function startWorkbenchProject(state, slotIdx, blueprintId, audio = null) {
   const st = ensureStartup(state);
-  if (!st) return { ok: false, reason: 'No game state' };
+  if (!st) return { ok: false, reason: t('lifecycle.no-state') };
 
   const idx = Math.floor(Number(slotIdx));
   const unlockedCount = getUnlockedBenchCount(state);
   if (!Number.isFinite(idx) || idx < 0 || idx >= unlockedCount) {
-    return { ok: false, reason: `Upgrade your Studio HQ to unlock Workbench #${idx + 1}!` };
+    return { ok: false, reason: t('lifecycle.bench-locked').replace('{n}', String(idx + 1)) };
   }
 
   if (st.workbenches[idx]) {
-    return { ok: false, reason: 'This workbench already has an active project!' };
+    return { ok: false, reason: t('lifecycle.bench-busy') };
   }
 
   const bp = BLUEPRINTS[blueprintId];
-  if (!bp) return { ok: false, reason: 'Unknown blueprint' };
+  if (!bp) return { ok: false, reason: t('lifecycle.unknown-blueprint') };
 
   if (!st.unlockedBlueprints.includes(blueprintId) && state.mode !== 'free') {
-    return { ok: false, reason: `Unlock ${bp.name} via its Story Milestone or Skill Tree first!` };
+    return { ok: false, reason: t('lifecycle.blueprint-locked').replace('{name}', bp.name) };
   }
 
   if (state.mode !== 'free' && (state.bucks || 0) < bp.cost) {
     audio?.playClick?.();
     return {
       ok: false,
-      reason: `Need ${formatKoruny(bp.cost)} for parts/filament (you have ${formatKoruny(state.bucks || 0)}). Attend a class or sell on Kulaťák!`,
+      reason: t('lifecycle.not-enough-bucks')
+        .replace('{cost}', formatKoruny(bp.cost))
+        .replace('{have}', formatKoruny(state.bucks || 0)),
     };
   }
 
@@ -1655,24 +1657,24 @@ export function startWorkbenchProject(state, slotIdx, blueprintId, audio = null)
     slotIndex: idx,
     blueprint: bp,
     bench: { ...slot },
-    toast: `Started ${bp.name} on Bench #${idx + 1} (${effectiveDays}d)! Click [Tinker Today] to build!`,
+    toast: t('lifecycle.start').replace('{name}', bp.name).replace('{bench}', String(idx + 1)).replace('{days}', String(effectiveDays)),
   };
 }
 
 export function tinkerWorkbenchSlot(state, slotIdx, audio = null) {
   const st = ensureStartup(state);
-  if (!st) return { ok: false, reason: 'No game state' };
+  if (!st) return { ok: false, reason: t('lifecycle.no-state') };
 
   const idx = Math.floor(Number(slotIdx));
   const bench = st.workbenches[idx];
   if (!bench || !bench.blueprintId) {
-    return { ok: false, reason: 'Start a blueprint on this workbench first!' };
+    return { ok: false, reason: t('lifecycle.tinker.start-first') };
   }
   if (bench.ready) {
-    return { ok: false, reason: 'Creation is complete! Click [Harvest] to collect it!' };
+    return { ok: false, reason: t('lifecycle.tinker.complete') };
   }
   if (bench.tinkeredToday) {
-    return { ok: false, reason: 'Already tinkered today! Sleep at your Dorm bed to continue tomorrow.' };
+    return { ok: false, reason: t('lifecycle.tinker.done-today') };
   }
 
   const majorDef = MAJORS[st.major] || MAJORS.hybrid;
@@ -1709,22 +1711,22 @@ export function tinkerWorkbenchSlot(state, slotIdx, audio = null) {
     energySpent: energyCost,
     xpResult,
     toast: bench.ready
-      ? `✨ ${bp.shortName} COMPLETE (${qInfo.label} ${qInfo.shortLabel})! Ready to Harvest!`
-      : `🔧 Tinkered ${bp.shortName} (${bench.daysDone}/${bench.daysRequired} days · ${qInfo.shortLabel})!`,
+      ? t('lifecycle.tinker.complete-toast').replace('{name}', bp.shortName).replace('{label}', qInfo.label).replace('{shortLabel}', qInfo.shortLabel)
+      : t('lifecycle.tinker.progress').replace('{name}', bp.shortName).replace('{done}', String(bench.daysDone)).replace('{req}', String(bench.daysRequired)).replace('{shortLabel}', qInfo.shortLabel),
   };
 }
 
 export function harvestWorkbenchSlot(state, slotIdx, audio = null) {
   const st = ensureStartup(state);
-  if (!st) return { ok: false, reason: 'No game state' };
+  if (!st) return { ok: false, reason: t('lifecycle.no-state') };
 
   const idx = Math.floor(Number(slotIdx));
   const bench = st.workbenches[idx];
   if (!bench || !bench.blueprintId) {
-    return { ok: false, reason: 'Workbench is empty.' };
+    return { ok: false, reason: t('lifecycle.harvest.empty') };
   }
   if (!bench.ready) {
-    return { ok: false, reason: `Still building (${bench.daysDone}/${bench.daysRequired} days). Tinker or sleep first!` };
+    return { ok: false, reason: t('lifecycle.harvest.building').replace('{done}', String(bench.daysDone)).replace('{req}', String(bench.daysRequired)) };
   }
 
   const bp = BLUEPRINTS[bench.blueprintId];
@@ -1754,7 +1756,7 @@ export function harvestWorkbenchSlot(state, slotIdx, audio = null) {
     product,
     estimatedPrice: estPrice,
     xpResult,
-    toast: `📦 Harvested ${qInfo.label} ${bp.shortName} (~${formatKoruny(estPrice)} raw · 3D-print refine up to 3.4×!)`,
+    toast: t('lifecycle.harvest').replace('{label}', qInfo.label).replace('{name}', bp.shortName).replace('{price}', formatKoruny(estPrice)),
   };
 }
 
@@ -1823,17 +1825,17 @@ export function sweepAllWorkbenches(state, audio = null) {
 // ---------------------------------------------------------------------------
 export function startRefining(state, stationKind, productIdx, audio = null) {
   const st = ensureStartup(state);
-  if (!st) return { ok: false, reason: 'No game state' };
+  if (!st) return { ok: false, reason: t('lifecycle.no-state') };
 
   const kind = stationKind === 'packaging' || stationKind === 'station_packaging' ? 'packaging' : 'printer';
   const stationDef = REFINERY_STATIONS[kind];
   if (st.refiners[kind]) {
-    return { ok: false, reason: 'Collect the finished creation on this station first!' };
+    return { ok: false, reason: t('lifecycle.refine.station-busy') };
   }
 
   const idx = Math.floor(Number(productIdx));
   if (!Number.isFinite(idx) || idx < 0 || idx >= st.inventory.length) {
-    return { ok: false, reason: 'Pick a crafted creation from your studio inventory!' };
+    return { ok: false, reason: t('lifecycle.refine.pick-first') };
   }
 
   const item = st.inventory[idx];
@@ -1842,8 +1844,8 @@ export function startRefining(state, stationKind, productIdx, audio = null) {
     return {
       ok: false,
       reason: kind === 'printer'
-        ? 'Already 3D-polished or boxed! Send it to the Haas Packaging Desk or Kulaťák Booth!'
-        : 'Already a Boxed Launch Edition (3.4× max value)! Ready to sell on Kulaťák!',
+        ? t('lifecycle.refine.already-polished')
+        : t('lifecycle.refine.already-boxed'),
     };
   }
 
@@ -1878,7 +1880,9 @@ export function startRefining(state, stationKind, productIdx, audio = null) {
   if (kind === 'printer') audio?.playPrinterHum?.();
   else audio?.playPackagePop?.();
 
-  const batchTag = batchQty > 1 ? ` (${batchQty}× Multi-Printer Batch!)` : '';
+  const batchTag = batchQty > 1
+    ? t('lifecycle.refined.batch').replace('{n}', String(batchQty))
+    : '';
   return {
     ok: true,
     stationKind: kind,
@@ -1887,19 +1891,19 @@ export function startRefining(state, stationKind, productIdx, audio = null) {
     beforePrice,
     afterPrice,
     toast: kind === 'printer'
-      ? `🖨️ 3D Printer polished ${refinedSlot.shortName} → ${stationDef.outputLabel}${batchTag} (${formatKoruny(beforePrice)} → ${formatKoruny(afterPrice)})! Click [Collect]!`
-      : `🎁 Haas Desk boxed ${refinedSlot.shortName} → ${stationDef.outputLabel} (${formatKoruny(beforePrice)} → ${formatKoruny(afterPrice)})! Click [Collect]!`,
+      ? t('lifecycle.refined.printer').replace('{name}', refinedSlot.shortName).replace('{out}', stationDef.outputLabel).replace('{tag}', batchTag).replace('{before}', formatKoruny(beforePrice)).replace('{after}', formatKoruny(afterPrice))
+      : t('lifecycle.refined.packaging').replace('{name}', refinedSlot.shortName).replace('{out}', stationDef.outputLabel).replace('{tag}', batchTag).replace('{before}', formatKoruny(beforePrice)).replace('{after}', formatKoruny(afterPrice)),
   };
 }
 
 export function collectRefined(state, stationKind, audio = null) {
   const st = ensureStartup(state);
-  if (!st) return { ok: false, reason: 'No game state' };
+  if (!st) return { ok: false, reason: t('lifecycle.no-state') };
 
   const kind = stationKind === 'packaging' || stationKind === 'station_packaging' ? 'packaging' : 'printer';
   const slot = st.refiners[kind];
   if (!slot) {
-    return { ok: false, reason: 'Nothing waiting to collect on this station.' };
+    return { ok: false, reason: t('lifecycle.collect.empty') };
   }
 
   const batchQty = Math.max(1, Number(slot.batchQty) || ((kind === 'printer' && hasSkill(state, 'multi_printer')) ? 2 : 1));
@@ -1940,8 +1944,8 @@ export function collectRefined(state, stationKind, audio = null) {
     xpResult,
     milestoneRes,
     toast: batchQty > 1
-      ? `🖨️ Multi-Printer Rack! Collected ${batchQty}× ${REFINEMENT_TIERS[primary.refinedStage].badge} ${primary.shortName} (${formatKoruny(estPrice)} each)!`
-      : `✨ Collected ${REFINEMENT_TIERS[primary.refinedStage].badge} ${primary.shortName} (worth ${formatKoruny(estPrice)} ${t('startup.collect.suffix')})!`,
+      ? t('lifecycle.collect.batch').replace('{n}', String(batchQty)).replace('{badge}', REFINEMENT_TIERS[primary.refinedStage].badge).replace('{name}', primary.shortName).replace('{price}', formatKoruny(estPrice))
+      : t('lifecycle.collect.single').replace('{badge}', REFINEMENT_TIERS[primary.refinedStage].badge).replace('{name}', primary.shortName).replace('{price}', formatKoruny(estPrice)).replace('{suffix}', t('startup.collect.suffix')),
   };
 }
 
@@ -1950,11 +1954,11 @@ export function collectRefined(state, stationKind, audio = null) {
 // ---------------------------------------------------------------------------
 export function sellAtSproulBooth(state, productIdx, nearbyNpcs = [], audio = null) {
   const st = ensureStartup(state);
-  if (!st) return { ok: false, reason: 'No game state' };
+  if (!st) return { ok: false, reason: t('lifecycle.no-state') };
 
   const idx = Math.floor(Number(productIdx));
   if (!Number.isFinite(idx) || idx < 0 || idx >= st.inventory.length) {
-    return { ok: false, reason: 'No crafted product in studio inventory! Build one at your Dorm/Studio Workbench first!' };
+    return { ok: false, reason: t('lifecycle.sale-pick-first') };
   }
 
   const product = st.inventory[idx];

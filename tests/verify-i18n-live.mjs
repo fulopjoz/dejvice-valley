@@ -519,7 +519,7 @@ async function main() {
       await page.goto(URL, { waitUntil: 'load' });
       await page.waitForFunction(`Boolean(window.__DEJVICE_VALLEY__)`);
 
-      await page.evaluate(() => __DEJVICE_VALLEY__.startGame('story', 'Student', 'hybrid', 'Dejvice Labs', { showIntro: false }));
+      await page.evaluate(() => __DEJVICE_VALLEY__.startGame('story', 'Student', 'fit', 'Dejvice Labs', { showIntro: false }));
       await page.waitForTimeout(400);
       await page.evaluate(() => {
         __DEJVICE_VALLEY__.setHqTier(1);
@@ -533,6 +533,7 @@ async function main() {
         station_packaging: { x: 17, y: 11 },
         station_sweep_bell: { x: 14, y: 13 },
         bench_0: { x: 6, y: 7 },
+        bench_1: { x: 9, y: 7 },
       };
       const NO_LEFTOVER = /Jacobs|Haas|SkyDeck|Sky Deck|UC Berkeley/i;
 
@@ -597,6 +598,129 @@ async function main() {
       check('F workbench: start button Czech', bench.hasModal && /Spustit stavbu/.test(bench.modalHtml), '');
       check('F workbench: no leftover English brands', !NO_LEFTOVER.test(bench.modalHtml), '');
       await page.evaluate(() => __DEJVICE_VALLEY__.closeModals());
+
+      // ---- Pass F2: real craft/refine lifecycle — both refiners + invalid repeat ----
+      // Drives start → tinker → harvest → refine → collect for BOTH refiners (printer
+      // flow A, packaging flow B) and the invalid repeated-refinement reason. Asserts
+      // every toast/status is Czech with no English lifecycle words (Haas/Bench/Tinker/
+      // Harvest/Collect).
+      const LIFECYCLE_NO_EN = /Haas|Bench|Tinker|Harvest|Collect/i;
+      const lifecycleToasts = [];
+
+      async function readToasts() {
+        return page.evaluate(() => [...document.querySelectorAll('.sv-toast')].map((t) => t.textContent || '').join(' | '));
+      }
+
+      async function clickButton(re) {
+        return page.evaluate((re) => {
+          const rx = new RegExp(re);
+          const btn = [...document.querySelectorAll('.sv-modal-backdrop button')].find((b) => !b.disabled && rx.test(b.textContent || ''));
+          if (btn) { btn.click(); return true; }
+          return false;
+        }, re);
+      }
+
+      async function waitForButton(re, timeout = 8000) {
+        await page.waitForFunction((re) => {
+          const rx = new RegExp(re);
+          return [...document.querySelectorAll('.sv-modal-backdrop button')].some((b) => !b.disabled && rx.test(b.textContent || ''));
+        }, re, { timeout }).catch(() => {});
+      }
+
+      async function benchReady(slotIdx) {
+        return page.evaluate((i) => {
+          const st = window.__DEJVICE_VALLEY__.getStartupState();
+          const b = st?.workbenches?.[i];
+          return b ? Boolean(b.ready) : false;
+        }, slotIdx);
+      }
+
+      async function lastProductIndex() {
+        return page.evaluate(() => {
+          const st = window.__DEJVICE_VALLEY__.getStartupState();
+          return Math.max(0, (st?.inventory?.length || 1) - 1);
+        });
+      }
+
+      async function driveLifecycle(slotIdx, refinerKind, refineButtonRe, refinerName) {
+        // Open the workbench modal via the real interact path at the bench door (pick riso_zine, 1-day)
+        const door = stationDoor[`bench_${slotIdx}`];
+        await page.evaluate(({ x, y }) => __DEJVICE_VALLEY__.moveInStudio(x, y), door);
+        await page.evaluate(() => __DEJVICE_VALLEY__.interact());
+        await page.waitForTimeout(250);
+        // Start riso_zine (1-day blueprint) via its card's Start button
+        const started = await page.evaluate(() => {
+          const card = [...document.querySelectorAll('.sv-blueprint-card')].find((c) => /Indie Zine/.test(c.textContent || ''));
+          if (!card) return false;
+          const btn = card.querySelector('button');
+          if (btn && !btn.disabled) { btn.click(); return true; }
+          return false;
+        });
+        const startToast = await readToasts();
+        lifecycleToasts.push(startToast);
+        check(`L ${refinerName}: start resolved`, started === true, startToast.slice(0, 160));
+        // Tinker once (1-day blueprint → ready immediately)
+        await page.waitForFunction(() => [...document.querySelectorAll('.sv-modal-backdrop button')].some((b) => /Doladit/.test(b.textContent || '') && !b.disabled), { timeout: 6000 }).catch(() => {});
+        const clicked = await clickButton('Doladit');
+        await page.waitForFunction((i) => {
+          const st = window.__DEJVICE_VALLEY__.getStartupState();
+          return Boolean(st?.workbenches?.[i]?.ready);
+        }, slotIdx, { timeout: 8000 }).catch(() => {});
+        const tinkerToast = await readToasts();
+        lifecycleToasts.push(tinkerToast);
+        check(`L ${refinerName}: tinker resolved`, clicked === true && await benchReady(slotIdx), tinkerToast.slice(0, 160));
+        // Harvest
+        await waitForButton('Sklízet', 6000);
+        const harvested = await clickButton('Sklízet');
+        await page.waitForTimeout(400);
+        const harvestToast = await readToasts();
+        lifecycleToasts.push(harvestToast);
+        check(`L ${refinerName}: harvest resolved`, harvested === true, harvestToast.slice(0, 160));
+        await page.evaluate(() => __DEJVICE_VALLEY__.closeModals());
+        await page.waitForTimeout(200);
+        // Refine via the real refiner door
+        await page.evaluate((kind) => {
+          const d = kind === 'packaging' ? { x: 17, y: 11 } : { x: 17, y: 5 };
+          window.__DEJVICE_VALLEY__.moveInStudio(d.x, d.y);
+          window.__DEJVICE_VALLEY__.interact();
+        }, refinerKind);
+        await page.waitForTimeout(250);
+        const refineClicked = await clickButton(refineButtonRe);
+        const refinedToast = await readToasts();
+        lifecycleToasts.push(refinedToast);
+        check(`L ${refinerName}: refine resolved`, refineClicked === true, refinedToast.slice(0, 160));
+        await waitForButton('Nasbírat', 6000);
+        const collected = await clickButton('Nasbírat');
+        await page.waitForTimeout(400);
+        const collectToast = await readToasts();
+        lifecycleToasts.push(collectToast);
+        check(`L ${refinerName}: collect resolved`, collected === true, collectToast.slice(0, 200));
+        await page.evaluate(() => __DEJVICE_VALLEY__.closeModals());
+        await page.waitForTimeout(150);
+      }
+
+      // Flow A: printer (bench_0)
+      await driveLifecycle(0, 'printer', 'Vyleštit', 'printer');
+
+      // Flow B: packaging (bench_1)
+      await driveLifecycle(1, 'packaging', 'Zabalit', 'packaging');
+
+      // Invalid repeated refinement — polished/boxed product cannot be refined again
+      const productIdx = await lastProductIndex();
+      for (const kind of ['printer', 'packaging']) {
+        const res = await page.evaluate(({ kind, idx }) => {
+          return window.__DEJVICE_VALLEY__.startRefining(kind, idx);
+        }, { kind, idx: productIdx });
+        check(`L ${kind}: invalid repeat returns Czech reason`,
+          res?.ok === false && (res?.reason || '').length > 0 && !LIFECYCLE_NO_EN.test(res?.reason || ''), res?.reason);
+        lifecycleToasts.push(res?.reason || '');
+      }
+
+      // Union assertion — every toast/status Czech, no leftover lifecycle words
+      for (const text of lifecycleToasts) {
+        if (!text) continue;
+        check(`L lifecycle: no lifecycle words`, !LIFECYCLE_NO_EN.test(text), text.slice(0, 180));
+      }
 
       check('F zero console errors', errors.length === 0, errors.slice(0, 3).join(' | '));
       await ctx.close();

@@ -676,7 +676,7 @@ function bootBerkeleyValley() {
       const res = startWorkbenchProject(gameState, slotIdx, blueprintId, audio);
       if (res.ok) {
         hud.showToast(res.toast, '🔧');
-        spawnFloatingWorldText(player.x, player.y - 20, `STARTED ${res.blueprint.shortName}!`, '#ffe570');
+        spawnFloatingWorldText(player.x, player.y - 20, t('lifecycle.float.started').replace('{name}', res.blueprint.shortName), '#ffe570');
         saveGameState(gameState);
       }
       return res;
@@ -685,7 +685,7 @@ function bootBerkeleyValley() {
       const res = tinkerWorkbenchSlot(gameState, slotIdx, audio);
       if (res.ok) {
         hud.showToast(res.toast, res.ready ? '✨' : '🔧');
-        spawnFloatingWorldText(player.x, player.y - 20, res.ready ? 'READY TO HARVEST!' : '+1 DAY TINKER!', '#8cf57a');
+        spawnFloatingWorldText(player.x, player.y - 20, res.ready ? t('lifecycle.float.ready') : t('lifecycle.float.tinker'), '#8cf57a');
         saveGameState(gameState);
       }
       return res;
@@ -694,7 +694,7 @@ function bootBerkeleyValley() {
       const res = harvestWorkbenchSlot(gameState, slotIdx, audio);
       if (res.ok) {
         hud.showToast(res.toast, '📦');
-        spawnFloatingWorldText(player.x, player.y - 22, `HARVESTED ${res.product.shortName}!`, '#fdb515');
+        spawnFloatingWorldText(player.x, player.y - 22, t('lifecycle.float.harvested').replace('{name}', res.product.shortName), '#fdb515');
         saveGameState(gameState);
       }
       return res;
@@ -2045,6 +2045,11 @@ function bootBerkeleyValley() {
     closeModals() {
       closeAllModals();
       return true;
+    },
+    startRefining(stationKind = 'printer', productIdx = null) {
+      const res = startRefining(gameState, stationKind, productIdx, audio);
+      saveGameState(gameState);
+      return res;
     },
     lastResolvedTarget() {
       return lastResolvedTarget;

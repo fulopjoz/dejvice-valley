@@ -700,6 +700,7 @@ export default {
   "mg.biggame.hint": "WASD / Drag: Sprint to ČVUT Endzone · SPACE / Tap: JUKE SPIN past defenders!",
   "mg.pickup.boba": "🧋 BOBA BOOST! +36 EN",
   "mg.pickup.coffee": "☕ CAFÉ PROSTORU ESPRESSO! +36 EN",
+  "mg.tennis.smash": "⚡ POWER SMASH!",
   "lobby.btn.tennis": "🎾 Tennis",
   "lobby.btn.soccer": "⚽ Soccer",
   // --- T7: Athletics/venue launch subtitles (bilingual) ---

@@ -595,7 +595,7 @@ function createTennisGame(audio, fx) {
         fx.freeze(0.045);
         fx.shake(3.5, 0.14);
         fx.spawnBurst(state.ball.x, state.ball.y, 16, [PAL.calGoldBright, PAL.calGold, '#ffffff'], 135);
-        fx.popup(state.player.x, state.player.y - 34, '⚡ POWER SMASH!', PAL.calGoldBright);
+        fx.popup(state.player.x, state.player.y - 34, t('mg.tennis.smash'), PAL.calGoldBright);
       } else {
         fx.spawnBurst(state.ball.x, state.ball.y, 6, ['#e8ff7a', '#ffffff'], 65);
       }

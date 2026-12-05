@@ -700,6 +700,7 @@ export default {
   "mg.biggame.hint": "WASD / tažení: sprint do koncového pásma ČVUT · SPACE / klep: úkrok kolem obránců!",
   "mg.pickup.boba": "🧋 BOBA POSILUJE! +36 EN",
   "mg.pickup.coffee": "☕ ESPRESSO Z CAFÉ PROSTORU! +36 EN",
+  "mg.tennis.smash": "⚡ SMEČ!",
   "lobby.btn.tennis": "🎾 Tenis",
   "lobby.btn.soccer": "⚽ Fotbal",
   // --- T7: Athletics/venue launch subtitles (bilingual) ---

@@ -516,28 +516,27 @@ function bootDejviceValley() {
   function openPitchChallenge(pitchId = null) {
     closeAllModals();
     audio.unlock();
+    const demoDayArmed = gameState.startup?.demoDayReady === true && gameState.startup?.demoDayCompleted !== true;
     const chosenId =
       pitchId && PITCH_CHALLENGES[pitchId]
         ? pitchId
-        : (gameState.startup?.hqTier || 1) >= 3
-          // Generic route must not select the demo pitch unless the demo day is
-          // armed (demoDayReady) and not yet completed — otherwise it could
-          // complete the demo day bypassing the ciirc path.
-          && gameState.startup?.demoDayReady === true
-          && gameState.startup?.demoDayCompleted !== true
+        : demoDayArmed
+          // Demo day armed: CIIRC finale pitch — whenever demoDayReady is
+          // true, regardless of HQ tier or skill prerequisites.
           ? 'skydeck_demo_pitch'
           : (gameState.startup?.skills || []).includes('angel_pitch')
             ? 'haas_angel_pitch'
             : 'local_shop_pitch';
-    // Night-line enforcement: a pitch whose requiresSkill is missing cannot
-    // start — fall back to the no-skill pitch rather than launching a round the
-    // player cannot answer honestly.
-    let guard = chosenId;
-    const needsSkill = PITCH_CHALLENGES[guard]?.requiresSkill;
+    // Missing skill prerequisite: surface the pitch's own prerequisite
+    // messaging — never silently redirect to a different pitch.
+    const needsSkill = PITCH_CHALLENGES[chosenId]?.requiresSkill;
     if (needsSkill && !(gameState.startup?.skills || []).includes(needsSkill)) {
-      guard = 'local_shop_pitch';
+      const reqName = t(`skill.${needsSkill}.name`);
+      const reqLabel = reqName === `skill.${needsSkill}.name` ? needsSkill : reqName;
+      hud.showToast(t('journal.skills.requires').replace('{name}', reqLabel), '🔒');
+      return false;
     }
-    const pitchData = getPitchChallenge(guard, gameState);
+    const pitchData = getPitchChallenge(chosenId, gameState);
     if (!pitchData) return false;
 
     dialogueUI.openPitchModal(pitchData, gameState, {

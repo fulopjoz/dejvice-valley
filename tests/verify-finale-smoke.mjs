@@ -177,8 +177,24 @@ try {
     check(`${lang}: m5_demo_day milestone completes on the ciirc visit`, m5DoneAfterVisit === true, `m5Done=${m5DoneAfterVisit}`);
     check(`${lang}: demoDayReady set`, readyAfterVisit === true, String(readyAfterVisit));
 
-    // R1 — the demo pitch requires the SkyDeck skill (requiresSkill restored):
-    // equip it before the pass so the modal guard actually opens the demo pitch.
+    // 7b. P2 negative case — demo day armed with NO skills: the CIIRC interact
+    // opens the demo pitch (the finale pitch), never the local_shop_pitch.
+    const skillsNoSkills = await page.evaluate(() => __DEJVICE_VALLEY__.getStartupState()?.skills || []);
+    check(`${lang}: P2 setup — armed with no angel_pitch`, !skillsNoSkills.includes('angel_pitch'), JSON.stringify(skillsNoSkills));
+    await page.evaluate(() => __DEJVICE_VALLEY__.interact());
+    await page.waitForTimeout(700);
+    const noSkillPitch = await page.evaluate(() => {
+      const m = document.querySelector('.sv-pitch-modal');
+      if (!m) return { shown: false, title: '' };
+      return { shown: true, title: (m.querySelector('.sv-story-title')?.textContent || '').trim() };
+    });
+    check(`${lang}: P2 negative — demo pitch modal opens with no skills`, noSkillPitch.shown === true, JSON.stringify(noSkillPitch));
+    check(`${lang}: P2 negative — demo pitch is the CIIRC finale pitch (never local_shop_pitch)`, noSkillPitch.shown && /CIIRC/.test(noSkillPitch.title), JSON.stringify(noSkillPitch));
+    await page.evaluate(() => __DEJVICE_VALLEY__.closeModals?.());
+
+    // R1 — the demo pitch no longer gates on the SkyDeck skill (bible §1.6:
+    // CIIRC + demoDayReady → the finale pitch). Equip it anyway so the pass
+    // path below runs with the full pitch skills present.
     await page.evaluate(() => __DEJVICE_VALLEY__.unlockSkill('pitch_charm'));
     await page.evaluate(() => __DEJVICE_VALLEY__.unlockSkill('angel_pitch'));
 

@@ -52,7 +52,7 @@ would have been roughly $75.
 - The dollar figures are **"what it would cost at commercial API prices"** — academic
   gateway access is free at point of use. Don't let anyone budget from this table.
 - **Reviews cost more than writing code** (per agent) — and were worth it.
-- ~86% of all tokens were re-sent context (cache reads) — the real cost of this style of
+- ~75% of all tokens were re-sent context (cache reads) — the real cost of this style of
   work is *agents re-reading their instructions*, not thinking.
 
 ### Tips if you try this
@@ -85,7 +85,7 @@ Source: per-request `model_usage` records in the session transcripts
 
 | | |
 |---|---|
-| Exact recorded | **$3.91** — 900 requests, 53.2M tokens (86% cache reads) |
+| Exact recorded | **$3.91** — 900 requests, 53.2M tokens (75% cache reads) |
 | Scaled (per-model rate × proxy request count) | kimi ≈ $30 · glm-5.3 ≈ $90 · inkling ≈ $15 · deepseek ≈ $13 · mini $0 |
 | **Basis A total** | **≈ $60–150** — the glm-5.3 rate rests on 44 sampled records, all context-heavy |
 
@@ -105,7 +105,7 @@ agent's final cumulative figure — the displays re-print on every poll).
 - **API-equivalent total: ≈ $75 ± 40.** The two bases converge there once each is scaled
   on its own prices.
 - Correction history, kept visible: an initial "$100 ± 50" ignored that `mini` is priced
-  $0 by the harness and that 86% of tokens are discounted cache reads; a later "$20–30"
+  $0 by the harness and that 75% of tokens are discounted cache reads; a later "$20–30"
   ignored ~740 unobserved kimi review requests and the controller entirely. The
   see-saw came from blending the two sheets; this report is the final, unblended statement.
 - The dominant uncertainty is the **controller session** (the main glm-5.3 instance —
@@ -121,7 +121,7 @@ agent's final cumulative figure — the displays re-print on every poll).
 |---|---|
 | Recorded exactly | 53.2M tokens (input 11.6M · output 1.6M · cache-read 39.9M) |
 | **Project total (est.)** | **≈ 0.3–0.45B tokens** |
-| Mean per request | ~59K, ~86% cache reads (contexts re-sent each request, cache-discounted) |
+| Mean per request | ~59K, ~75% cache reads (contexts re-sent each request, cache-discounted) |
 
 Per model (exact sample): mini 27.1M · inkling-2-mini 10.9M · glm-5.3 6.4M · kimi-k3.1-pro 6.3M · deepseek-v4.1-flash 1.6M · glm-5.3-flash 0.9M.
 

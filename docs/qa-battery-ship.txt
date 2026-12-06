@@ -1,0 +1,1906 @@
+
+===== node scripts/check-i18n.mjs =====
+check-i18n: locales parity OK (1330 keys)
+check-i18n: OK — 14 file(s) scanned, no unkeyed literals
+check-i18n: Part C — 567 static t() keys checked, 27 dynamic template call(s) skipped, all present in cs.js + en.js
+===== exit: 0  —  node scripts/check-i18n.mjs =====
+
+===== node scripts/check-world-contract.mjs =====
+=== CHECK (17 invariants) — docs/contract/world-contract.json ===
+PASS: all 17 invariants hold
+===== exit: 0  —  node scripts/check-world-contract.mjs =====
+
+===== node scripts/check-studio-walkability.mjs =====
+tier 1: studio_exit doorTile [11,14] — reachable (exit)
+tier 1: studio_bed doorTile [4,5] — reachable (bed)
+tier 1: station_milestone_board doorTile [11,3] — reachable (milestone_board)
+tier 1: bench_0 doorTile [6,7] — reachable (workbench)
+tier 1: bench_1 doorTile [9,7] — reachable (workbench)
+tier 1: bench_2 doorTile [12,7] — reachable (workbench)
+tier 1: station_3d_printer doorTile [17,5] — reachable (printer)
+tier 1: station_packaging doorTile [17,11] — reachable (packaging)
+tier 1: station_sweep_bell doorTile [14,13] — reachable (sweep)
+tier 2: studio_exit doorTile [11,14] — reachable (exit)
+tier 2: studio_bed doorTile [4,5] — reachable (bed)
+tier 2: station_milestone_board doorTile [11,3] — reachable (milestone_board)
+tier 2: bench_0 doorTile [6,7] — reachable (workbench)
+tier 2: bench_1 doorTile [9,7] — reachable (workbench)
+tier 2: bench_2 doorTile [12,7] — reachable (workbench)
+tier 2: bench_3 doorTile [6,10] — reachable (workbench)
+tier 2: bench_4 doorTile [9,10] — reachable (workbench)
+tier 2: bench_5 doorTile [12,10] — reachable (workbench)
+tier 2: station_3d_printer doorTile [17,5] — reachable (printer)
+tier 2: station_packaging doorTile [17,11] — reachable (packaging)
+tier 2: station_sweep_bell doorTile [14,13] — reachable (sweep)
+tier 3: studio_exit doorTile [11,14] — reachable (exit)
+tier 3: studio_bed doorTile [4,5] — reachable (bed)
+tier 3: station_milestone_board doorTile [11,3] — reachable (milestone_board)
+tier 3: bench_0 doorTile [6,7] — reachable (workbench)
+tier 3: bench_1 doorTile [9,7] — reachable (workbench)
+tier 3: bench_2 doorTile [12,7] — reachable (workbench)
+tier 3: bench_3 doorTile [6,10] — reachable (workbench)
+tier 3: bench_4 doorTile [9,10] — reachable (workbench)
+tier 3: bench_5 doorTile [12,10] — reachable (workbench)
+tier 3: bench_6 doorTile [15,7] — reachable (workbench)
+tier 3: bench_7 doorTile [15,10] — reachable (workbench)
+tier 3: bench_8 doorTile [18,7] — reachable (workbench)
+tier 3: station_3d_printer doorTile [17,5] — reachable (printer)
+tier 3: station_packaging doorTile [17,11] — reachable (packaging)
+tier 3: station_sweep_bell doorTile [14,13] — reachable (sweep)
+
+check-studio-walkability: all tiers PASS — 36 visible station(s) reachable (cumulative tier 1→2→3)
+===== exit: 0  —  node scripts/check-studio-walkability.mjs =====
+
+===== node scripts/verify-npc-schedule.mjs =====
+npc_slice_1 -> campus, 3 waypoints (day)
+npc_slice_2 -> campus, 3 waypoints (day)
+npc_slice_3 -> campus, 3 waypoints (day)
+npc_slice_4 -> campus, 3 waypoints (day)
+npc_slice_5 -> campus, 3 waypoints (day)
+npc_slice_6 -> campus, 3 waypoints (day)
+npc_slice_7 -> campus, 3 waypoints (day)
+npc_slice_8 -> campus, 3 waypoints (day)
+npc_slice_9 -> campus, 3 waypoints (day)
+npc_slice_10 -> campus, 3 waypoints (day)
+npc_slice_11 -> campus, 3 waypoints (day)
+npc_slice_12 -> campus, 3 waypoints (day)
+npc_slice_13 -> campus, 3 waypoints (day)
+npc_slice_14 -> campus, 3 waypoints (day)
+npc_slice_15 -> campus, 3 waypoints (day)
+npc_slice_16 -> campus, 3 waypoints (day)
+npc_slice_17 -> campus, 3 waypoints (day)
+npc_slice_18 -> campus, 3 waypoints (day)
+npc_slice_19 -> campus, 3 waypoints (day)
+npc_slice_20 -> campus, 3 waypoints (day)
+-> 20/20 NPCs re-anchored to dorm at 23:00
+-> 20/20 NPCs re-anchored to campus at 08:00
+
+verify-npc-schedule: 20 NPCs schedule-anchored + waypoints walkable — PASS
+===== exit: 0  —  node scripts/verify-npc-schedule.mjs =====
+
+===== node scripts/verify-slice-teleport.mjs =====
+metro_dejvicka -> resolved [72,76] (doorTile) — unblocked — zone Technická – kampus ČVUT
+kulatak_plaza -> resolved [83,85] (doorTile) — unblocked — zone Vítězné náměstí (Kulaťák)
+ntk -> resolved [59,64] (doorTile) — unblocked — zone Technická – kampus ČVUT
+fel -> resolved [66,69] (doorTile) — unblocked — zone Technická – kampus ČVUT
+dejvicka_kolej -> resolved [52,70] (doorTile) — unblocked — zone Thákurova – kolejní čtvrť
+--- wave-A sweep (all contract buildings) ---
+bistro_muvs -> resolved [51,80] (doorTile) — unblocked — zone Thákurova – kolejní čtvrť
+bubeneska_kolej -> resolved [80,52] (doorTile) — unblocked — zone Technická – kampus ČVUT
+cafe_prostoru -> resolved [59,67] (doorTile) — unblocked — zone Technická – kampus ČVUT
+ciirc -> resolved [81,63] (doorTile) — unblocked — zone Rektorát ČVUT
+dejvicka_kolej -> resolved [52,70] (doorTile) — unblocked — zone Thákurova – kolejní čtvrť
+dum_armady -> resolved [76,84] (doorTile) — unblocked — zone Vítězné náměstí (Kulaťák)
+fel -> resolved [66,69] (doorTile) — unblocked — zone Technická – kampus ČVUT
+fit -> resolved [62,50] (doorTile) — unblocked — zone Technická – kampus ČVUT
+fs -> resolved [71,56] (doorTile) — unblocked — zone Technická – kampus ČVUT
+fsv -> resolved [53,59] (doorTile) — unblocked — zone Thákurova – kolejní čtvrť
+hotel_international -> resolved [69,45] (doorTile) — unblocked — zone Podbaba
+husuv_sbor -> resolved [81,89] (doorTile) — unblocked — zone Vítězné náměstí (Kulaťák)
+informacni_centrum_cvut -> resolved [56,65] (doorTile) — unblocked — zone Technická – kampus ČVUT
+kotlarka -> resolved [40,55] (doorTile) — unblocked — zone Thákurova – kolejní čtvrť
+letenska_vodarenska_vez -> resolved [146,85] (doorTile) — unblocked — zone Letenský okraj
+letensky_zamecek -> resolved [151,95] (doorTile) — unblocked — zone Letenský okraj
+masarykova_kolej -> resolved [44,73] (doorTile) — unblocked — zone Thákurova – kolejní čtvrť
+masarykuv_ustav_vyssich_studii -> resolved [53,75] (doorTile) — unblocked — zone Thákurova – kolejní čtvrť
+menza_studentsky_dum -> resolved [66,56] (doorTile) — unblocked — zone Technická – kampus ČVUT
+metro_dejvicka -> resolved [72,76] (doorTile) — unblocked — zone Technická – kampus ČVUT
+mistodrzitelsky_letohradek -> resolved [130,60] (doorTile) — unblocked — zone Letenský okraj
+nadrazi_praha_dejvice -> resolved [86,93] (doorTile) — unblocked — zone Vítězné náměstí (Kulaťák)
+ntk -> resolved [59,64] (doorTile) — unblocked — zone Technická – kampus ČVUT
+ppf_gate -> resolved [54,79] (doorTile) — unblocked — zone Thákurova – kolejní čtvrť
+rektorat -> resolved [76,70] (doorTile) — unblocked — zone Rektorát ČVUT
+sinkuleho_kolej -> resolved [63,81] (doorTile) — unblocked — zone Evropská třída
+skautska_klubovna -> resolved [15,45] (doorTile) — unblocked — zone Šárka okraj
+skleneny_palac -> resolved [85,75] (doorTile) — unblocked — zone Vítězné náměstí (Kulaťák)
+slechtovka -> resolved [137,61] (doorTile) — unblocked — zone Letenský okraj
+stara_cistirna_odpadnich_vod -> resolved [95,36] (doorTile) — unblocked — zone Podbaba
+svaty_vojtech -> resolved [55,69] (doorTile) — unblocked — zone Thákurova – kolejní čtvrť
+technicka_menza -> resolved [78,63] (doorTile) — unblocked — zone Rektorát ČVUT
+urad_prumysloveho_vlastnictvi -> resolved [92,46] (doorTile) — unblocked — zone Podbaba
+ustav_leteckeho_zdravotnictvi_praha -> resolved [73,89] (doorTile) — unblocked — zone Vítězné náměstí (Kulaťák)
+ustav_organicke_chemie_a_biochemie_av_cr -> resolved [72,54] (doorTile) — unblocked — zone Technická – kampus ČVUT
+utvs_pod_juliskou -> resolved [65,36] (doorTile) — unblocked — zone Podbaba
+victoria_palace -> resolved [80,74] (doorTile) — unblocked — zone Technická – kampus ČVUT
+vn_laborator -> resolved [73,72] (doorTile) — unblocked — zone Rektorát ČVUT
+vozovna_stromovka -> resolved [150,59] (doorTile) — unblocked — zone Letenský okraj
+vscht -> resolved [58,69] (doorTile) — unblocked — zone Technická – kampus ČVUT
+
+verify-slice-teleport: slice 5/5 + wave-A sweep 40/40 ids resolve + land unblocked
+===== exit: 0  —  node scripts/verify-slice-teleport.mjs =====
+
+===== node scripts/verify-wave-a-teleport.mjs =====
+bistro_muvs -> resolved [51,80] (doorTile) — unblocked — zone Thákurova – kolejní čtvrť
+bubeneska_kolej -> resolved [80,52] (doorTile) — unblocked — zone Technická – kampus ČVUT
+cafe_prostoru -> resolved [59,67] (doorTile) — unblocked — zone Technická – kampus ČVUT
+ciirc -> resolved [81,63] (doorTile) — unblocked — zone Rektorát ČVUT
+dejvicka_kolej -> resolved [52,70] (doorTile) — unblocked — zone Thákurova – kolejní čtvrť
+dum_armady -> resolved [76,84] (doorTile) — unblocked — zone Vítězné náměstí (Kulaťák)
+fel -> resolved [66,69] (doorTile) — unblocked — zone Technická – kampus ČVUT
+fit -> resolved [62,50] (doorTile) — unblocked — zone Technická – kampus ČVUT
+fs -> resolved [71,56] (doorTile) — unblocked — zone Technická – kampus ČVUT
+fsv -> resolved [53,59] (doorTile) — unblocked — zone Thákurova – kolejní čtvrť
+hotel_international -> resolved [69,45] (doorTile) — unblocked — zone Podbaba
+husuv_sbor -> resolved [81,89] (doorTile) — unblocked — zone Vítězné náměstí (Kulaťák)
+informacni_centrum_cvut -> resolved [56,65] (doorTile) — unblocked — zone Technická – kampus ČVUT
+kotlarka -> resolved [40,55] (doorTile) — unblocked — zone Thákurova – kolejní čtvrť
+letenska_vodarenska_vez -> resolved [146,85] (doorTile) — unblocked — zone Letenský okraj
+letensky_zamecek -> resolved [151,95] (doorTile) — unblocked — zone Letenský okraj
+masarykova_kolej -> resolved [44,73] (doorTile) — unblocked — zone Thákurova – kolejní čtvrť
+masarykuv_ustav_vyssich_studii -> resolved [53,75] (doorTile) — unblocked — zone Thákurova – kolejní čtvrť
+menza_studentsky_dum -> resolved [66,56] (doorTile) — unblocked — zone Technická – kampus ČVUT
+metro_dejvicka -> resolved [72,76] (doorTile) — unblocked — zone Technická – kampus ČVUT
+mistodrzitelsky_letohradek -> resolved [130,60] (doorTile) — unblocked — zone Letenský okraj
+nadrazi_praha_dejvice -> resolved [86,93] (doorTile) — unblocked — zone Vítězné náměstí (Kulaťák)
+ntk -> resolved [59,64] (doorTile) — unblocked — zone Technická – kampus ČVUT
+ppf_gate -> resolved [54,79] (doorTile) — unblocked — zone Thákurova – kolejní čtvrť
+rektorat -> resolved [76,70] (doorTile) — unblocked — zone Rektorát ČVUT
+sinkuleho_kolej -> resolved [63,81] (doorTile) — unblocked — zone Evropská třída
+skautska_klubovna -> resolved [15,45] (doorTile) — unblocked — zone Šárka okraj
+skleneny_palac -> resolved [85,75] (doorTile) — unblocked — zone Vítězné náměstí (Kulaťák)
+slechtovka -> resolved [137,61] (doorTile) — unblocked — zone Letenský okraj
+stara_cistirna_odpadnich_vod -> resolved [95,36] (doorTile) — unblocked — zone Podbaba
+svaty_vojtech -> resolved [55,69] (doorTile) — unblocked — zone Thákurova – kolejní čtvrť
+technicka_menza -> resolved [78,63] (doorTile) — unblocked — zone Rektorát ČVUT
+urad_prumysloveho_vlastnictvi -> resolved [92,46] (doorTile) — unblocked — zone Podbaba
+ustav_leteckeho_zdravotnictvi_praha -> resolved [73,89] (doorTile) — unblocked — zone Vítězné náměstí (Kulaťák)
+ustav_organicke_chemie_a_biochemie_av_cr -> resolved [72,54] (doorTile) — unblocked — zone Technická – kampus ČVUT
+utvs_pod_juliskou -> resolved [65,36] (doorTile) — unblocked — zone Podbaba
+victoria_palace -> resolved [80,74] (doorTile) — unblocked — zone Technická – kampus ČVUT
+vn_laborator -> resolved [73,72] (doorTile) — unblocked — zone Rektorát ČVUT
+vozovna_stromovka -> resolved [150,59] (doorTile) — unblocked — zone Letenský okraj
+vscht -> resolved [58,69] (doorTile) — unblocked — zone Technická – kampus ČVUT
+
+verify-wave-a-teleport: all 40 ids resolve + land unblocked
+===== exit: 0  —  node scripts/verify-wave-a-teleport.mjs =====
+
+===== node tests/verify-roster.mjs =====
+PASS: contract carries an npc_slice slots array
+PASS: contract npc_slice.count === 20 (got 20)
+PASS: contract carries exactly 20 slots (got 20)
+PASS: contract slot ids are pairwise distinct
+PASS: DEJVICE_ROSTER length === contract slot count (20); got 20
+PASS: roster ids are pairwise distinct
+PASS: roster slot ids match contract slot ids exactly (no extra, no missing)
+PASS: npc_slice_1: has a contract slot
+PASS: npc_slice_1: homeTile [71,76] === contract tile [71,76]
+PASS: npc_slice_1: anchor 'metro_dejvicka' === contract anchor 'metro_dejvicka'
+PASS: npc_slice_1: zone 'technicka' === contract zone 'technicka'
+PASS: npc_slice_2: has a contract slot
+PASS: npc_slice_2: homeTile [70,76] === contract tile [70,76]
+PASS: npc_slice_2: anchor 'metro_dejvicka' === contract anchor 'metro_dejvicka'
+PASS: npc_slice_2: zone 'technicka' === contract zone 'technicka'
+PASS: npc_slice_3: has a contract slot
+PASS: npc_slice_3: homeTile [80,88] === contract tile [80,88]
+PASS: npc_slice_3: anchor 'kulatak_plaza' === contract anchor 'kulatak_plaza'
+PASS: npc_slice_3: zone 'vitezne_namesti' === contract zone 'vitezne_namesti'
+PASS: npc_slice_4: has a contract slot
+PASS: npc_slice_4: homeTile [80,81] === contract tile [80,81]
+PASS: npc_slice_4: anchor 'kulatak_plaza' === contract anchor 'kulatak_plaza'
+PASS: npc_slice_4: zone 'vitezne_namesti' === contract zone 'vitezne_namesti'
+PASS: npc_slice_5: has a contract slot
+PASS: npc_slice_5: homeTile [58,64] === contract tile [58,64]
+PASS: npc_slice_5: anchor 'ntk' === contract anchor 'ntk'
+PASS: npc_slice_5: zone 'technicka' === contract zone 'technicka'
+PASS: npc_slice_6: has a contract slot
+PASS: npc_slice_6: homeTile [60,64] === contract tile [60,64]
+PASS: npc_slice_6: anchor 'ntk' === contract anchor 'ntk'
+PASS: npc_slice_6: zone 'technicka' === contract zone 'technicka'
+PASS: npc_slice_7: has a contract slot
+PASS: npc_slice_7: homeTile [66,68] === contract tile [66,68]
+PASS: npc_slice_7: anchor 'fel' === contract anchor 'fel'
+PASS: npc_slice_7: zone 'technicka' === contract zone 'technicka'
+PASS: npc_slice_8: has a contract slot
+PASS: npc_slice_8: homeTile [65,69] === contract tile [65,69]
+PASS: npc_slice_8: anchor 'fel' === contract anchor 'fel'
+PASS: npc_slice_8: zone 'technicka' === contract zone 'technicka'
+PASS: npc_slice_9: has a contract slot
+PASS: npc_slice_9: homeTile [55,70] === contract tile [55,70]
+PASS: npc_slice_9: anchor 'dejvicka_kolej' === contract anchor 'dejvicka_kolej'
+PASS: npc_slice_9: zone 'thakurova' === contract zone 'thakurova'
+PASS: npc_slice_10: has a contract slot
+PASS: npc_slice_10: homeTile [52,73] === contract tile [52,73]
+PASS: npc_slice_10: anchor 'dejvicka_kolej' === contract anchor 'dejvicka_kolej'
+PASS: npc_slice_10: zone 'thakurova' === contract zone 'thakurova'
+PASS: npc_slice_11: has a contract slot
+PASS: npc_slice_11: homeTile [73,54] === contract tile [73,54]
+PASS: npc_slice_11: anchor 'ustav_organicke_chemie_a_biochemie_av_cr' === contract anchor 'ustav_organicke_chemie_a_biochemie_av_cr'
+PASS: npc_slice_11: zone 'technicka' === contract zone 'technicka'
+PASS: npc_slice_12: has a contract slot
+PASS: npc_slice_12: homeTile [74,54] === contract tile [74,54]
+PASS: npc_slice_12: anchor 'ustav_organicke_chemie_a_biochemie_av_cr' === contract anchor 'ustav_organicke_chemie_a_biochemie_av_cr'
+PASS: npc_slice_12: zone 'technicka' === contract zone 'technicka'
+PASS: npc_slice_13: has a contract slot
+PASS: npc_slice_13: homeTile [66,57] === contract tile [66,57]
+PASS: npc_slice_13: anchor 'menza_studentsky_dum' === contract anchor 'menza_studentsky_dum'
+PASS: npc_slice_13: zone 'technicka' === contract zone 'technicka'
+PASS: npc_slice_14: has a contract slot
+PASS: npc_slice_14: homeTile [66,58] === contract tile [66,58]
+PASS: npc_slice_14: anchor 'menza_studentsky_dum' === contract anchor 'menza_studentsky_dum'
+PASS: npc_slice_14: zone 'technicka' === contract zone 'technicka'
+PASS: npc_slice_15: has a contract slot
+PASS: npc_slice_15: homeTile [57,69] === contract tile [57,69]
+PASS: npc_slice_15: anchor 'vscht' === contract anchor 'vscht'
+PASS: npc_slice_15: zone 'technicka' === contract zone 'technicka'
+PASS: npc_slice_16: has a contract slot
+PASS: npc_slice_16: homeTile [59,69] === contract tile [59,69]
+PASS: npc_slice_16: anchor 'vscht' === contract anchor 'vscht'
+PASS: npc_slice_16: zone 'technicka' === contract zone 'technicka'
+PASS: npc_slice_17: has a contract slot
+PASS: npc_slice_17: homeTile [70,45] === contract tile [70,45]
+PASS: npc_slice_17: anchor 'hotel_international' === contract anchor 'hotel_international'
+PASS: npc_slice_17: zone 'podbaba' === contract zone 'podbaba'
+PASS: npc_slice_18: has a contract slot
+PASS: npc_slice_18: homeTile [71,45] === contract tile [71,45]
+PASS: npc_slice_18: anchor 'hotel_international' === contract anchor 'hotel_international'
+PASS: npc_slice_18: zone 'podbaba' === contract zone 'podbaba'
+PASS: npc_slice_19: has a contract slot
+PASS: npc_slice_19: homeTile [76,69] === contract tile [76,69]
+PASS: npc_slice_19: anchor 'rektorat' === contract anchor 'rektorat'
+PASS: npc_slice_19: zone 'rektorat' === contract zone 'rektorat'
+PASS: npc_slice_20: has a contract slot
+PASS: npc_slice_20: homeTile [75,70] === contract tile [75,70]
+PASS: npc_slice_20: anchor 'rektorat' === contract anchor 'rektorat'
+PASS: npc_slice_20: zone 'rektorat' === contract zone 'rektorat'
+PASS: roster homeTiles are pairwise distinct
+PASS: npc_slice_1: homeTile 71,76 is not inside any building footprint
+PASS: npc_slice_1: homeTile 71,76 is not a building doorTile
+PASS: npc_slice_1: homeTile 71,76 is not inside any landmark footprint
+PASS: npc_slice_1: homeTile 71,76 is not a landmark doorTile
+PASS: npc_slice_1: homeTile 71,76 is not the rival tile
+PASS: npc_slice_2: homeTile 70,76 is not inside any building footprint
+PASS: npc_slice_2: homeTile 70,76 is not a building doorTile
+PASS: npc_slice_2: homeTile 70,76 is not inside any landmark footprint
+PASS: npc_slice_2: homeTile 70,76 is not a landmark doorTile
+PASS: npc_slice_2: homeTile 70,76 is not the rival tile
+PASS: npc_slice_3: homeTile 80,88 is not inside any building footprint
+PASS: npc_slice_3: homeTile 80,88 is not a building doorTile
+PASS: npc_slice_3: homeTile 80,88 is not inside any landmark footprint
+PASS: npc_slice_3: homeTile 80,88 is not a landmark doorTile
+PASS: npc_slice_3: homeTile 80,88 is not the rival tile
+PASS: npc_slice_4: homeTile 80,81 is not inside any building footprint
+PASS: npc_slice_4: homeTile 80,81 is not a building doorTile
+PASS: npc_slice_4: homeTile 80,81 is not inside any landmark footprint
+PASS: npc_slice_4: homeTile 80,81 is not a landmark doorTile
+PASS: npc_slice_4: homeTile 80,81 is not the rival tile
+PASS: npc_slice_5: homeTile 58,64 is not inside any building footprint
+PASS: npc_slice_5: homeTile 58,64 is not a building doorTile
+PASS: npc_slice_5: homeTile 58,64 is not inside any landmark footprint
+PASS: npc_slice_5: homeTile 58,64 is not a landmark doorTile
+PASS: npc_slice_5: homeTile 58,64 is not the rival tile
+PASS: npc_slice_6: homeTile 60,64 is not inside any building footprint
+PASS: npc_slice_6: homeTile 60,64 is not a building doorTile
+PASS: npc_slice_6: homeTile 60,64 is not inside any landmark footprint
+PASS: npc_slice_6: homeTile 60,64 is not a landmark doorTile
+PASS: npc_slice_6: homeTile 60,64 is not the rival tile
+PASS: npc_slice_7: homeTile 66,68 is not inside any building footprint
+PASS: npc_slice_7: homeTile 66,68 is not a building doorTile
+PASS: npc_slice_7: homeTile 66,68 is not inside any landmark footprint
+PASS: npc_slice_7: homeTile 66,68 is not a landmark doorTile
+PASS: npc_slice_7: homeTile 66,68 is not the rival tile
+PASS: npc_slice_8: homeTile 65,69 is not inside any building footprint
+PASS: npc_slice_8: homeTile 65,69 is not a building doorTile
+PASS: npc_slice_8: homeTile 65,69 is not inside any landmark footprint
+PASS: npc_slice_8: homeTile 65,69 is not a landmark doorTile
+PASS: npc_slice_8: homeTile 65,69 is not the rival tile
+PASS: npc_slice_9: homeTile 55,70 is not inside any building footprint
+PASS: npc_slice_9: homeTile 55,70 is not a building doorTile
+PASS: npc_slice_9: homeTile 55,70 is not inside any landmark footprint
+PASS: npc_slice_9: homeTile 55,70 is not a landmark doorTile
+PASS: npc_slice_9: homeTile 55,70 is not the rival tile
+PASS: npc_slice_10: homeTile 52,73 is not inside any building footprint
+PASS: npc_slice_10: homeTile 52,73 is not a building doorTile
+PASS: npc_slice_10: homeTile 52,73 is not inside any landmark footprint
+PASS: npc_slice_10: homeTile 52,73 is not a landmark doorTile
+PASS: npc_slice_10: homeTile 52,73 is not the rival tile
+PASS: npc_slice_11: homeTile 73,54 is not inside any building footprint
+PASS: npc_slice_11: homeTile 73,54 is not a building doorTile
+PASS: npc_slice_11: homeTile 73,54 is not inside any landmark footprint
+PASS: npc_slice_11: homeTile 73,54 is not a landmark doorTile
+PASS: npc_slice_11: homeTile 73,54 is not the rival tile
+PASS: npc_slice_12: homeTile 74,54 is not inside any building footprint
+PASS: npc_slice_12: homeTile 74,54 is not a building doorTile
+PASS: npc_slice_12: homeTile 74,54 is not inside any landmark footprint
+PASS: npc_slice_12: homeTile 74,54 is not a landmark doorTile
+PASS: npc_slice_12: homeTile 74,54 is not the rival tile
+PASS: npc_slice_13: homeTile 66,57 is not inside any building footprint
+PASS: npc_slice_13: homeTile 66,57 is not a building doorTile
+PASS: npc_slice_13: homeTile 66,57 is not inside any landmark footprint
+PASS: npc_slice_13: homeTile 66,57 is not a landmark doorTile
+PASS: npc_slice_13: homeTile 66,57 is not the rival tile
+PASS: npc_slice_14: homeTile 66,58 is not inside any building footprint
+PASS: npc_slice_14: homeTile 66,58 is not a building doorTile
+PASS: npc_slice_14: homeTile 66,58 is not inside any landmark footprint
+PASS: npc_slice_14: homeTile 66,58 is not a landmark doorTile
+PASS: npc_slice_14: homeTile 66,58 is not the rival tile
+PASS: npc_slice_15: homeTile 57,69 is not inside any building footprint
+PASS: npc_slice_15: homeTile 57,69 is not a building doorTile
+PASS: npc_slice_15: homeTile 57,69 is not inside any landmark footprint
+PASS: npc_slice_15: homeTile 57,69 is not a landmark doorTile
+PASS: npc_slice_15: homeTile 57,69 is not the rival tile
+PASS: npc_slice_16: homeTile 59,69 is not inside any building footprint
+PASS: npc_slice_16: homeTile 59,69 is not a building doorTile
+PASS: npc_slice_16: homeTile 59,69 is not inside any landmark footprint
+PASS: npc_slice_16: homeTile 59,69 is not a landmark doorTile
+PASS: npc_slice_16: homeTile 59,69 is not the rival tile
+PASS: npc_slice_17: homeTile 70,45 is not inside any building footprint
+PASS: npc_slice_17: homeTile 70,45 is not a building doorTile
+PASS: npc_slice_17: homeTile 70,45 is not inside any landmark footprint
+PASS: npc_slice_17: homeTile 70,45 is not a landmark doorTile
+PASS: npc_slice_17: homeTile 70,45 is not the rival tile
+PASS: npc_slice_18: homeTile 71,45 is not inside any building footprint
+PASS: npc_slice_18: homeTile 71,45 is not a building doorTile
+PASS: npc_slice_18: homeTile 71,45 is not inside any landmark footprint
+PASS: npc_slice_18: homeTile 71,45 is not a landmark doorTile
+PASS: npc_slice_18: homeTile 71,45 is not the rival tile
+PASS: npc_slice_19: homeTile 76,69 is not inside any building footprint
+PASS: npc_slice_19: homeTile 76,69 is not a building doorTile
+PASS: npc_slice_19: homeTile 76,69 is not inside any landmark footprint
+PASS: npc_slice_19: homeTile 76,69 is not a landmark doorTile
+PASS: npc_slice_19: homeTile 76,69 is not the rival tile
+PASS: npc_slice_20: homeTile 75,70 is not inside any building footprint
+PASS: npc_slice_20: homeTile 75,70 is not a building doorTile
+PASS: npc_slice_20: homeTile 75,70 is not inside any landmark footprint
+PASS: npc_slice_20: homeTile 75,70 is not a landmark doorTile
+PASS: npc_slice_20: homeTile 75,70 is not the rival tile
+PASS: spawn matches contract.spawn.tile [52,70]
+PASS: npc_slice_1: homeTile 71,76 is BFS-reachable from spawn
+PASS: npc_slice_1: homeTile 71,76 is not blocked (game's own isTileBlocked)
+PASS: npc_slice_2: homeTile 70,76 is BFS-reachable from spawn
+PASS: npc_slice_2: homeTile 70,76 is not blocked (game's own isTileBlocked)
+PASS: npc_slice_3: homeTile 80,88 is BFS-reachable from spawn
+PASS: npc_slice_3: homeTile 80,88 is not blocked (game's own isTileBlocked)
+PASS: npc_slice_4: homeTile 80,81 is BFS-reachable from spawn
+PASS: npc_slice_4: homeTile 80,81 is not blocked (game's own isTileBlocked)
+PASS: npc_slice_5: homeTile 58,64 is BFS-reachable from spawn
+PASS: npc_slice_5: homeTile 58,64 is not blocked (game's own isTileBlocked)
+PASS: npc_slice_6: homeTile 60,64 is BFS-reachable from spawn
+PASS: npc_slice_6: homeTile 60,64 is not blocked (game's own isTileBlocked)
+PASS: npc_slice_7: homeTile 66,68 is BFS-reachable from spawn
+PASS: npc_slice_7: homeTile 66,68 is not blocked (game's own isTileBlocked)
+PASS: npc_slice_8: homeTile 65,69 is BFS-reachable from spawn
+PASS: npc_slice_8: homeTile 65,69 is not blocked (game's own isTileBlocked)
+PASS: npc_slice_9: homeTile 55,70 is BFS-reachable from spawn
+PASS: npc_slice_9: homeTile 55,70 is not blocked (game's own isTileBlocked)
+PASS: npc_slice_10: homeTile 52,73 is BFS-reachable from spawn
+PASS: npc_slice_10: homeTile 52,73 is not blocked (game's own isTileBlocked)
+PASS: npc_slice_11: homeTile 73,54 is BFS-reachable from spawn
+PASS: npc_slice_11: homeTile 73,54 is not blocked (game's own isTileBlocked)
+PASS: npc_slice_12: homeTile 74,54 is BFS-reachable from spawn
+PASS: npc_slice_12: homeTile 74,54 is not blocked (game's own isTileBlocked)
+PASS: npc_slice_13: homeTile 66,57 is BFS-reachable from spawn
+PASS: npc_slice_13: homeTile 66,57 is not blocked (game's own isTileBlocked)
+PASS: npc_slice_14: homeTile 66,58 is BFS-reachable from spawn
+PASS: npc_slice_14: homeTile 66,58 is not blocked (game's own isTileBlocked)
+PASS: npc_slice_15: homeTile 57,69 is BFS-reachable from spawn
+PASS: npc_slice_15: homeTile 57,69 is not blocked (game's own isTileBlocked)
+PASS: npc_slice_16: homeTile 59,69 is BFS-reachable from spawn
+PASS: npc_slice_16: homeTile 59,69 is not blocked (game's own isTileBlocked)
+PASS: npc_slice_17: homeTile 70,45 is BFS-reachable from spawn
+PASS: npc_slice_17: homeTile 70,45 is not blocked (game's own isTileBlocked)
+PASS: npc_slice_18: homeTile 71,45 is BFS-reachable from spawn
+PASS: npc_slice_18: homeTile 71,45 is not blocked (game's own isTileBlocked)
+PASS: npc_slice_19: homeTile 76,69 is BFS-reachable from spawn
+PASS: npc_slice_19: homeTile 76,69 is not blocked (game's own isTileBlocked)
+PASS: npc_slice_20: homeTile 75,70 is BFS-reachable from spawn
+PASS: npc_slice_20: homeTile 75,70 is not blocked (game's own isTileBlocked)
+PASS: npc_slice_1: archetype_cs non-empty
+PASS: npc_slice_1: archetype_en non-empty
+PASS: npc_slice_1: behavior non-empty
+PASS: npc_slice_1: appearance.hairStyle 'wavy' in spriteGen vocabulary
+PASS: npc_slice_1: appearance.outfitType 'hoodie' in spriteGen vocabulary
+PASS: npc_slice_1: appearance.accessory 'lanyard' in spriteGen vocabulary
+PASS: npc_slice_1: appearance.prop 'flyer' in spriteGen vocabulary
+PASS: npc_slice_1: appearance.skinTone '15910815' is a 24-bit hex value
+PASS: npc_slice_1: appearance.hairColor '2366229' is a 24-bit hex value
+PASS: npc_slice_1: appearance.topColor '3495791' is a 24-bit hex value
+PASS: npc_slice_1: appearance.bottomColor '2895928' is a 24-bit hex value
+PASS: npc_slice_1: appearance.shoeColor '14933716' is a 24-bit hex value
+PASS: npc_slice_2: archetype_cs non-empty
+PASS: npc_slice_2: archetype_en non-empty
+PASS: npc_slice_2: behavior non-empty
+PASS: npc_slice_2: appearance.hairStyle 'afro' in spriteGen vocabulary
+PASS: npc_slice_2: appearance.outfitType 'jersey' in spriteGen vocabulary
+PASS: npc_slice_2: appearance.accessory 'headphones' in spriteGen vocabulary
+PASS: npc_slice_2: appearance.prop 'flyer' in spriteGen vocabulary
+PASS: npc_slice_2: appearance.skinTone '13011550' is a 24-bit hex value
+PASS: npc_slice_2: appearance.hairColor '1512467' is a 24-bit hex value
+PASS: npc_slice_2: appearance.topColor '2046556' is a 24-bit hex value
+PASS: npc_slice_2: appearance.bottomColor '2500912' is a 24-bit hex value
+PASS: npc_slice_2: appearance.shoeColor '15776090' is a 24-bit hex value
+PASS: npc_slice_3: archetype_cs non-empty
+PASS: npc_slice_3: archetype_en non-empty
+PASS: npc_slice_3: behavior non-empty
+PASS: npc_slice_3: appearance.hairStyle 'braids' in spriteGen vocabulary
+PASS: npc_slice_3: appearance.outfitType 'sweater' in spriteGen vocabulary
+PASS: npc_slice_3: appearance.accessory 'tote' in spriteGen vocabulary
+PASS: npc_slice_3: appearance.prop 'clipboard' in spriteGen vocabulary
+PASS: npc_slice_3: appearance.skinTone '15515805' is a 24-bit hex value
+PASS: npc_slice_3: appearance.hairColor '1840917' is a 24-bit hex value
+PASS: npc_slice_3: appearance.topColor '2976335' is a 24-bit hex value
+PASS: npc_slice_3: appearance.bottomColor '4932151' is a 24-bit hex value
+PASS: npc_slice_3: appearance.shoeColor '14275269' is a 24-bit hex value
+PASS: npc_slice_4: archetype_cs non-empty
+PASS: npc_slice_4: archetype_en non-empty
+PASS: npc_slice_4: behavior non-empty
+PASS: npc_slice_4: appearance.hairStyle 'ponytail' in spriteGen vocabulary
+PASS: npc_slice_4: appearance.outfitType 'hoodie' in spriteGen vocabulary
+PASS: npc_slice_4: appearance.accessory 'lanyard' in spriteGen vocabulary
+PASS: npc_slice_4: appearance.prop 'flyer' in spriteGen vocabulary
+PASS: npc_slice_4: appearance.skinTone '15845286' is a 24-bit hex value
+PASS: npc_slice_4: appearance.hairColor '1775896' is a 24-bit hex value
+PASS: npc_slice_4: appearance.topColor '12898' is a 24-bit hex value
+PASS: npc_slice_4: appearance.bottomColor '2370618' is a 24-bit hex value
+PASS: npc_slice_4: appearance.shoeColor '15921387' is a 24-bit hex value
+PASS: npc_slice_5: archetype_cs non-empty
+PASS: npc_slice_5: archetype_en non-empty
+PASS: npc_slice_5: behavior non-empty
+PASS: npc_slice_5: appearance.hairStyle 'long' in spriteGen vocabulary
+PASS: npc_slice_5: appearance.outfitType 'blazer' in spriteGen vocabulary
+PASS: npc_slice_5: appearance.accessory 'tote' in spriteGen vocabulary
+PASS: npc_slice_5: appearance.prop 'clipboard' in spriteGen vocabulary
+PASS: npc_slice_5: appearance.skinTone '11959124' is a 24-bit hex value
+PASS: npc_slice_5: appearance.hairColor '1840917' is a 24-bit hex value
+PASS: npc_slice_5: appearance.topColor '1522258' is a 24-bit hex value
+PASS: npc_slice_5: appearance.bottomColor '2828336' is a 24-bit hex value
+PASS: npc_slice_5: appearance.shoeColor '4010794' is a 24-bit hex value
+PASS: npc_slice_6: archetype_cs non-empty
+PASS: npc_slice_6: archetype_en non-empty
+PASS: npc_slice_6: behavior non-empty
+PASS: npc_slice_6: appearance.hairStyle 'short' in spriteGen vocabulary
+PASS: npc_slice_6: appearance.outfitType 'hoodie' in spriteGen vocabulary
+PASS: npc_slice_6: appearance.accessory 'lanyard' in spriteGen vocabulary
+PASS: npc_slice_6: appearance.prop 'flyer' in spriteGen vocabulary
+PASS: npc_slice_6: appearance.skinTone '15910815' is a 24-bit hex value
+PASS: npc_slice_6: appearance.hairColor '2366229' is a 24-bit hex value
+PASS: npc_slice_6: appearance.topColor '3622746' is a 24-bit hex value
+PASS: npc_slice_6: appearance.bottomColor '2501683' is a 24-bit hex value
+PASS: npc_slice_6: appearance.shoeColor '14933716' is a 24-bit hex value
+PASS: npc_slice_7: archetype_cs non-empty
+PASS: npc_slice_7: archetype_en non-empty
+PASS: npc_slice_7: behavior non-empty
+PASS: npc_slice_7: appearance.hairStyle 'cap' in spriteGen vocabulary
+PASS: npc_slice_7: appearance.outfitType 'jacket' in spriteGen vocabulary
+PASS: npc_slice_7: appearance.accessory 'headphones' in spriteGen vocabulary
+PASS: npc_slice_7: appearance.prop 'laptop' in spriteGen vocabulary
+PASS: npc_slice_7: appearance.skinTone '15253914' is a 24-bit hex value
+PASS: npc_slice_7: appearance.hairColor '2366229' is a 24-bit hex value
+PASS: npc_slice_7: appearance.topColor '2046506' is a 24-bit hex value
+PASS: npc_slice_7: appearance.bottomColor '2764340' is a 24-bit hex value
+PASS: npc_slice_7: appearance.shoeColor '3228239' is a 24-bit hex value
+PASS: npc_slice_8: archetype_cs non-empty
+PASS: npc_slice_8: archetype_en non-empty
+PASS: npc_slice_8: behavior non-empty
+PASS: npc_slice_8: appearance.hairStyle 'wavy' in spriteGen vocabulary
+PASS: npc_slice_8: appearance.outfitType 'sweater' in spriteGen vocabulary
+PASS: npc_slice_8: appearance.accessory 'tote' in spriteGen vocabulary
+PASS: npc_slice_8: appearance.prop 'flyer' in spriteGen vocabulary
+PASS: npc_slice_8: appearance.skinTone '13011550' is a 24-bit hex value
+PASS: npc_slice_8: appearance.hairColor '1512467' is a 24-bit hex value
+PASS: npc_slice_8: appearance.topColor '2976335' is a 24-bit hex value
+PASS: npc_slice_8: appearance.bottomColor '4932151' is a 24-bit hex value
+PASS: npc_slice_8: appearance.shoeColor '14275269' is a 24-bit hex value
+PASS: npc_slice_9: archetype_cs non-empty
+PASS: npc_slice_9: archetype_en non-empty
+PASS: npc_slice_9: behavior non-empty
+PASS: npc_slice_9: appearance.hairStyle 'bob' in spriteGen vocabulary
+PASS: npc_slice_9: appearance.outfitType 'hoodie' in spriteGen vocabulary
+PASS: npc_slice_9: appearance.accessory 'scarf' in spriteGen vocabulary
+PASS: npc_slice_9: appearance.prop 'flyer' in spriteGen vocabulary
+PASS: npc_slice_9: appearance.skinTone '15910815' is a 24-bit hex value
+PASS: npc_slice_9: appearance.hairColor '2366229' is a 24-bit hex value
+PASS: npc_slice_9: appearance.topColor '5518906' is a 24-bit hex value
+PASS: npc_slice_9: appearance.bottomColor '2828336' is a 24-bit hex value
+PASS: npc_slice_9: appearance.shoeColor '14933716' is a 24-bit hex value
+PASS: npc_slice_10: archetype_cs non-empty
+PASS: npc_slice_10: archetype_en non-empty
+PASS: npc_slice_10: behavior non-empty
+PASS: npc_slice_10: appearance.hairStyle 'bun' in spriteGen vocabulary
+PASS: npc_slice_10: appearance.outfitType 'sweater' in spriteGen vocabulary
+PASS: npc_slice_10: appearance.accessory 'lanyard' in spriteGen vocabulary
+PASS: npc_slice_10: appearance.prop 'flyer' in spriteGen vocabulary
+PASS: npc_slice_10: appearance.skinTone '15253914' is a 24-bit hex value
+PASS: npc_slice_10: appearance.hairColor '1840917' is a 24-bit hex value
+PASS: npc_slice_10: appearance.topColor '3228239' is a 24-bit hex value
+PASS: npc_slice_10: appearance.bottomColor '2566961' is a 24-bit hex value
+PASS: npc_slice_10: appearance.shoeColor '12892584' is a 24-bit hex value
+PASS: npc_slice_11: archetype_cs non-empty
+PASS: npc_slice_11: archetype_en non-empty
+PASS: npc_slice_11: behavior non-empty
+PASS: npc_slice_11: appearance.hairStyle 'long' in spriteGen vocabulary
+PASS: npc_slice_11: appearance.outfitType 'blazer' in spriteGen vocabulary
+PASS: npc_slice_11: appearance.accessory 'lanyard' in spriteGen vocabulary
+PASS: npc_slice_11: appearance.prop 'clipboard' in spriteGen vocabulary
+PASS: npc_slice_11: appearance.skinTone '15910815' is a 24-bit hex value
+PASS: npc_slice_11: appearance.hairColor '2366229' is a 24-bit hex value
+PASS: npc_slice_11: appearance.topColor '1522258' is a 24-bit hex value
+PASS: npc_slice_11: appearance.bottomColor '2828336' is a 24-bit hex value
+PASS: npc_slice_11: appearance.shoeColor '4010794' is a 24-bit hex value
+PASS: npc_slice_12: archetype_cs non-empty
+PASS: npc_slice_12: archetype_en non-empty
+PASS: npc_slice_12: behavior non-empty
+PASS: npc_slice_12: appearance.hairStyle 'short' in spriteGen vocabulary
+PASS: npc_slice_12: appearance.outfitType 'hoodie' in spriteGen vocabulary
+PASS: npc_slice_12: appearance.accessory 'headphones' in spriteGen vocabulary
+PASS: npc_slice_12: appearance.prop 'laptop' in spriteGen vocabulary
+PASS: npc_slice_12: appearance.skinTone '13011550' is a 24-bit hex value
+PASS: npc_slice_12: appearance.hairColor '1840917' is a 24-bit hex value
+PASS: npc_slice_12: appearance.topColor '3622746' is a 24-bit hex value
+PASS: npc_slice_12: appearance.bottomColor '2501683' is a 24-bit hex value
+PASS: npc_slice_12: appearance.shoeColor '14933716' is a 24-bit hex value
+PASS: npc_slice_13: archetype_cs non-empty
+PASS: npc_slice_13: archetype_en non-empty
+PASS: npc_slice_13: behavior non-empty
+PASS: npc_slice_13: appearance.hairStyle 'cap' in spriteGen vocabulary
+PASS: npc_slice_13: appearance.outfitType 'jersey' in spriteGen vocabulary
+PASS: npc_slice_13: appearance.accessory 'none' in spriteGen vocabulary
+PASS: npc_slice_13: appearance.prop 'clipboard' in spriteGen vocabulary
+PASS: npc_slice_13: appearance.skinTone '15515805' is a 24-bit hex value
+PASS: npc_slice_13: appearance.hairColor '2366229' is a 24-bit hex value
+PASS: npc_slice_13: appearance.topColor '2046556' is a 24-bit hex value
+PASS: npc_slice_13: appearance.bottomColor '2500912' is a 24-bit hex value
+PASS: npc_slice_13: appearance.shoeColor '3228239' is a 24-bit hex value
+PASS: npc_slice_14: archetype_cs non-empty
+PASS: npc_slice_14: archetype_en non-empty
+PASS: npc_slice_14: behavior non-empty
+PASS: npc_slice_14: appearance.hairStyle 'braids' in spriteGen vocabulary
+PASS: npc_slice_14: appearance.outfitType 'sweater' in spriteGen vocabulary
+PASS: npc_slice_14: appearance.accessory 'tote' in spriteGen vocabulary
+PASS: npc_slice_14: appearance.prop 'flyer' in spriteGen vocabulary
+PASS: npc_slice_14: appearance.skinTone '15845286' is a 24-bit hex value
+PASS: npc_slice_14: appearance.hairColor '1775896' is a 24-bit hex value
+PASS: npc_slice_14: appearance.topColor '2976335' is a 24-bit hex value
+PASS: npc_slice_14: appearance.bottomColor '4932151' is a 24-bit hex value
+PASS: npc_slice_14: appearance.shoeColor '14275269' is a 24-bit hex value
+PASS: npc_slice_15: archetype_cs non-empty
+PASS: npc_slice_15: archetype_en non-empty
+PASS: npc_slice_15: behavior non-empty
+PASS: npc_slice_15: appearance.hairStyle 'wavy' in spriteGen vocabulary
+PASS: npc_slice_15: appearance.outfitType 'sweater' in spriteGen vocabulary
+PASS: npc_slice_15: appearance.accessory 'lanyard' in spriteGen vocabulary
+PASS: npc_slice_15: appearance.prop 'clipboard' in spriteGen vocabulary
+PASS: npc_slice_15: appearance.skinTone '15253914' is a 24-bit hex value
+PASS: npc_slice_15: appearance.hairColor '1840917' is a 24-bit hex value
+PASS: npc_slice_15: appearance.topColor '3228239' is a 24-bit hex value
+PASS: npc_slice_15: appearance.bottomColor '2566961' is a 24-bit hex value
+PASS: npc_slice_15: appearance.shoeColor '12892584' is a 24-bit hex value
+PASS: npc_slice_16: archetype_cs non-empty
+PASS: npc_slice_16: archetype_en non-empty
+PASS: npc_slice_16: behavior non-empty
+PASS: npc_slice_16: appearance.hairStyle 'short' in spriteGen vocabulary
+PASS: npc_slice_16: appearance.outfitType 'patagonia_vest' in spriteGen vocabulary
+PASS: npc_slice_16: appearance.accessory 'backpack' in spriteGen vocabulary
+PASS: npc_slice_16: appearance.prop 'laptop' in spriteGen vocabulary
+PASS: npc_slice_16: appearance.skinTone '15910815' is a 24-bit hex value
+PASS: npc_slice_16: appearance.hairColor '2366229' is a 24-bit hex value
+PASS: npc_slice_16: appearance.topColor '2046506' is a 24-bit hex value
+PASS: npc_slice_16: appearance.bottomColor '2764340' is a 24-bit hex value
+PASS: npc_slice_16: appearance.shoeColor '3228239' is a 24-bit hex value
+PASS: npc_slice_17: archetype_cs non-empty
+PASS: npc_slice_17: archetype_en non-empty
+PASS: npc_slice_17: behavior non-empty
+PASS: npc_slice_17: appearance.hairStyle 'bob' in spriteGen vocabulary
+PASS: npc_slice_17: appearance.outfitType 'blazer' in spriteGen vocabulary
+PASS: npc_slice_17: appearance.accessory 'scarf' in spriteGen vocabulary
+PASS: npc_slice_17: appearance.prop 'none' in spriteGen vocabulary
+PASS: npc_slice_17: appearance.skinTone '13011550' is a 24-bit hex value
+PASS: npc_slice_17: appearance.hairColor '2366229' is a 24-bit hex value
+PASS: npc_slice_17: appearance.topColor '5518906' is a 24-bit hex value
+PASS: npc_slice_17: appearance.bottomColor '2828336' is a 24-bit hex value
+PASS: npc_slice_17: appearance.shoeColor '14933716' is a 24-bit hex value
+PASS: npc_slice_18: archetype_cs non-empty
+PASS: npc_slice_18: archetype_en non-empty
+PASS: npc_slice_18: behavior non-empty
+PASS: npc_slice_18: appearance.hairStyle 'ponytail' in spriteGen vocabulary
+PASS: npc_slice_18: appearance.outfitType 'varsity_jacket' in spriteGen vocabulary
+PASS: npc_slice_18: appearance.accessory 'none' in spriteGen vocabulary
+PASS: npc_slice_18: appearance.prop 'pitch_tablet' in spriteGen vocabulary
+PASS: npc_slice_18: appearance.skinTone '15910815' is a 24-bit hex value
+PASS: npc_slice_18: appearance.hairColor '1840917' is a 24-bit hex value
+PASS: npc_slice_18: appearance.topColor '3824235' is a 24-bit hex value
+PASS: npc_slice_18: appearance.bottomColor '2895928' is a 24-bit hex value
+PASS: npc_slice_18: appearance.shoeColor '15776090' is a 24-bit hex value
+PASS: npc_slice_19: archetype_cs non-empty
+PASS: npc_slice_19: archetype_en non-empty
+PASS: npc_slice_19: behavior non-empty
+PASS: npc_slice_19: appearance.hairStyle 'bun' in spriteGen vocabulary
+PASS: npc_slice_19: appearance.outfitType 'blazer' in spriteGen vocabulary
+PASS: npc_slice_19: appearance.accessory 'lanyard' in spriteGen vocabulary
+PASS: npc_slice_19: appearance.prop 'clipboard' in spriteGen vocabulary
+PASS: npc_slice_19: appearance.skinTone '15515805' is a 24-bit hex value
+PASS: npc_slice_19: appearance.hairColor '1512467' is a 24-bit hex value
+PASS: npc_slice_19: appearance.topColor '2046522' is a 24-bit hex value
+PASS: npc_slice_19: appearance.bottomColor '2566961' is a 24-bit hex value
+PASS: npc_slice_19: appearance.shoeColor '3228239' is a 24-bit hex value
+PASS: npc_slice_20: archetype_cs non-empty
+PASS: npc_slice_20: archetype_en non-empty
+PASS: npc_slice_20: behavior non-empty
+PASS: npc_slice_20: appearance.hairStyle 'short' in spriteGen vocabulary
+PASS: npc_slice_20: appearance.outfitType 'jacket' in spriteGen vocabulary
+PASS: npc_slice_20: appearance.accessory 'sunglasses' in spriteGen vocabulary
+PASS: npc_slice_20: appearance.prop 'none' in spriteGen vocabulary
+PASS: npc_slice_20: appearance.skinTone '15910815' is a 24-bit hex value
+PASS: npc_slice_20: appearance.hairColor '2366229' is a 24-bit hex value
+PASS: npc_slice_20: appearance.topColor '3495791' is a 24-bit hex value
+PASS: npc_slice_20: appearance.bottomColor '2370618' is a 24-bit hex value
+PASS: npc_slice_20: appearance.shoeColor '14933716' is a 24-bit hex value
+PASS: locale key sets match (only-in-cs: none; only-in-en: none)
+PASS: npc_slice_1 (cs): key 'npc.npc_slice_1.name' resolves non-empty
+PASS: npc_slice_1 (en): key 'npc.npc_slice_1.name' resolves non-empty
+PASS: npc_slice_1 (cs): key 'npc.npc_slice_1.major' resolves non-empty
+PASS: npc_slice_1 (en): key 'npc.npc_slice_1.major' resolves non-empty
+PASS: npc_slice_1 (cs): key 'npc.npc_slice_1.year' resolves non-empty
+PASS: npc_slice_1 (en): key 'npc.npc_slice_1.year' resolves non-empty
+PASS: npc_slice_1 (cs): key 'npc.npc_slice_1.greeting' resolves non-empty
+PASS: npc_slice_1 (en): key 'npc.npc_slice_1.greeting' resolves non-empty
+PASS: npc_slice_1 (cs): key 'npc.npc_slice_1.line.0' resolves non-empty
+PASS: npc_slice_1 (en): key 'npc.npc_slice_1.line.0' resolves non-empty
+PASS: npc_slice_1 (cs): key 'npc.npc_slice_1.line.1' resolves non-empty
+PASS: npc_slice_1 (en): key 'npc.npc_slice_1.line.1' resolves non-empty
+PASS: npc_slice_1 (cs): key 'npc.npc_slice_1.line.2' resolves non-empty
+PASS: npc_slice_1 (en): key 'npc.npc_slice_1.line.2' resolves non-empty
+PASS: npc_slice_1 (cs): key 'npc.npc_slice_1.chatter.0' resolves non-empty
+PASS: npc_slice_1 (en): key 'npc.npc_slice_1.chatter.0' resolves non-empty
+PASS: npc_slice_1 (cs): key 'npc.npc_slice_1.chatter.1' resolves non-empty
+PASS: npc_slice_1 (en): key 'npc.npc_slice_1.chatter.1' resolves non-empty
+PASS: npc_slice_1 (cs): key 'npc.zone.technicka' resolves non-empty
+PASS: npc_slice_1 (en): key 'npc.zone.technicka' resolves non-empty
+PASS: npc_slice_1: dialogue has 3 lines
+PASS: npc_slice_1: ambientChatter has 2 lines
+PASS: npc_slice_1: schedule has >= 2 entries
+PASS: npc_slice_2 (cs): key 'npc.npc_slice_2.name' resolves non-empty
+PASS: npc_slice_2 (en): key 'npc.npc_slice_2.name' resolves non-empty
+PASS: npc_slice_2 (cs): key 'npc.npc_slice_2.major' resolves non-empty
+PASS: npc_slice_2 (en): key 'npc.npc_slice_2.major' resolves non-empty
+PASS: npc_slice_2 (cs): key 'npc.npc_slice_2.year' resolves non-empty
+PASS: npc_slice_2 (en): key 'npc.npc_slice_2.year' resolves non-empty
+PASS: npc_slice_2 (cs): key 'npc.npc_slice_2.greeting' resolves non-empty
+PASS: npc_slice_2 (en): key 'npc.npc_slice_2.greeting' resolves non-empty
+PASS: npc_slice_2 (cs): key 'npc.npc_slice_2.line.0' resolves non-empty
+PASS: npc_slice_2 (en): key 'npc.npc_slice_2.line.0' resolves non-empty
+PASS: npc_slice_2 (cs): key 'npc.npc_slice_2.line.1' resolves non-empty
+PASS: npc_slice_2 (en): key 'npc.npc_slice_2.line.1' resolves non-empty
+PASS: npc_slice_2 (cs): key 'npc.npc_slice_2.line.2' resolves non-empty
+PASS: npc_slice_2 (en): key 'npc.npc_slice_2.line.2' resolves non-empty
+PASS: npc_slice_2 (cs): key 'npc.npc_slice_2.chatter.0' resolves non-empty
+PASS: npc_slice_2 (en): key 'npc.npc_slice_2.chatter.0' resolves non-empty
+PASS: npc_slice_2 (cs): key 'npc.npc_slice_2.chatter.1' resolves non-empty
+PASS: npc_slice_2 (en): key 'npc.npc_slice_2.chatter.1' resolves non-empty
+PASS: npc_slice_2 (cs): key 'npc.zone.technicka' resolves non-empty
+PASS: npc_slice_2 (en): key 'npc.zone.technicka' resolves non-empty
+PASS: npc_slice_2: dialogue has 3 lines
+PASS: npc_slice_2: ambientChatter has 2 lines
+PASS: npc_slice_2: schedule has >= 2 entries
+PASS: npc_slice_3 (cs): key 'npc.npc_slice_3.name' resolves non-empty
+PASS: npc_slice_3 (en): key 'npc.npc_slice_3.name' resolves non-empty
+PASS: npc_slice_3 (cs): key 'npc.npc_slice_3.major' resolves non-empty
+PASS: npc_slice_3 (en): key 'npc.npc_slice_3.major' resolves non-empty
+PASS: npc_slice_3 (cs): key 'npc.npc_slice_3.year' resolves non-empty
+PASS: npc_slice_3 (en): key 'npc.npc_slice_3.year' resolves non-empty
+PASS: npc_slice_3 (cs): key 'npc.npc_slice_3.greeting' resolves non-empty
+PASS: npc_slice_3 (en): key 'npc.npc_slice_3.greeting' resolves non-empty
+PASS: npc_slice_3 (cs): key 'npc.npc_slice_3.line.0' resolves non-empty
+PASS: npc_slice_3 (en): key 'npc.npc_slice_3.line.0' resolves non-empty
+PASS: npc_slice_3 (cs): key 'npc.npc_slice_3.line.1' resolves non-empty
+PASS: npc_slice_3 (en): key 'npc.npc_slice_3.line.1' resolves non-empty
+PASS: npc_slice_3 (cs): key 'npc.npc_slice_3.line.2' resolves non-empty
+PASS: npc_slice_3 (en): key 'npc.npc_slice_3.line.2' resolves non-empty
+PASS: npc_slice_3 (cs): key 'npc.npc_slice_3.chatter.0' resolves non-empty
+PASS: npc_slice_3 (en): key 'npc.npc_slice_3.chatter.0' resolves non-empty
+PASS: npc_slice_3 (cs): key 'npc.npc_slice_3.chatter.1' resolves non-empty
+PASS: npc_slice_3 (en): key 'npc.npc_slice_3.chatter.1' resolves non-empty
+PASS: npc_slice_3 (cs): key 'npc.zone.vitezne_namesti' resolves non-empty
+PASS: npc_slice_3 (en): key 'npc.zone.vitezne_namesti' resolves non-empty
+PASS: npc_slice_3: dialogue has 3 lines
+PASS: npc_slice_3: ambientChatter has 2 lines
+PASS: npc_slice_3: schedule has >= 2 entries
+PASS: npc_slice_4 (cs): key 'npc.npc_slice_4.name' resolves non-empty
+PASS: npc_slice_4 (en): key 'npc.npc_slice_4.name' resolves non-empty
+PASS: npc_slice_4 (cs): key 'npc.npc_slice_4.major' resolves non-empty
+PASS: npc_slice_4 (en): key 'npc.npc_slice_4.major' resolves non-empty
+PASS: npc_slice_4 (cs): key 'npc.npc_slice_4.year' resolves non-empty
+PASS: npc_slice_4 (en): key 'npc.npc_slice_4.year' resolves non-empty
+PASS: npc_slice_4 (cs): key 'npc.npc_slice_4.greeting' resolves non-empty
+PASS: npc_slice_4 (en): key 'npc.npc_slice_4.greeting' resolves non-empty
+PASS: npc_slice_4 (cs): key 'npc.npc_slice_4.line.0' resolves non-empty
+PASS: npc_slice_4 (en): key 'npc.npc_slice_4.line.0' resolves non-empty
+PASS: npc_slice_4 (cs): key 'npc.npc_slice_4.line.1' resolves non-empty
+PASS: npc_slice_4 (en): key 'npc.npc_slice_4.line.1' resolves non-empty
+PASS: npc_slice_4 (cs): key 'npc.npc_slice_4.line.2' resolves non-empty
+PASS: npc_slice_4 (en): key 'npc.npc_slice_4.line.2' resolves non-empty
+PASS: npc_slice_4 (cs): key 'npc.npc_slice_4.chatter.0' resolves non-empty
+PASS: npc_slice_4 (en): key 'npc.npc_slice_4.chatter.0' resolves non-empty
+PASS: npc_slice_4 (cs): key 'npc.npc_slice_4.chatter.1' resolves non-empty
+PASS: npc_slice_4 (en): key 'npc.npc_slice_4.chatter.1' resolves non-empty
+PASS: npc_slice_4 (cs): key 'npc.zone.vitezne_namesti' resolves non-empty
+PASS: npc_slice_4 (en): key 'npc.zone.vitezne_namesti' resolves non-empty
+PASS: npc_slice_4: dialogue has 3 lines
+PASS: npc_slice_4: ambientChatter has 2 lines
+PASS: npc_slice_4: schedule has >= 2 entries
+PASS: npc_slice_5 (cs): key 'npc.npc_slice_5.name' resolves non-empty
+PASS: npc_slice_5 (en): key 'npc.npc_slice_5.name' resolves non-empty
+PASS: npc_slice_5 (cs): key 'npc.npc_slice_5.major' resolves non-empty
+PASS: npc_slice_5 (en): key 'npc.npc_slice_5.major' resolves non-empty
+PASS: npc_slice_5 (cs): key 'npc.npc_slice_5.year' resolves non-empty
+PASS: npc_slice_5 (en): key 'npc.npc_slice_5.year' resolves non-empty
+PASS: npc_slice_5 (cs): key 'npc.npc_slice_5.greeting' resolves non-empty
+PASS: npc_slice_5 (en): key 'npc.npc_slice_5.greeting' resolves non-empty
+PASS: npc_slice_5 (cs): key 'npc.npc_slice_5.line.0' resolves non-empty
+PASS: npc_slice_5 (en): key 'npc.npc_slice_5.line.0' resolves non-empty
+PASS: npc_slice_5 (cs): key 'npc.npc_slice_5.line.1' resolves non-empty
+PASS: npc_slice_5 (en): key 'npc.npc_slice_5.line.1' resolves non-empty
+PASS: npc_slice_5 (cs): key 'npc.npc_slice_5.line.2' resolves non-empty
+PASS: npc_slice_5 (en): key 'npc.npc_slice_5.line.2' resolves non-empty
+PASS: npc_slice_5 (cs): key 'npc.npc_slice_5.chatter.0' resolves non-empty
+PASS: npc_slice_5 (en): key 'npc.npc_slice_5.chatter.0' resolves non-empty
+PASS: npc_slice_5 (cs): key 'npc.npc_slice_5.chatter.1' resolves non-empty
+PASS: npc_slice_5 (en): key 'npc.npc_slice_5.chatter.1' resolves non-empty
+PASS: npc_slice_5 (cs): key 'npc.zone.technicka' resolves non-empty
+PASS: npc_slice_5 (en): key 'npc.zone.technicka' resolves non-empty
+PASS: npc_slice_5: dialogue has 3 lines
+PASS: npc_slice_5: ambientChatter has 2 lines
+PASS: npc_slice_5: schedule has >= 2 entries
+PASS: npc_slice_6 (cs): key 'npc.npc_slice_6.name' resolves non-empty
+PASS: npc_slice_6 (en): key 'npc.npc_slice_6.name' resolves non-empty
+PASS: npc_slice_6 (cs): key 'npc.npc_slice_6.major' resolves non-empty
+PASS: npc_slice_6 (en): key 'npc.npc_slice_6.major' resolves non-empty
+PASS: npc_slice_6 (cs): key 'npc.npc_slice_6.year' resolves non-empty
+PASS: npc_slice_6 (en): key 'npc.npc_slice_6.year' resolves non-empty
+PASS: npc_slice_6 (cs): key 'npc.npc_slice_6.greeting' resolves non-empty
+PASS: npc_slice_6 (en): key 'npc.npc_slice_6.greeting' resolves non-empty
+PASS: npc_slice_6 (cs): key 'npc.npc_slice_6.line.0' resolves non-empty
+PASS: npc_slice_6 (en): key 'npc.npc_slice_6.line.0' resolves non-empty
+PASS: npc_slice_6 (cs): key 'npc.npc_slice_6.line.1' resolves non-empty
+PASS: npc_slice_6 (en): key 'npc.npc_slice_6.line.1' resolves non-empty
+PASS: npc_slice_6 (cs): key 'npc.npc_slice_6.line.2' resolves non-empty
+PASS: npc_slice_6 (en): key 'npc.npc_slice_6.line.2' resolves non-empty
+PASS: npc_slice_6 (cs): key 'npc.npc_slice_6.chatter.0' resolves non-empty
+PASS: npc_slice_6 (en): key 'npc.npc_slice_6.chatter.0' resolves non-empty
+PASS: npc_slice_6 (cs): key 'npc.npc_slice_6.chatter.1' resolves non-empty
+PASS: npc_slice_6 (en): key 'npc.npc_slice_6.chatter.1' resolves non-empty
+PASS: npc_slice_6 (cs): key 'npc.zone.technicka' resolves non-empty
+PASS: npc_slice_6 (en): key 'npc.zone.technicka' resolves non-empty
+PASS: npc_slice_6: dialogue has 3 lines
+PASS: npc_slice_6: ambientChatter has 2 lines
+PASS: npc_slice_6: schedule has >= 2 entries
+PASS: npc_slice_7 (cs): key 'npc.npc_slice_7.name' resolves non-empty
+PASS: npc_slice_7 (en): key 'npc.npc_slice_7.name' resolves non-empty
+PASS: npc_slice_7 (cs): key 'npc.npc_slice_7.major' resolves non-empty
+PASS: npc_slice_7 (en): key 'npc.npc_slice_7.major' resolves non-empty
+PASS: npc_slice_7 (cs): key 'npc.npc_slice_7.year' resolves non-empty
+PASS: npc_slice_7 (en): key 'npc.npc_slice_7.year' resolves non-empty
+PASS: npc_slice_7 (cs): key 'npc.npc_slice_7.greeting' resolves non-empty
+PASS: npc_slice_7 (en): key 'npc.npc_slice_7.greeting' resolves non-empty
+PASS: npc_slice_7 (cs): key 'npc.npc_slice_7.line.0' resolves non-empty
+PASS: npc_slice_7 (en): key 'npc.npc_slice_7.line.0' resolves non-empty
+PASS: npc_slice_7 (cs): key 'npc.npc_slice_7.line.1' resolves non-empty
+PASS: npc_slice_7 (en): key 'npc.npc_slice_7.line.1' resolves non-empty
+PASS: npc_slice_7 (cs): key 'npc.npc_slice_7.line.2' resolves non-empty
+PASS: npc_slice_7 (en): key 'npc.npc_slice_7.line.2' resolves non-empty
+PASS: npc_slice_7 (cs): key 'npc.npc_slice_7.chatter.0' resolves non-empty
+PASS: npc_slice_7 (en): key 'npc.npc_slice_7.chatter.0' resolves non-empty
+PASS: npc_slice_7 (cs): key 'npc.npc_slice_7.chatter.1' resolves non-empty
+PASS: npc_slice_7 (en): key 'npc.npc_slice_7.chatter.1' resolves non-empty
+PASS: npc_slice_7 (cs): key 'npc.zone.technicka' resolves non-empty
+PASS: npc_slice_7 (en): key 'npc.zone.technicka' resolves non-empty
+PASS: npc_slice_7: dialogue has 3 lines
+PASS: npc_slice_7: ambientChatter has 2 lines
+PASS: npc_slice_7: schedule has >= 2 entries
+PASS: npc_slice_8 (cs): key 'npc.npc_slice_8.name' resolves non-empty
+PASS: npc_slice_8 (en): key 'npc.npc_slice_8.name' resolves non-empty
+PASS: npc_slice_8 (cs): key 'npc.npc_slice_8.major' resolves non-empty
+PASS: npc_slice_8 (en): key 'npc.npc_slice_8.major' resolves non-empty
+PASS: npc_slice_8 (cs): key 'npc.npc_slice_8.year' resolves non-empty
+PASS: npc_slice_8 (en): key 'npc.npc_slice_8.year' resolves non-empty
+PASS: npc_slice_8 (cs): key 'npc.npc_slice_8.greeting' resolves non-empty
+PASS: npc_slice_8 (en): key 'npc.npc_slice_8.greeting' resolves non-empty
+PASS: npc_slice_8 (cs): key 'npc.npc_slice_8.line.0' resolves non-empty
+PASS: npc_slice_8 (en): key 'npc.npc_slice_8.line.0' resolves non-empty
+PASS: npc_slice_8 (cs): key 'npc.npc_slice_8.line.1' resolves non-empty
+PASS: npc_slice_8 (en): key 'npc.npc_slice_8.line.1' resolves non-empty
+PASS: npc_slice_8 (cs): key 'npc.npc_slice_8.line.2' resolves non-empty
+PASS: npc_slice_8 (en): key 'npc.npc_slice_8.line.2' resolves non-empty
+PASS: npc_slice_8 (cs): key 'npc.npc_slice_8.chatter.0' resolves non-empty
+PASS: npc_slice_8 (en): key 'npc.npc_slice_8.chatter.0' resolves non-empty
+PASS: npc_slice_8 (cs): key 'npc.npc_slice_8.chatter.1' resolves non-empty
+PASS: npc_slice_8 (en): key 'npc.npc_slice_8.chatter.1' resolves non-empty
+PASS: npc_slice_8 (cs): key 'npc.zone.technicka' resolves non-empty
+PASS: npc_slice_8 (en): key 'npc.zone.technicka' resolves non-empty
+PASS: npc_slice_8: dialogue has 3 lines
+PASS: npc_slice_8: ambientChatter has 2 lines
+PASS: npc_slice_8: schedule has >= 2 entries
+PASS: npc_slice_9 (cs): key 'npc.npc_slice_9.name' resolves non-empty
+PASS: npc_slice_9 (en): key 'npc.npc_slice_9.name' resolves non-empty
+PASS: npc_slice_9 (cs): key 'npc.npc_slice_9.major' resolves non-empty
+PASS: npc_slice_9 (en): key 'npc.npc_slice_9.major' resolves non-empty
+PASS: npc_slice_9 (cs): key 'npc.npc_slice_9.year' resolves non-empty
+PASS: npc_slice_9 (en): key 'npc.npc_slice_9.year' resolves non-empty
+PASS: npc_slice_9 (cs): key 'npc.npc_slice_9.greeting' resolves non-empty
+PASS: npc_slice_9 (en): key 'npc.npc_slice_9.greeting' resolves non-empty
+PASS: npc_slice_9 (cs): key 'npc.npc_slice_9.line.0' resolves non-empty
+PASS: npc_slice_9 (en): key 'npc.npc_slice_9.line.0' resolves non-empty
+PASS: npc_slice_9 (cs): key 'npc.npc_slice_9.line.1' resolves non-empty
+PASS: npc_slice_9 (en): key 'npc.npc_slice_9.line.1' resolves non-empty
+PASS: npc_slice_9 (cs): key 'npc.npc_slice_9.line.2' resolves non-empty
+PASS: npc_slice_9 (en): key 'npc.npc_slice_9.line.2' resolves non-empty
+PASS: npc_slice_9 (cs): key 'npc.npc_slice_9.chatter.0' resolves non-empty
+PASS: npc_slice_9 (en): key 'npc.npc_slice_9.chatter.0' resolves non-empty
+PASS: npc_slice_9 (cs): key 'npc.npc_slice_9.chatter.1' resolves non-empty
+PASS: npc_slice_9 (en): key 'npc.npc_slice_9.chatter.1' resolves non-empty
+PASS: npc_slice_9 (cs): key 'npc.zone.thakurova' resolves non-empty
+PASS: npc_slice_9 (en): key 'npc.zone.thakurova' resolves non-empty
+PASS: npc_slice_9: dialogue has 3 lines
+PASS: npc_slice_9: ambientChatter has 2 lines
+PASS: npc_slice_9: schedule has >= 2 entries
+PASS: npc_slice_10 (cs): key 'npc.npc_slice_10.name' resolves non-empty
+PASS: npc_slice_10 (en): key 'npc.npc_slice_10.name' resolves non-empty
+PASS: npc_slice_10 (cs): key 'npc.npc_slice_10.major' resolves non-empty
+PASS: npc_slice_10 (en): key 'npc.npc_slice_10.major' resolves non-empty
+PASS: npc_slice_10 (cs): key 'npc.npc_slice_10.year' resolves non-empty
+PASS: npc_slice_10 (en): key 'npc.npc_slice_10.year' resolves non-empty
+PASS: npc_slice_10 (cs): key 'npc.npc_slice_10.greeting' resolves non-empty
+PASS: npc_slice_10 (en): key 'npc.npc_slice_10.greeting' resolves non-empty
+PASS: npc_slice_10 (cs): key 'npc.npc_slice_10.line.0' resolves non-empty
+PASS: npc_slice_10 (en): key 'npc.npc_slice_10.line.0' resolves non-empty
+PASS: npc_slice_10 (cs): key 'npc.npc_slice_10.line.1' resolves non-empty
+PASS: npc_slice_10 (en): key 'npc.npc_slice_10.line.1' resolves non-empty
+PASS: npc_slice_10 (cs): key 'npc.npc_slice_10.line.2' resolves non-empty
+PASS: npc_slice_10 (en): key 'npc.npc_slice_10.line.2' resolves non-empty
+PASS: npc_slice_10 (cs): key 'npc.npc_slice_10.chatter.0' resolves non-empty
+PASS: npc_slice_10 (en): key 'npc.npc_slice_10.chatter.0' resolves non-empty
+PASS: npc_slice_10 (cs): key 'npc.npc_slice_10.chatter.1' resolves non-empty
+PASS: npc_slice_10 (en): key 'npc.npc_slice_10.chatter.1' resolves non-empty
+PASS: npc_slice_10 (cs): key 'npc.zone.thakurova' resolves non-empty
+PASS: npc_slice_10 (en): key 'npc.zone.thakurova' resolves non-empty
+PASS: npc_slice_10: dialogue has 3 lines
+PASS: npc_slice_10: ambientChatter has 2 lines
+PASS: npc_slice_10: schedule has >= 2 entries
+PASS: npc_slice_11 (cs): key 'npc.npc_slice_11.name' resolves non-empty
+PASS: npc_slice_11 (en): key 'npc.npc_slice_11.name' resolves non-empty
+PASS: npc_slice_11 (cs): key 'npc.npc_slice_11.major' resolves non-empty
+PASS: npc_slice_11 (en): key 'npc.npc_slice_11.major' resolves non-empty
+PASS: npc_slice_11 (cs): key 'npc.npc_slice_11.year' resolves non-empty
+PASS: npc_slice_11 (en): key 'npc.npc_slice_11.year' resolves non-empty
+PASS: npc_slice_11 (cs): key 'npc.npc_slice_11.greeting' resolves non-empty
+PASS: npc_slice_11 (en): key 'npc.npc_slice_11.greeting' resolves non-empty
+PASS: npc_slice_11 (cs): key 'npc.npc_slice_11.line.0' resolves non-empty
+PASS: npc_slice_11 (en): key 'npc.npc_slice_11.line.0' resolves non-empty
+PASS: npc_slice_11 (cs): key 'npc.npc_slice_11.line.1' resolves non-empty
+PASS: npc_slice_11 (en): key 'npc.npc_slice_11.line.1' resolves non-empty
+PASS: npc_slice_11 (cs): key 'npc.npc_slice_11.line.2' resolves non-empty
+PASS: npc_slice_11 (en): key 'npc.npc_slice_11.line.2' resolves non-empty
+PASS: npc_slice_11 (cs): key 'npc.npc_slice_11.chatter.0' resolves non-empty
+PASS: npc_slice_11 (en): key 'npc.npc_slice_11.chatter.0' resolves non-empty
+PASS: npc_slice_11 (cs): key 'npc.npc_slice_11.chatter.1' resolves non-empty
+PASS: npc_slice_11 (en): key 'npc.npc_slice_11.chatter.1' resolves non-empty
+PASS: npc_slice_11 (cs): key 'npc.zone.technicka' resolves non-empty
+PASS: npc_slice_11 (en): key 'npc.zone.technicka' resolves non-empty
+PASS: npc_slice_11: dialogue has 3 lines
+PASS: npc_slice_11: ambientChatter has 2 lines
+PASS: npc_slice_11: schedule has >= 2 entries
+PASS: npc_slice_12 (cs): key 'npc.npc_slice_12.name' resolves non-empty
+PASS: npc_slice_12 (en): key 'npc.npc_slice_12.name' resolves non-empty
+PASS: npc_slice_12 (cs): key 'npc.npc_slice_12.major' resolves non-empty
+PASS: npc_slice_12 (en): key 'npc.npc_slice_12.major' resolves non-empty
+PASS: npc_slice_12 (cs): key 'npc.npc_slice_12.year' resolves non-empty
+PASS: npc_slice_12 (en): key 'npc.npc_slice_12.year' resolves non-empty
+PASS: npc_slice_12 (cs): key 'npc.npc_slice_12.greeting' resolves non-empty
+PASS: npc_slice_12 (en): key 'npc.npc_slice_12.greeting' resolves non-empty
+PASS: npc_slice_12 (cs): key 'npc.npc_slice_12.line.0' resolves non-empty
+PASS: npc_slice_12 (en): key 'npc.npc_slice_12.line.0' resolves non-empty
+PASS: npc_slice_12 (cs): key 'npc.npc_slice_12.line.1' resolves non-empty
+PASS: npc_slice_12 (en): key 'npc.npc_slice_12.line.1' resolves non-empty
+PASS: npc_slice_12 (cs): key 'npc.npc_slice_12.line.2' resolves non-empty
+PASS: npc_slice_12 (en): key 'npc.npc_slice_12.line.2' resolves non-empty
+PASS: npc_slice_12 (cs): key 'npc.npc_slice_12.chatter.0' resolves non-empty
+PASS: npc_slice_12 (en): key 'npc.npc_slice_12.chatter.0' resolves non-empty
+PASS: npc_slice_12 (cs): key 'npc.npc_slice_12.chatter.1' resolves non-empty
+PASS: npc_slice_12 (en): key 'npc.npc_slice_12.chatter.1' resolves non-empty
+PASS: npc_slice_12 (cs): key 'npc.zone.technicka' resolves non-empty
+PASS: npc_slice_12 (en): key 'npc.zone.technicka' resolves non-empty
+PASS: npc_slice_12: dialogue has 3 lines
+PASS: npc_slice_12: ambientChatter has 2 lines
+PASS: npc_slice_12: schedule has >= 2 entries
+PASS: npc_slice_13 (cs): key 'npc.npc_slice_13.name' resolves non-empty
+PASS: npc_slice_13 (en): key 'npc.npc_slice_13.name' resolves non-empty
+PASS: npc_slice_13 (cs): key 'npc.npc_slice_13.major' resolves non-empty
+PASS: npc_slice_13 (en): key 'npc.npc_slice_13.major' resolves non-empty
+PASS: npc_slice_13 (cs): key 'npc.npc_slice_13.year' resolves non-empty
+PASS: npc_slice_13 (en): key 'npc.npc_slice_13.year' resolves non-empty
+PASS: npc_slice_13 (cs): key 'npc.npc_slice_13.greeting' resolves non-empty
+PASS: npc_slice_13 (en): key 'npc.npc_slice_13.greeting' resolves non-empty
+PASS: npc_slice_13 (cs): key 'npc.npc_slice_13.line.0' resolves non-empty
+PASS: npc_slice_13 (en): key 'npc.npc_slice_13.line.0' resolves non-empty
+PASS: npc_slice_13 (cs): key 'npc.npc_slice_13.line.1' resolves non-empty
+PASS: npc_slice_13 (en): key 'npc.npc_slice_13.line.1' resolves non-empty
+PASS: npc_slice_13 (cs): key 'npc.npc_slice_13.line.2' resolves non-empty
+PASS: npc_slice_13 (en): key 'npc.npc_slice_13.line.2' resolves non-empty
+PASS: npc_slice_13 (cs): key 'npc.npc_slice_13.chatter.0' resolves non-empty
+PASS: npc_slice_13 (en): key 'npc.npc_slice_13.chatter.0' resolves non-empty
+PASS: npc_slice_13 (cs): key 'npc.npc_slice_13.chatter.1' resolves non-empty
+PASS: npc_slice_13 (en): key 'npc.npc_slice_13.chatter.1' resolves non-empty
+PASS: npc_slice_13 (cs): key 'npc.zone.technicka' resolves non-empty
+PASS: npc_slice_13 (en): key 'npc.zone.technicka' resolves non-empty
+PASS: npc_slice_13: dialogue has 3 lines
+PASS: npc_slice_13: ambientChatter has 2 lines
+PASS: npc_slice_13: schedule has >= 2 entries
+PASS: npc_slice_14 (cs): key 'npc.npc_slice_14.name' resolves non-empty
+PASS: npc_slice_14 (en): key 'npc.npc_slice_14.name' resolves non-empty
+PASS: npc_slice_14 (cs): key 'npc.npc_slice_14.major' resolves non-empty
+PASS: npc_slice_14 (en): key 'npc.npc_slice_14.major' resolves non-empty
+PASS: npc_slice_14 (cs): key 'npc.npc_slice_14.year' resolves non-empty
+PASS: npc_slice_14 (en): key 'npc.npc_slice_14.year' resolves non-empty
+PASS: npc_slice_14 (cs): key 'npc.npc_slice_14.greeting' resolves non-empty
+PASS: npc_slice_14 (en): key 'npc.npc_slice_14.greeting' resolves non-empty
+PASS: npc_slice_14 (cs): key 'npc.npc_slice_14.line.0' resolves non-empty
+PASS: npc_slice_14 (en): key 'npc.npc_slice_14.line.0' resolves non-empty
+PASS: npc_slice_14 (cs): key 'npc.npc_slice_14.line.1' resolves non-empty
+PASS: npc_slice_14 (en): key 'npc.npc_slice_14.line.1' resolves non-empty
+PASS: npc_slice_14 (cs): key 'npc.npc_slice_14.line.2' resolves non-empty
+PASS: npc_slice_14 (en): key 'npc.npc_slice_14.line.2' resolves non-empty
+PASS: npc_slice_14 (cs): key 'npc.npc_slice_14.chatter.0' resolves non-empty
+PASS: npc_slice_14 (en): key 'npc.npc_slice_14.chatter.0' resolves non-empty
+PASS: npc_slice_14 (cs): key 'npc.npc_slice_14.chatter.1' resolves non-empty
+PASS: npc_slice_14 (en): key 'npc.npc_slice_14.chatter.1' resolves non-empty
+PASS: npc_slice_14 (cs): key 'npc.zone.technicka' resolves non-empty
+PASS: npc_slice_14 (en): key 'npc.zone.technicka' resolves non-empty
+PASS: npc_slice_14: dialogue has 3 lines
+PASS: npc_slice_14: ambientChatter has 2 lines
+PASS: npc_slice_14: schedule has >= 2 entries
+PASS: npc_slice_15 (cs): key 'npc.npc_slice_15.name' resolves non-empty
+PASS: npc_slice_15 (en): key 'npc.npc_slice_15.name' resolves non-empty
+PASS: npc_slice_15 (cs): key 'npc.npc_slice_15.major' resolves non-empty
+PASS: npc_slice_15 (en): key 'npc.npc_slice_15.major' resolves non-empty
+PASS: npc_slice_15 (cs): key 'npc.npc_slice_15.year' resolves non-empty
+PASS: npc_slice_15 (en): key 'npc.npc_slice_15.year' resolves non-empty
+PASS: npc_slice_15 (cs): key 'npc.npc_slice_15.greeting' resolves non-empty
+PASS: npc_slice_15 (en): key 'npc.npc_slice_15.greeting' resolves non-empty
+PASS: npc_slice_15 (cs): key 'npc.npc_slice_15.line.0' resolves non-empty
+PASS: npc_slice_15 (en): key 'npc.npc_slice_15.line.0' resolves non-empty
+PASS: npc_slice_15 (cs): key 'npc.npc_slice_15.line.1' resolves non-empty
+PASS: npc_slice_15 (en): key 'npc.npc_slice_15.line.1' resolves non-empty
+PASS: npc_slice_15 (cs): key 'npc.npc_slice_15.line.2' resolves non-empty
+PASS: npc_slice_15 (en): key 'npc.npc_slice_15.line.2' resolves non-empty
+PASS: npc_slice_15 (cs): key 'npc.npc_slice_15.chatter.0' resolves non-empty
+PASS: npc_slice_15 (en): key 'npc.npc_slice_15.chatter.0' resolves non-empty
+PASS: npc_slice_15 (cs): key 'npc.npc_slice_15.chatter.1' resolves non-empty
+PASS: npc_slice_15 (en): key 'npc.npc_slice_15.chatter.1' resolves non-empty
+PASS: npc_slice_15 (cs): key 'npc.zone.technicka' resolves non-empty
+PASS: npc_slice_15 (en): key 'npc.zone.technicka' resolves non-empty
+PASS: npc_slice_15: dialogue has 3 lines
+PASS: npc_slice_15: ambientChatter has 2 lines
+PASS: npc_slice_15: schedule has >= 2 entries
+PASS: npc_slice_16 (cs): key 'npc.npc_slice_16.name' resolves non-empty
+PASS: npc_slice_16 (en): key 'npc.npc_slice_16.name' resolves non-empty
+PASS: npc_slice_16 (cs): key 'npc.npc_slice_16.major' resolves non-empty
+PASS: npc_slice_16 (en): key 'npc.npc_slice_16.major' resolves non-empty
+PASS: npc_slice_16 (cs): key 'npc.npc_slice_16.year' resolves non-empty
+PASS: npc_slice_16 (en): key 'npc.npc_slice_16.year' resolves non-empty
+PASS: npc_slice_16 (cs): key 'npc.npc_slice_16.greeting' resolves non-empty
+PASS: npc_slice_16 (en): key 'npc.npc_slice_16.greeting' resolves non-empty
+PASS: npc_slice_16 (cs): key 'npc.npc_slice_16.line.0' resolves non-empty
+PASS: npc_slice_16 (en): key 'npc.npc_slice_16.line.0' resolves non-empty
+PASS: npc_slice_16 (cs): key 'npc.npc_slice_16.line.1' resolves non-empty
+PASS: npc_slice_16 (en): key 'npc.npc_slice_16.line.1' resolves non-empty
+PASS: npc_slice_16 (cs): key 'npc.npc_slice_16.line.2' resolves non-empty
+PASS: npc_slice_16 (en): key 'npc.npc_slice_16.line.2' resolves non-empty
+PASS: npc_slice_16 (cs): key 'npc.npc_slice_16.chatter.0' resolves non-empty
+PASS: npc_slice_16 (en): key 'npc.npc_slice_16.chatter.0' resolves non-empty
+PASS: npc_slice_16 (cs): key 'npc.npc_slice_16.chatter.1' resolves non-empty
+PASS: npc_slice_16 (en): key 'npc.npc_slice_16.chatter.1' resolves non-empty
+PASS: npc_slice_16 (cs): key 'npc.zone.technicka' resolves non-empty
+PASS: npc_slice_16 (en): key 'npc.zone.technicka' resolves non-empty
+PASS: npc_slice_16: dialogue has 3 lines
+PASS: npc_slice_16: ambientChatter has 2 lines
+PASS: npc_slice_16: schedule has >= 2 entries
+PASS: npc_slice_17 (cs): key 'npc.npc_slice_17.name' resolves non-empty
+PASS: npc_slice_17 (en): key 'npc.npc_slice_17.name' resolves non-empty
+PASS: npc_slice_17 (cs): key 'npc.npc_slice_17.major' resolves non-empty
+PASS: npc_slice_17 (en): key 'npc.npc_slice_17.major' resolves non-empty
+PASS: npc_slice_17 (cs): key 'npc.npc_slice_17.year' resolves non-empty
+PASS: npc_slice_17 (en): key 'npc.npc_slice_17.year' resolves non-empty
+PASS: npc_slice_17 (cs): key 'npc.npc_slice_17.greeting' resolves non-empty
+PASS: npc_slice_17 (en): key 'npc.npc_slice_17.greeting' resolves non-empty
+PASS: npc_slice_17 (cs): key 'npc.npc_slice_17.line.0' resolves non-empty
+PASS: npc_slice_17 (en): key 'npc.npc_slice_17.line.0' resolves non-empty
+PASS: npc_slice_17 (cs): key 'npc.npc_slice_17.line.1' resolves non-empty
+PASS: npc_slice_17 (en): key 'npc.npc_slice_17.line.1' resolves non-empty
+PASS: npc_slice_17 (cs): key 'npc.npc_slice_17.line.2' resolves non-empty
+PASS: npc_slice_17 (en): key 'npc.npc_slice_17.line.2' resolves non-empty
+PASS: npc_slice_17 (cs): key 'npc.npc_slice_17.chatter.0' resolves non-empty
+PASS: npc_slice_17 (en): key 'npc.npc_slice_17.chatter.0' resolves non-empty
+PASS: npc_slice_17 (cs): key 'npc.npc_slice_17.chatter.1' resolves non-empty
+PASS: npc_slice_17 (en): key 'npc.npc_slice_17.chatter.1' resolves non-empty
+PASS: npc_slice_17 (cs): key 'npc.zone.podbaba' resolves non-empty
+PASS: npc_slice_17 (en): key 'npc.zone.podbaba' resolves non-empty
+PASS: npc_slice_17: dialogue has 3 lines
+PASS: npc_slice_17: ambientChatter has 2 lines
+PASS: npc_slice_17: schedule has >= 2 entries
+PASS: npc_slice_18 (cs): key 'npc.npc_slice_18.name' resolves non-empty
+PASS: npc_slice_18 (en): key 'npc.npc_slice_18.name' resolves non-empty
+PASS: npc_slice_18 (cs): key 'npc.npc_slice_18.major' resolves non-empty
+PASS: npc_slice_18 (en): key 'npc.npc_slice_18.major' resolves non-empty
+PASS: npc_slice_18 (cs): key 'npc.npc_slice_18.year' resolves non-empty
+PASS: npc_slice_18 (en): key 'npc.npc_slice_18.year' resolves non-empty
+PASS: npc_slice_18 (cs): key 'npc.npc_slice_18.greeting' resolves non-empty
+PASS: npc_slice_18 (en): key 'npc.npc_slice_18.greeting' resolves non-empty
+PASS: npc_slice_18 (cs): key 'npc.npc_slice_18.line.0' resolves non-empty
+PASS: npc_slice_18 (en): key 'npc.npc_slice_18.line.0' resolves non-empty
+PASS: npc_slice_18 (cs): key 'npc.npc_slice_18.line.1' resolves non-empty
+PASS: npc_slice_18 (en): key 'npc.npc_slice_18.line.1' resolves non-empty
+PASS: npc_slice_18 (cs): key 'npc.npc_slice_18.line.2' resolves non-empty
+PASS: npc_slice_18 (en): key 'npc.npc_slice_18.line.2' resolves non-empty
+PASS: npc_slice_18 (cs): key 'npc.npc_slice_18.chatter.0' resolves non-empty
+PASS: npc_slice_18 (en): key 'npc.npc_slice_18.chatter.0' resolves non-empty
+PASS: npc_slice_18 (cs): key 'npc.npc_slice_18.chatter.1' resolves non-empty
+PASS: npc_slice_18 (en): key 'npc.npc_slice_18.chatter.1' resolves non-empty
+PASS: npc_slice_18 (cs): key 'npc.zone.podbaba' resolves non-empty
+PASS: npc_slice_18 (en): key 'npc.zone.podbaba' resolves non-empty
+PASS: npc_slice_18: dialogue has 3 lines
+PASS: npc_slice_18: ambientChatter has 2 lines
+PASS: npc_slice_18: schedule has >= 2 entries
+PASS: npc_slice_19 (cs): key 'npc.npc_slice_19.name' resolves non-empty
+PASS: npc_slice_19 (en): key 'npc.npc_slice_19.name' resolves non-empty
+PASS: npc_slice_19 (cs): key 'npc.npc_slice_19.major' resolves non-empty
+PASS: npc_slice_19 (en): key 'npc.npc_slice_19.major' resolves non-empty
+PASS: npc_slice_19 (cs): key 'npc.npc_slice_19.year' resolves non-empty
+PASS: npc_slice_19 (en): key 'npc.npc_slice_19.year' resolves non-empty
+PASS: npc_slice_19 (cs): key 'npc.npc_slice_19.greeting' resolves non-empty
+PASS: npc_slice_19 (en): key 'npc.npc_slice_19.greeting' resolves non-empty
+PASS: npc_slice_19 (cs): key 'npc.npc_slice_19.line.0' resolves non-empty
+PASS: npc_slice_19 (en): key 'npc.npc_slice_19.line.0' resolves non-empty
+PASS: npc_slice_19 (cs): key 'npc.npc_slice_19.line.1' resolves non-empty
+PASS: npc_slice_19 (en): key 'npc.npc_slice_19.line.1' resolves non-empty
+PASS: npc_slice_19 (cs): key 'npc.npc_slice_19.line.2' resolves non-empty
+PASS: npc_slice_19 (en): key 'npc.npc_slice_19.line.2' resolves non-empty
+PASS: npc_slice_19 (cs): key 'npc.npc_slice_19.chatter.0' resolves non-empty
+PASS: npc_slice_19 (en): key 'npc.npc_slice_19.chatter.0' resolves non-empty
+PASS: npc_slice_19 (cs): key 'npc.npc_slice_19.chatter.1' resolves non-empty
+PASS: npc_slice_19 (en): key 'npc.npc_slice_19.chatter.1' resolves non-empty
+PASS: npc_slice_19 (cs): key 'npc.zone.rektorat' resolves non-empty
+PASS: npc_slice_19 (en): key 'npc.zone.rektorat' resolves non-empty
+PASS: npc_slice_19: dialogue has 3 lines
+PASS: npc_slice_19: ambientChatter has 2 lines
+PASS: npc_slice_19: schedule has >= 2 entries
+PASS: npc_slice_20 (cs): key 'npc.npc_slice_20.name' resolves non-empty
+PASS: npc_slice_20 (en): key 'npc.npc_slice_20.name' resolves non-empty
+PASS: npc_slice_20 (cs): key 'npc.npc_slice_20.major' resolves non-empty
+PASS: npc_slice_20 (en): key 'npc.npc_slice_20.major' resolves non-empty
+PASS: npc_slice_20 (cs): key 'npc.npc_slice_20.year' resolves non-empty
+PASS: npc_slice_20 (en): key 'npc.npc_slice_20.year' resolves non-empty
+PASS: npc_slice_20 (cs): key 'npc.npc_slice_20.greeting' resolves non-empty
+PASS: npc_slice_20 (en): key 'npc.npc_slice_20.greeting' resolves non-empty
+PASS: npc_slice_20 (cs): key 'npc.npc_slice_20.line.0' resolves non-empty
+PASS: npc_slice_20 (en): key 'npc.npc_slice_20.line.0' resolves non-empty
+PASS: npc_slice_20 (cs): key 'npc.npc_slice_20.line.1' resolves non-empty
+PASS: npc_slice_20 (en): key 'npc.npc_slice_20.line.1' resolves non-empty
+PASS: npc_slice_20 (cs): key 'npc.npc_slice_20.line.2' resolves non-empty
+PASS: npc_slice_20 (en): key 'npc.npc_slice_20.line.2' resolves non-empty
+PASS: npc_slice_20 (cs): key 'npc.npc_slice_20.chatter.0' resolves non-empty
+PASS: npc_slice_20 (en): key 'npc.npc_slice_20.chatter.0' resolves non-empty
+PASS: npc_slice_20 (cs): key 'npc.npc_slice_20.chatter.1' resolves non-empty
+PASS: npc_slice_20 (en): key 'npc.npc_slice_20.chatter.1' resolves non-empty
+PASS: npc_slice_20 (cs): key 'npc.zone.rektorat' resolves non-empty
+PASS: npc_slice_20 (en): key 'npc.zone.rektorat' resolves non-empty
+PASS: npc_slice_20: dialogue has 3 lines
+PASS: npc_slice_20: ambientChatter has 2 lines
+PASS: npc_slice_20: schedule has >= 2 entries
+PASS: npc_slice_1: zone 'technicka' exists in contract.zones
+PASS: npc_slice_2: zone 'technicka' exists in contract.zones
+PASS: npc_slice_3: zone 'vitezne_namesti' exists in contract.zones
+PASS: npc_slice_4: zone 'vitezne_namesti' exists in contract.zones
+PASS: npc_slice_5: zone 'technicka' exists in contract.zones
+PASS: npc_slice_6: zone 'technicka' exists in contract.zones
+PASS: npc_slice_7: zone 'technicka' exists in contract.zones
+PASS: npc_slice_8: zone 'technicka' exists in contract.zones
+PASS: npc_slice_9: zone 'thakurova' exists in contract.zones
+PASS: npc_slice_10: zone 'thakurova' exists in contract.zones
+PASS: npc_slice_11: zone 'technicka' exists in contract.zones
+PASS: npc_slice_12: zone 'technicka' exists in contract.zones
+PASS: npc_slice_13: zone 'technicka' exists in contract.zones
+PASS: npc_slice_14: zone 'technicka' exists in contract.zones
+PASS: npc_slice_15: zone 'technicka' exists in contract.zones
+PASS: npc_slice_16: zone 'technicka' exists in contract.zones
+PASS: npc_slice_17: zone 'podbaba' exists in contract.zones
+PASS: npc_slice_18: zone 'podbaba' exists in contract.zones
+PASS: npc_slice_19: zone 'rektorat' exists in contract.zones
+PASS: npc_slice_20: zone 'rektorat' exists in contract.zones
+PASS: zone 'technicka' (12 NPC(s)) is listed in DEJVICE_ROSTER_ZONES
+PASS: zone 'vitezne_namesti' (2 NPC(s)) is listed in DEJVICE_ROSTER_ZONES
+PASS: zone 'thakurova' (2 NPC(s)) is listed in DEJVICE_ROSTER_ZONES
+PASS: zone 'podbaba' (2 NPC(s)) is listed in DEJVICE_ROSTER_ZONES
+PASS: zone 'rektorat' (2 NPC(s)) is listed in DEJVICE_ROSTER_ZONES
+
+PASS: 20 NPCs — contract agreement, distinct tiles, exclusion sets, BFS reachability, locale resolution
+===== exit: 0  —  node tests/verify-roster.mjs =====
+
+===== node tests/verify-save-migration.mjs =====
+PASS: legacy: boarHighFives survives (7) — 7
+PASS: legacy: todayStats.boarHighFives survives (5) — 5
+PASS: legacy: rivalWaitlist survives (4200) — 4200
+PASS: live: boarHighFives preserved (3) — 3
+PASS: live: todayStats.boarHighFives preserved (2) — 2
+PASS: live: rivalWaitlist preserved (3000) — 3000
+PASS: fresh: boarHighFives defaults to 0 — 0
+PASS: fresh: todayStats.boarHighFives defaults to 0 — 0
+PASS: fresh: rivalWaitlist defaults to 5000 — 5000
+
+verify-save-migration: all checks passed
+===== exit: 0  —  node tests/verify-save-migration.mjs =====
+
+===== node tests/verify-tier-gates.mjs =====
+
+--- F2: skill-tree tier bypass stays locked ---
+PASS: F2 caffeine_mastery unlocks (prereq) — ""
+PASS: F2 caffeine: hqTier stays 1 — hqTier=1
+PASS: F2 dorm_upgrade_1 unlocks (skill benefits OK) — ""
+PASS: F2 dorm_upgrade_1 does NOT write hqTier (stays 1) — hqTier=1
+PASS: F2 dorm_upgrade_1 still grants Solar Auto-Bot benefit — autoBotUnlocked=true
+PASS: F2 dorm_upgrade_2 unlocks (skill benefits OK) — ""
+PASS: F2 dorm_upgrade_2 does NOT write hqTier (stays 1) — hqTier=1
+PASS: F2 dorm_upgrade_2 still grants Morning Sweep benefit — sweepUnlocked=true
+PASS: F2 dorm_upgrade_2 still grants Booth Tier 3 — boothTier=3
+PASS: F2 m3 → escalate to tier 2 — hqTier=2
+PASS: F2 m4 → escalate to tier 3 — hqTier=3
+
+--- F3: legacy save tier reconciliation at load ---
+PASS: F3 m3+m4 save (no hqTier) → tier 3 — hqTier=3
+PASS: F3 m3-only save → tier 2 — hqTier=2
+PASS: F3 m1-only save → tier 1 — hqTier=1
+PASS: F3 explicit hqTier=3 preserved (monotonic) — hqTier=3
+
+--- F3: real save → loadGameState (end-to-end) ---
+PASS: F3 e2e m3+m4 save → tier 3 — hqTier=3
+PASS: F3 e2e m3-only save → tier 2 — hqTier=2
+PASS: F3 e2e m1-only save → tier 1 — hqTier=1
+
+verify-tier-gates: all checks passed
+===== exit: 0  —  node tests/verify-tier-gates.mjs =====
+
+===== node tests/verify-station-adapter.mjs =====
+verify-station-adapter: OK — all 15 stations convert; tier-1 has 9 visible + walkable doorTiles
+===== exit: 0  —  node tests/verify-station-adapter.mjs =====
+
+===== node tests/verify-i18n-live.mjs =====
+verify-i18n-live: chromium = /usr/bin/google-chrome-stable
+PASS: A story chapter EN — Chapter 1 · Morning at the Dorm
+PASS: A studio tier banner EN — Cozy Dorm Desk
+PASS: A(boot) quest title — First Day in Dejvice
+PASS: A(boot) quest step — Exit the dorm
+PASS: A(boot) currency label — Crowns
+PASS: A(boot) time-of-day — Morning
+PASS: A(boot) mobility label — Walk
+PASS: A dorm-door E re-enters studio
+PASS: A booth banner — Kulaťák Launch Booth
+PASS: A booth E opens sales — 🎪 Dejvice Labs — Launch Booth
+PASS: A plaza banner EN — Victory Square plaza (Kulaťák)
+PASS: A zero console errors
+PASS: B quest title — První den v Dejvicích
+PASS: B quest step — Vyjdi z koleje
+PASS: B currency label — Koruny
+PASS: B time-of-day — Ráno
+PASS: B mobility label — Chůze
+PASS: B dorm banner CS — Dejvická kolej
+PASS: B plaza banner CS — Kulaťák náměstí
+PASS: B booth E opens sales — 🎪 Dejvice Labs — Launch Stánek Kulaťák
+PASS: B zero console errors
+PASS: C title toggle EN — aria-pressed=true
+PASS: C(toggle) quest title — First Day in Dejvice
+PASS: C(toggle) quest step — Exit the dorm
+PASS: C(toggle) currency label — Crowns
+PASS: C(toggle) time-of-day — Morning
+PASS: C(toggle) mobility label — Walk
+PASS: C plaza banner EN — Victory Square plaza (Kulaťák)
+PASS: C banner live rebind CS — Kulaťák náměstí
+PASS: C quest rebind CS — První den v Dejvicích
+PASS: C zero console errors
+PASS: D talk npc_slice_1 — name=Karol
+PASS: D talk npc_slice_2 — name=Libor
+PASS: D talk npc_slice_3 — name=Eva
+PASS: D sale ok — Prodáno Podtácek na Kulaťáku!
+PASS: D sale toast Czech — Prodáno Podtácek na Kulaťáku!
+PASS: D sale quote Czech/Dejvice — Tohle jsi tiskl v koleji?! Beru.
+PASS: D m1 milestone completed — m1_proof
+PASS: D m1 beat queued — m1_proof
+PASS: D story beat Czech — Akt I · Rival se hlásí
+        Vojta ze Shipnul.to
+      
+    ✕
+      Vojtěch Král
+      zakladatel a CEO, Shipnul.to
+    „Ale ale. Půl poko
+PASS: D no raw m1_proof
+PASS: D zero console errors
+PASS: E menza title EN — Studentský dům Canteen
+PASS: E menza subtitle EN — Studentský dům · Student Canteen
+PASS: E menza greeting EN — Welcome to the Studentský dům Canteen! Lunch, soup and schnitzels — real food for real students.
+PASS: E menza items EN — ["Classic Lunch","Tomato Soup","Chicken Schnitzel"]
+PASS: E menza descriptions EN — ["Schnitzels, potatoes and sauerkraut from the Studentský dům canteen — a hearty lunch that carries you until mid-afternoon.","Tomato soup from the Studentský dům canteen — creamy and filling from the first spoon.","Chicken schnitzel with sauce from the Studentský dům canteen — a lunch for students who do not want to get distracted from studying."]
+PASS: E technicka title EN — Technická Canteen
+PASS: E technicka greeting EN — Welcome to the Technická Canteen! Lunch and soup — classics for the people who build.
+PASS: E technicka items EN — ["Workshop Lunch","Technická Soup"]
+PASS: E technicka descriptions EN — ["Meat, potatoes and sauerkraut from the Technická menza — a lunch for the people who build, not those who count.","Technická soup from the Technická menza — hearty and nourishing for the people who stay late."]
+PASS: E hotel title EN — Hotel International Prague
+PASS: E hotel greeting EN — Hotel International — the lobby café is poured in the original sixties style.
+PASS: E hotel items EN — ["Lobby Latte","Lobby Croissant","Royal Tea"]
+PASS: E hotel descriptions EN — ["Coffee from the Hotel International lobby — poured the way it was poured before.","Croissant from the Hotel International lobby — crisp and golden against a sixties interior.","Afternoon tea from the Hotel International lobby — a sixties classic that kept its charm."]
+PASS: E transit modal includes Metro A — 
+      
+        
+          Metro A · Tram 8/26
+          CAL CLASS PASS ACTIVE
+        
+        Kulaťák Plaza
+      
+    ✕
+        Metro line A
+        Dejvická Metro (Line A)
+        Dejvická Station → Kulaťák
+      Met
+PASS: E transit modal includes both tram hops — 
+      
+        
+          Metro A · Tram 8/26
+          CAL CLASS PASS ACTIVE
+        
+        Kulaťák Plaza
+      
+    ✕
+        Metro line A
+        Dejvická Metro (Line A)
+        Dejvická Station → Kulaťák
+      Met
+PASS: E transit fare rendered Free — 
+      
+        
+          Metro A · Tram 8/26
+          CAL CLASS PASS ACTIVE
+        
+        Kulaťák Plaza
+      
+   
+PASS: E transit trip toast EN — 🚌Arrived at Dejvická Metro (Line A) via Metro line A! (+12 Vibe)
+PASS: E transit trip toast CS — 🚌Cíl: Dejvická Metro A — Metro A! (+12 Vibe)
+PASS: E zero console errors
+PASS: F bed: resolved — resolved=studio_bed
+PASS: F bed: title/body/button Czech — <div class="sv-panel sv-info-box" role="dialog" aria-label="Odpočiň si · Studentský pokoj"><div class="sv-modal-header"><div>
+      <h2 class="sv-modal-title">Odpočiň si · Studentský pokoj</h2>
+      <div class="sv-modal
+PASS: F bed: no leftover English brands
+PASS: F printer: resolved — resolved=station_3d_printer
+PASS: F printer: title Czech — <div class="sv-panel sv-refiner-modal" role="dialog" aria-label="3D tiskárna"><div class="sv-modal-header">
+        <div>
+          <h2 class="sv-modal-title">🖨️ 3D tiskárna (×2,4)</h2>
+          <div class="sv-modal-su
+PASS: F printer: subtitle Czech
+PASS: F printer: no leftover English brands
+PASS: F packaging: resolved — resolved=station_packaging
+PASS: F packaging: title Czech — <div class="sv-panel sv-refiner-modal" role="dialog" aria-label="Balicí stůl"><div class="sv-modal-header">
+        <div>
+          <h2 class="sv-modal-title">🎁 Balicí stůl (×3,4)</h2>
+          <div class="sv-modal-sub
+PASS: F packaging: subtitle Czech
+PASS: F packaging: no leftover English brands
+PASS: F sweep bell: resolved — resolved=station_sweep_bell
+PASS: F sweep bell: toast Czech — ✨Dokonči milník 4 pro odemknutí jednoklikého úklidu!
+PASS: F sweep bell: no leftover English brands
+PASS: F workbench: resolved — resolved=bench_0
+PASS: F workbench: title Czech — <div class="sv-panel sv-craft-modal" role="dialog" aria-label="Pracovní stůl studia #1"><div class="sv-modal-header">
+        <div>
+          <h2 class="sv-modal-title">🔧 Pracovní stůl č. 1 · Dejvice Labs</h2>
+         
+PASS: F workbench: start button Czech
+PASS: F workbench: no leftover English brands
+PASS: L printer: start resolved — ✨Dokonči milník 4 pro odemknutí jednoklikého úklidu! | 🔧Spuštěn Dejvický zine na pracovním stole #1 (1d)! Klikněte na [Doladit dnes]!
+PASS: L printer: tinker resolved (quality 2) — ✨Dokonči milník 4 pro odemknutí jednoklikého úklidu! | 🔧Spuštěn Dejvický zine na pracovním stole #1 (1d)! Klikněte na [Doladit dnes]! | ✨✨ Zine HOTOVO (Stříbrn
+PASS: L printer: harvest resolved — complete string — 🔧Spuštěn Dejvický zine na pracovním stole #1 (1d)! Klikněte na [Doladit dnes]! | ✨✨ Zine HOTOVO (Stříbrný ★★)! Hotovo ke sklizni! | 📦📦 Sklizeno Stříbrný Zine (~39 Kč surový výrobek · zvýší hodnotu 
+PASS: L printer: harvest float present — SPUŠTĚNO Zine! | PŘIPRAVENO KE SKLIZNI! | SKLIZENO Zine!
+PASS: L printer: refine resolved — complete string — ✨✨ Zine HOTOVO (Stříbrný ★★)! Hotovo ke sklizni! | 📦📦 Sklizeno Stříbrný Zine (~39 Kč surový výrobek · zvýší hodnotu až 3,4× 3D tiskem!) | 🖨️🖨️ 3D tiskárna vyleštila Zine → Vyleštěný hardware (39 K
+PASS: L printer: star-badge renders Czech quality label — ★★ Stříbrný (1.25×)
+PASS: L printer: refine-badge renders Czech badge — 3D vyleštěný (2.4×)
+PASS: L printer: collect resolved — complete string — 📦📦 Sklizeno Stříbrný Zine (~39 Kč surový výrobek · zvýší hodnotu až 3,4× 3D tiskem!) | 🖨️🖨️ 3D tiskárna vyleštila Zine → Vyleštěný hardware (39 Kč → 93 Kč)! Klikněte na [Nasbírat]! | ✨✨ Nasbíráno 
+PASS: L printer: collected float present — 39 Kč → 93 Kč! | NASBÍRÁNO (93 Kč)!
+PASS: L packaging: start resolved — 🖨️🖨️ 3D tiskárna vyleštila Zine → Vyleštěný hardware (39 Kč → 93 Kč)! Klikněte na [Nasbírat]! | ✨✨ Nasbíráno 3D vyleštěný Zine (hodnota 93 Kč na Kulaťáku)! | 
+PASS: L packaging: tinker resolved (quality 4) — ✨✨ Nasbíráno 3D vyleštěný Zine (hodnota 93 Kč na Kulaťáku)! | 🔧Spuštěn Dejvický zine na pracovním stole #2 (1d)! Klikněte na [Doladit dnes]! | ✨✨ Zine HOTOVO (
+PASS: L packaging: harvest resolved — complete string — 🔧Spuštěn Dejvický zine na pracovním stole #2 (1d)! Klikněte na [Doladit dnes]! | ✨✨ Zine HOTOVO (4.0 Kvalita 4.0★)! Hotovo ke sklizni! | 📦📦 Sklizeno 4.0 Kvalita Zine (~62 Kč surový výrobek · zvýší 
+PASS: L packaging: harvest float present — 39 Kč → 93 Kč! | NASBÍRÁNO (93 Kč)! | SPUŠTĚNO Zine! | PŘIPRAVENO KE SKLIZNI! | SKLIZENO Zine!
+PASS: L packaging: refine resolved — complete string — ✨✨ Zine HOTOVO (4.0 Kvalita 4.0★)! Hotovo ke sklizni! | 📦📦 Sklizeno 4.0 Kvalita Zine (~62 Kč surový výrobek · zvýší hodnotu až 3,4× 3D tiskem!) | 🎁🎁 Balicí stůl zabalil Zine → Zabalená edice (62 K
+PASS: L packaging: star-badge renders Czech quality label — 4.0★ 4.0 Kvalita (2×)
+PASS: L packaging: refine-badge renders Czech badge — Zabalený (3.4×)
+PASS: L packaging: collect resolved — complete string — 📦📦 Sklizeno 4.0 Kvalita Zine (~62 Kč surový výrobek · zvýší hodnotu až 3,4× 3D tiskem!) | 🎁🎁 Balicí stůl zabalil Zine → Zabalená edice (62 Kč → 212 Kč)! Klikněte na [Nasbírat]! | ✨✨ Nasbíráno Zaba
+PASS: L packaging: collected float present — 62 Kč → 212 Kč! | NASBÍRÁNO (212 Kč)!
+PASS: L zero-energy: Czech low-energy reason, no English words — <div class="sv-panel sv-craft-modal" role="dialog" aria-label="Pracovní stůl studia #1"><div class="sv-modal-header">
+        <div>
+          <h2 class="sv-modal-title">🔧 Pracovní
+PASS: L printer: invalid repeat returns Czech reason — Už je 3D-vyleštěno nebo zabalené! Dejte to na balicí stůl nebo ke stánku Kulaťák!
+PASS: L packaging: invalid repeat returns Czech reason — Už je hotová zabalená edice (3,4× max. hodnota)! Na Kulaťáku je připravená k prodeji!
+PASS: L lifecycle: no lifecycle words — ✨Dokonči milník 4 pro odemknutí jednoklikého úklidu! | 🔧Spuštěn Dejvický zine na pracovním stole #1 (1d)! Klikněte na [Doladit dnes]!
+PASS: L lifecycle: no lifecycle words — ✨Dokonči milník 4 pro odemknutí jednoklikého úklidu! | 🔧Spuštěn Dejvický zine na pracovním stole #1 (1d)! Klikněte na [Doladit dnes]! | ✨✨ Zine HOTOVO (Stříbrný ★★)! Hotovo ke skl
+PASS: L lifecycle: no lifecycle words — 🔧Spuštěn Dejvický zine na pracovním stole #1 (1d)! Klikněte na [Doladit dnes]! | ✨✨ Zine HOTOVO (Stříbrný ★★)! Hotovo ke sklizni! | 📦📦 Sklizeno Stříbrný Zine (~39 Kč surový výro
+PASS: L lifecycle: no lifecycle words — SPUŠTĚNO Zine! | PŘIPRAVENO KE SKLIZNI! | SKLIZENO Zine!
+PASS: L lifecycle: no lifecycle words — ✨✨ Zine HOTOVO (Stříbrný ★★)! Hotovo ke sklizni! | 📦📦 Sklizeno Stříbrný Zine (~39 Kč surový výrobek · zvýší hodnotu až 3,4× 3D tiskem!) | 🖨️🖨️ 3D tiskárna vyleštila Zine → Vyle
+PASS: L lifecycle: no lifecycle words — 📦📦 Sklizeno Stříbrný Zine (~39 Kč surový výrobek · zvýší hodnotu až 3,4× 3D tiskem!) | 🖨️🖨️ 3D tiskárna vyleštila Zine → Vyleštěný hardware (39 Kč → 93 Kč)! Klikněte na [Nasbír
+PASS: L lifecycle: no lifecycle words — 39 Kč → 93 Kč! | NASBÍRÁNO (93 Kč)!
+PASS: L lifecycle: no lifecycle words — 🖨️🖨️ 3D tiskárna vyleštila Zine → Vyleštěný hardware (39 Kč → 93 Kč)! Klikněte na [Nasbírat]! | ✨✨ Nasbíráno 3D vyleštěný Zine (hodnota 93 Kč na Kulaťáku)! | 🔧Spuštěn Dejvický z
+PASS: L lifecycle: no lifecycle words — ✨✨ Nasbíráno 3D vyleštěný Zine (hodnota 93 Kč na Kulaťáku)! | 🔧Spuštěn Dejvický zine na pracovním stole #2 (1d)! Klikněte na [Doladit dnes]! | ✨✨ Zine HOTOVO (4.0 Kvalita 4.0★)! H
+PASS: L lifecycle: no lifecycle words — 🔧Spuštěn Dejvický zine na pracovním stole #2 (1d)! Klikněte na [Doladit dnes]! | ✨✨ Zine HOTOVO (4.0 Kvalita 4.0★)! Hotovo ke sklizni! | 📦📦 Sklizeno 4.0 Kvalita Zine (~62 Kč sur
+PASS: L lifecycle: no lifecycle words — 39 Kč → 93 Kč! | NASBÍRÁNO (93 Kč)! | SPUŠTĚNO Zine! | PŘIPRAVENO KE SKLIZNI! | SKLIZENO Zine!
+PASS: L lifecycle: no lifecycle words — ✨✨ Zine HOTOVO (4.0 Kvalita 4.0★)! Hotovo ke sklizni! | 📦📦 Sklizeno 4.0 Kvalita Zine (~62 Kč surový výrobek · zvýší hodnotu až 3,4× 3D tiskem!) | 🎁🎁 Balicí stůl zabalil Zine → 
+PASS: L lifecycle: no lifecycle words — 📦📦 Sklizeno 4.0 Kvalita Zine (~62 Kč surový výrobek · zvýší hodnotu až 3,4× 3D tiskem!) | 🎁🎁 Balicí stůl zabalil Zine → Zabalená edice (62 Kč → 212 Kč)! Klikněte na [Nasbírat]!
+PASS: L lifecycle: no lifecycle words — 62 Kč → 212 Kč! | NASBÍRÁNO (212 Kč)!
+PASS: L lifecycle: no lifecycle words — <div class="sv-panel sv-craft-modal" role="dialog" aria-label="Pracovní stůl studia #1"><div class="sv-modal-header">
+        <div>
+          <h2 class="sv-modal-title">🔧 Pracovní
+PASS: L lifecycle: no lifecycle words — SPUŠTĚNO Zine!
+PASS: L lifecycle: no lifecycle words — Už je 3D-vyleštěno nebo zabalené! Dejte to na balicí stůl nebo ke stánku Kulaťák!
+PASS: L lifecycle: no lifecycle words — Už je hotová zabalená edice (3,4× max. hodnota)! Na Kulaťáku je připravená k prodeji!
+PASS: F zero console errors
+verify-i18n-live: all checks passed
+===== exit: 0  —  node tests/verify-i18n-live.mjs =====
+
+===== node tests/verify-studio-tiers.mjs =====
+
+> dejvice-valley@1.0.0 build
+> vite build
+
+vite v6.4.6 building for production...
+transforming...
+✓ 41 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   1.84 kB │ gzip:   0.79 kB
+dist/assets/index-Cguqj62a.css   51.03 kB │ gzip:  10.13 kB
+dist/assets/index-BlYqpuZr.js   846.45 kB │ gzip: 267.21 kB
+
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 845ms
+
+--- studio tier smoke (cs) ---
+PASS: cs: booted
+PASS: cs: tier 1 scene + hqTier — activeScene=studio hqTier=1
+PASS: cs: tier 1 studio_exit resolved + exit — resolved=studio_exit scene=overworld
+PASS: cs: tier 1 exit → overworld → re-enter — scene=studio hqTier=1
+PASS: cs: tier 1 studio_bed resolved station — resolved=studio_bed
+PASS: cs: tier 1 studio_bed expected surface — selector=.sv-info-box
+PASS: cs: tier 1 studio_bed scene intact after close — scene=studio
+PASS: cs: tier 1 station_milestone_board resolved station — resolved=station_milestone_board
+PASS: cs: tier 1 station_milestone_board expected surface — selector=.sv-modal-backdrop
+PASS: cs: tier 1 station_milestone_board scene intact after close — scene=studio
+PASS: cs: tier 1 bench_0 resolved station — resolved=bench_0
+PASS: cs: tier 1 bench_0 expected surface — selector=.sv-craft-modal
+PASS: cs: tier 1 bench_0 scene intact after close — scene=studio
+PASS: cs: tier 1 bench_1 resolved station — resolved=bench_1
+PASS: cs: tier 1 bench_1 expected surface — selector=.sv-craft-modal
+PASS: cs: tier 1 bench_1 scene intact after close — scene=studio
+PASS: cs: tier 1 bench_2 resolved station — resolved=bench_2
+PASS: cs: tier 1 bench_2 expected surface — selector=.sv-craft-modal
+PASS: cs: tier 1 bench_2 scene intact after close — scene=studio
+PASS: cs: tier 1 station_3d_printer resolved station — resolved=station_3d_printer
+PASS: cs: tier 1 station_3d_printer expected surface — selector=.sv-refiner-modal
+PASS: cs: tier 1 station_3d_printer scene intact after close — scene=studio
+PASS: cs: tier 1 station_packaging resolved station — resolved=station_packaging
+PASS: cs: tier 1 station_packaging expected surface — selector=.sv-refiner-modal
+PASS: cs: tier 1 station_packaging scene intact after close — scene=studio
+PASS: cs: tier 1 station_sweep_bell resolved station — resolved=station_sweep_bell
+PASS: cs: tier 1 station_sweep_bell expected surface — selector=.sv-toast
+PASS: cs: tier 1 station_sweep_bell scene intact after close — scene=studio
+PASS: cs: tier 1 all expected stations resolved — saw=studio_exit,studio_bed,station_milestone_board,bench_0,bench_1,bench_2,station_3d_printer,station_packaging,station_sweep_bell
+PASS: cs: tier 2 scene + hqTier — activeScene=studio hqTier=2
+PASS: cs: tier 2 studio_exit resolved + exit — resolved=studio_exit scene=overworld
+PASS: cs: tier 2 exit → overworld → re-enter — scene=studio hqTier=2
+PASS: cs: tier 2 studio_bed resolved station — resolved=studio_bed
+PASS: cs: tier 2 studio_bed expected surface — selector=.sv-info-box
+PASS: cs: tier 2 studio_bed scene intact after close — scene=studio
+PASS: cs: tier 2 station_milestone_board resolved station — resolved=station_milestone_board
+PASS: cs: tier 2 station_milestone_board expected surface — selector=.sv-modal-backdrop
+PASS: cs: tier 2 station_milestone_board scene intact after close — scene=studio
+PASS: cs: tier 2 bench_0 resolved station — resolved=bench_0
+PASS: cs: tier 2 bench_0 expected surface — selector=.sv-craft-modal
+PASS: cs: tier 2 bench_0 scene intact after close — scene=studio
+PASS: cs: tier 2 bench_1 resolved station — resolved=bench_1
+PASS: cs: tier 2 bench_1 expected surface — selector=.sv-craft-modal
+PASS: cs: tier 2 bench_1 scene intact after close — scene=studio
+PASS: cs: tier 2 bench_2 resolved station — resolved=bench_2
+PASS: cs: tier 2 bench_2 expected surface — selector=.sv-craft-modal
+PASS: cs: tier 2 bench_2 scene intact after close — scene=studio
+PASS: cs: tier 2 station_3d_printer resolved station — resolved=station_3d_printer
+PASS: cs: tier 2 station_3d_printer expected surface — selector=.sv-refiner-modal
+PASS: cs: tier 2 station_3d_printer scene intact after close — scene=studio
+PASS: cs: tier 2 station_packaging resolved station — resolved=station_packaging
+PASS: cs: tier 2 station_packaging expected surface — selector=.sv-refiner-modal
+PASS: cs: tier 2 station_packaging scene intact after close — scene=studio
+PASS: cs: tier 2 station_sweep_bell resolved station — resolved=station_sweep_bell
+PASS: cs: tier 2 station_sweep_bell expected surface — selector=.sv-toast
+PASS: cs: tier 2 station_sweep_bell scene intact after close — scene=studio
+PASS: cs: tier 2 bench_3 resolved station — resolved=bench_3
+PASS: cs: tier 2 bench_3 expected surface — selector=.sv-craft-modal
+PASS: cs: tier 2 bench_3 scene intact after close — scene=studio
+PASS: cs: tier 2 bench_4 resolved station — resolved=bench_4
+PASS: cs: tier 2 bench_4 expected surface — selector=.sv-craft-modal
+PASS: cs: tier 2 bench_4 scene intact after close — scene=studio
+PASS: cs: tier 2 bench_5 resolved station — resolved=bench_5
+PASS: cs: tier 2 bench_5 expected surface — selector=.sv-craft-modal
+PASS: cs: tier 2 bench_5 scene intact after close — scene=studio
+PASS: cs: tier 2 all expected stations resolved — saw=studio_exit,studio_bed,station_milestone_board,bench_0,bench_1,bench_2,station_3d_printer,station_packaging,station_sweep_bell,bench_3,bench_4,bench_5
+PASS: cs: tier 3 scene + hqTier — activeScene=studio hqTier=3
+PASS: cs: tier 3 studio_exit resolved + exit — resolved=studio_exit scene=overworld
+PASS: cs: tier 3 exit → overworld → re-enter — scene=studio hqTier=3
+PASS: cs: tier 3 studio_bed resolved station — resolved=studio_bed
+PASS: cs: tier 3 studio_bed expected surface — selector=.sv-info-box
+PASS: cs: tier 3 studio_bed scene intact after close — scene=studio
+PASS: cs: tier 3 station_milestone_board resolved station — resolved=station_milestone_board
+PASS: cs: tier 3 station_milestone_board expected surface — selector=.sv-modal-backdrop
+PASS: cs: tier 3 station_milestone_board scene intact after close — scene=studio
+PASS: cs: tier 3 bench_0 resolved station — resolved=bench_0
+PASS: cs: tier 3 bench_0 expected surface — selector=.sv-craft-modal
+PASS: cs: tier 3 bench_0 scene intact after close — scene=studio
+PASS: cs: tier 3 bench_1 resolved station — resolved=bench_1
+PASS: cs: tier 3 bench_1 expected surface — selector=.sv-craft-modal
+PASS: cs: tier 3 bench_1 scene intact after close — scene=studio
+PASS: cs: tier 3 bench_2 resolved station — resolved=bench_2
+PASS: cs: tier 3 bench_2 expected surface — selector=.sv-craft-modal
+PASS: cs: tier 3 bench_2 scene intact after close — scene=studio
+PASS: cs: tier 3 station_3d_printer resolved station — resolved=station_3d_printer
+PASS: cs: tier 3 station_3d_printer expected surface — selector=.sv-refiner-modal
+PASS: cs: tier 3 station_3d_printer scene intact after close — scene=studio
+PASS: cs: tier 3 station_packaging resolved station — resolved=station_packaging
+PASS: cs: tier 3 station_packaging expected surface — selector=.sv-refiner-modal
+PASS: cs: tier 3 station_packaging scene intact after close — scene=studio
+PASS: cs: tier 3 station_sweep_bell resolved station — resolved=station_sweep_bell
+PASS: cs: tier 3 station_sweep_bell expected surface — selector=.sv-toast
+PASS: cs: tier 3 station_sweep_bell scene intact after close — scene=studio
+PASS: cs: tier 3 bench_3 resolved station — resolved=bench_3
+PASS: cs: tier 3 bench_3 expected surface — selector=.sv-craft-modal
+PASS: cs: tier 3 bench_3 scene intact after close — scene=studio
+PASS: cs: tier 3 bench_4 resolved station — resolved=bench_4
+PASS: cs: tier 3 bench_4 expected surface — selector=.sv-craft-modal
+PASS: cs: tier 3 bench_4 scene intact after close — scene=studio
+PASS: cs: tier 3 bench_5 resolved station — resolved=bench_5
+PASS: cs: tier 3 bench_5 expected surface — selector=.sv-craft-modal
+PASS: cs: tier 3 bench_5 scene intact after close — scene=studio
+PASS: cs: tier 3 bench_6 resolved station — resolved=bench_6
+PASS: cs: tier 3 bench_6 expected surface — selector=.sv-craft-modal
+PASS: cs: tier 3 bench_6 scene intact after close — scene=studio
+PASS: cs: tier 3 bench_7 resolved station — resolved=bench_7
+PASS: cs: tier 3 bench_7 expected surface — selector=.sv-craft-modal
+PASS: cs: tier 3 bench_7 scene intact after close — scene=studio
+PASS: cs: tier 3 bench_8 resolved station — resolved=bench_8
+PASS: cs: tier 3 bench_8 expected surface — selector=.sv-craft-modal
+PASS: cs: tier 3 bench_8 scene intact after close — scene=studio
+PASS: cs: tier 3 all expected stations resolved — saw=studio_exit,studio_bed,station_milestone_board,bench_0,bench_1,bench_2,station_3d_printer,station_packaging,station_sweep_bell,bench_3,bench_4,bench_5,bench_6,bench_7,bench_8
+PASS: cs: no console errors
+
+--- studio tier smoke (en) ---
+PASS: en: booted
+PASS: en: tier 1 scene + hqTier — activeScene=studio hqTier=1
+PASS: en: tier 1 studio_exit resolved + exit — resolved=studio_exit scene=overworld
+PASS: en: tier 1 exit → overworld → re-enter — scene=studio hqTier=1
+PASS: en: tier 1 studio_bed resolved station — resolved=studio_bed
+PASS: en: tier 1 studio_bed expected surface — selector=.sv-info-box
+PASS: en: tier 1 studio_bed scene intact after close — scene=studio
+PASS: en: tier 1 station_milestone_board resolved station — resolved=station_milestone_board
+PASS: en: tier 1 station_milestone_board expected surface — selector=.sv-modal-backdrop
+PASS: en: tier 1 station_milestone_board scene intact after close — scene=studio
+PASS: en: tier 1 bench_0 resolved station — resolved=bench_0
+PASS: en: tier 1 bench_0 expected surface — selector=.sv-craft-modal
+PASS: en: tier 1 bench_0 scene intact after close — scene=studio
+PASS: en: tier 1 bench_1 resolved station — resolved=bench_1
+PASS: en: tier 1 bench_1 expected surface — selector=.sv-craft-modal
+PASS: en: tier 1 bench_1 scene intact after close — scene=studio
+PASS: en: tier 1 bench_2 resolved station — resolved=bench_2
+PASS: en: tier 1 bench_2 expected surface — selector=.sv-craft-modal
+PASS: en: tier 1 bench_2 scene intact after close — scene=studio
+PASS: en: tier 1 station_3d_printer resolved station — resolved=station_3d_printer
+PASS: en: tier 1 station_3d_printer expected surface — selector=.sv-refiner-modal
+PASS: en: tier 1 station_3d_printer scene intact after close — scene=studio
+PASS: en: tier 1 station_packaging resolved station — resolved=station_packaging
+PASS: en: tier 1 station_packaging expected surface — selector=.sv-refiner-modal
+PASS: en: tier 1 station_packaging scene intact after close — scene=studio
+PASS: en: tier 1 station_sweep_bell resolved station — resolved=station_sweep_bell
+PASS: en: tier 1 station_sweep_bell expected surface — selector=.sv-toast
+PASS: en: tier 1 station_sweep_bell scene intact after close — scene=studio
+PASS: en: tier 1 all expected stations resolved — saw=studio_exit,studio_bed,station_milestone_board,bench_0,bench_1,bench_2,station_3d_printer,station_packaging,station_sweep_bell
+PASS: en: tier 2 scene + hqTier — activeScene=studio hqTier=2
+PASS: en: tier 2 studio_exit resolved + exit — resolved=studio_exit scene=overworld
+PASS: en: tier 2 exit → overworld → re-enter — scene=studio hqTier=2
+PASS: en: tier 2 studio_bed resolved station — resolved=studio_bed
+PASS: en: tier 2 studio_bed expected surface — selector=.sv-info-box
+PASS: en: tier 2 studio_bed scene intact after close — scene=studio
+PASS: en: tier 2 station_milestone_board resolved station — resolved=station_milestone_board
+PASS: en: tier 2 station_milestone_board expected surface — selector=.sv-modal-backdrop
+PASS: en: tier 2 station_milestone_board scene intact after close — scene=studio
+PASS: en: tier 2 bench_0 resolved station — resolved=bench_0
+PASS: en: tier 2 bench_0 expected surface — selector=.sv-craft-modal
+PASS: en: tier 2 bench_0 scene intact after close — scene=studio
+PASS: en: tier 2 bench_1 resolved station — resolved=bench_1
+PASS: en: tier 2 bench_1 expected surface — selector=.sv-craft-modal
+PASS: en: tier 2 bench_1 scene intact after close — scene=studio
+PASS: en: tier 2 bench_2 resolved station — resolved=bench_2
+PASS: en: tier 2 bench_2 expected surface — selector=.sv-craft-modal
+PASS: en: tier 2 bench_2 scene intact after close — scene=studio
+PASS: en: tier 2 station_3d_printer resolved station — resolved=station_3d_printer
+PASS: en: tier 2 station_3d_printer expected surface — selector=.sv-refiner-modal
+PASS: en: tier 2 station_3d_printer scene intact after close — scene=studio
+PASS: en: tier 2 station_packaging resolved station — resolved=station_packaging
+PASS: en: tier 2 station_packaging expected surface — selector=.sv-refiner-modal
+PASS: en: tier 2 station_packaging scene intact after close — scene=studio
+PASS: en: tier 2 station_sweep_bell resolved station — resolved=station_sweep_bell
+PASS: en: tier 2 station_sweep_bell expected surface — selector=.sv-toast
+PASS: en: tier 2 station_sweep_bell scene intact after close — scene=studio
+PASS: en: tier 2 bench_3 resolved station — resolved=bench_3
+PASS: en: tier 2 bench_3 expected surface — selector=.sv-craft-modal
+PASS: en: tier 2 bench_3 scene intact after close — scene=studio
+PASS: en: tier 2 bench_4 resolved station — resolved=bench_4
+PASS: en: tier 2 bench_4 expected surface — selector=.sv-craft-modal
+PASS: en: tier 2 bench_4 scene intact after close — scene=studio
+PASS: en: tier 2 bench_5 resolved station — resolved=bench_5
+PASS: en: tier 2 bench_5 expected surface — selector=.sv-craft-modal
+PASS: en: tier 2 bench_5 scene intact after close — scene=studio
+PASS: en: tier 2 all expected stations resolved — saw=studio_exit,studio_bed,station_milestone_board,bench_0,bench_1,bench_2,station_3d_printer,station_packaging,station_sweep_bell,bench_3,bench_4,bench_5
+PASS: en: tier 3 scene + hqTier — activeScene=studio hqTier=3
+PASS: en: tier 3 studio_exit resolved + exit — resolved=studio_exit scene=overworld
+PASS: en: tier 3 exit → overworld → re-enter — scene=studio hqTier=3
+PASS: en: tier 3 studio_bed resolved station — resolved=studio_bed
+PASS: en: tier 3 studio_bed expected surface — selector=.sv-info-box
+PASS: en: tier 3 studio_bed scene intact after close — scene=studio
+PASS: en: tier 3 station_milestone_board resolved station — resolved=station_milestone_board
+PASS: en: tier 3 station_milestone_board expected surface — selector=.sv-modal-backdrop
+PASS: en: tier 3 station_milestone_board scene intact after close — scene=studio
+PASS: en: tier 3 bench_0 resolved station — resolved=bench_0
+PASS: en: tier 3 bench_0 expected surface — selector=.sv-craft-modal
+PASS: en: tier 3 bench_0 scene intact after close — scene=studio
+PASS: en: tier 3 bench_1 resolved station — resolved=bench_1
+PASS: en: tier 3 bench_1 expected surface — selector=.sv-craft-modal
+PASS: en: tier 3 bench_1 scene intact after close — scene=studio
+PASS: en: tier 3 bench_2 resolved station — resolved=bench_2
+PASS: en: tier 3 bench_2 expected surface — selector=.sv-craft-modal
+PASS: en: tier 3 bench_2 scene intact after close — scene=studio
+PASS: en: tier 3 station_3d_printer resolved station — resolved=station_3d_printer
+PASS: en: tier 3 station_3d_printer expected surface — selector=.sv-refiner-modal
+PASS: en: tier 3 station_3d_printer scene intact after close — scene=studio
+PASS: en: tier 3 station_packaging resolved station — resolved=station_packaging
+PASS: en: tier 3 station_packaging expected surface — selector=.sv-refiner-modal
+PASS: en: tier 3 station_packaging scene intact after close — scene=studio
+PASS: en: tier 3 station_sweep_bell resolved station — resolved=station_sweep_bell
+PASS: en: tier 3 station_sweep_bell expected surface — selector=.sv-toast
+PASS: en: tier 3 station_sweep_bell scene intact after close — scene=studio
+PASS: en: tier 3 bench_3 resolved station — resolved=bench_3
+PASS: en: tier 3 bench_3 expected surface — selector=.sv-craft-modal
+PASS: en: tier 3 bench_3 scene intact after close — scene=studio
+PASS: en: tier 3 bench_4 resolved station — resolved=bench_4
+PASS: en: tier 3 bench_4 expected surface — selector=.sv-craft-modal
+PASS: en: tier 3 bench_4 scene intact after close — scene=studio
+PASS: en: tier 3 bench_5 resolved station — resolved=bench_5
+PASS: en: tier 3 bench_5 expected surface — selector=.sv-craft-modal
+PASS: en: tier 3 bench_5 scene intact after close — scene=studio
+PASS: en: tier 3 bench_6 resolved station — resolved=bench_6
+PASS: en: tier 3 bench_6 expected surface — selector=.sv-craft-modal
+PASS: en: tier 3 bench_6 scene intact after close — scene=studio
+PASS: en: tier 3 bench_7 resolved station — resolved=bench_7
+PASS: en: tier 3 bench_7 expected surface — selector=.sv-craft-modal
+PASS: en: tier 3 bench_7 scene intact after close — scene=studio
+PASS: en: tier 3 bench_8 resolved station — resolved=bench_8
+PASS: en: tier 3 bench_8 expected surface — selector=.sv-craft-modal
+PASS: en: tier 3 bench_8 scene intact after close — scene=studio
+PASS: en: tier 3 all expected stations resolved — saw=studio_exit,studio_bed,station_milestone_board,bench_0,bench_1,bench_2,station_3d_printer,station_packaging,station_sweep_bell,bench_3,bench_4,bench_5,bench_6,bench_7,bench_8
+PASS: en: no console errors
+PASS: P1: booted
+PASS: P1: dorm is the tier-1 entrance — scene=studio
+PASS: P1: dorm is NOT the tier-2 entrance — scene=overworld
+PASS: P1: NTK is NOT the tier-1 entrance — scene=overworld
+PASS: P1: NTK is the tier-2 entrance — scene=studio
+PASS: P1: NTK is the tier-3 entrance — scene=studio
+PASS: P1: no console errors
+
+verify-studio-tiers: OK — tiers 1/2/3 × cs/en, every station door resolved to its contract id + surface
+===== exit: 0  —  node tests/verify-studio-tiers.mjs =====
+
+===== node tests/verify-minigame-chain.mjs =====
+
+> dejvice-valley@1.0.0 build
+> vite build
+
+vite v6.4.6 building for production...
+transforming...
+✓ 41 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   1.84 kB │ gzip:   0.79 kB
+dist/assets/index-Cguqj62a.css   51.03 kB │ gzip:  10.13 kB
+dist/assets/index-BlYqpuZr.js   846.45 kB │ gzip: 267.21 kB
+
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 942ms
+PASS: Tennis (Kotlářka): minigame canvas live — {"ok":true,"w":480,"h":300,"nonDark":36000}
+PASS: Tennis (Kotlářka): win path awards tennis_cup — trophies=["tennis_cup"]
+PASS: Soccer (Pod Juliskou): minigame canvas live — {"ok":true,"w":480,"h":300,"nonDark":36000}
+PASS: Soccer (Pod Juliskou): win path awards golden_boot — trophies=["tennis_cup","golden_boot"]
+PASS: NTK study modal offers Zápočtový týden — {"ok":true,"button":"📚 Zkus Zápočtový týden: hon na židle!"}
+PASS: Zápočtový týden (NTK): minigame canvas live — {"ok":true,"w":480,"h":300,"nonDark":36000}
+PASS: Zápočtový týden (NTK): win path awards finals_survivor — trophies=["tennis_cup","golden_boot","finals_survivor"]
+PASS: Big Game (Stromovka lawn): minigame canvas live — {"ok":true,"w":480,"h":300,"nonDark":35804}
+  big_game resolution: {"before":"ntk","after":"park_stromovka"}
+PASS: Big Game (Stromovka lawn): win path awards stanford_axe — trophies=["tennis_cup","golden_boot","finals_survivor","stanford_axe"]
+PASS: Mobility set/read: walk — read=walk
+PASS: Mobility set/read: scooter — read=scooter
+PASS: Mobility set/read: bike — read=bike
+PASS: Mobility set/read: pogo — read=pogo
+PASS: Mobility set/read: glider — read=glider
+PASS: Mobility set/read: spider — read=spider
+PASS: Mobility cycle visits all 6 modes — seen=["walk","scooter","bike","pogo","glider","spider"]
+PASS: no console errors
+
+verify-minigame-chain: all checks passed
+===== exit: 0  —  node tests/verify-minigame-chain.mjs =====
+
+===== node tests/verify-quest-chain.mjs =====
+
+> dejvice-valley@1.0.0 build
+> vite build
+
+vite v6.4.6 building for production...
+transforming...
+✓ 41 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   1.84 kB │ gzip:   0.79 kB
+dist/assets/index-Cguqj62a.css   51.03 kB │ gzip:  10.13 kB
+dist/assets/index-BlYqpuZr.js   846.45 kB │ gzip: 267.21 kB
+
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 881ms
+PASS: Q1 (exit_dorm + talk_campus) → 1/7 — 1/7
+PASS: Q3 leg 1 (metro_dejvicka — ride_metro half-done, chain still 1/7) — 1/7
+PASS: Q3 completes (riding metro + tram → 2/7) — 2/7
+PASS: Q3 trips (metro + tram → transitTrips === 2) — 2
+PASS: Q2 leg (menza shop modal opens) — rows=3
+PASS: Q2 leg (menza buy click registered) — {"ok":true,"text":"Koupit"}
+PASS: Q2 leg (bucks dropped after purchase) — 74 -> 19
+PASS: no console errors
+
+verify-quest-chain: all checks passed
+===== exit: 0  —  node tests/verify-quest-chain.mjs =====
+
+===== node tests/verify-rival-arc.mjs =====
+
+> dejvice-valley@1.0.0 build
+> vite build
+
+vite v6.4.6 building for production...
+transforming...
+✓ 41 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   1.84 kB │ gzip:   0.79 kB
+dist/assets/index-Cguqj62a.css   51.03 kB │ gzip:  10.13 kB
+dist/assets/index-BlYqpuZr.js   846.45 kB │ gzip: 267.21 kB
+
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 830ms
+PASS: 1. Adam intro beat chapter — Kapitola 1 · Ráno na koleji
+PASS: 1b. Adam intro beat title — První den v Dejvicích
+PASS: 2. rival present in cast (npcCount === 21) — npcCount=21
+PASS: 3. intro beat CTA wires studio→overworld + exit_dorm — studio → overworld
+PASS: 4. talkNpc(rival_vojtech) resolves — rival_vojtech
+PASS: 4b. rival panel line (waitlist) — Čekací listina Shipnul.to: 5 000 lidí. A roste. (Technicky roste.)▾
+PASS: 4c. rivalWaitlist starts at 5000 — 5000
+PASS: 5. m1_proof milestone completes (unitsSold + talk_three) — true
+PASS: 5b. m1 rival arc beat queues — ["intro_dejvice","m1_proof"]
+PASS: 6. Q1 (exit_dorm + talk_campus) advances chain → 1/7 — 1/7
+PASS: 7. m5 card present — 5
+        
+          Act III
+          Demo day
+        
+        CIIRC
+        ✓
+PASS: 7b. m5 check_rival requirement ticks — 5 Act III Demo day CIIRC ✓ Koukni, jak na tom je Vojta○ Proklep si CIIRC, kde se demo day koná○ Vydělej celkem 250 Kč, n
+PASS: 8. no console errors
+
+verify-rival-arc: all checks passed
+===== exit: 0  —  node tests/verify-rival-arc.mjs =====
+
+===== node tests/verify-finale-smoke.mjs =====
+
+> dejvice-valley@1.0.0 build
+> vite build
+
+vite v6.4.6 building for production...
+transforming...
+✓ 41 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   1.84 kB │ gzip:   0.79 kB
+dist/assets/index-Cguqj62a.css   51.03 kB │ gzip:  10.13 kB
+dist/assets/index-BlYqpuZr.js   846.45 kB │ gzip: 267.21 kB
+
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 939ms
+
+--- finale smoke (cs) ---
+quest chain — active=5 completed=2 titles=["✓ Přestupy u Kulaťáku","✓ Za kanci do Šárky"]
+PASS: cs: Q3 (transit_hops) completes in-chain — active=5 completed=2
+PASS: cs: Q3 (transit_hops) card visible with step progress — Přestupy u Kulaťáku! (+10 Cr, +14 Kč, +0.04 GPA)
+PASS: cs: Q6 (sarka_boars) completes via boar interact + zone hook — ["✓ Přestupy u Kulaťáku","✓ Za kanci do Šárky"]
+pre-ciirc state: revenue=359 valuation=15716 unitsSold=2 credits=89 partners=2 milestones=["m3_lab_stacks","m2_partners","m4_berkeley_soul"]
+demoDayReady after visit: true
+PASS: cs: m5_demo_day milestone completes on the ciirc visit — m5Done=true
+PASS: cs: demoDayReady set — true
+PASS: cs: P2 setup — armed with no angel_pitch — []
+PASS: cs: P2 negative — demo pitch modal opens with no skills — {"shown":true,"title":"CIIRC Demo Day"}
+PASS: cs: P2 negative — demo pitch is the CIIRC finale pitch (never local_shop_pitch) — {"shown":true,"title":"CIIRC Demo Day"}
+PASS: cs: no finale on interact without the pitch — false
+PASS: cs: demo pitch modal opens on interact — true
+PASS: cs: demoDayCompleted stays false after closing the pitch modal — false
+PASS: cs: Q7 (road_to_demo_day) does NOT complete without the pitch — ["✓ Přestupy u Kulaťáku","✓ Za kanci do Šárky"]
+PASS: cs: modal re-opens after retry (failed pitch) — true
+PASS: cs: no finale on a failed pitch — false
+PASS: cs: pitch modal remains open after the failed verdict — true
+PASS: cs: modal re-opens for the retry (pass) — true
+PASS: cs: demoDayCompleted true after the passing pitch — true
+PASS: cs: m5 stays completed after the passing pitch — true
+PASS: cs: Q7 (road_to_demo_day) completes after the passing pitch — ["✓ Přestupy u Kulaťáku","✓ Za kanci do Šárky","✓ Cesta na demo day"]
+PASS: cs: no console errors
+
+--- finale smoke (en) ---
+quest chain — active=5 completed=2 titles=["✓ Transfers at Kulaťák","✓ Boar-Watching in Šárka"]
+PASS: en: Q3 (transit_hops) completes in-chain — active=5 completed=2
+PASS: en: Q3 (transit_hops) card visible with step progress — Transfers at Kulaťák! (+10 Cr, +14 Kč, +0.04 GPA)
+PASS: en: Q6 (sarka_boars) completes via boar interact + zone hook — ["✓ Transfers at Kulaťák","✓ Boar-Watching in Šárka"]
+pre-ciirc state: revenue=276 valuation=15342 unitsSold=2 credits=89 partners=2 milestones=["m3_lab_stacks","m2_partners","m4_berkeley_soul"]
+demoDayReady after visit: true
+PASS: en: m5_demo_day milestone completes on the ciirc visit — m5Done=true
+PASS: en: demoDayReady set — true
+PASS: en: P2 setup — armed with no angel_pitch — []
+PASS: en: P2 negative — demo pitch modal opens with no skills — {"shown":true,"title":"CIIRC Demo Day"}
+PASS: en: P2 negative — demo pitch is the CIIRC finale pitch (never local_shop_pitch) — {"shown":true,"title":"CIIRC Demo Day"}
+PASS: en: no finale on interact without the pitch — false
+PASS: en: demo pitch modal opens on interact — true
+PASS: en: demoDayCompleted stays false after closing the pitch modal — false
+PASS: en: Q7 (road_to_demo_day) does NOT complete without the pitch — ["✓ Transfers at Kulaťák","✓ Boar-Watching in Šárka"]
+PASS: en: modal re-opens after retry (failed pitch) — true
+PASS: en: no finale on a failed pitch — false
+PASS: en: pitch modal remains open after the failed verdict — true
+PASS: en: modal re-opens for the retry (pass) — true
+PASS: en: demoDayCompleted true after the passing pitch — true
+PASS: en: m5 stays completed after the passing pitch — true
+PASS: en: Q7 (road_to_demo_day) completes after the passing pitch — ["✓ Transfers at Kulaťák","✓ Boar-Watching in Šárka","✓ Road to Demo Day"]
+PASS: en: no console errors
+PASS: R1 setup: no angel_pitch skill — []
+PASS: R1 setup: demoDayReady false — false
+PASS: R1 negative: winning pitch wins the round — {"ok":true,"won":true,"perfect":true,"pitchId":"skydeck_demo_pitch","title":"pitch.ciircDemo.title","score":6,"maxScore":6,"bucksEarned":750,"valuationGain":10625,"xpEarned":100,"xpResult":{"level":2,"xp":0,"xpToNext":145,"gained":100,"leveledUp":true,"levelsGained":1,"skillPoints":2,"toast":"🌟 Founder Level 2! +1 Skill Point earned — open [J] → Skills!"},"milestoneRes":{"newlyCompleted":[],"hqUpgraded":false,"newBeats":[]},"finale":null,"summary":"🎉 FUNDED! You crushed pitch.ciircDemo.title (6/6)! Earned +750 Kč, +10 625 Kč Valuation & +100 Founder XP!"}
+PASS: R1 negative: no finale fires — null
+PASS: R1 negative: demoDayCompleted stays false — false
+PASS: R1 negative: m5 stays incomplete — []
+PASS: R1 negative: graduated stays false — false
+PASS: R1 setup: demoDayReady armed — true
+PASS: R1 double-win: first win fires the finale — [object Object]
+PASS: R1 double-win: first win grants bucks exactly once — 552 -> 1302 (granted 750)
+PASS: R1 double-win: repeated win grants nothing — 1302 -> 1302 (granted 0)
+PASS: R1 double-win: repeated win does not re-fire the finale — null
+PASS: R1 double-win: demoDayCompleted stays true (single grant) — true
+PASS: R1 double-win: zero console errors
+
+verify-finale-smoke: all checks passed
+===== exit: 0  —  node tests/verify-finale-smoke.mjs =====
+
+===== node tests/verify-qa-sweep.mjs =====
+
+> dejvice-valley@1.0.0 build
+> vite build
+
+vite v6.4.6 building for production...
+transforming...
+✓ 41 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   1.84 kB │ gzip:   0.79 kB
+dist/assets/index-Cguqj62a.css   51.03 kB │ gzip:  10.13 kB
+dist/assets/index-BlYqpuZr.js   846.45 kB │ gzip: 267.21 kB
+
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 867ms
+sweep: 40 buildings from docs/contract/world-contract.json
+screenshots → /tmp/dejvice-valley-ship/artifacts/qa
+PASS: bistro_muvs: teleport ok + day/night screenshots + 0 console/resource errors
+PASS: bubeneska_kolej: teleport ok + day/night screenshots + 0 console/resource errors
+PASS: cafe_prostoru: teleport ok + day/night screenshots + 0 console/resource errors
+PASS: ciirc: teleport ok + day/night screenshots + 0 console/resource errors
+PASS: dejvicka_kolej: teleport ok + day/night screenshots + 0 console/resource errors
+PASS: dum_armady: teleport ok + day/night screenshots + 0 console/resource errors
+PASS: fel: teleport ok + day/night screenshots + 0 console/resource errors
+PASS: fit: teleport ok + day/night screenshots + 0 console/resource errors
+PASS: fs: teleport ok + day/night screenshots + 0 console/resource errors
+PASS: fsv: teleport ok + day/night screenshots + 0 console/resource errors
+PASS: hotel_international: teleport ok + day/night screenshots + 0 console/resource errors
+PASS: husuv_sbor: teleport ok + day/night screenshots + 0 console/resource errors
+PASS: informacni_centrum_cvut: teleport ok + day/night screenshots + 0 console/resource errors
+PASS: kotlarka: teleport ok + day/night screenshots + 0 console/resource errors
+PASS: letenska_vodarenska_vez: teleport ok + day/night screenshots + 0 console/resource errors
+PASS: letensky_zamecek: teleport ok + day/night screenshots + 0 console/resource errors
+PASS: masarykova_kolej: teleport ok + day/night screenshots + 0 console/resource errors
+PASS: masarykuv_ustav_vyssich_studii: teleport ok + day/night screenshots + 0 console/resource errors
+PASS: menza_studentsky_dum: teleport ok + day/night screenshots + 0 console/resource errors
+PASS: metro_dejvicka: teleport ok + day/night screenshots + 0 console/resource errors
+PASS: mistodrzitelsky_letohradek: teleport ok + day/night screenshots + 0 console/resource errors
+PASS: nadrazi_praha_dejvice: teleport ok + day/night screenshots + 0 console/resource errors
+PASS: ntk: teleport ok + day/night screenshots + 0 console/resource errors
+PASS: ppf_gate: teleport ok + day/night screenshots + 0 console/resource errors
+PASS: rektorat: teleport ok + day/night screenshots + 0 console/resource errors
+PASS: sinkuleho_kolej: teleport ok + day/night screenshots + 0 console/resource errors
+PASS: skautska_klubovna: teleport ok + day/night screenshots + 0 console/resource errors
+PASS: skleneny_palac: teleport ok + day/night screenshots + 0 console/resource errors
+PASS: slechtovka: teleport ok + day/night screenshots + 0 console/resource errors
+PASS: stara_cistirna_odpadnich_vod: teleport ok + day/night screenshots + 0 console/resource errors
+PASS: svaty_vojtech: teleport ok + day/night screenshots + 0 console/resource errors
+PASS: technicka_menza: teleport ok + day/night screenshots + 0 console/resource errors
+PASS: urad_prumysloveho_vlastnictvi: teleport ok + day/night screenshots + 0 console/resource errors
+PASS: ustav_leteckeho_zdravotnictvi_praha: teleport ok + day/night screenshots + 0 console/resource errors
+PASS: ustav_organicke_chemie_a_biochemie_av_cr: teleport ok + day/night screenshots + 0 console/resource errors
+PASS: utvs_pod_juliskou: teleport ok + day/night screenshots + 0 console/resource errors
+PASS: victoria_palace: teleport ok + day/night screenshots + 0 console/resource errors
+PASS: vn_laborator: teleport ok + day/night screenshots + 0 console/resource errors
+PASS: vozovna_stromovka: teleport ok + day/night screenshots + 0 console/resource errors
+PASS: vscht: teleport ok + day/night screenshots + 0 console/resource errors
+
+sweep: 40/40 buildings clean
+sweep: OK
+===== exit: 0  —  node tests/verify-qa-sweep.mjs =====
+
+===== BATTERY SUMMARY =====
+PASS (0): node scripts/check-i18n.mjs
+PASS (0): node scripts/check-world-contract.mjs
+PASS (0): node scripts/check-studio-walkability.mjs
+PASS (0): node scripts/verify-npc-schedule.mjs
+PASS (0): node scripts/verify-slice-teleport.mjs
+PASS (0): node scripts/verify-wave-a-teleport.mjs
+PASS (0): node tests/verify-roster.mjs
+PASS (0): node tests/verify-save-migration.mjs
+PASS (0): node tests/verify-tier-gates.mjs
+PASS (0): node tests/verify-station-adapter.mjs
+PASS (0): node tests/verify-i18n-live.mjs
+PASS (0): node tests/verify-studio-tiers.mjs
+PASS (0): node tests/verify-minigame-chain.mjs
+PASS (0): node tests/verify-quest-chain.mjs
+PASS (0): node tests/verify-rival-arc.mjs
+PASS (0): node tests/verify-finale-smoke.mjs
+PASS (0): node tests/verify-qa-sweep.mjs
+TOTAL: 17  PASS: 17  FAIL: 0

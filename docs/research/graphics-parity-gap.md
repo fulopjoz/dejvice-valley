@@ -72,13 +72,13 @@ Scenes were identical in both runs: title → `startGame('free',…,{showIntro:f
 `setTime()` / `setWeather()` / `setZoom()` / `togglePhotoMode(true)`. **Zero console errors in both**
 (`[dv] console errors: 0 []`, `[bv] console errors: 0 []`).
 
-Screenshots: **`/tmp/gfx-parity/`** (`dv-*` = ours, `bv-*` = upstream), 22 PNGs; the 10 most
+Screenshots: **`docs/research/graphics-parity/`** (`dv-*` = ours, `bv-*` = upstream), 22 PNGs; the 10 most
 load-bearing (plaza day/night, wide day, fallback buildings, studio tier 1) are also committed beside
 this report in `./graphics-parity/` so the evidence survives a `/tmp` wipe. The full set:
 `01-title`, `02-plaza-day`, `03-plaza-night`, `04-wide-day`, `05-closeup-day`, `06-fog`,
 `07-golden`, `08-drizzle`, `09-street-downtown`, `10-food-street`, `11-studio-t1`, `12-studio-t3`,
 plus `dv-fb-{fs,fit,ciirc,informacni_centrum_cvut,sinkuleho_kolej}.png` documenting the fallback
-template. Harnesses: `/tmp/shots.mjs`, `/tmp/shots2.mjs`, `/tmp/measure.mjs`, `/tmp/measure2.mjs`;
+template. Harnesses: **`docs/research/graphics-parity/harness/`** (`shots.mjs`, `shots2.mjs`, `shots3.mjs`, `measure.mjs`, `measure2.mjs`);
 the reusable core is reproduced in §7 so it can be re-run after any restoration work.
 
 Data-level counts (props, water, elevation, light sources, sprite hashes) were obtained by importing

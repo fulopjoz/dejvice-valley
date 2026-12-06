@@ -59,12 +59,12 @@ QA hook:
 
 ```bash
 # ours (dev server on 4311)
-cd /tmp/dejvice-valley && node node_modules/vite/bin/vite.js --port 4311 --strictPort
+cd /home/dodo/projects/dejvice-valley && node node_modules/vite/bin/vite.js --port 4311 --strictPort
 
 # upstream, from a scratch copy so /tmp/berkeley-valley stays pristine
 cp -r /tmp/berkeley-valley /tmp/bv-run
-ln -s /tmp/dejvice-valley/node_modules /tmp/bv-run/node_modules
-cd /tmp/bv-run && node /tmp/dejvice-valley/node_modules/vite/bin/vite.js \
+ln -s /home/dodo/projects/dejvice-valley/node_modules /tmp/bv-run/node_modules
+cd /tmp/bv-run && node /home/dodo/projects/dejvice-valley/node_modules/vite/bin/vite.js \
   --config vite.config.local.js   # port 4312, cacheDir=/tmp/bv-run/.vitecache
 ```
 

@@ -26,6 +26,12 @@ Four research artifacts (all in `.superpowers/research/`, provenance per fact):
 - Kulaťák re-anchored to way 502786275 center (76.98, 78.08, 10×10) — fixes metro→Kulaťák bearing (38° off) and the vitezne_namesti ring corridor.
 - Corrections: Kloknerův ústav → Šolínova 7 position; ÚOCHB and KTF get their real placements (currently absent/misplaced).
 - Accuracy invariant added to the contract: every placement ≤ 1 tile from its provenance lat/lon projection (mechanically checkable — extends the existing 17 invariants).
+
+**Re-projection hazards, owned explicitly:**
+
+1. *Coordinate consumer sweep* — every consumer of building/tile coordinates regenerates through the deterministic contract pipeline, checked as a list, not discovered piecemeal: world-contract + mapData (regenerated), sliceData (sliceSpawn/sliceNpcSlots/RIVAL_TILE), transit target tiles, NPC homeTiles + schedule anchors, roof anchors (isBuildingTile/roofAnchors), minigame venue tiles (tennis/Big Game/arena waypoints), quest target tiles, and the test fixtures that pin any of them (verify-slice-teleport, verify-quest-chain, verify-rival-arc, verify-studio-tiers, finale-smoke, QA sweep expectations).
+2. *Save migration* — persisted player/NPC tile coords, door tiles and quest targets all shift under the new anchors: save-version bump (v2) with position remap to the nearest valid walkable tile (clamp + collide-check), majors remap (fit→FCHT, fel→FCHI, hybrid→FPBT/FTOP as designed), quest progress reset to the onboarding arc start; `verify-save-migration.mjs` extended to cover position remap.
+3. *Sourcing rule* — coordinates come from OSM (Overpass way ids) and official VŠCHT/campus pages only; Google Maps is a visual cross-check, never a data source (its ToS forbids extraction; the repo already bars model-memory coordinates).
 - No grid resize (160×112 stays; covers the real bbox). No water (Dejvice has no creek; Berkeley's Strawberry Creek is not themable). Elevation: stretch goal only, out of the 2.0 scope (global collision rework) — recorded as a non-goal.
 - Everything downstream regenerates deterministically through the existing pipeline: contract → doors → NPC homes → quest targets → slice/teleport verifiers.
 
@@ -77,8 +83,9 @@ Bilingual from birth per the standing repo rule: all new strings through `t()`/`
 - `src/world/mapData.js`: regenerated from the contract (as now).
 - `src/art/`: props placement pass, lightPoints data, wildlife restore, wave-2 building modules; parity harness script committed.
 - `src/gameplay/`: majors replacement (startup.js), onboarding quest system (new file, following quests.js patterns), room-finder (new module + EMIL-derived room data as a generated JSON with provenance).
+- `src/art/commuteScene.js` (new): the Kunratice dorm-interior scene — a studioInterior-style scene module (renderer, prop bake, transition to the Dejvická arrival, QA hooks, v2 start-state save location).
 - `src/gameplay/quests.js` + dialogue/locale layers: new arc content; the old 7-quest rival chain re-framed/kept as endgame.
-- Save compatibility: a v2 save migration (existing saves map: old majors → nearest faculty, quest progress reset to the onboarding arc start).
+- Save compatibility: the v2 migration from §1's hazards list (position remap + majors remap + quest reset; verify-save-migration extended).
 
 ### 6. Testing
 
@@ -97,7 +104,7 @@ Google Maps API integration (OSM provenance suffices); multiplayer changes; new 
 2. **V2 — Graphics wave 1** (props, night lights, wildlife, emitters, sprite-bug fixes, parity harness).
 3. **V3 — VŠCHT content bible + corrections** (majors, SIS, faculties, dorms premise, culture; locale rewrites).
 4. **V4 — Room-finder system** (EMIL room data + search + alias table + verifier).
-5. **V5 — Onboarding quest arc** (the 8-beat main line + repeatables; old arc → endgame re-frame).
+5. **V5 — Onboarding quest arc + commute scene** (the 8-beat main line + repeatables; old arc → endgame re-frame; PLUS the Kunratice opening as an explicit scene workstream: dorm-interior scene module following the studioInterior.js pattern — scene renderer, props, transition into the Dejvická arrival, QA hooks (enterCommuteScene/exitCommuteScene), and the v2 start-state save location).
 6. **V6 — Graphics wave 2** (bespoke facades, 23 template buildings).
 7. **V7 — Integration, save migration, full battery, two-axis Kimi review, ship** (v2 branch → main, Pages).
 

@@ -10,7 +10,7 @@ Decisions (user, 2026-12-06): full VŠCHT pivot (ČVUT becomes background) · tr
 
 ## Grounding
 
-Four research artifacts (all in `.superpowers/research/`, provenance per fact):
+Four research artifacts (all committed in `docs/research/`, provenance per fact):
 
 - `geo-audit.md` — 40 buildings: 10 correct, 24 shifted >2 tiles (11 >125 m); landmarks: Kulaťák +188 m (a tram-stop node pinned as the square), tram Thákurova +55 m. Projection itself sound: 160×112 grid = real Dejvice bbox at 25.49 × 24.83 m/tile. Recommended Option A: recompute anchors from lat/lon, true footprints, no pins → ≤1 tile accuracy, 3 one-tile collisions to resolve.
 - `graphics-parity-gap.md` — engine at parity (renderer/palette/camera/weather byte-identical); gaps are renderable content: props 1,418 → 4, night light pools 173 → 4, wildlife 15+2 → 1, NPC density 51 → 21, building bakes mean 172 lines upstream vs 41 ours, 23/40 buildings one windowless template, 7 clipped signboards, booth-tier sprite bug, 0 steam emitters, anti-aliased boar.
